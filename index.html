@@ -772,6 +772,7 @@ nav button.on::after{width:60%}
   .st-n{font-size:13px}.st-pts{font-size:16px}
 }
 </style>
+<link rel="stylesheet" href="hub.css">
 </head>
 <body>
 
@@ -779,15 +780,17 @@ nav button.on::after{width:60%}
   <div class="brand" onclick="showView('home')"><img class="brand-logo" src="logo.png" alt="IPLBuzz"><span>IPL<b>Buzz</b></span></div>
   <div class="nav-btns">
     <button id="nav-home" onclick="showView('home')">Home</button>
+    <button id="nav-auction" onclick="showView('auction')">Auction 2027</button>
     <button id="nav-matches" onclick="showView('matches')">Matches</button>
-    <button id="nav-stats" onclick="showView('stats')">Tournament Stats</button>
+    <button id="nav-stats" onclick="showView('stats')">Stats</button>
     <button id="nav-teams" onclick="showView('teams')">Teams</button>
+    <button id="nav-history" onclick="showView('history')">History</button>
   </div>
   <div class="nav-right">
-    <input type="hidden" id="api-key" value="a7402ce9-871c-4dee-813a-5484b141ef5a">
   </div>
 </nav>
 
+<script src="hub.js"></script>
 <script>
 // ═══════════════════════════════════════════════════════════════════
 // CONFIG — the single place to update for a new IPL season.
@@ -1310,13 +1313,16 @@ function showView(viewId){
   if(targetView) targetView.classList.add('on');
   if(navBtn) navBtn.classList.add('on');
 
-  if(viewId==='home') renderHome();
+  if(viewId==='home'){ renderHome(); if(window.Hub) Hub.homeBanner(); }
+  else if(viewId==='auction'){ if(window.Hub) Hub.renderAuction(); }
+  else if(viewId==='history'){ if(window.Hub) Hub.renderHistory(); }
   else if(viewId==='matches') renderMatches();
   else if(viewId==='stats') renderStats();
   else if(viewId==='teams') renderTeams();
   // 'schedule' view retired — Match Centre covers fixtures & results.
   // renderSchedule() is kept below for reuse in future seasons with upcoming fixtures.
   if(targetView){ window.scrollTo({top:0,behavior:'auto'}); Premium.enhance(targetView); }
+  if(navBtn && history.replaceState) history.replaceState(null,'',viewId==='home'?location.pathname:'#'+viewId);
 }
 
 // ═══════════════ PREMIUM INTERACTIONS ═══════════════
@@ -2801,7 +2807,8 @@ document.addEventListener('DOMContentLoaded', async function(){
   enableZeroCostCaching();
   preloadHeavyAssets();
   await loadSeasonDataFromCSVs();
-  showView('home');
+  var startView=(location.hash||'').slice(1);
+  showView(['auction','history','matches','stats','teams'].indexOf(startView)>=0?startView:'home');
   var backBtn = document.getElementById('match-back-btn');
   if(backBtn) backBtn.onclick = function(){ showView('matches'); };
 });
@@ -2825,6 +2832,16 @@ document.addEventListener('DOMContentLoaded', async function(){
     <button class="back-btn" id="match-back-btn">← Back to Matches</button>
     <div id="match-detail-content"></div>
   </div>
+</div>
+
+<!-- AUCTION 2027 -->
+<div class="view" id="view-auction">
+  <div id="auction-content"></div>
+</div>
+
+<!-- HISTORY -->
+<div class="view" id="view-history">
+  <div id="history-content"></div>
 </div>
 
 <!-- STATS VIEW -->

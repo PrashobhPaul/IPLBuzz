@@ -1,0 +1,39 @@
+name: Verify UI render
+
+# Headless render check on working branches: screenshots + console errors,
+# committed to _verify/ on the same branch for review. Never runs on main.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["**.html", "**.js", "**.css", "data/**", "scripts/verify_ui.py", ".github/workflows/verify-ui.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: verify-ui-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install playwright==1.48.0 && python -m playwright install --with-deps chromium
+      - name: Serve and render
+        run: |
+          python -m http.server 8000 >/dev/null 2>&1 &
+          sleep 2
+          python scripts/verify_ui.py || echo "VERIFY_FAILED=1" >> "$GITHUB_ENV"
+      - name: Commit screenshots
+        run: |
+          git config user.name "iplbuzz-verify-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f _verify
+          git commit -m "verify: render screenshots" || exit 0
+          git pull --rebase -q || true
+          git push

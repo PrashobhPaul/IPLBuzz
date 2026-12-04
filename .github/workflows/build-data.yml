@@ -1,0 +1,42 @@
+name: Build history data
+
+# Rebuilds data/history/*.json from Cricsheet ball-by-ball records.
+# Runs on demand, weekly, and whenever the builder script changes.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 1 * * 1"   # Mondays 07:00 IST
+  push:
+    paths:
+      - "scripts/build_history.py"
+      - ".github/workflows/build-data.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-data-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build history from Cricsheet
+        run: python scripts/build_history.py | tee build-log.txt
+      - name: Commit data if it changed
+        run: |
+          git config user.name "iplbuzz-data-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp build-log.txt data/history/build-log.txt
+          git add data/history
+          if git diff --cached --quiet; then
+            echo "No data changes."
+          else
+            git commit -m "data: rebuild history from Cricsheet"
+            git push
+          fi

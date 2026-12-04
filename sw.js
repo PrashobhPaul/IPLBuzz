@@ -1,4 +1,4 @@
-const VERSION = 'iplbuzz-v6';
+const VERSION = 'iplbuzz-v7';
 const STATIC_CACHE = `${VERSION}-static`;
 const DATA_CACHE = `${VERSION}-data`;
 
@@ -10,6 +10,9 @@ const APP_SHELL = [
   './logo-192.png',
   './bg.jpg',
   './stats-engine.js',
+  './hub.js',
+  './hub.css',
+  './data/auction/2027.json',
   './Points.csv',
   './Batting.csv',
   './Bowling.csv',

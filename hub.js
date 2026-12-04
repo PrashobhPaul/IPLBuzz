@@ -1,0 +1,388 @@
+/* IPLBuzz Hub — Auction 2027 + All-time History.
+ * Data: data/auction/2027.json (official IPL advisories, hand-verified)
+ *       data/history/*.json   (built from Cricsheet by .github/workflows/build-data.yml)
+ * One derivation site per concept: anything computed here is computed once, in this file. */
+(function () {
+  'use strict';
+
+  var AUCTION_URL = 'data/auction/2027.json';
+  var H = 'data/history/';
+  var AUCTION_START = new Date('2026-12-16T11:00:00+05:30');
+  var EXTRA = {
+    DCG: { name: 'Deccan Chargers', color: '#8a96a8' }, KTK: { name: 'Kochi Tuskers Kerala', color: '#e86a1d' },
+    PWI: { name: 'Pune Warriors', color: '#2f9be3' }, RPS: { name: 'Rising Pune Supergiant', color: '#c2187e' },
+    GL: { name: 'Gujarat Lions', color: '#e04f16' }
+  };
+  var CURRENT = ['CSK', 'MI', 'RCB', 'KKR', 'SRH', 'DC', 'PBKS', 'RR', 'GT', 'LSG'];
+
+  function team(c) {
+    var T = (typeof TEAMS !== 'undefined' && TEAMS[c]) || EXTRA[c];
+    return T || { name: c, color: '#4a5878' };
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+  function logo(c, cls) {
+    var t = team(c);
+    if (t.logo) return '<img class="hb-logo ' + (cls || '') + '" src="' + t.logo + '" alt="' + esc(c) + '" loading="lazy">';
+    return '<span class="hb-logo hb-fb ' + (cls || '') + '" style="background:' + t.color + '">' + esc(c) + '</span>';
+  }
+  function cr(n) { return '₹' + Number(n).toFixed(2) + ' cr'; }
+  function fmt(n) { return n == null ? '–' : Number(n).toLocaleString('en-IN'); }
+
+  var cache = {};
+  function getJSON(u) {
+    if (!cache[u]) {
+      cache[u] = fetch(u, { cache: 'no-cache' }).then(function (r) {
+        if (!r.ok) throw new Error(u + ' ' + r.status);
+        return r.json();
+      });
+      cache[u].catch(function () { delete cache[u]; });
+    }
+    return cache[u];
+  }
+
+  // ── Player matching: official full names → Cricsheet names ("Virat Kohli" → "V Kohli").
+  // Only a single unambiguous candidate counts; otherwise we show no stats rather than guess.
+  var idx = null, ALIAS = {};
+  function buildIndex(players) {
+    var bySur = {};
+    Object.keys(players).forEach(function (n) {
+      var p = n.split(' ');
+      var sur = p[p.length - 1].toLowerCase();
+      (bySur[sur] = bySur[sur] || []).push(n);
+    });
+    return { players: players, bySur: bySur };
+  }
+  function findCareer(full) {
+    if (!idx) return null;
+    if (ALIAS[full] && idx.players[ALIAS[full]]) return { name: ALIAS[full], rec: idx.players[ALIAS[full]] };
+    if (idx.players[full]) return { name: full, rec: idx.players[full] };
+    var parts = full.replace(/\./g, ' ').split(/\s+/).filter(Boolean);
+    if (parts.length < 2) return null;
+    var sur = parts[parts.length - 1].toLowerCase(), first = parts[0];
+    var cands = (idx.bySur[sur] || []).filter(function (n) {
+      var p = n.split(' ');
+      if (p.length < 2) return false;
+      if (p[0] === first) return true;
+      return /^[A-Z]{1,3}$/.test(p[0]) && p[0].charAt(0) === first.charAt(0).toUpperCase();
+    });
+    var recent = cands.filter(function (n) { var s = idx.players[n].seasons; return s[s.length - 1] >= 2024; });
+    var pick = recent.length === 1 ? recent[0] : (cands.length === 1 ? cands[0] : null);
+    return pick ? { name: pick, rec: idx.players[pick] } : null;
+  }
+  function careerLine(full) {
+    var c = findCareer(full);
+    if (!c) return idx ? 'No IPL record found' : '';
+    var r = c.rec, out = [r.m + (r.m === 1 ? ' IPL match' : ' IPL matches')];
+    var bat = r.bat, bowl = r.bowl;
+    var bowlFirst = bowl && bowl.wkts >= 10 && (!bat || bat.runs < bowl.wkts * 15);
+    var b = bat && bat.runs >= 50 ? fmt(bat.runs) + ' runs · SR ' + bat.sr : null;
+    var w = bowl && bowl.wkts > 0 ? bowl.wkts + (bowl.wkts === 1 ? ' wkt' : ' wkts') + ' · Econ ' + bowl.econ : null;
+    if (bowlFirst) { if (w) out.push(w); if (b) out.push(b); } else { if (b) out.push(b); if (w) out.push(w); }
+    return out.join(' · ');
+  }
+
+  // ═══════════════ AUCTION 2027 ═══════════════
+  var timer = null;
+  function countdownHTML() {
+    var ms = AUCTION_START - Date.now();
+    if (ms <= 0) {
+      return ms > -12 * 3600e3 ? '<div class="hb-chip gold">Auction underway in Goa</div>' : '<div class="hb-chip">Auction complete</div>';
+    }
+    var d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60, s = Math.floor(ms / 1e3) % 60;
+    return [[d, 'Days'], [h, 'Hrs'], [m, 'Min'], [s, 'Sec']].map(function (x) {
+      return '<div><b>' + String(x[0]).padStart(2, '0') + '</b><span>' + x[1] + '</span></div>';
+    }).join('');
+  }
+  function tick() {
+    document.querySelectorAll('[data-hb-count]').forEach(function (el) { el.innerHTML = countdownHTML(); });
+  }
+  function startTimer() { if (!timer) timer = setInterval(tick, 1000); }
+
+  function plCard(p, extra) {
+    return '<div class="hb-p"><div><span>' + esc(p.name) + '</span>' +
+      (p.overseas ? '<span class="hb-tag os">Overseas</span>' : '') +
+      (p.traded ? '<span class="hb-tag tr">Traded in</span>' : '') +
+      '<small>' + esc(careerLine(p.name)) + '</small></div>' + (extra || '') + '</div>';
+  }
+
+  function teamDetail(code, t, rules) {
+    var squad = t.retained.length, os = t.retained.filter(function (p) { return p.overseas; }).length;
+    var must = Math.max(0, rules.squadMin - squad);
+    return '<div class="hb-card hb-team">' +
+      '<div class="hb-thead">' + logo(code) + '<div><h3 style="margin:0">' + esc(team(code).name) + '</h3>' +
+      '<div class="hb-chips"><span class="hb-chip gold">' + cr(t.purseLeft) + ' left</span>' +
+      '<span class="hb-chip">' + squad + ' retained (' + os + ' overseas)</span>' +
+      '<span class="hb-chip">' + t.slots + ' slots · ' + t.overseasSlots + ' overseas</span>' +
+      (must ? '<span class="hb-chip warn">Must buy at least ' + must + '</span>' : '') + '</div></div></div>' +
+      '<div class="hb-grp">Retained · ' + squad + '</div><div class="hb-plist">' + t.retained.map(function (p) { return plCard(p); }).join('') + '</div>' +
+      '<div class="hb-grp">Released · ' + t.released.length + '</div><div class="hb-plist">' + t.released.map(function (p) { return plCard(p); }).join('') + '</div>' +
+      '</div>';
+  }
+
+  var poolState = { q: '', team: '', os: 'all', all: false };
+  function renderPool(A) {
+    var rows = [];
+    Object.keys(A.teams).forEach(function (c) {
+      A.teams[c].released.forEach(function (p) { rows.push({ p: p, from: c, car: findCareer(p.name) }); });
+    });
+    var q = poolState.q.toLowerCase();
+    rows = rows.filter(function (r) {
+      if (q && r.p.name.toLowerCase().indexOf(q) < 0) return false;
+      if (poolState.team && r.from !== poolState.team) return false;
+      if (poolState.os === 'os' && !r.p.overseas) return false;
+      if (poolState.os === 'ind' && r.p.overseas) return false;
+      return true;
+    }).sort(function (a, b) { return (b.car ? b.car.rec.m : 0) - (a.car ? a.car.rec.m : 0); });
+    var el = document.getElementById('hb-pool-body');
+    if (!el) return;
+    var total = rows.length, shown = poolState.all || q ? rows : rows.slice(0, 15);
+    el.innerHTML = total ? '<table class="hb-tbl"><thead><tr><th>Player · IPL career</th><th>Released by</th></tr></thead><tbody>' +
+      shown.map(function (r) {
+        return '<tr><td><b>' + esc(r.p.name) + '</b>' + (r.p.overseas ? '<span class="hb-tag os">Overseas</span>' : '') +
+          '<div class="hb-sub" style="margin:2px 0 0;font-size:12px">' + esc(careerLine(r.p.name)) + '</div></td>' +
+          '<td><span class="hb-pl">' + logo(r.from, 'sm') + esc(r.from) + '</span></td></tr>';
+      }).join('') + '</tbody></table>' +
+      (shown.length < total ? '<div style="text-align:center;margin-top:12px"><button class="hb-chip gold" id="hb-pool-more" style="cursor:pointer;font-size:13px;padding:6px 14px">Show all ' + total + '</button></div>' : '')
+      : '<div class="hb-empty">No released player matches that filter.</div>';
+    var more = document.getElementById('hb-pool-more');
+    if (more) more.onclick = function () { poolState.all = true; renderPool(A); };
+  }
+
+  function renderAuction() {
+    var root = document.getElementById('auction-content');
+    if (!root) return;
+    root.innerHTML = '<div class="hb-loading">Loading the auction hub…</div>';
+    Promise.all([getJSON(AUCTION_URL), getJSON(H + 'players.json').catch(function () { return null; })]).then(function (res) {
+      var A = res[0];
+      ALIAS = A.cricsheetNames || {};
+      if (res[1] && !idx) idx = buildIndex(res[1]);
+      var codes = Object.keys(A.teams).sort(function (a, b) { return A.teams[b].purseLeft - A.teams[a].purseLeft; });
+      var maxP = A.teams[codes[0]].purseLeft;
+      var R = A.rules, T = A.totals, G = A.register;
+
+      var html = '<div class="hb">' +
+        '<div class="hb-hero reveal"><div class="hb-kicker">TATA IPL ' + A.season + ' · Player Auction</div>' +
+        '<h2>The ' + esc(A.type.toLowerCase()) + ' is on</h2>' +
+        '<div class="hb-meta"><span><b>Wed, 16 Dec 2026</b></span><span><b>' + esc(A.event.venue) + '</b></span><span><b>11:00 AM IST</b></span></div>' +
+        '<div class="hb-count" data-hb-count>' + countdownHTML() + '</div>' +
+        '<div class="hb-kpis">' +
+        '<div class="hb-kpi"><b>' + cr(T.purseLeft) + '</b><span>Combined purse</span></div>' +
+        '<div class="hb-kpi"><b>' + T.slots + '</b><span>Slots to fill</span></div>' +
+        '<div class="hb-kpi"><b>' + T.overseasSlots + '</b><span>Overseas slots</span></div>' +
+        '<div class="hb-kpi"><b>' + fmt(G.total) + '</b><span>Players registered</span></div>' +
+        '</div></div>' +
+
+        '<div class="hb-sec"><h3>Purse race</h3><div class="hb-sub" style="margin:-6px 0 12px">Money left after retentions. Tap a team for its squad.</div><div class="hb-race">' +
+        codes.map(function (c) {
+          var t = A.teams[c], col = team(c).color, must = Math.max(0, R.squadMin - t.retained.length);
+          return '<div class="hb-rrow" data-team="' + c + '">' + logo(c) +
+            '<div><div class="hb-rname">' + esc(team(c).name) + '</div>' +
+            '<div class="hb-bar"><i style="width:' + (100 * t.purseLeft / maxP).toFixed(1) + '%;background:linear-gradient(90deg,' + col + ',var(--gold))"></i></div>' +
+            '<div class="hb-chips"><span class="hb-chip">' + t.slots + ' slots</span><span class="hb-chip">' + t.overseasSlots + ' overseas</span>' +
+            '<span class="hb-chip">' + cr(t.purseLeft / t.slots) + ' per slot</span>' +
+            (must ? '<span class="hb-chip warn">Must buy ' + must + '</span>' : '') + '</div></div>' +
+            '<div class="hb-rnum"><b>' + Number(t.purseLeft).toFixed(2) + '</b><span>₹ crore</span></div></div>' +
+            '<div class="hb-tslot" id="hb-team-' + c + '"></div>';
+        }).join('') + '</div></div>' +
+
+        '<div class="hb-sec"><h3>Released players</h3><div class="hb-sub" style="margin:-6px 0 12px">' + T.released + ' players released by the ten teams (' + T.releasedOverseas + ' overseas). Most are back in the auction pool.</div>' +
+        '<div class="hb-filters"><input class="hb-input" id="hb-pool-q" placeholder="Search a player" value="' + esc(poolState.q) + '">' +
+        '<select class="hb-select" id="hb-pool-team"><option value="">All teams</option>' + CURRENT.map(function (c) { return '<option' + (poolState.team === c ? ' selected' : '') + '>' + c + '</option>'; }).join('') + '</select>' +
+        '<span class="hb-seg" id="hb-pool-os">' + [['all', 'All'], ['ind', 'Indian'], ['os', 'Overseas']].map(function (x) { return '<button data-v="' + x[0] + '" class="' + (poolState.os === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</span></div>' +
+        '<div class="hb-card" id="hb-pool-body"></div></div>' +
+
+        '<div class="hb-sec"><h3>Who is in the register</h3><div class="hb-card">' +
+        '<div class="hb-sub" style="margin:0 0 10px">' + fmt(G.total) + ' players: ' + fmt(G.indian) + ' Indian and ' + G.overseas + ' overseas from ' + G.countries + ' countries. The final shortlist and sets come out before the auction.</div>' +
+        barList(G.categories) + '<div class="hb-grp">Overseas players by country</div>' +
+        barList(Object.keys(G.byCountry).filter(function (k) { return k !== 'India'; }).reduce(function (o, k) { o[k] = G.byCountry[k]; return o; }, {})) +
+        '</div></div>' +
+
+        '<div class="hb-sec"><h3>Auction rules</h3><div class="hb-card"><div class="hb-kpis" style="margin-top:0">' +
+        '<div class="hb-kpi"><b>' + cr(R.purse) + '</b><span>Purse per team</span></div>' +
+        '<div class="hb-kpi"><b>' + R.squadMin + '–' + R.squadMax + '</b><span>Squad size</span></div>' +
+        '<div class="hb-kpi"><b>' + R.overseasMax + '</b><span>Max overseas in squad</span></div>' +
+        '<div class="hb-kpi"><b>' + (R.rtm ? 'Yes' : 'No') + '</b><span>Right to Match</span></div></div>' +
+        '<div class="hb-note">At most ' + R.overseasInXI + ' overseas players in a playing XI. ' + esc(A.rulesSource) + '.</div></div></div>' +
+
+        '<div class="hb-note">Sources: ' + A.sources.map(function (s) { return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.label) + '</a>'; }).join(' · ') +
+        '. Checked ' + esc(A.verifiedAt) + '. ' + A.notes.map(esc).join(' ') +
+        (idx ? ' Career figures are IPL only, from Cricsheet ball-by-ball records.' : ' Career figures load once the history data is built.') + '</div>' +
+        '</div>';
+      root.innerHTML = html;
+      startTimer();
+      renderPool(A);
+
+      root.querySelectorAll('.hb-rrow').forEach(function (row) {
+        row.addEventListener('click', function () {
+          var c = row.getAttribute('data-team'), slot = document.getElementById('hb-team-' + c);
+          if (slot.innerHTML) { slot.innerHTML = ''; return; }
+          root.querySelectorAll('.hb-tslot').forEach(function (s) { s.innerHTML = ''; });
+          slot.innerHTML = teamDetail(c, A.teams[c], R);
+          slot.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      });
+      document.getElementById('hb-pool-q').addEventListener('input', function (e) { poolState.q = e.target.value; renderPool(A); });
+      document.getElementById('hb-pool-team').addEventListener('change', function (e) { poolState.team = e.target.value; renderPool(A); });
+      document.querySelectorAll('#hb-pool-os button').forEach(function (b) {
+        b.addEventListener('click', function () {
+          poolState.os = b.getAttribute('data-v');
+          document.querySelectorAll('#hb-pool-os button').forEach(function (x) { x.classList.toggle('on', x === b); });
+          renderPool(A);
+        });
+      });
+    }).catch(function (e) {
+      root.innerHTML = '<div class="hb"><div class="hb-empty">The auction data could not load. Check your connection and try again.</div></div>';
+      console.error(e);
+    });
+  }
+
+  function barList(obj) {
+    var keys = Object.keys(obj).sort(function (a, b) { return obj[b] - obj[a]; });
+    var max = obj[keys[0]] || 1;
+    return keys.map(function (k) {
+      return '<div class="hb-hbar"><span>' + esc(k) + '</span><div class="hb-bar"><i style="width:' + (100 * obj[k] / max).toFixed(1) + '%;background:var(--grad-gold)"></i></div><b style="text-align:right">' + fmt(obj[k]) + '</b></div>';
+    }).join('');
+  }
+
+  // ═══════════════ HISTORY 2008 → ═══════════════
+  var REC_TABS = [
+    ['mostRuns', 'Most runs'], ['mostWickets', 'Most wickets'], ['mostSixes', 'Most sixes'], ['mostHundreds', 'Most 100s'],
+    ['highestScores', 'Highest scores'], ['bestFigures', 'Best bowling'], ['highestTotals', 'Highest totals'],
+    ['lowestTotals', 'Lowest totals'], ['bestStrikeRate', 'Best strike rate'], ['bestEconomy', 'Best economy'], ['mostPOM', 'Player of the Match']
+  ];
+  function teamsCell(ts) { return '<span class="hb-pl">' + (ts || []).slice(-3).map(function (t) { return logo(t, 'sm'); }).join('') + '</span>'; }
+  function recTable(key, list) {
+    var head, row;
+    var rk = function (i) { return '<td><span class="hb-rk' + (i === 0 ? ' r1' : '') + '">' + (i + 1) + '</span></td>'; };
+    switch (key) {
+      case 'mostRuns': case 'mostSixes': case 'mostHundreds': case 'bestStrikeRate':
+        head = '<th></th><th>Player</th><th class="hide-sm">Teams</th><th class="n hide-sm">Inns</th><th class="n">Runs</th><th class="n hide-sm">Avg</th><th class="n">SR</th><th class="n hide-sm">100s</th><th class="n hide-sm">6s</th>';
+        row = function (r, i) { return '<tr>' + rk(i) + '<td><b>' + esc(r.player) + '</b><div class="hb-sub" style="margin:0">' + esc(r.seasons) + '</div></td><td class="hide-sm">' + teamsCell(r.teams) + '</td><td class="n hide-sm">' + r.inns + '</td><td class="n"><b>' + fmt(r.runs) + '</b></td><td class="n hide-sm">' + (r.avg || '–') + '</td><td class="n">' + r.sr + '</td><td class="n hide-sm">' + r['100'] + '</td><td class="n hide-sm">' + r['6s'] + '</td></tr>'; };
+        break;
+      case 'mostWickets': case 'bestEconomy':
+        head = '<th></th><th>Player</th><th class="hide-sm">Teams</th><th class="n hide-sm">Inns</th><th class="n">Wkts</th><th class="n hide-sm">Avg</th><th class="n">Econ</th><th class="n">Best</th>';
+        row = function (r, i) { return '<tr>' + rk(i) + '<td><b>' + esc(r.player) + '</b><div class="hb-sub" style="margin:0">' + esc(r.seasons) + '</div></td><td class="hide-sm">' + teamsCell(r.teams) + '</td><td class="n hide-sm">' + r.inns + '</td><td class="n"><b>' + r.wkts + '</b></td><td class="n hide-sm">' + (r.avg || '–') + '</td><td class="n">' + r.econ + '</td><td class="n">' + r.bb + '</td></tr>'; };
+        break;
+      case 'highestScores':
+        head = '<th></th><th>Player</th><th class="n">Runs</th><th class="n">Balls</th><th class="n hide-sm">4s/6s</th><th>Match</th>';
+        row = function (r, i) { return '<tr>' + rk(i) + '<td><span class="hb-pl">' + logo(r.team, 'sm') + '<b>' + esc(r.player) + '</b></span></td><td class="n"><b>' + r.runs + (r.notOut ? '*' : '') + '</b></td><td class="n">' + r.balls + '</td><td class="n hide-sm">' + r.f4 + '/' + r.f6 + '</td><td style="color:var(--dim2)">vs ' + esc(r.vs) + ', ' + r.season + '</td></tr>'; };
+        break;
+      case 'bestFigures':
+        head = '<th></th><th>Player</th><th class="n">Figures</th><th class="n">Overs</th><th>Match</th>';
+        row = function (r, i) { return '<tr>' + rk(i) + '<td><span class="hb-pl">' + logo(r.team, 'sm') + '<b>' + esc(r.player) + '</b></span></td><td class="n"><b>' + r.wkts + '/' + r.runs + '</b></td><td class="n">' + r.overs + '</td><td style="color:var(--dim2)">vs ' + esc(r.vs) + ', ' + r.season + '</td></tr>'; };
+        break;
+      case 'highestTotals': case 'lowestTotals':
+        head = '<th></th><th>Team</th><th class="n">Total</th><th class="n">Overs</th><th>Match</th>';
+        row = function (r, i) { return '<tr>' + rk(i) + '<td><span class="hb-pl">' + logo(r.team, 'sm') + '<b>' + esc(team(r.team).name) + '</b></span></td><td class="n"><b>' + r.runs + '/' + r.wkts + '</b></td><td class="n">' + r.overs + '</td><td style="color:var(--dim2)">vs ' + esc(r.vs) + ', ' + r.season + '</td></tr>'; };
+        break;
+      default:
+        head = '<th></th><th>Player</th><th class="hide-sm">Teams</th><th class="n">Awards</th>';
+        row = function (r, i) { return '<tr>' + rk(i) + '<td><b>' + esc(r.player) + '</b></td><td class="hide-sm">' + teamsCell(r.teams) + '</td><td class="n"><b>' + r.pom + '</b></td></tr>'; };
+    }
+    return '<div class="hb-scroll"><table class="hb-tbl"><thead><tr>' + head + '</tr></thead><tbody>' + list.slice(0, 25).map(row).join('') + '</tbody></table></div>';
+  }
+
+  var h2hState = { a: 'CSK', b: 'MI' };
+  function h2hHTML(h2h) {
+    var a = h2hState.a, b = h2hState.b, r = (h2h[a] || {})[b];
+    if (!r || a === b) return '<div class="hb-empty">Pick two different teams.</div>';
+    return '<div class="hb-h2h"><div>' + logo(a) + '<div class="big" style="color:' + team(a).color + '">' + r.w + '</div><div class="hb-sub">' + esc(team(a).name) + '</div></div>' +
+      '<div class="hb-sub">' + r.p + ' played' + (r.t ? '<br>' + r.t + ' tied' : '') + (r.nr ? '<br>' + r.nr + ' no result' : '') + '</div>' +
+      '<div>' + logo(b) + '<div class="big" style="color:' + team(b).color + '">' + r.l + '</div><div class="hb-sub">' + esc(team(b).name) + '</div></div></div>';
+  }
+
+  function renderHistory() {
+    var root = document.getElementById('history-content');
+    if (!root) return;
+    root.innerHTML = '<div class="hb-loading">Loading IPL history…</div>';
+    Promise.all(['seasons', 'records', 'teams', 'h2h', 'meta'].map(function (n) { return getJSON(H + n + '.json'); })).then(function (res) {
+      var S = res[0], R = res[1], TM = res[2], HH = res[3], M = res[4];
+      var newest = S[S.length - 1], oldest = S[0];
+      var titles = Object.keys(TM).filter(function (c) { return TM[c].titles.length; })
+        .sort(function (a, b) { return TM[b].titles.length - TM[a].titles.length || TM[b].finals.length - TM[a].finals.length; });
+      var leader = R.mostRuns[0], wleader = R.mostWickets[0];
+      var html = '<div class="hb">' +
+        '<div class="hb-hero reveal"><div class="hb-kicker">Indian Premier League · ' + oldest.season + '–' + newest.season + '</div>' +
+        '<h2>Every season. Every record.</h2>' +
+        '<div class="hb-kpis"><div class="hb-kpi"><b>' + S.length + '</b><span>Seasons</span></div>' +
+        '<div class="hb-kpi"><b>' + fmt(M.matches) + '</b><span>Matches</span></div>' +
+        '<div class="hb-kpi"><b>' + fmt(leader.runs) + '</b><span>Most runs · ' + esc(leader.player) + '</span></div>' +
+        '<div class="hb-kpi"><b>' + wleader.wkts + '</b><span>Most wickets · ' + esc(wleader.player) + '</span></div></div></div>' +
+
+        '<div class="hb-sec"><h3>Title count</h3><div class="hb-titles">' + titles.map(function (c) {
+          var t = TM[c];
+          return '<div class="hb-title">' + logo(c) + '<div><b>' + t.titles.length + '</b><div class="hb-sub" style="margin:0">' + esc(team(c).name) + '</div><div class="hb-sub" style="margin:0;font-size:11.5px">' + t.titles.join(', ') + '</div></div></div>';
+        }).join('') + '</div></div>' +
+
+        '<div class="hb-sec"><h3>Champions, season by season</h3><div class="hb-seasons">' + S.slice().reverse().map(function (s) {
+          return '<div class="hb-season" style="--c:' + team(s.champion).color + '"><div class="hb-yr">' + s.season + '</div>' +
+            '<div class="hb-champ">' + logo(s.champion, 'sm') + esc(team(s.champion).name) + '</div>' +
+            '<div class="hb-line">Beat <b>' + esc(team(s.runnerUp).name) + '</b>' + (s.final.result ? ' · ' + esc(s.final.result.replace(s.champion + ' ', '')) : '') + '</div>' +
+            '<div class="hb-line">Orange Cap <b>' + esc(s.orangeCap.player) + '</b> ' + s.orangeCap.runs + '<br>Purple Cap <b>' + esc(s.purpleCap.player) + '</b> ' + s.purpleCap.wkts + '</div></div>';
+        }).join('') + '</div></div>' +
+
+        '<div class="hb-sec"><h3>All-time records</h3><div class="atabs" id="hb-rec-tabs">' +
+        REC_TABS.map(function (t, i) { return '<button class="atab' + (i === 0 ? ' on' : '') + '" data-k="' + t[0] + '">' + t[1] + '</button>'; }).join('') +
+        '</div><div class="hb-card" id="hb-rec-body">' + recTable('mostRuns', R.mostRuns) + '</div></div>' +
+
+        '<div class="hb-sec"><h3>Head to head</h3><div class="hb-card"><div class="hb-filters" style="justify-content:center">' +
+        sel('hb-h2h-a', h2hState.a) + '<span class="hb-sub" style="align-self:center">vs</span>' + sel('hb-h2h-b', h2hState.b) +
+        '</div><div id="hb-h2h-body">' + h2hHTML(HH) + '</div></div></div>' +
+
+        '<div class="hb-sec"><h3>All-time team records</h3><div class="hb-card hb-scroll"><table class="hb-tbl"><thead><tr><th>Team</th><th class="n">P</th><th class="n">W</th><th class="n">L</th><th class="n hide-sm">T</th><th class="n hide-sm">NR</th><th class="n">Win %</th><th class="n">Titles</th></tr></thead><tbody>' +
+        Object.keys(TM).sort(function (a, b) { return (TM[a].defunct - TM[b].defunct) || (TM[b].winPct - TM[a].winPct); }).map(function (c) {
+          var t = TM[c];
+          return '<tr><td><span class="hb-pl">' + logo(c, 'sm') + '<b>' + esc(team(c).name) + '</b>' + (t.defunct ? '<span class="hb-tag tr">Defunct</span>' : '') + '</span></td><td class="n">' + t.p + '</td><td class="n">' + t.w + '</td><td class="n">' + t.l + '</td><td class="n hide-sm">' + t.t + '</td><td class="n hide-sm">' + t.nr + '</td><td class="n"><b>' + (t.winPct == null ? '–' : t.winPct) + '</b></td><td class="n">' + t.titles.length + '</td></tr>';
+        }).join('') + '</tbody></table></div></div>' +
+
+        '<div class="hb-note">Built from <a href="https://cricsheet.org" target="_blank" rel="noopener">Cricsheet</a> ball-by-ball records (ODbL), ' + fmt(M.matches) + ' matches, updated ' + esc(M.generatedAt.slice(0, 10)) + '. ' + esc(M.note) +
+        ' Tied matches decided by a Super Over count as wins. ' +
+        (M.verification.mismatches.length
+          ? 'Checked against official records; these differ and are shown as computed: ' + M.verification.mismatches.map(function (x) { return x.season + ' ' + x.field + ' (official ' + esc(x.official) + ', data ' + esc(x.computed) + ')'; }).join('; ') + '.'
+          : 'Champions and Orange and Purple Cap winners match the official records.') + '</div></div>';
+      root.innerHTML = html;
+
+      root.querySelectorAll('#hb-rec-tabs .atab').forEach(function (b) {
+        b.addEventListener('click', function () {
+          root.querySelectorAll('#hb-rec-tabs .atab').forEach(function (x) { x.classList.toggle('on', x === b); });
+          var k = b.getAttribute('data-k');
+          document.getElementById('hb-rec-body').innerHTML = recTable(k, R[k] || []);
+        });
+      });
+      ['a', 'b'].forEach(function (s) {
+        document.getElementById('hb-h2h-' + s).addEventListener('change', function (e) {
+          h2hState[s] = e.target.value;
+          document.getElementById('hb-h2h-body').innerHTML = h2hHTML(HH);
+        });
+      });
+    }).catch(function (e) {
+      root.innerHTML = '<div class="hb"><div class="hb-empty">IPL history is still being built. Check back shortly.</div></div>';
+      console.error(e);
+    });
+  }
+  function sel(id, v) {
+    return '<select class="hb-select" id="' + id + '">' + CURRENT.map(function (c) { return '<option value="' + c + '"' + (c === v ? ' selected' : '') + '>' + esc(team(c).name) + '</option>'; }).join('') + '</select>';
+  }
+
+  // ═══════════════ HOME BANNER ═══════════════
+  function homeBanner() {
+    var home = document.getElementById('home-content');
+    if (!home || home.querySelector('.hb-home')) return;
+    var div = document.createElement('div');
+    div.className = 'hb hb-home';
+    div.style.paddingBottom = '0';
+    div.innerHTML = '<div class="hb-hero" style="cursor:pointer"><div class="hb-kicker">Next up · IPL 2027 Player Auction</div>' +
+      '<h2>Wed 16 Dec · Goa</h2><div class="hb-meta"><span>Purses, slots, retentions and the released pool for all ten teams</span></div>' +
+      '<div class="hb-count" data-hb-count>' + countdownHTML() + '</div>' +
+      '<div class="hb-chips" style="margin-top:12px"><span class="hb-chip gold">Open the Auction Hub →</span></div></div>';
+    div.firstChild.addEventListener('click', function () { showView('auction'); });
+    home.insertBefore(div, home.firstChild);
+    startTimer();
+  }
+
+  window.Hub = { renderAuction: renderAuction, renderHistory: renderHistory, homeBanner: homeBanner };
+})();
