@@ -19,7 +19,7 @@
 | **Champions** | Royal Challengers Bengaluru (beat Gujarat Titans in the Final) |
 | **Runners-up** | Gujarat Titans |
 | **Orange Cap** | Vaibhav Sooryavanshi — 776 runs |
-| **Purple Cap** | Bhuvneshwar Kumar — 29 wickets |
+| **Purple Cap** | Kagiso Rabada — 29 wickets |
 
 ---
 
