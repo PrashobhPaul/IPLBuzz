@@ -1,0 +1,1104 @@
+{
+ "season": 2027,
+ "type": "Mini auction",
+ "edition": 20,
+ "rules": {
+  "purse": 130,
+  "squadMin": 18,
+  "squadMax": 25,
+  "overseasMax": 8,
+  "overseasInXI": 4,
+  "rtm": false
+ },
+ "rulesSource": "Reported by The Cricket News / statz.ai (Nov 2026); squad and overseas limits reconcile with the official retention table",
+ "event": {
+  "date": "2026-12-16",
+  "venue": "ITC Grand Goa",
+  "startIST": "11:00",
+  "status": "official"
+ },
+ "totals": {
+  "retained": 184,
+  "retainedOverseas": 55,
+  "released": 89,
+  "releasedOverseas": 34,
+  "purseLeft": 295.6,
+  "slots": 66,
+  "overseasSlots": 25
+ },
+ "teams": {
+  "CSK": {
+   "purseLeft": 28.05,
+   "slots": 6,
+   "overseasSlots": 2,
+   "retained": [
+    {
+     "name": "Akeal Hosein",
+     "overseas": true
+    },
+    {
+     "name": "Anshul Kamboj"
+    },
+    {
+     "name": "Ayush Mhatre"
+    },
+    {
+     "name": "Dewald Brevis",
+     "overseas": true
+    },
+    {
+     "name": "Gurjapneet Singh"
+    },
+    {
+     "name": "Jack Edwards",
+     "overseas": true,
+     "traded": true
+    },
+    {
+     "name": "Jamie Overton",
+     "overseas": true
+    },
+    {
+     "name": "Kartik Sharma"
+    },
+    {
+     "name": "Liam Livingstone",
+     "overseas": true,
+     "traded": true
+    },
+    {
+     "name": "Mukesh Choudhary"
+    },
+    {
+     "name": "Noor Ahmad",
+     "overseas": true
+    },
+    {
+     "name": "Rahul Chahar"
+    },
+    {
+     "name": "Ramakrishna Ghosh"
+    },
+    {
+     "name": "Ruturaj Gaikwad"
+    },
+    {
+     "name": "Sanju Samson"
+    },
+    {
+     "name": "Sarfaraz Khan"
+    },
+    {
+     "name": "Shivam Dube"
+    },
+    {
+     "name": "Shreyas Gopal"
+    },
+    {
+     "name": "Urvil Patel"
+    }
+   ],
+   "released": [
+    {
+     "name": "MS Dhoni"
+    },
+    {
+     "name": "Aman Khan"
+    },
+    {
+     "name": "Dian Forrester",
+     "overseas": true
+    },
+    {
+     "name": "Kuldip Yadav"
+    },
+    {
+     "name": "Macneil Noronha"
+    },
+    {
+     "name": "Matt Henry",
+     "overseas": true
+    },
+    {
+     "name": "Matthew Short",
+     "overseas": true
+    },
+    {
+     "name": "Akash Madhwal"
+    },
+    {
+     "name": "Prashant Veer"
+    },
+    {
+     "name": "Spencer Johnson",
+     "overseas": true
+    },
+    {
+     "name": "Zak Foulkes",
+     "overseas": true
+    }
+   ]
+  },
+  "MI": {
+   "purseLeft": 30.25,
+   "slots": 9,
+   "overseasSlots": 2,
+   "retained": [
+    {
+     "name": "Arshdeep Singh",
+     "traded": true
+    },
+    {
+     "name": "Ashwani Kumar"
+    },
+    {
+     "name": "Corbin Bosch",
+     "overseas": true
+    },
+    {
+     "name": "Jasprit Bumrah"
+    },
+    {
+     "name": "Mitchell Santner",
+     "overseas": true
+    },
+    {
+     "name": "Naman Dhir"
+    },
+    {
+     "name": "Quinton de Kock",
+     "overseas": true
+    },
+    {
+     "name": "Raghu Sharma"
+    },
+    {
+     "name": "Raj Angad Bawa"
+    },
+    {
+     "name": "Rohit Sharma"
+    },
+    {
+     "name": "Ryan Rickelton",
+     "overseas": true
+    },
+    {
+     "name": "Shardul Thakur"
+    },
+    {
+     "name": "Sherfane Rutherford",
+     "overseas": true
+    },
+    {
+     "name": "Suryakumar Yadav"
+    },
+    {
+     "name": "Tilak Varma"
+    },
+    {
+     "name": "Will Jacks",
+     "overseas": true
+    }
+   ],
+   "released": [
+    {
+     "name": "AM Ghazanfar",
+     "overseas": true
+    },
+    {
+     "name": "Atharva Ankolekar"
+    },
+    {
+     "name": "Danish Malewar"
+    },
+    {
+     "name": "Deepak Chahar"
+    },
+    {
+     "name": "Keshav Maharaj",
+     "overseas": true
+    },
+    {
+     "name": "Krish Bhagat"
+    },
+    {
+     "name": "Mahipal Lamror"
+    },
+    {
+     "name": "Mayank Markande"
+    },
+    {
+     "name": "Mayank Rawat"
+    },
+    {
+     "name": "Mohammad Izhar"
+    },
+    {
+     "name": "Robin Minz"
+    },
+    {
+     "name": "Ruchit Ahir"
+    },
+    {
+     "name": "Trent Boult",
+     "overseas": true
+    }
+   ]
+  },
+  "RCB": {
+   "purseLeft": 14.15,
+   "slots": 5,
+   "overseasSlots": 1,
+   "retained": [
+    {
+     "name": "Abhinandan Singh"
+    },
+    {
+     "name": "Bhuvneshwar Kumar"
+    },
+    {
+     "name": "Devdutt Padikkal"
+    },
+    {
+     "name": "Jacob Duffy",
+     "overseas": true
+    },
+    {
+     "name": "Jitesh Sharma"
+    },
+    {
+     "name": "Jordan Cox",
+     "overseas": true
+    },
+    {
+     "name": "Josh Hazlewood",
+     "overseas": true
+    },
+    {
+     "name": "Kanishk Chouhan"
+    },
+    {
+     "name": "Krunal Pandya"
+    },
+    {
+     "name": "Nuwan Thushara",
+     "overseas": true
+    },
+    {
+     "name": "Phil Salt",
+     "overseas": true
+    },
+    {
+     "name": "Rajat Patidar"
+    },
+    {
+     "name": "Rasikh Dar"
+    },
+    {
+     "name": "Romario Shepherd",
+     "overseas": true
+    },
+    {
+     "name": "Suyash Sharma"
+    },
+    {
+     "name": "Tim David",
+     "overseas": true
+    },
+    {
+     "name": "Venkatesh Iyer"
+    },
+    {
+     "name": "Vicky Ostwal"
+    },
+    {
+     "name": "Virat Kohli"
+    },
+    {
+     "name": "Yash Dayal"
+    }
+   ],
+   "released": [
+    {
+     "name": "Jacob Bethell",
+     "overseas": true
+    },
+    {
+     "name": "Mangesh Yadav"
+    },
+    {
+     "name": "Richard Gleeson",
+     "overseas": true
+    },
+    {
+     "name": "Satvik Deswal"
+    },
+    {
+     "name": "Swapnil Singh"
+    },
+    {
+     "name": "Vihaan Malhotra"
+    }
+   ]
+  },
+  "KKR": {
+   "purseLeft": 41.65,
+   "slots": 8,
+   "overseasSlots": 3,
+   "retained": [
+    {
+     "name": "Angkrish Raghuvanshi"
+    },
+    {
+     "name": "Anukul Roy"
+    },
+    {
+     "name": "Cameron Green",
+     "overseas": true
+    },
+    {
+     "name": "Finn Allen",
+     "overseas": true
+    },
+    {
+     "name": "Harshit Rana"
+    },
+    {
+     "name": "Kartik Tyagi"
+    },
+    {
+     "name": "Manish Pandey"
+    },
+    {
+     "name": "Prashant Solanki"
+    },
+    {
+     "name": "Ramandeep Singh"
+    },
+    {
+     "name": "Rinku Singh"
+    },
+    {
+     "name": "Rovman Powell",
+     "overseas": true
+    },
+    {
+     "name": "Sarthak Ranjan"
+    },
+    {
+     "name": "Saurabh Dubey"
+    },
+    {
+     "name": "Sunil Narine",
+     "overseas": true
+    },
+    {
+     "name": "Tim Seifert",
+     "overseas": true
+    },
+    {
+     "name": "Vaibhav Arora"
+    },
+    {
+     "name": "Varun Chakaravarthy"
+    }
+   ],
+   "released": [
+    {
+     "name": "Ajinkya Rahane"
+    },
+    {
+     "name": "Akash Deep"
+    },
+    {
+     "name": "Blessing Muzarabani",
+     "overseas": true
+    },
+    {
+     "name": "Daksh Kamra"
+    },
+    {
+     "name": "Luvnith Sisodia"
+    },
+    {
+     "name": "Matheesha Pathirana",
+     "overseas": true
+    },
+    {
+     "name": "Mustafizur Rahman",
+     "overseas": true
+    },
+    {
+     "name": "Navdeep Saini"
+    },
+    {
+     "name": "Rachin Ravindra",
+     "overseas": true
+    },
+    {
+     "name": "Rahul Tripathi"
+    },
+    {
+     "name": "Tejasvi Singh"
+    },
+    {
+     "name": "Umran Malik"
+    }
+   ]
+  },
+  "SRH": {
+   "purseLeft": 40.15,
+   "slots": 7,
+   "overseasSlots": 3,
+   "retained": [
+    {
+     "name": "Abhishek Sharma"
+    },
+    {
+     "name": "Aniket Verma"
+    },
+    {
+     "name": "Brydon Carse",
+     "overseas": true
+    },
+    {
+     "name": "Eshan Malinga",
+     "overseas": true
+    },
+    {
+     "name": "Harsh Dubey"
+    },
+    {
+     "name": "Heinrich Klaasen",
+     "overseas": true
+    },
+    {
+     "name": "Ishan Kishan"
+    },
+    {
+     "name": "Khaleel Ahmed",
+     "traded": true
+    },
+    {
+     "name": "Krains Fuletra"
+    },
+    {
+     "name": "Nathan Ellis",
+     "overseas": true,
+     "traded": true
+    },
+    {
+     "name": "Nitish Kumar Reddy"
+    },
+    {
+     "name": "Pat Cummins",
+     "overseas": true
+    },
+    {
+     "name": "Praful Hinge"
+    },
+    {
+     "name": "Sakib Hussain"
+    },
+    {
+     "name": "Salil Arora"
+    },
+    {
+     "name": "Shivang Kumar"
+    },
+    {
+     "name": "Smaran Ravichandran"
+    },
+    {
+     "name": "T. Natarajan",
+     "traded": true
+    }
+   ],
+   "released": [
+    {
+     "name": "Amit Kumar"
+    },
+    {
+     "name": "David Payne",
+     "overseas": true
+    },
+    {
+     "name": "Dilshan Madushanka",
+     "overseas": true
+    },
+    {
+     "name": "Gerald Coetzee",
+     "overseas": true
+    },
+    {
+     "name": "Jaydev Unadkat"
+    },
+    {
+     "name": "Kamindu Mendis",
+     "overseas": true
+    },
+    {
+     "name": "Onkar Tarmale"
+    },
+    {
+     "name": "R.S.Ambrish"
+    },
+    {
+     "name": "Shivam Mavi"
+    },
+    {
+     "name": "Travis Head",
+     "overseas": true
+    }
+   ]
+  },
+  "DC": {
+   "purseLeft": 39.5,
+   "slots": 9,
+   "overseasSlots": 4,
+   "retained": [
+    {
+     "name": "Ashutosh Sharma"
+    },
+    {
+     "name": "Auqib Dar"
+    },
+    {
+     "name": "Axar Patel"
+    },
+    {
+     "name": "David Miller",
+     "overseas": true
+    },
+    {
+     "name": "KL Rahul"
+    },
+    {
+     "name": "Kyle Jamieson",
+     "overseas": true
+    },
+    {
+     "name": "Lungisani Ngidi",
+     "overseas": true
+    },
+    {
+     "name": "Madhav Tiwari"
+    },
+    {
+     "name": "Mukesh Kumar"
+    },
+    {
+     "name": "Prithvi Shaw"
+    },
+    {
+     "name": "Rishabh Pant",
+     "traded": true
+    },
+    {
+     "name": "Sameer Rizvi"
+    },
+    {
+     "name": "Tripurana Vijay"
+    },
+    {
+     "name": "Tristan Stubbs",
+     "overseas": true
+    },
+    {
+     "name": "Vipraj Nigam"
+    },
+    {
+     "name": "Zeeshan Ansari",
+     "traded": true
+    }
+   ],
+   "released": [
+    {
+     "name": "Abhishek Porel"
+    },
+    {
+     "name": "Ajay Mandal"
+    },
+    {
+     "name": "Dushmantha Chameera",
+     "overseas": true
+    },
+    {
+     "name": "Karun Nair"
+    },
+    {
+     "name": "Mitchell Starc",
+     "overseas": true
+    },
+    {
+     "name": "Nitish Rana"
+    },
+    {
+     "name": "Pathum Nissanka",
+     "overseas": true
+    },
+    {
+     "name": "Rehan Ahmed",
+     "overseas": true
+    },
+    {
+     "name": "Sahil Parakh"
+    }
+   ]
+  },
+  "PBKS": {
+   "purseLeft": 18.6,
+   "slots": 6,
+   "overseasSlots": 2,
+   "retained": [
+    {
+     "name": "Azmatullah Omarzai",
+     "overseas": true
+    },
+    {
+     "name": "Ben Dwarshuis",
+     "overseas": true
+    },
+    {
+     "name": "Cooper Connolly",
+     "overseas": true
+    },
+    {
+     "name": "Hardik Pandya",
+     "traded": true
+    },
+    {
+     "name": "Harnoor Pannu"
+    },
+    {
+     "name": "Harpreet Brar"
+    },
+    {
+     "name": "Marco Jansen",
+     "overseas": true
+    },
+    {
+     "name": "Marcus Stoinis",
+     "overseas": true
+    },
+    {
+     "name": "Musheer Khan"
+    },
+    {
+     "name": "Prabhsimran Singh"
+    },
+    {
+     "name": "Priyansh Arya"
+    },
+    {
+     "name": "Shashank Singh"
+    },
+    {
+     "name": "Shreyas Iyer"
+    },
+    {
+     "name": "Suryansh Shedge"
+    },
+    {
+     "name": "Vishnu Vinod"
+    },
+    {
+     "name": "Vyshak Vijaykumar"
+    },
+    {
+     "name": "Xavier Bartlett",
+     "overseas": true
+    },
+    {
+     "name": "Yash Thakur"
+    },
+    {
+     "name": "Yuzvendra Chahal"
+    }
+   ],
+   "released": [
+    {
+     "name": "Lockie Ferguson",
+     "overseas": true
+    },
+    {
+     "name": "Mitch Owen",
+     "overseas": true
+    },
+    {
+     "name": "Nehal Wadhera"
+    },
+    {
+     "name": "Pravin Dubey"
+    },
+    {
+     "name": "Pyla Avinash"
+    },
+    {
+     "name": "Vishal Nishad"
+    }
+   ]
+  },
+  "RR": {
+   "purseLeft": 27.05,
+   "slots": 6,
+   "overseasSlots": 3,
+   "retained": [
+    {
+     "name": "Aman Rao Perala"
+    },
+    {
+     "name": "Brijesh Sharma"
+    },
+    {
+     "name": "Dasun Shanaka",
+     "overseas": true
+    },
+    {
+     "name": "Dhruv Jurel"
+    },
+    {
+     "name": "Donovan Ferreira",
+     "overseas": true
+    },
+    {
+     "name": "Jofra Archer",
+     "overseas": true
+    },
+    {
+     "name": "Lhuan-dre Pretorius",
+     "overseas": true
+    },
+    {
+     "name": "Manimaran Siddharth",
+     "traded": true
+    },
+    {
+     "name": "Mohammed Shami",
+     "traded": true
+    },
+    {
+     "name": "Nandre Burger",
+     "overseas": true
+    },
+    {
+     "name": "Ravi Bishnoi"
+    },
+    {
+     "name": "Ravindra Jadeja"
+    },
+    {
+     "name": "Riyan Parag"
+    },
+    {
+     "name": "Sandeep Sharma"
+    },
+    {
+     "name": "Shubham Dubey"
+    },
+    {
+     "name": "Sushant Mishra"
+    },
+    {
+     "name": "Vaibhav Sooryavanshi"
+    },
+    {
+     "name": "Yash Raj Punja"
+    },
+    {
+     "name": "Yashasvi Jaiswal"
+    }
+   ],
+   "released": [
+    {
+     "name": "Adam Milne",
+     "overseas": true
+    },
+    {
+     "name": "Emanjot Chahal"
+    },
+    {
+     "name": "Kuldeep Sen"
+    },
+    {
+     "name": "Kwena Maphaka",
+     "overseas": true
+    },
+    {
+     "name": "Ravi Singh"
+    },
+    {
+     "name": "Shimron Hetmyer",
+     "overseas": true
+    },
+    {
+     "name": "Tushar Deshpande"
+    },
+    {
+     "name": "Vignesh Puthur"
+    },
+    {
+     "name": "Yudhvir Charak"
+    }
+   ]
+  },
+  "GT": {
+   "purseLeft": 8.75,
+   "slots": 3,
+   "overseasSlots": 2,
+   "retained": [
+    {
+     "name": "Anuj Rawat"
+    },
+    {
+     "name": "Ashok Sharma"
+    },
+    {
+     "name": "Glenn Phillips",
+     "overseas": true
+    },
+    {
+     "name": "Gurnoor Singh Brar"
+    },
+    {
+     "name": "Harshal Patel",
+     "traded": true
+    },
+    {
+     "name": "Jason Holder",
+     "overseas": true
+    },
+    {
+     "name": "Jayant Yadav"
+    },
+    {
+     "name": "Jos Buttler",
+     "overseas": true
+    },
+    {
+     "name": "Kagiso Rabada",
+     "overseas": true
+    },
+    {
+     "name": "Kumar Kushagra"
+    },
+    {
+     "name": "Manav Suthar"
+    },
+    {
+     "name": "Mohammad Siraj"
+    },
+    {
+     "name": "Mohd. Arshad Khan"
+    },
+    {
+     "name": "Nishant Sindhu"
+    },
+    {
+     "name": "Prasidh Krishna"
+    },
+    {
+     "name": "R. Sai Kishore"
+    },
+    {
+     "name": "Rahul Tewatia"
+    },
+    {
+     "name": "Rashid Khan",
+     "overseas": true
+    },
+    {
+     "name": "Sai Sudharsan"
+    },
+    {
+     "name": "Shubman Gill"
+    },
+    {
+     "name": "Tom Banton",
+     "overseas": true
+    },
+    {
+     "name": "Washington Sundar"
+    }
+   ],
+   "released": [
+    {
+     "name": "Connor Esterhuizen",
+     "overseas": true
+    },
+    {
+     "name": "Luke Wood",
+     "overseas": true
+    },
+    {
+     "name": "Ishant Sharma"
+    },
+    {
+     "name": "Kulwant Khejroliya"
+    },
+    {
+     "name": "Prithviraj Yarra"
+    },
+    {
+     "name": "Shahrukh Khan"
+    }
+   ]
+  },
+  "LSG": {
+   "purseLeft": 47.45,
+   "slots": 7,
+   "overseasSlots": 3,
+   "retained": [
+    {
+     "name": "Abdul Samad"
+    },
+    {
+     "name": "Aiden Markram",
+     "overseas": true
+    },
+    {
+     "name": "Akash Singh"
+    },
+    {
+     "name": "Akshat Raghuwanshi"
+    },
+    {
+     "name": "Arjun Tendulkar"
+    },
+    {
+     "name": "Arshin Kulkarni"
+    },
+    {
+     "name": "Ayush Badoni"
+    },
+    {
+     "name": "Digvesh Rathi"
+    },
+    {
+     "name": "Josh Inglis",
+     "overseas": true
+    },
+    {
+     "name": "Kuldeep Yadav",
+     "traded": true
+    },
+    {
+     "name": "Mayank Yadav"
+    },
+    {
+     "name": "Mitchell Marsh",
+     "overseas": true
+    },
+    {
+     "name": "Mohsin Khan"
+    },
+    {
+     "name": "Mukul Choudhary"
+    },
+    {
+     "name": "Nicholas Pooran",
+     "overseas": true
+    },
+    {
+     "name": "Prince Yadav"
+    },
+    {
+     "name": "Sam Curran",
+     "overseas": true,
+     "traded": true
+    },
+    {
+     "name": "Shahbaz Ahmed"
+    }
+   ],
+   "released": [
+    {
+     "name": "Anrich Nortje",
+     "overseas": true
+    },
+    {
+     "name": "Avesh Khan"
+    },
+    {
+     "name": "George Linde",
+     "overseas": true
+    },
+    {
+     "name": "Himmat Singh"
+    },
+    {
+     "name": "Matthew Breetzke",
+     "overseas": true
+    },
+    {
+     "name": "Naman Tiwari"
+    },
+    {
+     "name": "Wanindu Hasaranga",
+     "overseas": true
+    }
+   ]
+  }
+ },
+ "sources": [
+  {
+   "label": "IPL media advisory, 18 Nov 2026 (retentions, purses, slots)",
+   "url": "https://www.iplt20.com/news/article/tata-ipl-2027-player-retentions-announced"
+  },
+  {
+   "label": "IPL 2027 released player list (PDF)",
+   "url": "https://www.iplt20.com/cms/files/jot2qw8s50z1/3gFAJ4z1USxcXYhaZVl65L/2a463a9c02a5bb7fd12fa3fbe91cc299/TATA_IPL_2027-_Release_Player_List.pdf"
+  },
+  {
+   "label": "IPL media advisory, 25 Nov 2026 (auction register; updated purse table)",
+   "url": "https://www.iplt20.com/news/article/1-220-players-feature-on-auction-register-for-tata-ipl-2027-player-auction"
+  },
+  {
+   "label": "IPL auction 2027 page (date, venue, start time)",
+   "url": "https://www.iplt20.com/auction/2027"
+  }
+ ],
+ "verifiedAt": "2026-12-04",
+ "notes": [
+  "(T) = joined by trade. Names are spelled as the official lists print them.",
+  "MI's purse was Rs 32.60 cr in the 18 Nov advisory and Rs 30.25 cr in the 25 Nov advisory; the later official figure (30.25) is used, so the combined purse is Rs 295.60 cr."
+ ],
+ "register": {
+  "total": 1220,
+  "indian": 939,
+  "overseas": 281,
+  "countries": 17,
+  "capped": 184,
+  "uncapped": 994,
+  "associate": 42,
+  "categories": {
+   "Capped Indian": 14,
+   "Capped International": 170,
+   "Associate Nations": 42,
+   "Uncapped Indian (played IPL)": 127,
+   "Uncapped Indian": 798,
+   "Uncapped International": 69
+  },
+  "byCountry": {
+   "India": 939,
+   "Australia": 53,
+   "South Africa": 40,
+   "West Indies": 36,
+   "New Zealand": 25,
+   "Afghanistan": 23,
+   "Sri Lanka": 21,
+   "England": 16,
+   "USA": 13,
+   "Bangladesh": 12,
+   "UAE": 10,
+   "Nepal": 10,
+   "Ireland": 7,
+   "Zimbabwe": 6,
+   "Netherlands": 3,
+   "Canada": 2,
+   "Japan": 2,
+   "Scotland": 2
+  },
+  "finalListDue": "2026-12-04"
+ }
+}
