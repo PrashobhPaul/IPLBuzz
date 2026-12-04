@@ -18,7 +18,8 @@ with sync_playwright() as p:
     for label, vp in (("phone", {"width": 390, "height": 844}), ("desktop", {"width": 1280, "height": 900})):
         ctx = b.new_context(viewport=vp, device_scale_factor=2 if label == "phone" else 1, service_workers="block")
         page = ctx.new_page()
-        page.on("console", lambda m, l=label: m.type == "error" and report["errors"].append(f"{l}: {m.text}"))
+        page.on("console", lambda m, l=label: m.type == "error" and "Failed to load resource" not in m.text and report["errors"].append(f"{l}: {m.text}"))
+        page.on("response", lambda r, l=label: r.status >= 400 and report.setdefault("missing", []).append(f"{l}: {r.status} {r.url.replace('http://localhost:8000/', '')}"))
         page.on("pageerror", lambda e, l=label: report["errors"].append(f"{l}: pageerror {e}"))
         page.goto(BASE, wait_until="networkidle")
         page.wait_for_timeout(1200)
@@ -26,7 +27,7 @@ with sync_playwright() as p:
         check(page, f"{label} home banner", "!!document.querySelector('.hb-home')")
         page.evaluate("showView('auction')"); page.wait_for_timeout(1500)
         check(page, f"{label} auction rows=10", "document.querySelectorAll('.hb-rrow').length===10")
-        check(page, f"{label} pool rows=89", "document.querySelectorAll('#hb-pool-body tbody tr').length===89")
+        check(page, f"{label} pool rows=15", "document.querySelectorAll('#hb-pool-body tbody tr').length===15")
         page.screenshot(path=f"{OUT}/{label}-auction.png", full_page=True)
         page.click(".hb-rrow[data-team=MI]"); page.wait_for_timeout(600)
         check(page, f"{label} MI retained=16", "document.querySelectorAll('#hb-team-MI .hb-plist')[0].children.length===16")

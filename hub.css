@@ -92,5 +92,8 @@
   .hb-kpis{grid-template-columns:repeat(2,1fr)}
   .hb-hbar{grid-template-columns:110px 1fr 40px}
   .hb-tbl .hide-sm{display:none}
+  .hb-tbl{font-size:13px}
+  .hb-tbl th,.hb-tbl td{padding:7px 5px}
+  .hb-pl .hb-tag{display:none}
   .hb-h2h .big{font-size:42px}
 }

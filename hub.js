@@ -46,7 +46,7 @@
 
   // ── Player matching: official full names → Cricsheet names ("Virat Kohli" → "V Kohli").
   // Only a single unambiguous candidate counts; otherwise we show no stats rather than guess.
-  var idx = null;
+  var idx = null, ALIAS = {};
   function buildIndex(players) {
     var bySur = {};
     Object.keys(players).forEach(function (n) {
@@ -58,6 +58,7 @@
   }
   function findCareer(full) {
     if (!idx) return null;
+    if (ALIAS[full] && idx.players[ALIAS[full]]) return { name: ALIAS[full], rec: idx.players[ALIAS[full]] };
     if (idx.players[full]) return { name: full, rec: idx.players[full] };
     var parts = full.replace(/\./g, ' ').split(/\s+/).filter(Boolean);
     if (parts.length < 2) return null;
@@ -74,12 +75,12 @@
   }
   function careerLine(full) {
     var c = findCareer(full);
-    if (!c) return 'No IPL appearances on record';
-    var r = c.rec, out = [r.m + ' IPL matches'];
+    if (!c) return idx ? 'No IPL record found' : '';
+    var r = c.rec, out = [r.m + (r.m === 1 ? ' IPL match' : ' IPL matches')];
     var bat = r.bat, bowl = r.bowl;
     var bowlFirst = bowl && bowl.wkts >= 10 && (!bat || bat.runs < bowl.wkts * 15);
     var b = bat && bat.runs >= 50 ? fmt(bat.runs) + ' runs · SR ' + bat.sr : null;
-    var w = bowl && bowl.wkts > 0 ? bowl.wkts + ' wkts · Econ ' + bowl.econ : null;
+    var w = bowl && bowl.wkts > 0 ? bowl.wkts + (bowl.wkts === 1 ? ' wkt' : ' wkts') + ' · Econ ' + bowl.econ : null;
     if (bowlFirst) { if (w) out.push(w); if (b) out.push(b); } else { if (b) out.push(b); if (w) out.push(w); }
     return out.join(' · ');
   }
@@ -122,7 +123,7 @@
       '</div>';
   }
 
-  var poolState = { q: '', team: '', os: 'all' };
+  var poolState = { q: '', team: '', os: 'all', all: false };
   function renderPool(A) {
     var rows = [];
     Object.keys(A.teams).forEach(function (c) {
@@ -138,11 +139,17 @@
     }).sort(function (a, b) { return (b.car ? b.car.rec.m : 0) - (a.car ? a.car.rec.m : 0); });
     var el = document.getElementById('hb-pool-body');
     if (!el) return;
-    el.innerHTML = rows.length ? '<div class="hb-scroll"><table class="hb-tbl"><thead><tr><th>Player</th><th>Released by</th><th>IPL career</th></tr></thead><tbody>' +
-      rows.map(function (r) {
-        return '<tr><td><b>' + esc(r.p.name) + '</b>' + (r.p.overseas ? '<span class="hb-tag os">OS</span>' : '') + '</td>' +
-          '<td><span class="hb-pl">' + logo(r.from, 'sm') + esc(r.from) + '</span></td><td style="color:var(--dim2)">' + esc(careerLine(r.p.name)) + '</td></tr>';
-      }).join('') + '</tbody></table></div>' : '<div class="hb-empty">No released player matches that filter.</div>';
+    var total = rows.length, shown = poolState.all || q ? rows : rows.slice(0, 15);
+    el.innerHTML = total ? '<table class="hb-tbl"><thead><tr><th>Player · IPL career</th><th>Released by</th></tr></thead><tbody>' +
+      shown.map(function (r) {
+        return '<tr><td><b>' + esc(r.p.name) + '</b>' + (r.p.overseas ? '<span class="hb-tag os">Overseas</span>' : '') +
+          '<div class="hb-sub" style="margin:2px 0 0;font-size:12px">' + esc(careerLine(r.p.name)) + '</div></td>' +
+          '<td><span class="hb-pl">' + logo(r.from, 'sm') + esc(r.from) + '</span></td></tr>';
+      }).join('') + '</tbody></table>' +
+      (shown.length < total ? '<div style="text-align:center;margin-top:12px"><button class="hb-chip gold" id="hb-pool-more" style="cursor:pointer;font-size:13px;padding:6px 14px">Show all ' + total + '</button></div>' : '')
+      : '<div class="hb-empty">No released player matches that filter.</div>';
+    var more = document.getElementById('hb-pool-more');
+    if (more) more.onclick = function () { poolState.all = true; renderPool(A); };
   }
 
   function renderAuction() {
@@ -151,6 +158,7 @@
     root.innerHTML = '<div class="hb-loading">Loading the auction hub…</div>';
     Promise.all([getJSON(AUCTION_URL), getJSON(H + 'players.json').catch(function () { return null; })]).then(function (res) {
       var A = res[0];
+      ALIAS = A.cricsheetNames || {};
       if (res[1] && !idx) idx = buildIndex(res[1]);
       var codes = Object.keys(A.teams).sort(function (a, b) { return A.teams[b].purseLeft - A.teams[a].purseLeft; });
       var maxP = A.teams[codes[0]].purseLeft;
@@ -252,12 +260,12 @@
     var rk = function (i) { return '<td><span class="hb-rk' + (i === 0 ? ' r1' : '') + '">' + (i + 1) + '</span></td>'; };
     switch (key) {
       case 'mostRuns': case 'mostSixes': case 'mostHundreds': case 'bestStrikeRate':
-        head = '<th></th><th>Player</th><th class="hide-sm">Teams</th><th class="n">Inns</th><th class="n">Runs</th><th class="n hide-sm">Avg</th><th class="n">SR</th><th class="n">100s</th><th class="n">6s</th>';
-        row = function (r, i) { return '<tr>' + rk(i) + '<td><b>' + esc(r.player) + '</b><div class="hb-sub" style="margin:0">' + esc(r.seasons) + '</div></td><td class="hide-sm">' + teamsCell(r.teams) + '</td><td class="n">' + r.inns + '</td><td class="n"><b>' + fmt(r.runs) + '</b></td><td class="n hide-sm">' + (r.avg || '–') + '</td><td class="n">' + r.sr + '</td><td class="n">' + r['100'] + '</td><td class="n">' + r['6s'] + '</td></tr>'; };
+        head = '<th></th><th>Player</th><th class="hide-sm">Teams</th><th class="n hide-sm">Inns</th><th class="n">Runs</th><th class="n hide-sm">Avg</th><th class="n">SR</th><th class="n hide-sm">100s</th><th class="n hide-sm">6s</th>';
+        row = function (r, i) { return '<tr>' + rk(i) + '<td><b>' + esc(r.player) + '</b><div class="hb-sub" style="margin:0">' + esc(r.seasons) + '</div></td><td class="hide-sm">' + teamsCell(r.teams) + '</td><td class="n hide-sm">' + r.inns + '</td><td class="n"><b>' + fmt(r.runs) + '</b></td><td class="n hide-sm">' + (r.avg || '–') + '</td><td class="n">' + r.sr + '</td><td class="n hide-sm">' + r['100'] + '</td><td class="n hide-sm">' + r['6s'] + '</td></tr>'; };
         break;
       case 'mostWickets': case 'bestEconomy':
-        head = '<th></th><th>Player</th><th class="hide-sm">Teams</th><th class="n">Inns</th><th class="n">Wkts</th><th class="n hide-sm">Avg</th><th class="n">Econ</th><th class="n">Best</th>';
-        row = function (r, i) { return '<tr>' + rk(i) + '<td><b>' + esc(r.player) + '</b><div class="hb-sub" style="margin:0">' + esc(r.seasons) + '</div></td><td class="hide-sm">' + teamsCell(r.teams) + '</td><td class="n">' + r.inns + '</td><td class="n"><b>' + r.wkts + '</b></td><td class="n hide-sm">' + (r.avg || '–') + '</td><td class="n">' + r.econ + '</td><td class="n">' + r.bb + '</td></tr>'; };
+        head = '<th></th><th>Player</th><th class="hide-sm">Teams</th><th class="n hide-sm">Inns</th><th class="n">Wkts</th><th class="n hide-sm">Avg</th><th class="n">Econ</th><th class="n">Best</th>';
+        row = function (r, i) { return '<tr>' + rk(i) + '<td><b>' + esc(r.player) + '</b><div class="hb-sub" style="margin:0">' + esc(r.seasons) + '</div></td><td class="hide-sm">' + teamsCell(r.teams) + '</td><td class="n hide-sm">' + r.inns + '</td><td class="n"><b>' + r.wkts + '</b></td><td class="n hide-sm">' + (r.avg || '–') + '</td><td class="n">' + r.econ + '</td><td class="n">' + r.bb + '</td></tr>'; };
         break;
       case 'highestScores':
         head = '<th></th><th>Player</th><th class="n">Runs</th><th class="n">Balls</th><th class="n hide-sm">4s/6s</th><th>Match</th>';

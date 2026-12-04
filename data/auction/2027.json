@@ -1061,7 +1061,8 @@
  "verifiedAt": "2026-12-04",
  "notes": [
   "(T) = joined by trade. Names are spelled as the official lists print them.",
-  "MI's purse was Rs 32.60 cr in the 18 Nov advisory and Rs 30.25 cr in the 25 Nov advisory; the later official figure (30.25) is used, so the combined purse is Rs 295.60 cr."
+  "MI's purse was Rs 32.60 cr in the 18 Nov advisory and Rs 30.25 cr in the 25 Nov advisory; the later official figure (30.25) is used, so the combined purse is Rs 295.60 cr.",
+  "Where the official list spells a name differently from Cricsheet, the link was checked by team and season before career figures are shown."
  ],
  "register": {
   "total": 1220,
@@ -1100,5 +1101,26 @@
    "Scotland": 2
   },
   "finalListDue": "2026-12-04"
+ },
+ "cricsheetNames": {
+  "Mahipal Lamror": "MK Lomror",
+  "Varun Chakaravarthy": "CV Varun",
+  "Nitish Kumar Reddy": "Nithish Kumar Reddy",
+  "Kamindu Mendis": "PHKD Mendis",
+  "Abhishek Porel": "Abishek Porel",
+  "Dushmantha Chameera": "PVD Chameera",
+  "Vyshak Vijaykumar": "Vijaykumar Vyshak",
+  "Dasun Shanaka": "MD Shanaka",
+  "Vaibhav Sooryavanshi": "V Suryavanshi",
+  "Mohammad Siraj": "Mohammed Siraj",
+  "Prasidh Krishna": "M Prasidh Krishna",
+  "Sai Sudharsan": "B Sai Sudharsan",
+  "Wanindu Hasaranga": "PWH de Silva",
+  "Rasikh Dar": "Rasikh Salam",
+  "Auqib Dar": "Auqib Nabi",
+  "Yudhvir Charak": "Yudhvir Singh",
+  "Smaran Ravichandran": "R Smaran",
+  "Shubham Dubey": "SB Dubey",
+  "Saurabh Dubey": "SR Dubey"
  }
 }
