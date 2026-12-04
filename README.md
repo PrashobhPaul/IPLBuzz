@@ -47,6 +47,8 @@ python3 -m http.server 8000
 
 ## Features
 
+- **Auction 2027** — countdown to the 16 Dec mini auction in Goa, the purse race for all ten teams, retained and released squads with each player's IPL career, the released-player pool, the 1,220-player register and the rules. Figures come from the official IPL media advisories (18 and 25 Nov 2026).
+- **History** — every IPL season from 2008: champions, Orange and Purple Caps, title count, all-time records, head to head and all-time team records, built from Cricsheet and checked against the official winners.
 - **Home** — champions banner, final standings (with playoff cut-off) and season awards
 - **Matches** — every match with detailed scorecards and analytics
 - **Match Analytics** — Scorecard · animated **Worm Chart** · **Over Analysis** · Partnerships · Player Analysis · Key Moments, all derived from ball-by-ball data
@@ -68,6 +70,8 @@ All data lives in CSV files loaded at startup (no backend required):
 | `FOW.csv` · `Partnerships.csv` | Fall of wickets and partnerships per innings |
 | `Overs.csv` | Over-by-over runs/wickets (worm chart & over analysis) |
 | `Teams.csv` · `Squads.csv` | Team metadata (captain/coach) and full squads |
+
+All-time history lives in `data/history/*.json`. The **Build history data** GitHub Action (`.github/workflows/build-data.yml`) rebuilds it from Cricsheet every Monday, or on demand, and fails loudly in `meta.json` if a champion or cap winner disagrees with the official record. Auction data lives in `data/auction/2027.json`.
 
 Match data is sourced from **[Cricsheet](https://cricsheet.org)** ball-by-ball records (ODbL). All leaderboards, the points table and analytics are computed in-browser, so every number reconciles with the scorecards.
 
