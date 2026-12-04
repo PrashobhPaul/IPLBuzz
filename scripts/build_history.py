@@ -44,12 +44,12 @@ VERIFY_ORANGE = {2008: "SE Marsh", 2009: "ML Hayden", 2010: "SR Tendulkar",
     2011: "CH Gayle", 2012: "CH Gayle", 2013: "MEK Hussey", 2014: "RV Uthappa",
     2015: "DA Warner", 2016: "V Kohli", 2017: "DA Warner", 2018: "KS Williamson",
     2019: "DA Warner", 2020: "KL Rahul", 2021: "RD Gaikwad", 2022: "JC Buttler",
-    2023: "Shubman Gill", 2024: "V Kohli", 2025: "B Sai Sudharsan"}
+    2023: "Shubman Gill", 2024: "V Kohli", 2025: "B Sai Sudharsan", 2026: "V Suryavanshi"}
 VERIFY_PURPLE = {2008: "Sohail Tanvir", 2009: "RP Singh", 2010: "PP Ojha",
     2011: "SL Malinga", 2012: "M Morkel", 2013: "DJ Bravo", 2014: "MM Sharma",
     2015: "DJ Bravo", 2016: "B Kumar", 2017: "B Kumar", 2018: "AJ Tye",
     2019: "Imran Tahir", 2020: "K Rabada", 2021: "HV Patel", 2022: "YS Chahal",
-    2023: "Mohammed Shami", 2024: "HV Patel", 2025: "M Prasidh Krishna"}
+    2023: "Mohammed Shami", 2024: "HV Patel", 2025: "M Prasidh Krishna", 2026: "K Rabada"}
 
 BOWLER_WKT = {"bowled", "caught", "lbw", "stumped", "caught and bowled", "hit wicket"}
 NOT_OUT_KINDS = {"retired hurt", "retired not out"}
@@ -231,6 +231,8 @@ def main():
             "purpleCap": {"player": purple[0], "team": s_team_of.get(purple[0]), "wkts": purple[1]["wkts"],
                           "econ": round(6 * purple[1]["runs"] / purple[1]["balls"], 2) if purple[1]["balls"] else None},
             "mostSixes": {"player": six_list[0][0], "team": s_team_of.get(six_list[0][0]), "sixes": six_list[0][1]["f6"]},
+            "topBat": [{"player": p, "team": s_team_of.get(p), "runs": v["runs"], "balls": v["balls"], "inns": v["inns"]} for p, v in oc_list[:5]],
+            "topBowl": [{"player": p, "team": s_team_of.get(p), "wkts": v["wkts"], "runs": v["runs"], "balls": v["balls"]} for p, v in pc_list[:5]],
         }
         season_rows.append(row)
         for kind, table, got in (("champion", VERIFY_CHAMPION, champ),
