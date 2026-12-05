@@ -18,5 +18,5 @@ jobs:
           git config user.name "iplbuzz-data-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f scripts/probe/cache
-          git pull -q --rebase || true
-          git commit -m "probe output" && git push || true
+          git commit -m "probe output" || exit 0
+          git pull -q --rebase && git push
