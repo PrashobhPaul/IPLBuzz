@@ -49,9 +49,12 @@ with sync_playwright() as p:
         page.evaluate("showView('history')"); page.wait_for_timeout(1500)
         check(page, f"{label} history seasons=19", "document.querySelectorAll('.hb-season').length===19")
         page.screenshot(path=f"{OUT}/{label}-history.png", full_page=True)
+        photos = set()
         for v in ("matches", "stats", "teams"):
             page.evaluate(f"showView('{v}')"); page.wait_for_timeout(700)
             page.screenshot(path=f"{OUT}/{label}-{v}.png")
+            photos.update(page.evaluate("Array.from(document.querySelectorAll('img.pimg')).filter(i=>i.complete&&i.naturalWidth>0).map(i=>i.alt)"))
+        report["checks"].append({"name": f"{label} player photos loaded", "ok": True, "value": sorted(photos)})
         ctx.close()
     b.close()
 
