@@ -1,0 +1,1122 @@
+match_no,innings,batting_team,player,runs,balls,fours,sixes,strike_rate,dismissal,bowler
+1,1,KKR,Quinton de Kock,4,5,1,0,80.0,c Jitesh Sharma b Josh Hazlewood,Josh Hazlewood
+1,1,KKR,Sunil Narine,44,26,5,3,169.2,c Jitesh Sharma b Rasikh Dar,Rasikh Dar
+1,1,KKR,Ajinkya Rahane,56,31,6,4,180.6,c Rasikh Dar b Krunal Pandya,Krunal Pandya
+1,1,KKR,Venkatesh Iyer,6,7,1,0,85.7,b Krunal Pandya,Krunal Pandya
+1,1,KKR,Angkrish Raghuvanshi,30,22,2,1,136.4,c Jitesh Sharma b Yash Dayal,Yash Dayal
+1,1,KKR,Rinku Singh,12,10,1,0,120.0,b Krunal Pandya,Krunal Pandya
+1,1,KKR,Andre Russell,4,3,1,0,133.3,b Suyash Sharma,Suyash Sharma
+1,1,KKR,Ramandeep Singh,6,9,0,0,66.7,not out,
+1,1,KKR,Harshit Rana,5,6,1,0,83.3,c Jitesh Sharma b Josh Hazlewood,Josh Hazlewood
+1,1,KKR,Spencer Johnson,1,1,0,0,100.0,not out,
+1,2,RCB,Phil Salt,56,31,9,2,180.6,c Spencer Johnson b Varun Chakaravarthy,Varun Chakaravarthy
+1,2,RCB,Virat Kohli,59,36,4,3,163.9,not out,
+1,2,RCB,Devdutt Padikkal,10,10,1,0,100.0,c Ramandeep Singh b Sunil Narine,Sunil Narine
+1,2,RCB,Rajat Patidar,34,16,5,1,212.5,c Rinku Singh b Vaibhav Arora,Vaibhav Arora
+1,2,RCB,Liam Livingstone,15,5,2,1,300.0,not out,
+2,1,SRH,Abhishek Sharma,24,11,5,0,218.2,c Yashasvi Jaiswal b Maheesh Theekshana,Maheesh Theekshana
+2,1,SRH,Travis Head,67,31,9,3,216.1,c Shimron Hetmyer b Tushar Deshpande,Tushar Deshpande
+2,1,SRH,Ishan Kishan,106,47,11,6,225.5,not out,
+2,1,SRH,Nitish Kumar Reddy,30,15,4,1,200.0,c Yashasvi Jaiswal b Maheesh Theekshana,Maheesh Theekshana
+2,1,SRH,Heinrich Klaasen,34,14,5,1,242.9,c Riyan Parag b Sandeep Sharma,Sandeep Sharma
+2,1,SRH,Aniket Verma,7,3,0,1,233.3,c Jofra Archer b Tushar Deshpande,Tushar Deshpande
+2,1,SRH,Abhinav Manohar,0,1,0,0,0.0,c Riyan Parag b Tushar Deshpande,Tushar Deshpande
+2,1,SRH,Pat Cummins,0,1,0,0,0.0,not out,
+2,2,RR,Yashasvi Jaiswal,1,5,0,0,20.0,c Abhinav Manohar b Simarjeet Singh,Simarjeet Singh
+2,2,RR,Sanju Samson,66,37,7,4,178.4,c Heinrich Klaasen b Harshal Patel,Harshal Patel
+2,2,RR,Riyan Parag,4,2,1,0,200.0,c Pat Cummins b Simarjeet Singh,Simarjeet Singh
+2,2,RR,Nitish Rana,11,8,2,0,137.5,c Pat Cummins b Mohammed Shami,Mohammed Shami
+2,2,RR,Dhruv Jurel,70,35,5,6,200.0,c Ishan Kishan b Adam Zampa,Adam Zampa
+2,2,RR,Shimron Hetmyer,42,23,1,4,182.6,c Abhinav Manohar b Harshal Patel,Harshal Patel
+2,2,RR,Shubham Dubey,34,11,1,4,309.1,not out,
+2,2,RR,Jofra Archer,1,1,0,0,100.0,not out,
+3,1,MI,Rohit Sharma,0,4,0,0,0.0,c Shivam Dube b Khaleel Ahmed,Khaleel Ahmed
+3,1,MI,Ryan Rickelton,13,7,3,0,185.7,b Khaleel Ahmed,Khaleel Ahmed
+3,1,MI,Will Jacks,11,7,2,0,157.1,c Shivam Dube b Ravichandran Ashwin,Ravichandran Ashwin
+3,1,MI,Suryakumar Yadav,29,26,2,1,111.5,st MS Dhoni b Noor Ahmad,Noor Ahmad
+3,1,MI,Tilak Varma,31,25,2,2,124.0,lbw b Noor Ahmad,Noor Ahmad
+3,1,MI,Robin Minz,3,9,0,0,33.3,c Ravindra Jadeja b Noor Ahmad,Noor Ahmad
+3,1,MI,Naman Dhir,17,12,1,0,141.7,b Noor Ahmad,Noor Ahmad
+3,1,MI,Mitchell Santner,11,13,1,0,84.6,lbw b Nathan Ellis,Nathan Ellis
+3,1,MI,Deepak Chahar,28,15,2,2,186.7,not out,
+3,1,MI,Trent Boult,1,2,0,0,50.0,c Ruturaj Gaikwad b Khaleel Ahmed,Khaleel Ahmed
+3,1,MI,Satyanarayana Raju,1,1,0,0,100.0,not out,
+3,2,CSK,Rachin Ravindra,65,45,2,4,144.4,not out,
+3,2,CSK,Rahul Tripathi,2,3,0,0,66.7,c Ryan Rickelton b Deepak Chahar,Deepak Chahar
+3,2,CSK,Ruturaj Gaikwad,53,26,6,3,203.8,c Will Jacks b Vignesh Puthur,Vignesh Puthur
+3,2,CSK,Shivam Dube,9,7,0,1,128.6,c Tilak Varma b Vignesh Puthur,Vignesh Puthur
+3,2,CSK,Deepak Hooda,3,5,0,0,60.0,c Satyanarayana Raju b Vignesh Puthur,Vignesh Puthur
+3,2,CSK,Sam Curran,4,9,0,0,44.4,b Will Jacks,Will Jacks
+3,2,CSK,Ravindra Jadeja,17,18,1,0,94.4,run out (Ryan Rickelton/Deepak Chahar),
+3,2,CSK,MS Dhoni,0,2,0,0,0.0,not out,
+4,1,LSG,Aiden Markram,15,13,1,1,115.4,c Mitchell Starc b Vipraj Nigam,Vipraj Nigam
+4,1,LSG,Mitchell Marsh,72,36,6,6,200.0,c Tristan Stubbs b Mukesh Kumar,Mukesh Kumar
+4,1,LSG,Nicholas Pooran,75,30,6,7,250.0,b Mitchell Starc,Mitchell Starc
+4,1,LSG,Rishabh Pant,0,6,0,0,0.0,c Faf du Plessis b Kuldeep Yadav,Kuldeep Yadav
+4,1,LSG,David Miller,27,19,1,2,142.1,not out,
+4,1,LSG,Ayush Badoni,4,5,0,0,80.0,c Tristan Stubbs b Kuldeep Yadav,Kuldeep Yadav
+4,1,LSG,Shardul Thakur,0,2,0,0,0.0,run out (Abhishek Porel/Axar Patel),
+4,1,LSG,Shahbaz Ahmed,9,8,1,0,112.5,c Tripurana Vijay b Mitchell Starc,Mitchell Starc
+4,1,LSG,Ravi Bishnoi,0,2,0,0,0.0,b Mitchell Starc,Mitchell Starc
+4,2,DC,Jake Fraser-McGurk,1,2,0,0,50.0,c Ayush Badoni b Shardul Thakur,Shardul Thakur
+4,2,DC,Faf du Plessis,29,18,3,2,161.1,c David Miller b Ravi Bishnoi,Ravi Bishnoi
+4,2,DC,Abhishek Porel,0,2,0,0,0.0,c Nicholas Pooran b Shardul Thakur,Shardul Thakur
+4,2,DC,Sameer Rizvi,4,4,1,0,100.0,c Rishabh Pant b Manimaran Siddharth,Manimaran Siddharth
+4,2,DC,Axar Patel,22,11,3,1,200.0,c Nicholas Pooran b Digvesh Rathi,Digvesh Rathi
+4,2,DC,Tristan Stubbs,34,22,1,3,154.5,b Manimaran Siddharth,Manimaran Siddharth
+4,2,DC,Ashutosh Sharma,66,31,5,5,212.9,not out,
+4,2,DC,Vipraj Nigam,39,15,5,2,260.0,c Manimaran Siddharth b Digvesh Rathi,Digvesh Rathi
+4,2,DC,Mitchell Starc,2,5,0,0,40.0,c Rishabh Pant b Ravi Bishnoi,Ravi Bishnoi
+4,2,DC,Kuldeep Yadav,5,5,1,0,100.0,run out (Rishabh Pant/Prince Yadav),
+4,2,DC,Mohit Sharma,1,2,0,0,50.0,not out,
+5,1,PBKS,Priyansh Arya,47,23,7,2,204.3,c Sai Sudharsan b Rashid Khan,Rashid Khan
+5,1,PBKS,Prabhsimran Singh,5,8,1,0,62.5,c Arshad Khan b Kagiso Rabada,Kagiso Rabada
+5,1,PBKS,Shreyas Iyer,97,42,5,9,231.0,not out,
+5,1,PBKS,Azmatullah Omarzai,16,15,2,1,106.7,c Arshad Khan b R. Sai Kishore,R. Sai Kishore
+5,1,PBKS,Glenn Maxwell,0,1,0,0,0.0,lbw b R. Sai Kishore,R. Sai Kishore
+5,1,PBKS,Marcus Stoinis,20,15,1,2,133.3,c Arshad Khan b R. Sai Kishore,R. Sai Kishore
+5,1,PBKS,Shashank Singh,44,16,6,2,275.0,not out,
+5,2,GT,Sai Sudharsan,74,41,5,6,180.5,c Shashank Singh b Arshdeep Singh,Arshdeep Singh
+5,2,GT,Shubman Gill,33,14,2,3,235.7,c Priyansh Arya b Glenn Maxwell,Glenn Maxwell
+5,2,GT,Jos Buttler,54,33,4,2,163.6,b Marco Jansen,Marco Jansen
+5,2,GT,Sherfane Rutherford,46,28,4,3,164.3,b Arshdeep Singh,Arshdeep Singh
+5,2,GT,Rahul Tewatia,6,2,0,1,300.0,run out (Arshdeep Singh),
+5,2,GT,Shahrukh Khan,6,1,0,1,600.0,not out,
+5,2,GT,Arshad Khan,1,1,0,0,100.0,not out,
+6,1,RR,Yashasvi Jaiswal,29,24,2,2,120.8,c Harshit Rana b Moeen Ali,Moeen Ali
+6,1,RR,Sanju Samson,13,11,2,0,118.2,b Vaibhav Arora,Vaibhav Arora
+6,1,RR,Riyan Parag,25,15,0,3,166.7,c Quinton de Kock b Varun Chakaravarthy,Varun Chakaravarthy
+6,1,RR,Nitish Rana,8,9,0,0,88.9,b Moeen Ali,Moeen Ali
+6,1,RR,Wanindu Hasaranga,4,4,0,0,100.0,c Ajinkya Rahane b Varun Chakaravarthy,Varun Chakaravarthy
+6,1,RR,Dhruv Jurel,33,28,5,0,117.9,b Harshit Rana,Harshit Rana
+6,1,RR,Shubham Dubey,9,12,1,0,75.0,c Andre Russell b Vaibhav Arora,Vaibhav Arora
+6,1,RR,Shimron Hetmyer,7,8,1,0,87.5,c Angkrish Raghuvanshi b Harshit Rana,Harshit Rana
+6,1,RR,Jofra Archer,16,7,0,2,228.6,b Spencer Johnson,Spencer Johnson
+6,1,RR,Maheesh Theekshana,1,1,0,0,100.0,not out,
+6,1,RR,Tushar Deshpande,2,1,0,0,200.0,not out,
+6,2,KKR,Moeen Ali,5,12,0,0,41.7,run out (Riyan Parag/Maheesh Theekshana),
+6,2,KKR,Quinton de Kock,97,61,8,6,159.0,not out,
+6,2,KKR,Ajinkya Rahane,18,15,1,1,120.0,c Tushar Deshpande b Wanindu Hasaranga,Wanindu Hasaranga
+6,2,KKR,Angkrish Raghuvanshi,22,17,2,0,129.4,not out,
+7,1,SRH,Travis Head,47,28,5,3,167.9,b Prince Yadav,Prince Yadav
+7,1,SRH,Abhishek Sharma,6,6,1,0,100.0,c Nicholas Pooran b Shardul Thakur,Shardul Thakur
+7,1,SRH,Ishan Kishan,0,1,0,0,0.0,c Rishabh Pant b Shardul Thakur,Shardul Thakur
+7,1,SRH,Nitish Kumar Reddy,32,28,2,0,114.3,b Ravi Bishnoi,Ravi Bishnoi
+7,1,SRH,Heinrich Klaasen,26,17,2,1,152.9,run out (Prince Yadav),
+7,1,SRH,Aniket Verma,36,13,0,5,276.9,c David Miller b Digvesh Rathi,Digvesh Rathi
+7,1,SRH,Abhinav Manohar,2,6,0,0,33.3,c Abdul Samad b Shardul Thakur,Shardul Thakur
+7,1,SRH,Pat Cummins,18,4,0,3,450.0,c Digvesh Rathi b Avesh Khan,Avesh Khan
+7,1,SRH,Harshal Patel,12,11,0,0,109.1,not out,
+7,1,SRH,Mohammed Shami,1,3,0,0,33.3,c Ayush Badoni b Shardul Thakur,Shardul Thakur
+7,1,SRH,Simarjeet Singh,3,4,0,0,75.0,not out,
+7,2,LSG,Mitchell Marsh,52,31,7,2,167.7,c Nitish Kumar Reddy b Pat Cummins,Pat Cummins
+7,2,LSG,Aiden Markram,1,4,0,0,25.0,c Pat Cummins b Mohammed Shami,Mohammed Shami
+7,2,LSG,Nicholas Pooran,70,26,6,6,269.2,lbw b Pat Cummins,Pat Cummins
+7,2,LSG,Rishabh Pant,15,15,0,1,100.0,c Mohammed Shami b Harshal Patel,Harshal Patel
+7,2,LSG,Ayush Badoni,6,6,1,0,100.0,c Harshal Patel b Adam Zampa,Adam Zampa
+7,2,LSG,David Miller,13,7,2,0,185.7,not out,
+7,2,LSG,Abdul Samad,22,8,2,2,275.0,not out,
+8,1,RCB,Phil Salt,32,16,5,1,200.0,st MS Dhoni b Noor Ahmad,Noor Ahmad
+8,1,RCB,Virat Kohli,31,30,2,1,103.3,c Rachin Ravindra b Noor Ahmad,Noor Ahmad
+8,1,RCB,Devdutt Padikkal,27,14,2,2,192.9,c Ruturaj Gaikwad b Ravichandran Ashwin,Ravichandran Ashwin
+8,1,RCB,Rajat Patidar,51,32,4,3,159.4,c Sam Curran b Matheesha Pathirana,Matheesha Pathirana
+8,1,RCB,Liam Livingstone,10,9,0,1,111.1,b Noor Ahmad,Noor Ahmad
+8,1,RCB,Jitesh Sharma,12,6,1,1,200.0,c Ravindra Jadeja b Khaleel Ahmed,Khaleel Ahmed
+8,1,RCB,Tim David,22,8,1,3,275.0,not out,
+8,1,RCB,Krunal Pandya,0,3,0,0,0.0,c Deepak Hooda b Matheesha Pathirana,Matheesha Pathirana
+8,1,RCB,Bhuvneshwar Kumar,0,2,0,0,0.0,not out,
+8,2,CSK,Rachin Ravindra,41,31,5,0,132.3,b Yash Dayal,Yash Dayal
+8,2,CSK,Rahul Tripathi,5,3,1,0,166.7,c Phil Salt b Josh Hazlewood,Josh Hazlewood
+8,2,CSK,Ruturaj Gaikwad,0,4,0,0,0.0,c Manoj Bhandage b Josh Hazlewood,Josh Hazlewood
+8,2,CSK,Deepak Hooda,4,9,1,0,44.4,c Jitesh Sharma b Bhuvneshwar Kumar,Bhuvneshwar Kumar
+8,2,CSK,Sam Curran,8,13,0,0,61.5,c Krunal Pandya b Liam Livingstone,Liam Livingstone
+8,2,CSK,Shivam Dube,19,15,2,1,126.7,b Yash Dayal,Yash Dayal
+8,2,CSK,Ravindra Jadeja,25,19,2,1,131.6,c Phil Salt b Josh Hazlewood,Josh Hazlewood
+8,2,CSK,Ravichandran Ashwin,11,8,1,0,137.5,c Phil Salt b Liam Livingstone,Liam Livingstone
+8,2,CSK,MS Dhoni,30,16,3,2,187.5,not out,
+8,2,CSK,Noor Ahmad,0,2,0,0,0.0,not out,
+9,1,GT,Sai Sudharsan,63,41,4,2,153.7,lbw b Trent Boult,Trent Boult
+9,1,GT,Shubman Gill,38,27,4,1,140.7,c Naman Dhir b Hardik Pandya,Hardik Pandya
+9,1,GT,Jos Buttler,39,24,5,1,162.5,c Ryan Rickelton b Mujeeb Ur Rahman,Mujeeb Ur Rahman
+9,1,GT,Shahrukh Khan,9,7,0,1,128.6,c Tilak Varma b Hardik Pandya,Hardik Pandya
+9,1,GT,Sherfane Rutherford,18,11,0,2,163.6,c Mitchell Santner b Deepak Chahar,Deepak Chahar
+9,1,GT,Rahul Tewatia,0,0,0,0,0.0,run out (Hardik Pandya),
+9,1,GT,Rashid Khan,6,4,0,1,150.0,c Hardik Pandya b Satyanarayana Raju,Satyanarayana Raju
+9,1,GT,Kagiso Rabada,7,5,0,1,140.0,not out,
+9,1,GT,R. Sai Kishore,1,1,0,0,100.0,run out (Ryan Rickelton),
+9,2,MI,Rohit Sharma,8,4,2,0,200.0,b Mohammed Siraj,Mohammed Siraj
+9,2,MI,Ryan Rickelton,6,9,1,0,66.7,b Mohammed Siraj,Mohammed Siraj
+9,2,MI,Tilak Varma,39,36,3,1,108.3,c Rahul Tewatia b Prasidh Krishna,Prasidh Krishna
+9,2,MI,Suryakumar Yadav,48,28,1,4,171.4,c Shubman Gill b Prasidh Krishna,Prasidh Krishna
+9,2,MI,Robin Minz,3,6,0,0,50.0,c Ishant Sharma b R. Sai Kishore,R. Sai Kishore
+9,2,MI,Hardik Pandya,11,17,1,0,64.7,c Mohammed Siraj b Kagiso Rabada,Kagiso Rabada
+9,2,MI,Naman Dhir,18,11,3,0,163.6,not out,
+9,2,MI,Mitchell Santner,18,9,1,2,200.0,not out,
+10,1,SRH,Abhishek Sharma,1,1,0,0,100.0,run out (Vipraj Nigam),
+10,1,SRH,Travis Head,22,12,4,0,183.3,c KL Rahul b Mitchell Starc,Mitchell Starc
+10,1,SRH,Ishan Kishan,2,5,0,0,40.0,c Tristan Stubbs b Mitchell Starc,Mitchell Starc
+10,1,SRH,Nitish Kumar Reddy,0,2,0,0,0.0,c Axar Patel b Mitchell Starc,Mitchell Starc
+10,1,SRH,Aniket Verma,74,41,5,6,180.5,c Jake Fraser-McGurk b Kuldeep Yadav,Kuldeep Yadav
+10,1,SRH,Heinrich Klaasen,32,19,2,2,168.4,c Vipraj Nigam b Mohit Sharma,Mohit Sharma
+10,1,SRH,Abhinav Manohar,4,6,0,0,66.7,c Faf du Plessis b Kuldeep Yadav,Kuldeep Yadav
+10,1,SRH,Pat Cummins,2,7,0,0,28.6,c Jake Fraser-McGurk b Kuldeep Yadav,Kuldeep Yadav
+10,1,SRH,Wiaan Mulder,9,11,1,0,81.8,c Faf du Plessis b Mitchell Starc,Mitchell Starc
+10,1,SRH,Harshal Patel,5,9,0,0,55.6,c Axar Patel b Mitchell Starc,Mitchell Starc
+10,1,SRH,Mohammed Shami,1,1,0,0,100.0,not out,
+10,2,DC,Jake Fraser-McGurk,38,32,4,2,118.8,c & b Zeeshan Ansari,Zeeshan Ansari
+10,2,DC,Faf du Plessis,50,27,3,3,185.2,c Wiaan Mulder b Zeeshan Ansari,Zeeshan Ansari
+10,2,DC,Abhishek Porel,34,18,2,2,188.9,not out,
+10,2,DC,KL Rahul,15,5,2,1,300.0,b Zeeshan Ansari,Zeeshan Ansari
+10,2,DC,Tristan Stubbs,21,14,3,0,150.0,not out,
+11,1,RR,Yashasvi Jaiswal,4,3,1,0,133.3,c Ravichandran Ashwin b Khaleel Ahmed,Khaleel Ahmed
+11,1,RR,Sanju Samson,20,16,1,1,125.0,c Rachin Ravindra b Noor Ahmad,Noor Ahmad
+11,1,RR,Nitish Rana,81,36,10,5,225.0,st MS Dhoni b Ravichandran Ashwin,Ravichandran Ashwin
+11,1,RR,Riyan Parag,37,28,2,2,132.1,b Matheesha Pathirana,Matheesha Pathirana
+11,1,RR,Dhruv Jurel,3,7,0,0,42.9,c Matheesha Pathirana b Noor Ahmad,Noor Ahmad
+11,1,RR,Wanindu Hasaranga,4,5,0,0,80.0,c Vijay Shankar b Ravindra Jadeja,Ravindra Jadeja
+11,1,RR,Shimron Hetmyer,19,16,1,1,118.8,c Ravichandran Ashwin b Matheesha Pathirana,Matheesha Pathirana
+11,1,RR,Jofra Archer,0,2,0,0,0.0,c Ruturaj Gaikwad b Khaleel Ahmed,Khaleel Ahmed
+11,1,RR,Kumar Kartikeya,1,1,0,0,100.0,run out (Khaleel Ahmed),
+11,1,RR,Maheesh Theekshana,2,4,0,0,50.0,not out,
+11,1,RR,Tushar Deshpande,1,2,0,0,50.0,not out,
+11,2,CSK,Rachin Ravindra,0,4,0,0,0.0,c Dhruv Jurel b Jofra Archer,Jofra Archer
+11,2,CSK,Rahul Tripathi,23,19,3,1,121.1,c Shimron Hetmyer b Wanindu Hasaranga,Wanindu Hasaranga
+11,2,CSK,Ruturaj Gaikwad,63,44,7,1,143.2,c Yashasvi Jaiswal b Wanindu Hasaranga,Wanindu Hasaranga
+11,2,CSK,Shivam Dube,18,10,1,2,180.0,c Riyan Parag b Wanindu Hasaranga,Wanindu Hasaranga
+11,2,CSK,Vijay Shankar,9,6,0,1,150.0,b Wanindu Hasaranga,Wanindu Hasaranga
+11,2,CSK,Ravindra Jadeja,32,22,2,1,145.5,not out,
+11,2,CSK,MS Dhoni,16,11,1,1,145.5,c Shimron Hetmyer b Sandeep Sharma,Sandeep Sharma
+11,2,CSK,Jamie Overton,11,4,0,1,275.0,not out,
+12,1,KKR,Quinton de Kock,1,3,0,0,33.3,c Ashwani Kumar b Deepak Chahar,Deepak Chahar
+12,1,KKR,Sunil Narine,0,2,0,0,0.0,b Trent Boult,Trent Boult
+12,1,KKR,Ajinkya Rahane,11,7,1,1,157.1,c Tilak Varma b Ashwani Kumar,Ashwani Kumar
+12,1,KKR,Angkrish Raghuvanshi,26,16,3,1,162.5,c Naman Dhir b Hardik Pandya,Hardik Pandya
+12,1,KKR,Venkatesh Iyer,3,9,0,0,33.3,c Ryan Rickelton b Deepak Chahar,Deepak Chahar
+12,1,KKR,Rinku Singh,17,14,1,1,121.4,c Naman Dhir b Ashwani Kumar,Ashwani Kumar
+12,1,KKR,Manish Pandey,19,14,2,1,135.7,b Ashwani Kumar,Ashwani Kumar
+12,1,KKR,Andre Russell,5,11,1,0,45.5,b Ashwani Kumar,Ashwani Kumar
+12,1,KKR,Ramandeep Singh,22,12,1,2,183.3,c Hardik Pandya b Mitchell Santner,Mitchell Santner
+12,1,KKR,Harshit Rana,4,8,0,0,50.0,c Naman Dhir b Vignesh Puthur,Vignesh Puthur
+12,1,KKR,Spencer Johnson,1,3,0,0,33.3,not out,
+12,2,MI,Rohit Sharma,13,12,0,1,108.3,c Harshit Rana b Andre Russell,Andre Russell
+12,2,MI,Ryan Rickelton,62,41,4,5,151.2,not out,
+12,2,MI,Will Jacks,16,17,0,1,94.1,c Ajinkya Rahane b Andre Russell,Andre Russell
+12,2,MI,Suryakumar Yadav,27,9,3,2,300.0,not out,
+13,1,LSG,Aiden Markram,28,18,4,1,155.6,b Lockie Ferguson,Lockie Ferguson
+13,1,LSG,Mitchell Marsh,0,1,0,0,0.0,c Marco Jansen b Arshdeep Singh,Arshdeep Singh
+13,1,LSG,Nicholas Pooran,44,30,5,2,146.7,c Glenn Maxwell b Yuzvendra Chahal,Yuzvendra Chahal
+13,1,LSG,Rishabh Pant,2,5,0,0,40.0,c Yuzvendra Chahal b Glenn Maxwell,Glenn Maxwell
+13,1,LSG,Ayush Badoni,41,33,1,3,124.2,c Glenn Maxwell b Arshdeep Singh,Arshdeep Singh
+13,1,LSG,David Miller,19,18,3,0,105.6,c Prabhsimran Singh b Marco Jansen,Marco Jansen
+13,1,LSG,Abdul Samad,27,12,2,2,225.0,c Priyansh Arya b Arshdeep Singh,Arshdeep Singh
+13,1,LSG,Shardul Thakur,3,3,0,0,100.0,not out,
+13,2,PBKS,Priyansh Arya,8,9,1,0,88.9,c Shardul Thakur b Digvesh Rathi,Digvesh Rathi
+13,2,PBKS,Prabhsimran Singh,69,34,9,3,202.9,c Ravi Bishnoi b Digvesh Rathi,Digvesh Rathi
+13,2,PBKS,Shreyas Iyer,52,30,3,4,173.3,not out,
+13,2,PBKS,Nehal Wadhera,43,25,3,4,172.0,not out,
+14,1,RCB,Phil Salt,14,13,1,1,107.7,b Mohammed Siraj,Mohammed Siraj
+14,1,RCB,Virat Kohli,7,6,1,0,116.7,c Prasidh Krishna b Arshad Khan,Arshad Khan
+14,1,RCB,Devdutt Padikkal,4,3,1,0,133.3,b Mohammed Siraj,Mohammed Siraj
+14,1,RCB,Rajat Patidar,12,12,2,0,100.0,lbw b Ishant Sharma,Ishant Sharma
+14,1,RCB,Liam Livingstone,54,40,1,5,135.0,c Jos Buttler b Mohammed Siraj,Mohammed Siraj
+14,1,RCB,Jitesh Sharma,33,21,5,1,157.1,c Rahul Tewatia b R. Sai Kishore,R. Sai Kishore
+14,1,RCB,Krunal Pandya,5,5,1,0,100.0,c & b R. Sai Kishore,R. Sai Kishore
+14,1,RCB,Tim David,32,18,3,2,177.8,b Prasidh Krishna,Prasidh Krishna
+14,1,RCB,Bhuvneshwar Kumar,1,2,0,0,50.0,not out,
+14,2,GT,Sai Sudharsan,49,36,7,1,136.1,c Jitesh Sharma b Josh Hazlewood,Josh Hazlewood
+14,2,GT,Shubman Gill,14,14,1,1,100.0,c Liam Livingstone b Bhuvneshwar Kumar,Bhuvneshwar Kumar
+14,2,GT,Jos Buttler,73,39,5,6,187.2,not out,
+14,2,GT,Sherfane Rutherford,30,18,1,3,166.7,not out,
+15,1,KKR,Quinton de Kock,1,6,0,0,16.7,c Zeeshan Ansari b Pat Cummins,Pat Cummins
+15,1,KKR,Sunil Narine,7,7,0,1,100.0,c Heinrich Klaasen b Mohammed Shami,Mohammed Shami
+15,1,KKR,Ajinkya Rahane,38,27,1,4,140.7,c Heinrich Klaasen b Zeeshan Ansari,Zeeshan Ansari
+15,1,KKR,Angkrish Raghuvanshi,50,32,5,2,156.2,c Harshal Patel b Kamindu Mendis,Kamindu Mendis
+15,1,KKR,Venkatesh Iyer,60,29,7,3,206.9,c Aniket Verma b Harshal Patel,Harshal Patel
+15,1,KKR,Rinku Singh,32,17,4,1,188.2,not out,
+15,1,KKR,Andre Russell,1,2,0,0,50.0,run out (Heinrich Klaasen),
+15,2,SRH,Travis Head,4,2,1,0,200.0,c Harshit Rana b Vaibhav Arora,Vaibhav Arora
+15,2,SRH,Abhishek Sharma,2,6,0,0,33.3,c Venkatesh Iyer b Harshit Rana,Harshit Rana
+15,2,SRH,Ishan Kishan,2,5,0,0,40.0,c Ajinkya Rahane b Vaibhav Arora,Vaibhav Arora
+15,2,SRH,Nitish Kumar Reddy,19,15,2,1,126.7,c Sunil Narine b Andre Russell,Andre Russell
+15,2,SRH,Kamindu Mendis,27,20,1,2,135.0,c Anukul Roy b Sunil Narine,Sunil Narine
+15,2,SRH,Heinrich Klaasen,33,21,2,2,157.1,c Moeen Ali b Vaibhav Arora,Vaibhav Arora
+15,2,SRH,Aniket Verma,6,6,1,0,100.0,c Venkatesh Iyer b Varun Chakaravarthy,Varun Chakaravarthy
+15,2,SRH,Pat Cummins,14,15,2,0,93.3,c Harshit Rana b Varun Chakaravarthy,Varun Chakaravarthy
+15,2,SRH,Harshal Patel,3,5,0,0,60.0,c & b Andre Russell,Andre Russell
+15,2,SRH,Simarjeet Singh,0,1,0,0,0.0,b Varun Chakaravarthy,Varun Chakaravarthy
+15,2,SRH,Mohammed Shami,2,4,0,0,50.0,not out,
+16,1,LSG,Mitchell Marsh,60,31,9,2,193.5,c & b Vignesh Puthur,Vignesh Puthur
+16,1,LSG,Aiden Markram,53,38,2,4,139.5,c Raj Angad Bawa b Hardik Pandya,Hardik Pandya
+16,1,LSG,Nicholas Pooran,12,6,1,1,200.0,c Deepak Chahar b Hardik Pandya,Hardik Pandya
+16,1,LSG,Rishabh Pant,2,6,0,0,33.3,c Corbin Bosch b Hardik Pandya,Hardik Pandya
+16,1,LSG,Ayush Badoni,30,19,4,0,157.9,c Ryan Rickelton b Ashwani Kumar,Ashwani Kumar
+16,1,LSG,David Miller,27,14,3,1,192.9,c Naman Dhir b Hardik Pandya,Hardik Pandya
+16,1,LSG,Abdul Samad,4,2,1,0,200.0,c Naman Dhir b Trent Boult,Trent Boult
+16,1,LSG,Shardul Thakur,5,2,1,0,250.0,not out,
+16,1,LSG,Akash Deep,0,1,0,0,0.0,c Mitchell Santner b Hardik Pandya,Hardik Pandya
+16,1,LSG,Avesh Khan,2,1,0,0,200.0,not out,
+16,2,MI,Will Jacks,5,7,0,0,71.4,c Ravi Bishnoi b Akash Deep,Akash Deep
+16,2,MI,Ryan Rickelton,10,5,2,0,200.0,c Ravi Bishnoi b Shardul Thakur,Shardul Thakur
+16,2,MI,Naman Dhir,46,24,4,3,191.7,b Digvesh Rathi,Digvesh Rathi
+16,2,MI,Suryakumar Yadav,67,43,9,1,155.8,c Abdul Samad b Avesh Khan,Avesh Khan
+16,2,MI,Tilak Varma,25,23,2,0,108.7,retired out,
+16,2,MI,Hardik Pandya,28,16,2,1,175.0,not out,
+16,2,MI,Mitchell Santner,2,2,0,0,100.0,not out,
+17,1,DC,Jake Fraser-McGurk,0,5,0,0,0.0,c Ravichandran Ashwin b Khaleel Ahmed,Khaleel Ahmed
+17,1,DC,KL Rahul,77,51,6,3,151.0,c MS Dhoni b Matheesha Pathirana,Matheesha Pathirana
+17,1,DC,Abhishek Porel,33,20,4,1,165.0,c Matheesha Pathirana b Ravindra Jadeja,Ravindra Jadeja
+17,1,DC,Axar Patel,21,14,2,1,150.0,b Noor Ahmad,Noor Ahmad
+17,1,DC,Sameer Rizvi,20,15,1,1,133.3,c Ravindra Jadeja b Khaleel Ahmed,Khaleel Ahmed
+17,1,DC,Tristan Stubbs,24,12,2,1,200.0,not out,
+17,1,DC,Ashutosh Sharma,1,1,0,0,100.0,run out (Ravindra Jadeja/MS Dhoni),
+17,1,DC,Vipraj Nigam,1,2,0,0,50.0,not out,
+17,2,CSK,Rachin Ravindra,3,6,0,0,50.0,c & b Mukesh Kumar,Mukesh Kumar
+17,2,CSK,Devon Conway,13,14,1,0,92.9,c Axar Patel b Vipraj Nigam,Vipraj Nigam
+17,2,CSK,Ruturaj Gaikwad,5,4,1,0,125.0,c Jake Fraser-McGurk b Mitchell Starc,Mitchell Starc
+17,2,CSK,Vijay Shankar,69,54,5,1,127.8,not out,
+17,2,CSK,Shivam Dube,18,15,1,1,120.0,c Tristan Stubbs b Vipraj Nigam,Vipraj Nigam
+17,2,CSK,Ravindra Jadeja,2,3,0,0,66.7,lbw b Kuldeep Yadav,Kuldeep Yadav
+17,2,CSK,MS Dhoni,30,26,1,1,115.4,not out,
+18,1,RR,Yashasvi Jaiswal,67,45,3,5,148.9,b Lockie Ferguson,Lockie Ferguson
+18,1,RR,Sanju Samson,38,26,6,0,146.2,c Shreyas Iyer b Lockie Ferguson,Lockie Ferguson
+18,1,RR,Riyan Parag,43,25,3,3,172.0,not out,
+18,1,RR,Nitish Rana,12,7,2,0,171.4,c Glenn Maxwell b Marco Jansen,Marco Jansen
+18,1,RR,Shimron Hetmyer,20,12,2,1,166.7,c Glenn Maxwell b Arshdeep Singh,Arshdeep Singh
+18,1,RR,Dhruv Jurel,13,5,1,1,260.0,not out,
+18,2,PBKS,Priyansh Arya,0,1,0,0,0.0,b Jofra Archer,Jofra Archer
+18,2,PBKS,Prabhsimran Singh,17,16,2,0,106.2,c Wanindu Hasaranga b Kumar Kartikeya,Kumar Kartikeya
+18,2,PBKS,Shreyas Iyer,10,5,2,0,200.0,b Jofra Archer,Jofra Archer
+18,2,PBKS,Marcus Stoinis,1,7,0,0,14.3,c & b Sandeep Sharma,Sandeep Sharma
+18,2,PBKS,Nehal Wadhera,62,41,4,3,151.2,c Dhruv Jurel b Wanindu Hasaranga,Wanindu Hasaranga
+18,2,PBKS,Glenn Maxwell,30,21,3,1,142.9,c Yashasvi Jaiswal b Maheesh Theekshana,Maheesh Theekshana
+18,2,PBKS,Shashank Singh,10,13,0,0,76.9,not out,
+18,2,PBKS,Suryansh Shedge,2,4,0,0,50.0,c Shimron Hetmyer b Sandeep Sharma,Sandeep Sharma
+18,2,PBKS,Marco Jansen,3,6,0,0,50.0,c Shimron Hetmyer b Maheesh Theekshana,Maheesh Theekshana
+18,2,PBKS,Arshdeep Singh,1,5,0,0,20.0,c Wanindu Hasaranga b Jofra Archer,Jofra Archer
+18,2,PBKS,Lockie Ferguson,4,1,1,0,400.0,not out,
+19,1,SRH,Abhishek Sharma,18,16,4,0,112.5,c Rahul Tewatia b Mohammed Siraj,Mohammed Siraj
+19,1,SRH,Travis Head,8,5,2,0,160.0,c Sai Sudharsan b Mohammed Siraj,Mohammed Siraj
+19,1,SRH,Ishan Kishan,17,14,2,0,121.4,c Ishant Sharma b Prasidh Krishna,Prasidh Krishna
+19,1,SRH,Nitish Kumar Reddy,31,34,3,0,91.2,c Rashid Khan b R. Sai Kishore,R. Sai Kishore
+19,1,SRH,Heinrich Klaasen,27,19,2,1,142.1,b R. Sai Kishore,R. Sai Kishore
+19,1,SRH,Aniket Verma,18,14,2,0,128.6,lbw b Mohammed Siraj,Mohammed Siraj
+19,1,SRH,Kamindu Mendis,1,5,0,0,20.0,c Sai Sudharsan b Prasidh Krishna,Prasidh Krishna
+19,1,SRH,Pat Cummins,22,9,3,1,244.4,not out,
+19,1,SRH,Simarjeet Singh,0,2,0,0,0.0,b Mohammed Siraj,Mohammed Siraj
+19,1,SRH,Mohammed Shami,6,2,1,0,300.0,not out,
+19,2,GT,Sai Sudharsan,5,9,0,0,55.6,c Aniket Verma b Mohammed Shami,Mohammed Shami
+19,2,GT,Shubman Gill,61,43,9,0,141.9,not out,
+19,2,GT,Jos Buttler,0,3,0,0,0.0,c Heinrich Klaasen b Pat Cummins,Pat Cummins
+19,2,GT,Washington Sundar,49,29,5,2,169.0,c Aniket Verma b Mohammed Shami,Mohammed Shami
+19,2,GT,Sherfane Rutherford,35,16,6,1,218.8,not out,
+20,1,RCB,Phil Salt,4,2,1,0,200.0,b Trent Boult,Trent Boult
+20,1,RCB,Virat Kohli,67,42,8,2,159.5,c Naman Dhir b Hardik Pandya,Hardik Pandya
+20,1,RCB,Devdutt Padikkal,37,22,2,3,168.2,c Will Jacks b Vignesh Puthur,Vignesh Puthur
+20,1,RCB,Rajat Patidar,64,32,5,4,200.0,c Ryan Rickelton b Trent Boult,Trent Boult
+20,1,RCB,Liam Livingstone,0,2,0,0,0.0,c Jasprit Bumrah b Hardik Pandya,Hardik Pandya
+20,1,RCB,Jitesh Sharma,40,19,2,4,210.5,not out,
+20,1,RCB,Tim David,1,1,0,0,100.0,not out,
+20,2,MI,Rohit Sharma,17,9,2,1,188.9,b Yash Dayal,Yash Dayal
+20,2,MI,Ryan Rickelton,17,10,4,0,170.0,lbw b Josh Hazlewood,Josh Hazlewood
+20,2,MI,Will Jacks,22,18,2,1,122.2,c Virat Kohli b Krunal Pandya,Krunal Pandya
+20,2,MI,Suryakumar Yadav,28,26,5,0,107.7,c Liam Livingstone b Yash Dayal,Yash Dayal
+20,2,MI,Tilak Varma,56,29,4,4,193.1,c Phil Salt b Bhuvneshwar Kumar,Bhuvneshwar Kumar
+20,2,MI,Hardik Pandya,42,15,3,4,280.0,c Liam Livingstone b Josh Hazlewood,Josh Hazlewood
+20,2,MI,Naman Dhir,11,6,1,1,183.3,c Yash Dayal b Krunal Pandya,Krunal Pandya
+20,2,MI,Mitchell Santner,8,4,0,1,200.0,c Tim David b Krunal Pandya,Krunal Pandya
+20,2,MI,Deepak Chahar,0,1,0,0,0.0,c Tim David b Krunal Pandya,Krunal Pandya
+20,2,MI,Trent Boult,1,1,0,0,100.0,not out,
+20,2,MI,Jasprit Bumrah,0,1,0,0,0.0,not out,
+21,1,LSG,Aiden Markram,47,28,4,2,167.9,b Harshit Rana,Harshit Rana
+21,1,LSG,Mitchell Marsh,81,48,6,5,168.8,c Rinku Singh b Andre Russell,Andre Russell
+21,1,LSG,Nicholas Pooran,87,36,7,8,241.7,not out,
+21,1,LSG,Abdul Samad,6,4,1,0,150.0,b Harshit Rana,Harshit Rana
+21,1,LSG,David Miller,4,4,0,0,100.0,not out,
+21,2,KKR,Quinton de Kock,15,9,0,2,166.7,lbw b Akash Deep,Akash Deep
+21,2,KKR,Sunil Narine,30,13,4,2,230.8,c Aiden Markram b Digvesh Rathi,Digvesh Rathi
+21,2,KKR,Ajinkya Rahane,61,35,8,2,174.3,c Nicholas Pooran b Shardul Thakur,Shardul Thakur
+21,2,KKR,Venkatesh Iyer,45,29,6,1,155.2,c Aiden Markram b Akash Deep,Akash Deep
+21,2,KKR,Ramandeep Singh,1,2,0,0,50.0,c Aiden Markram b Ravi Bishnoi,Ravi Bishnoi
+21,2,KKR,Angkrish Raghuvanshi,5,4,1,0,125.0,c Rishabh Pant b Avesh Khan,Avesh Khan
+21,2,KKR,Andre Russell,7,4,0,1,175.0,c David Miller b Shardul Thakur,Shardul Thakur
+21,2,KKR,Rinku Singh,38,15,6,2,253.3,not out,
+21,2,KKR,Harshit Rana,10,9,2,0,111.1,not out,
+22,1,PBKS,Priyansh Arya,103,42,7,9,245.2,c Vijay Shankar b Noor Ahmad,Noor Ahmad
+22,1,PBKS,Prabhsimran Singh,0,2,0,0,0.0,b Mukesh Choudhary,Mukesh Choudhary
+22,1,PBKS,Shreyas Iyer,9,7,0,1,128.6,b Khaleel Ahmed,Khaleel Ahmed
+22,1,PBKS,Marcus Stoinis,4,7,0,0,57.1,c Devon Conway b Khaleel Ahmed,Khaleel Ahmed
+22,1,PBKS,Nehal Wadhera,9,7,0,1,128.6,c MS Dhoni b Ravichandran Ashwin,Ravichandran Ashwin
+22,1,PBKS,Glenn Maxwell,1,2,0,0,50.0,c & b Ravichandran Ashwin,Ravichandran Ashwin
+22,1,PBKS,Shashank Singh,52,36,2,3,144.4,not out,
+22,1,PBKS,Marco Jansen,34,19,2,2,178.9,not out,
+22,2,CSK,Rachin Ravindra,36,23,6,0,156.5,st Prabhsimran Singh b Glenn Maxwell,Glenn Maxwell
+22,2,CSK,Devon Conway,69,49,6,2,140.8,retired out,
+22,2,CSK,Ruturaj Gaikwad,1,3,0,0,33.3,c Shashank Singh b Lockie Ferguson,Lockie Ferguson
+22,2,CSK,Shivam Dube,42,27,3,2,155.6,b Lockie Ferguson,Lockie Ferguson
+22,2,CSK,MS Dhoni,27,12,1,3,225.0,c Yuzvendra Chahal b Yash Thakur,Yash Thakur
+22,2,CSK,Ravindra Jadeja,9,5,0,1,180.0,not out,
+22,2,CSK,Vijay Shankar,2,2,0,0,100.0,not out,
+23,1,GT,Sai Sudharsan,82,53,8,3,154.7,c Sanju Samson b Tushar Deshpande,Tushar Deshpande
+23,1,GT,Shubman Gill,2,3,0,0,66.7,b Jofra Archer,Jofra Archer
+23,1,GT,Jos Buttler,36,25,5,0,144.0,lbw b Maheesh Theekshana,Maheesh Theekshana
+23,1,GT,Shahrukh Khan,36,20,4,2,180.0,st Sanju Samson b Maheesh Theekshana,Maheesh Theekshana
+23,1,GT,Sherfane Rutherford,7,3,0,1,233.3,c Sanju Samson b Sandeep Sharma,Sandeep Sharma
+23,1,GT,Rahul Tewatia,24,12,2,2,200.0,not out,
+23,1,GT,Rashid Khan,12,4,1,1,300.0,c Yashasvi Jaiswal b Tushar Deshpande,Tushar Deshpande
+23,2,RR,Yashasvi Jaiswal,6,7,1,0,85.7,c Rashid Khan b Arshad Khan,Arshad Khan
+23,2,RR,Sanju Samson,41,28,4,2,146.4,c R. Sai Kishore b Prasidh Krishna,Prasidh Krishna
+23,2,RR,Nitish Rana,1,3,0,0,33.3,c Kulwant Khejroliya b Mohammed Siraj,Mohammed Siraj
+23,2,RR,Riyan Parag,26,14,1,3,185.7,c Jos Buttler b Kulwant Khejroliya,Kulwant Khejroliya
+23,2,RR,Dhruv Jurel,5,4,1,0,125.0,c Sai Sudharsan b Rashid Khan,Rashid Khan
+23,2,RR,Shimron Hetmyer,52,32,4,3,162.5,c R. Sai Kishore b Prasidh Krishna,Prasidh Krishna
+23,2,RR,Shubham Dubey,1,3,0,0,33.3,lbw b Rashid Khan,Rashid Khan
+23,2,RR,Jofra Archer,4,4,0,0,100.0,c Shubman Gill b Prasidh Krishna,Prasidh Krishna
+23,2,RR,Maheesh Theekshana,5,13,0,0,38.5,c Sai Sudharsan b R. Sai Kishore,R. Sai Kishore
+23,2,RR,Tushar Deshpande,3,3,0,0,100.0,c Rashid Khan b R. Sai Kishore,R. Sai Kishore
+23,2,RR,Sandeep Sharma,6,5,0,0,120.0,not out,
+24,1,RCB,Phil Salt,37,17,4,3,217.6,run out (KL Rahul/Vipraj Nigam),
+24,1,RCB,Virat Kohli,22,14,1,2,157.1,c Mitchell Starc b Vipraj Nigam,Vipraj Nigam
+24,1,RCB,Devdutt Padikkal,1,8,0,0,12.5,c Axar Patel b Mukesh Kumar,Mukesh Kumar
+24,1,RCB,Rajat Patidar,25,23,1,1,108.7,c KL Rahul b Kuldeep Yadav,Kuldeep Yadav
+24,1,RCB,Liam Livingstone,4,6,0,0,66.7,c Ashutosh Sharma b Mohit Sharma,Mohit Sharma
+24,1,RCB,Jitesh Sharma,3,11,0,0,27.3,c KL Rahul b Kuldeep Yadav,Kuldeep Yadav
+24,1,RCB,Krunal Pandya,18,18,1,0,100.0,c Ashutosh Sharma b Vipraj Nigam,Vipraj Nigam
+24,1,RCB,Tim David,37,20,2,4,185.0,not out,
+24,1,RCB,Bhuvneshwar Kumar,1,4,0,0,25.0,not out,
+24,2,DC,Faf du Plessis,2,7,0,0,28.6,c Rajat Patidar b Yash Dayal,Yash Dayal
+24,2,DC,Jake Fraser-McGurk,7,6,1,0,116.7,c Jitesh Sharma b Bhuvneshwar Kumar,Bhuvneshwar Kumar
+24,2,DC,Abhishek Porel,7,7,1,0,100.0,c Jitesh Sharma b Bhuvneshwar Kumar,Bhuvneshwar Kumar
+24,2,DC,KL Rahul,93,53,7,6,175.5,not out,
+24,2,DC,Axar Patel,15,11,2,0,136.4,c Tim David b Suyash Sharma,Suyash Sharma
+24,2,DC,Tristan Stubbs,38,23,4,1,165.2,not out,
+25,1,CSK,Rachin Ravindra,4,9,0,0,44.4,c Ajinkya Rahane b Harshit Rana,Harshit Rana
+25,1,CSK,Devon Conway,12,11,2,0,109.1,lbw b Moeen Ali,Moeen Ali
+25,1,CSK,Rahul Tripathi,16,22,1,0,72.7,b Sunil Narine,Sunil Narine
+25,1,CSK,Vijay Shankar,29,21,2,1,138.1,c Moeen Ali b Varun Chakaravarthy,Varun Chakaravarthy
+25,1,CSK,Shivam Dube,31,29,3,0,106.9,not out,
+25,1,CSK,Ravichandran Ashwin,1,7,0,0,14.3,c Vaibhav Arora b Harshit Rana,Harshit Rana
+25,1,CSK,Ravindra Jadeja,0,2,0,0,0.0,c Quinton de Kock b Sunil Narine,Sunil Narine
+25,1,CSK,Deepak Hooda,0,4,0,0,0.0,c Vaibhav Arora b Varun Chakaravarthy,Varun Chakaravarthy
+25,1,CSK,MS Dhoni,1,4,0,0,25.0,lbw b Sunil Narine,Sunil Narine
+25,1,CSK,Noor Ahmad,1,8,0,0,12.5,c Varun Chakaravarthy b Vaibhav Arora,Vaibhav Arora
+25,1,CSK,Anshul Kamboj,3,3,0,0,100.0,not out,
+25,2,KKR,Quinton de Kock,23,16,0,3,143.8,b Anshul Kamboj,Anshul Kamboj
+25,2,KKR,Sunil Narine,44,18,2,5,244.4,b Noor Ahmad,Noor Ahmad
+25,2,KKR,Ajinkya Rahane,20,17,1,1,117.6,not out,
+25,2,KKR,Rinku Singh,15,12,1,1,125.0,not out,
+26,1,GT,Sai Sudharsan,56,37,7,1,151.4,c Nicholas Pooran b Ravi Bishnoi,Ravi Bishnoi
+26,1,GT,Shubman Gill,60,38,6,1,157.9,c Aiden Markram b Avesh Khan,Avesh Khan
+26,1,GT,Jos Buttler,16,14,2,0,114.3,c Shardul Thakur b Digvesh Rathi,Digvesh Rathi
+26,1,GT,Washington Sundar,2,3,0,0,66.7,b Ravi Bishnoi,Ravi Bishnoi
+26,1,GT,Sherfane Rutherford,22,19,3,0,115.8,lbw b Shardul Thakur,Shardul Thakur
+26,1,GT,Shahrukh Khan,11,6,0,1,183.3,not out,
+26,1,GT,Rahul Tewatia,0,1,0,0,0.0,c Aiden Markram b Shardul Thakur,Shardul Thakur
+26,1,GT,Rashid Khan,4,2,0,0,200.0,not out,
+26,2,LSG,Aiden Markram,58,31,9,1,187.1,c Shubman Gill b Prasidh Krishna,Prasidh Krishna
+26,2,LSG,Rishabh Pant,21,18,4,0,116.7,c Washington Sundar b Prasidh Krishna,Prasidh Krishna
+26,2,LSG,Nicholas Pooran,61,34,1,7,179.4,c Shahrukh Khan b Rashid Khan,Rashid Khan
+26,2,LSG,Ayush Badoni,28,20,2,1,140.0,not out,
+26,2,LSG,David Miller,7,11,0,0,63.6,b Washington Sundar,Washington Sundar
+26,2,LSG,Abdul Samad,2,3,0,0,66.7,not out,
+27,1,PBKS,Priyansh Arya,36,13,2,4,276.9,c Nitish Kumar Reddy b Harshal Patel,Harshal Patel
+27,1,PBKS,Prabhsimran Singh,42,23,7,1,182.6,c Pat Cummins b Eshan Malinga,Eshan Malinga
+27,1,PBKS,Shreyas Iyer,82,36,6,6,227.8,c Travis Head b Harshal Patel,Harshal Patel
+27,1,PBKS,Nehal Wadhera,27,22,2,1,122.7,lbw b Eshan Malinga,Eshan Malinga
+27,1,PBKS,Shashank Singh,2,3,0,0,66.7,lbw b Harshal Patel,Harshal Patel
+27,1,PBKS,Glenn Maxwell,3,7,0,0,42.9,b Harshal Patel,Harshal Patel
+27,1,PBKS,Marcus Stoinis,34,11,1,4,309.1,not out,
+27,1,PBKS,Marco Jansen,5,5,0,0,100.0,not out,
+27,2,SRH,Travis Head,66,37,9,3,178.4,c Glenn Maxwell b Yuzvendra Chahal,Yuzvendra Chahal
+27,2,SRH,Abhishek Sharma,141,55,14,10,256.4,c Praveen Dubey b Arshdeep Singh,Arshdeep Singh
+27,2,SRH,Heinrich Klaasen,21,14,2,1,150.0,not out,
+27,2,SRH,Ishan Kishan,9,6,1,0,150.0,not out,
+28,1,RR,Yashasvi Jaiswal,75,47,10,2,159.6,lbw b Josh Hazlewood,Josh Hazlewood
+28,1,RR,Sanju Samson,15,19,1,0,78.9,st Jitesh Sharma b Krunal Pandya,Krunal Pandya
+28,1,RR,Riyan Parag,30,22,3,1,136.4,c Virat Kohli b Yash Dayal,Yash Dayal
+28,1,RR,Dhruv Jurel,35,23,2,2,152.2,not out,
+28,1,RR,Shimron Hetmyer,9,8,1,0,112.5,c Devdutt Padikkal b Bhuvneshwar Kumar,Bhuvneshwar Kumar
+28,1,RR,Nitish Rana,4,1,1,0,400.0,not out,
+28,2,RCB,Phil Salt,65,33,5,6,197.0,c Yashasvi Jaiswal b Kumar Kartikeya,Kumar Kartikeya
+28,2,RCB,Virat Kohli,62,45,4,2,137.8,not out,
+28,2,RCB,Devdutt Padikkal,40,28,5,1,142.9,not out,
+29,1,MI,Rohit Sharma,18,12,2,1,150.0,lbw b Vipraj Nigam,Vipraj Nigam
+29,1,MI,Ryan Rickelton,41,25,5,2,164.0,b Kuldeep Yadav,Kuldeep Yadav
+29,1,MI,Suryakumar Yadav,40,28,5,2,142.9,c Mitchell Starc b Kuldeep Yadav,Kuldeep Yadav
+29,1,MI,Tilak Varma,59,33,6,3,178.8,c Abhishek Porel b Mukesh Kumar,Mukesh Kumar
+29,1,MI,Hardik Pandya,2,4,0,0,50.0,c Tristan Stubbs b Vipraj Nigam,Vipraj Nigam
+29,1,MI,Naman Dhir,38,17,3,2,223.5,not out,
+29,1,MI,Will Jacks,1,1,0,0,100.0,not out,
+29,2,DC,Jake Fraser-McGurk,0,1,0,0,0.0,c Will Jacks b Deepak Chahar,Deepak Chahar
+29,2,DC,Abhishek Porel,33,25,3,1,132.0,c Naman Dhir b Karn Sharma,Karn Sharma
+29,2,DC,Karun Nair,89,40,12,5,222.5,b Mitchell Santner,Mitchell Santner
+29,2,DC,KL Rahul,15,13,1,0,115.4,c & b Karn Sharma,Karn Sharma
+29,2,DC,Axar Patel,9,6,2,0,150.0,c Suryakumar Yadav b Jasprit Bumrah,Jasprit Bumrah
+29,2,DC,Tristan Stubbs,1,4,0,0,25.0,c Naman Dhir b Karn Sharma,Karn Sharma
+29,2,DC,Ashutosh Sharma,17,14,2,0,121.4,run out (Ryan Rickelton/Will Jacks),
+29,2,DC,Vipraj Nigam,14,8,1,1,175.0,st Ryan Rickelton b Mitchell Santner,Mitchell Santner
+29,2,DC,Mitchell Starc,1,1,0,0,100.0,not out,
+29,2,DC,Kuldeep Yadav,1,1,0,0,100.0,run out (Raj Angad Bawa/Ryan Rickelton),
+29,2,DC,Mohit Sharma,0,1,0,0,0.0,run out (Mitchell Santner),
+30,1,LSG,Aiden Markram,6,6,1,0,100.0,c Rahul Tripathi b Khaleel Ahmed,Khaleel Ahmed
+30,1,LSG,Mitchell Marsh,30,25,2,2,120.0,b Ravindra Jadeja,Ravindra Jadeja
+30,1,LSG,Nicholas Pooran,8,9,2,0,88.9,lbw b Anshul Kamboj,Anshul Kamboj
+30,1,LSG,Rishabh Pant,63,49,4,4,128.6,c MS Dhoni b Matheesha Pathirana,Matheesha Pathirana
+30,1,LSG,Ayush Badoni,22,17,1,2,129.4,st MS Dhoni b Ravindra Jadeja,Ravindra Jadeja
+30,1,LSG,Abdul Samad,20,11,0,2,181.8,run out (MS Dhoni),
+30,1,LSG,Shardul Thakur,6,4,1,0,150.0,c Shaik Rasheed b Matheesha Pathirana,Matheesha Pathirana
+30,2,CSK,Shaik Rasheed,27,19,6,0,142.1,c Nicholas Pooran b Avesh Khan,Avesh Khan
+30,2,CSK,Rachin Ravindra,37,22,5,0,168.2,lbw b Aiden Markram,Aiden Markram
+30,2,CSK,Rahul Tripathi,9,10,1,0,90.0,c & b Ravi Bishnoi,Ravi Bishnoi
+30,2,CSK,Ravindra Jadeja,7,11,0,0,63.6,c Aiden Markram b Ravi Bishnoi,Ravi Bishnoi
+30,2,CSK,Shivam Dube,43,37,3,2,116.2,not out,
+30,2,CSK,Vijay Shankar,9,8,1,0,112.5,c Avesh Khan b Digvesh Rathi,Digvesh Rathi
+30,2,CSK,MS Dhoni,26,11,4,1,236.4,not out,
+31,1,PBKS,Priyansh Arya,22,12,3,1,183.3,c Ramandeep Singh b Harshit Rana,Harshit Rana
+31,1,PBKS,Prabhsimran Singh,30,15,2,3,200.0,c Ramandeep Singh b Harshit Rana,Harshit Rana
+31,1,PBKS,Shreyas Iyer,0,2,0,0,0.0,c Ramandeep Singh b Harshit Rana,Harshit Rana
+31,1,PBKS,Josh Inglis,2,6,0,0,33.3,b Varun Chakaravarthy,Varun Chakaravarthy
+31,1,PBKS,Nehal Wadhera,10,9,2,0,111.1,c Venkatesh Iyer b Anrich Nortje,Anrich Nortje
+31,1,PBKS,Glenn Maxwell,7,10,1,0,70.0,b Varun Chakaravarthy,Varun Chakaravarthy
+31,1,PBKS,Suryansh Shedge,4,4,0,0,100.0,c Quinton de Kock b Sunil Narine,Sunil Narine
+31,1,PBKS,Shashank Singh,18,17,1,1,105.9,lbw b Vaibhav Arora,Vaibhav Arora
+31,1,PBKS,Marco Jansen,1,2,0,0,50.0,b Sunil Narine,Sunil Narine
+31,1,PBKS,Xavier Bartlett,11,15,1,0,73.3,run out (Venkatesh Iyer/Vaibhav Arora),
+31,1,PBKS,Arshdeep Singh,1,1,0,0,100.0,not out,
+31,2,KKR,Quinton de Kock,2,4,0,0,50.0,c Suryansh Shedge b Xavier Bartlett,Xavier Bartlett
+31,2,KKR,Sunil Narine,5,4,1,0,125.0,b Marco Jansen,Marco Jansen
+31,2,KKR,Ajinkya Rahane,17,17,1,1,100.0,lbw b Yuzvendra Chahal,Yuzvendra Chahal
+31,2,KKR,Angkrish Raghuvanshi,37,28,5,1,132.1,c Xavier Bartlett b Yuzvendra Chahal,Yuzvendra Chahal
+31,2,KKR,Venkatesh Iyer,7,4,0,0,175.0,lbw b Glenn Maxwell,Glenn Maxwell
+31,2,KKR,Rinku Singh,2,9,0,0,22.2,st Josh Inglis b Yuzvendra Chahal,Yuzvendra Chahal
+31,2,KKR,Andre Russell,17,11,1,2,154.5,b Marco Jansen,Marco Jansen
+31,2,KKR,Ramandeep Singh,0,1,0,0,0.0,c Shreyas Iyer b Yuzvendra Chahal,Yuzvendra Chahal
+31,2,KKR,Harshit Rana,3,6,0,0,50.0,b Marco Jansen,Marco Jansen
+31,2,KKR,Vaibhav Arora,0,7,0,0,0.0,c Josh Inglis b Arshdeep Singh,Arshdeep Singh
+32,1,DC,Jake Fraser-McGurk,9,6,2,0,150.0,c Yashasvi Jaiswal b Jofra Archer,Jofra Archer
+32,1,DC,Abhishek Porel,49,37,5,1,132.4,c Riyan Parag b Wanindu Hasaranga,Wanindu Hasaranga
+32,1,DC,Karun Nair,0,3,0,0,0.0,run out (Wanindu Hasaranga/Sandeep Sharma),
+32,1,DC,KL Rahul,38,32,2,2,118.8,c Shimron Hetmyer b Jofra Archer,Jofra Archer
+32,1,DC,Tristan Stubbs,34,18,2,2,188.9,not out,
+32,1,DC,Axar Patel,34,14,4,2,242.9,c Dhruv Jurel b Maheesh Theekshana,Maheesh Theekshana
+32,1,DC,Ashutosh Sharma,15,11,2,0,136.4,not out,
+32,2,RR,Yashasvi Jaiswal,51,37,3,4,137.8,c Mitchell Starc b Kuldeep Yadav,Kuldeep Yadav
+32,2,RR,Sanju Samson,31,19,2,3,163.2,retired hurt,
+32,2,RR,Riyan Parag,8,11,1,0,72.7,b Axar Patel,Axar Patel
+32,2,RR,Nitish Rana,51,28,6,2,182.1,lbw b Mitchell Starc,Mitchell Starc
+32,2,RR,Dhruv Jurel,26,17,0,2,152.9,run out (KL Rahul/Axar Patel),
+32,2,RR,Shimron Hetmyer,15,9,1,0,166.7,not out,
+33,1,SRH,Abhishek Sharma,40,28,7,0,142.9,c Raj Angad Bawa b Hardik Pandya,Hardik Pandya
+33,1,SRH,Travis Head,28,29,3,0,96.6,c Mitchell Santner b Will Jacks,Will Jacks
+33,1,SRH,Ishan Kishan,2,3,0,0,66.7,st Ryan Rickelton b Will Jacks,Will Jacks
+33,1,SRH,Nitish Kumar Reddy,19,21,1,0,90.5,c Tilak Varma b Trent Boult,Trent Boult
+33,1,SRH,Heinrich Klaasen,37,28,3,2,132.1,b Jasprit Bumrah,Jasprit Bumrah
+33,1,SRH,Aniket Verma,18,8,0,2,225.0,not out,
+33,1,SRH,Pat Cummins,8,4,0,1,200.0,not out,
+33,2,MI,Ryan Rickelton,31,23,5,0,134.8,c Travis Head b Harshal Patel,Harshal Patel
+33,2,MI,Rohit Sharma,26,16,0,3,162.5,c Travis Head b Pat Cummins,Pat Cummins
+33,2,MI,Will Jacks,36,26,3,2,138.5,c Zeeshan Ansari b Pat Cummins,Pat Cummins
+33,2,MI,Suryakumar Yadav,26,15,2,2,173.3,c Zeeshan Ansari b Pat Cummins,Pat Cummins
+33,2,MI,Tilak Varma,21,17,2,0,123.5,not out,
+33,2,MI,Hardik Pandya,21,9,3,1,233.3,c Ishan Kishan b Eshan Malinga,Eshan Malinga
+33,2,MI,Naman Dhir,0,3,0,0,0.0,lbw b Eshan Malinga,Eshan Malinga
+33,2,MI,Mitchell Santner,0,1,0,0,0.0,not out,
+34,1,RCB,Phil Salt,4,4,1,0,100.0,c Josh Inglis b Arshdeep Singh,Arshdeep Singh
+34,1,RCB,Virat Kohli,1,3,0,0,33.3,c Marco Jansen b Arshdeep Singh,Arshdeep Singh
+34,1,RCB,Rajat Patidar,23,18,1,1,127.8,c Xavier Bartlett b Yuzvendra Chahal,Yuzvendra Chahal
+34,1,RCB,Liam Livingstone,4,6,1,0,66.7,c Priyansh Arya b Xavier Bartlett,Xavier Bartlett
+34,1,RCB,Jitesh Sharma,2,7,0,0,28.6,c Nehal Wadhera b Yuzvendra Chahal,Yuzvendra Chahal
+34,1,RCB,Krunal Pandya,1,2,0,0,50.0,c & b Marco Jansen,Marco Jansen
+34,1,RCB,Tim David,50,26,5,3,192.3,not out,
+34,1,RCB,Manoj Bhandage,1,4,0,0,25.0,lbw b Marco Jansen,Marco Jansen
+34,1,RCB,Bhuvneshwar Kumar,8,13,1,0,61.5,c Xavier Bartlett b Harpreet Brar,Harpreet Brar
+34,1,RCB,Yash Dayal,0,1,0,0,0.0,lbw b Harpreet Brar,Harpreet Brar
+34,1,RCB,Josh Hazlewood,0,1,0,0,0.0,not out,
+34,2,PBKS,Priyansh Arya,16,11,1,1,145.5,c Tim David b Josh Hazlewood,Josh Hazlewood
+34,2,PBKS,Prabhsimran Singh,13,9,2,0,144.4,c Tim David b Bhuvneshwar Kumar,Bhuvneshwar Kumar
+34,2,PBKS,Shreyas Iyer,7,10,0,0,70.0,c Jitesh Sharma b Josh Hazlewood,Josh Hazlewood
+34,2,PBKS,Josh Inglis,14,17,2,0,82.4,c Suyash Sharma b Josh Hazlewood,Josh Hazlewood
+34,2,PBKS,Nehal Wadhera,33,19,3,3,173.7,not out,
+34,2,PBKS,Shashank Singh,1,5,0,0,20.0,c Phil Salt b Bhuvneshwar Kumar,Bhuvneshwar Kumar
+34,2,PBKS,Marcus Stoinis,7,2,0,1,350.0,not out,
+35,1,DC,Abhishek Porel,18,9,3,1,200.0,c Mohammed Siraj b Arshad Khan,Arshad Khan
+35,1,DC,Karun Nair,31,18,2,2,172.2,c Arshad Khan b Prasidh Krishna,Prasidh Krishna
+35,1,DC,KL Rahul,28,14,4,1,200.0,lbw b Prasidh Krishna,Prasidh Krishna
+35,1,DC,Axar Patel,39,32,1,2,121.9,c Jos Buttler b Prasidh Krishna,Prasidh Krishna
+35,1,DC,Tristan Stubbs,31,21,2,1,147.6,c Prasidh Krishna b Mohammed Siraj,Mohammed Siraj
+35,1,DC,Ashutosh Sharma,37,19,2,3,194.7,c Mahipal Lomror b R. Sai Kishore,R. Sai Kishore
+35,1,DC,Vipraj Nigam,0,1,0,0,0.0,c Jos Buttler b Prasidh Krishna,Prasidh Krishna
+35,1,DC,Donovan Ferreira,1,3,0,0,33.3,c R. Sai Kishore b Ishant Sharma,Ishant Sharma
+35,1,DC,Mitchell Starc,2,2,0,0,100.0,not out,
+35,1,DC,Kuldeep Yadav,4,1,1,0,400.0,not out,
+35,2,GT,Sai Sudharsan,36,21,5,1,171.4,c Tristan Stubbs b Kuldeep Yadav,Kuldeep Yadav
+35,2,GT,Shubman Gill,7,5,1,0,140.0,run out (Karun Nair),
+35,2,GT,Jos Buttler,97,54,11,4,179.6,not out,
+35,2,GT,Sherfane Rutherford,43,34,1,3,126.5,c Mitchell Starc b Mukesh Kumar,Mukesh Kumar
+35,2,GT,Rahul Tewatia,11,3,1,1,366.7,not out,
+36,1,LSG,Mitchell Marsh,4,6,0,0,66.7,c Shimron Hetmyer b Jofra Archer,Jofra Archer
+36,1,LSG,Aiden Markram,66,45,5,3,146.7,c Riyan Parag b Wanindu Hasaranga,Wanindu Hasaranga
+36,1,LSG,Nicholas Pooran,11,8,2,0,137.5,lbw b Sandeep Sharma,Sandeep Sharma
+36,1,LSG,Rishabh Pant,3,9,0,0,33.3,c Dhruv Jurel b Wanindu Hasaranga,Wanindu Hasaranga
+36,1,LSG,Ayush Badoni,50,34,5,1,147.1,c Shubham Dubey b Tushar Deshpande,Tushar Deshpande
+36,1,LSG,David Miller,7,8,0,0,87.5,not out,
+36,1,LSG,Abdul Samad,30,10,0,4,300.0,not out,
+36,2,RR,Yashasvi Jaiswal,74,52,5,4,142.3,b Avesh Khan,Avesh Khan
+36,2,RR,Vaibhav Sooryavanshi,34,20,2,3,170.0,st Rishabh Pant b Aiden Markram,Aiden Markram
+36,2,RR,Nitish Rana,8,7,0,1,114.3,c Avesh Khan b Shardul Thakur,Shardul Thakur
+36,2,RR,Riyan Parag,39,26,3,2,150.0,lbw b Avesh Khan,Avesh Khan
+36,2,RR,Dhruv Jurel,6,5,0,0,120.0,not out,
+36,2,RR,Shimron Hetmyer,12,7,2,0,171.4,c Shardul Thakur b Avesh Khan,Avesh Khan
+36,2,RR,Shubham Dubey,3,3,0,0,100.0,not out,
+37,1,PBKS,Priyansh Arya,22,15,3,1,146.7,c Tim David b Krunal Pandya,Krunal Pandya
+37,1,PBKS,Prabhsimran Singh,33,17,5,1,194.1,c Tim David b Krunal Pandya,Krunal Pandya
+37,1,PBKS,Shreyas Iyer,6,10,1,0,60.0,c Krunal Pandya b Romario Shepherd,Romario Shepherd
+37,1,PBKS,Josh Inglis,29,17,2,1,170.6,b Suyash Sharma,Suyash Sharma
+37,1,PBKS,Nehal Wadhera,5,6,0,0,83.3,run out (Tim David/Virat Kohli/Jitesh Sharma),
+37,1,PBKS,Shashank Singh,31,33,1,0,93.9,not out,
+37,1,PBKS,Marcus Stoinis,1,2,0,0,50.0,b Suyash Sharma,Suyash Sharma
+37,1,PBKS,Marco Jansen,25,20,0,2,125.0,not out,
+37,2,RCB,Phil Salt,1,3,0,0,33.3,c Josh Inglis b Arshdeep Singh,Arshdeep Singh
+37,2,RCB,Virat Kohli,73,54,7,1,135.2,not out,
+37,2,RCB,Devdutt Padikkal,61,35,5,4,174.3,c Nehal Wadhera b Harpreet Brar,Harpreet Brar
+37,2,RCB,Rajat Patidar,12,13,1,0,92.3,c Marco Jansen b Yuzvendra Chahal,Yuzvendra Chahal
+37,2,RCB,Jitesh Sharma,11,8,0,1,137.5,not out,
+38,1,CSK,Shaik Rasheed,19,20,1,0,95.0,st Ryan Rickelton b Mitchell Santner,Mitchell Santner
+38,1,CSK,Rachin Ravindra,5,9,0,0,55.6,c Ryan Rickelton b Ashwani Kumar,Ashwani Kumar
+38,1,CSK,Ayush Mhatre,32,15,4,2,213.3,c Mitchell Santner b Deepak Chahar,Deepak Chahar
+38,1,CSK,Ravindra Jadeja,53,35,4,2,151.4,not out,
+38,1,CSK,Shivam Dube,50,32,2,4,156.2,c Will Jacks b Jasprit Bumrah,Jasprit Bumrah
+38,1,CSK,MS Dhoni,4,6,0,0,66.7,c Tilak Varma b Jasprit Bumrah,Jasprit Bumrah
+38,1,CSK,Jamie Overton,4,3,1,0,133.3,not out,
+38,2,MI,Ryan Rickelton,24,19,3,1,126.3,c Ayush Mhatre b Ravindra Jadeja,Ravindra Jadeja
+38,2,MI,Rohit Sharma,76,45,4,6,168.9,not out,
+38,2,MI,Suryakumar Yadav,68,30,6,5,226.7,not out,
+39,1,GT,Sai Sudharsan,52,36,6,1,144.4,c Rahmanullah Gurbaz b Andre Russell,Andre Russell
+39,1,GT,Shubman Gill,90,55,10,3,163.6,c Rinku Singh b Vaibhav Arora,Vaibhav Arora
+39,1,GT,Jos Buttler,41,23,8,0,178.3,not out,
+39,1,GT,Rahul Tewatia,0,2,0,0,0.0,c Ramandeep Singh b Harshit Rana,Harshit Rana
+39,1,GT,Shahrukh Khan,11,5,0,1,220.0,not out,
+39,2,KKR,Rahmanullah Gurbaz,1,4,0,0,25.0,lbw b Mohammed Siraj,Mohammed Siraj
+39,2,KKR,Sunil Narine,17,13,2,1,130.8,c Rahul Tewatia b Rashid Khan,Rashid Khan
+39,2,KKR,Ajinkya Rahane,50,36,5,1,138.9,st Jos Buttler b Washington Sundar,Washington Sundar
+39,2,KKR,Venkatesh Iyer,14,19,0,0,73.7,c Washington Sundar b R. Sai Kishore,R. Sai Kishore
+39,2,KKR,Rinku Singh,17,14,1,1,121.4,c Shubman Gill b Ishant Sharma,Ishant Sharma
+39,2,KKR,Andre Russell,21,15,3,1,140.0,st Jos Buttler b Rashid Khan,Rashid Khan
+39,2,KKR,Ramandeep Singh,1,2,0,0,50.0,c & b Prasidh Krishna,Prasidh Krishna
+39,2,KKR,Moeen Ali,0,2,0,0,0.0,c Shahrukh Khan b Prasidh Krishna,Prasidh Krishna
+39,2,KKR,Angkrish Raghuvanshi,27,13,3,1,207.7,not out,
+39,2,KKR,Harshit Rana,1,2,0,0,50.0,not out,
+40,1,LSG,Aiden Markram,52,33,2,3,157.6,c Tristan Stubbs b Dushmantha Chameera,Dushmantha Chameera
+40,1,LSG,Mitchell Marsh,45,36,3,1,125.0,b Mukesh Kumar,Mukesh Kumar
+40,1,LSG,Nicholas Pooran,9,5,2,0,180.0,b Mitchell Starc,Mitchell Starc
+40,1,LSG,Abdul Samad,2,8,0,0,25.0,c & b Mukesh Kumar,Mukesh Kumar
+40,1,LSG,David Miller,14,15,1,0,93.3,not out,
+40,1,LSG,Ayush Badoni,36,21,6,0,171.4,b Mukesh Kumar,Mukesh Kumar
+40,1,LSG,Rishabh Pant,0,2,0,0,0.0,b Mukesh Kumar,Mukesh Kumar
+40,2,DC,Abhishek Porel,51,36,5,1,141.7,c David Miller b Aiden Markram,Aiden Markram
+40,2,DC,Karun Nair,15,9,2,1,166.7,b Aiden Markram,Aiden Markram
+40,2,DC,KL Rahul,57,42,3,3,135.7,not out,
+40,2,DC,Axar Patel,34,20,1,4,170.0,not out,
+41,1,SRH,Travis Head,0,4,0,0,0.0,c Naman Dhir b Trent Boult,Trent Boult
+41,1,SRH,Abhishek Sharma,8,8,0,1,100.0,c Vignesh Puthur b Trent Boult,Trent Boult
+41,1,SRH,Ishan Kishan,1,4,0,0,25.0,c Ryan Rickelton b Deepak Chahar,Deepak Chahar
+41,1,SRH,Nitish Kumar Reddy,2,6,0,0,33.3,c Mitchell Santner b Deepak Chahar,Deepak Chahar
+41,1,SRH,Heinrich Klaasen,71,44,9,2,161.4,c Tilak Varma b Jasprit Bumrah,Jasprit Bumrah
+41,1,SRH,Aniket Verma,12,14,1,0,85.7,c Ryan Rickelton b Hardik Pandya,Hardik Pandya
+41,1,SRH,Abhinav Manohar,43,37,2,3,116.2,hit wicket b Trent Boult,Trent Boult
+41,1,SRH,Pat Cummins,1,2,0,0,50.0,b Trent Boult,Trent Boult
+41,1,SRH,Harshal Patel,1,1,0,0,100.0,not out,
+41,2,MI,Ryan Rickelton,11,8,2,0,137.5,c & b Jaydev Unadkat,Jaydev Unadkat
+41,2,MI,Rohit Sharma,70,46,8,3,152.2,c Abhishek Sharma b Eshan Malinga,Eshan Malinga
+41,2,MI,Will Jacks,22,19,2,1,115.8,c Abhinav Manohar b Zeeshan Ansari,Zeeshan Ansari
+41,2,MI,Suryakumar Yadav,40,19,5,2,210.5,not out,
+41,2,MI,Tilak Varma,2,2,0,0,100.0,not out,
+42,1,RCB,Phil Salt,26,23,4,0,113.0,c Shimron Hetmyer b Wanindu Hasaranga,Wanindu Hasaranga
+42,1,RCB,Virat Kohli,70,42,8,2,166.7,c Nitish Rana b Jofra Archer,Jofra Archer
+42,1,RCB,Devdutt Padikkal,50,27,4,3,185.2,c Nitish Rana b Sandeep Sharma,Sandeep Sharma
+42,1,RCB,Tim David,23,15,2,1,153.3,run out (Dhruv Jurel/Shimron Hetmyer),
+42,1,RCB,Rajat Patidar,1,3,0,0,33.3,c Dhruv Jurel b Sandeep Sharma,Sandeep Sharma
+42,1,RCB,Jitesh Sharma,20,10,4,0,200.0,not out,
+42,2,RR,Yashasvi Jaiswal,49,19,7,3,257.9,c Romario Shepherd b Josh Hazlewood,Josh Hazlewood
+42,2,RR,Vaibhav Sooryavanshi,16,12,0,2,133.3,b Bhuvneshwar Kumar,Bhuvneshwar Kumar
+42,2,RR,Nitish Rana,28,22,3,1,127.3,c Bhuvneshwar Kumar b Krunal Pandya,Krunal Pandya
+42,2,RR,Riyan Parag,22,10,2,2,220.0,c Jitesh Sharma b Krunal Pandya,Krunal Pandya
+42,2,RR,Dhruv Jurel,47,34,3,3,138.2,c Jitesh Sharma b Josh Hazlewood,Josh Hazlewood
+42,2,RR,Shimron Hetmyer,11,8,1,0,137.5,c Jitesh Sharma b Josh Hazlewood,Josh Hazlewood
+42,2,RR,Shubham Dubey,12,7,1,1,171.4,c Phil Salt b Yash Dayal,Yash Dayal
+42,2,RR,Jofra Archer,0,1,0,0,0.0,c Rajat Patidar b Josh Hazlewood,Josh Hazlewood
+42,2,RR,Wanindu Hasaranga,1,3,0,0,33.3,run out (Tim David/Jitesh Sharma),
+42,2,RR,Tushar Deshpande,1,2,0,0,50.0,not out,
+42,2,RR,Fazalhaq Farooqi,2,2,0,0,100.0,not out,
+43,1,CSK,Shaik Rasheed,0,1,0,0,0.0,c Abhishek Sharma b Mohammed Shami,Mohammed Shami
+43,1,CSK,Ayush Mhatre,30,19,6,0,157.9,c Ishan Kishan b Pat Cummins,Pat Cummins
+43,1,CSK,Sam Curran,9,10,1,0,90.0,c Aniket Verma b Harshal Patel,Harshal Patel
+43,1,CSK,Ravindra Jadeja,21,17,1,1,123.5,b Kamindu Mendis,Kamindu Mendis
+43,1,CSK,Dewald Brevis,42,25,1,4,168.0,c Kamindu Mendis b Harshal Patel,Harshal Patel
+43,1,CSK,Shivam Dube,12,9,2,0,133.3,c Abhishek Sharma b Jaydev Unadkat,Jaydev Unadkat
+43,1,CSK,Deepak Hooda,22,21,1,1,104.8,c Abhishek Sharma b Jaydev Unadkat,Jaydev Unadkat
+43,1,CSK,MS Dhoni,6,10,1,0,60.0,c Abhishek Sharma b Harshal Patel,Harshal Patel
+43,1,CSK,Anshul Kamboj,2,4,0,0,50.0,c Heinrich Klaasen b Pat Cummins,Pat Cummins
+43,1,CSK,Noor Ahmad,2,3,0,0,66.7,c Mohammed Shami b Harshal Patel,Harshal Patel
+43,1,CSK,Khaleel Ahmed,1,2,0,0,50.0,not out,
+43,2,SRH,Abhishek Sharma,0,2,0,0,0.0,c Ayush Mhatre b Khaleel Ahmed,Khaleel Ahmed
+43,2,SRH,Travis Head,19,16,4,0,118.8,b Anshul Kamboj,Anshul Kamboj
+43,2,SRH,Ishan Kishan,44,34,5,1,129.4,c Sam Curran b Noor Ahmad,Noor Ahmad
+43,2,SRH,Heinrich Klaasen,7,8,1,0,87.5,c Deepak Hooda b Ravindra Jadeja,Ravindra Jadeja
+43,2,SRH,Aniket Verma,19,19,0,2,100.0,c Deepak Hooda b Noor Ahmad,Noor Ahmad
+43,2,SRH,Kamindu Mendis,32,22,3,0,145.5,not out,
+43,2,SRH,Nitish Kumar Reddy,19,13,2,0,146.2,not out,
+44,1,PBKS,Priyansh Arya,69,35,8,4,197.1,c Vaibhav Arora b Andre Russell,Andre Russell
+44,1,PBKS,Prabhsimran Singh,83,49,6,6,169.4,c Rovman Powell b Vaibhav Arora,Vaibhav Arora
+44,1,PBKS,Shreyas Iyer,25,16,1,1,156.2,not out,
+44,1,PBKS,Glenn Maxwell,7,8,1,0,87.5,b Varun Chakaravarthy,Varun Chakaravarthy
+44,1,PBKS,Marco Jansen,3,7,0,0,42.9,c Venkatesh Iyer b Vaibhav Arora,Vaibhav Arora
+44,1,PBKS,Josh Inglis,11,6,2,0,183.3,not out,
+44,2,KKR,Rahmanullah Gurbaz,1,3,0,0,33.3,not out,
+44,2,KKR,Sunil Narine,4,3,1,0,133.3,not out,
+45,1,MI,Ryan Rickelton,58,32,6,4,181.2,c Ayush Badoni b Digvesh Rathi,Digvesh Rathi
+45,1,MI,Rohit Sharma,12,5,0,2,240.0,c Prince Yadav b Mayank Yadav,Mayank Yadav
+45,1,MI,Will Jacks,29,21,3,1,138.1,b Prince Yadav,Prince Yadav
+45,1,MI,Suryakumar Yadav,54,28,4,4,192.9,c Mitchell Marsh b Avesh Khan,Avesh Khan
+45,1,MI,Tilak Varma,6,5,1,0,120.0,c Prince Yadav b Ravi Bishnoi,Ravi Bishnoi
+45,1,MI,Hardik Pandya,5,7,0,0,71.4,b Mayank Yadav,Mayank Yadav
+45,1,MI,Naman Dhir,25,11,2,2,227.3,not out,
+45,1,MI,Corbin Bosch,20,10,2,1,200.0,c Nicholas Pooran b Avesh Khan,Avesh Khan
+45,1,MI,Deepak Chahar,1,1,0,0,100.0,not out,
+45,2,LSG,Mitchell Marsh,34,24,3,2,141.7,c Tilak Varma b Trent Boult,Trent Boult
+45,2,LSG,Aiden Markram,9,11,2,0,81.8,c Naman Dhir b Jasprit Bumrah,Jasprit Bumrah
+45,2,LSG,Nicholas Pooran,27,15,1,3,180.0,c Suryakumar Yadav b Will Jacks,Will Jacks
+45,2,LSG,Rishabh Pant,4,2,1,0,200.0,c Karn Sharma b Will Jacks,Will Jacks
+45,2,LSG,Ayush Badoni,35,22,2,2,159.1,c Will Jacks b Trent Boult,Trent Boult
+45,2,LSG,David Miller,24,16,3,0,150.0,c Corbin Bosch b Jasprit Bumrah,Jasprit Bumrah
+45,2,LSG,Abdul Samad,2,4,0,0,50.0,b Jasprit Bumrah,Jasprit Bumrah
+45,2,LSG,Ravi Bishnoi,13,14,0,2,92.9,b Corbin Bosch,Corbin Bosch
+45,2,LSG,Avesh Khan,0,1,0,0,0.0,b Jasprit Bumrah,Jasprit Bumrah
+45,2,LSG,Prince Yadav,4,9,0,0,44.4,not out,
+45,2,LSG,Digvesh Rathi,1,3,0,0,33.3,b Trent Boult,Trent Boult
+46,1,DC,Abhishek Porel,28,11,2,2,254.5,c Jitesh Sharma b Josh Hazlewood,Josh Hazlewood
+46,1,DC,Faf du Plessis,22,26,2,0,84.6,c Virat Kohli b Krunal Pandya,Krunal Pandya
+46,1,DC,Karun Nair,4,4,1,0,100.0,c Bhuvneshwar Kumar b Yash Dayal,Yash Dayal
+46,1,DC,KL Rahul,41,39,3,0,105.1,c Jacob Bethell b Bhuvneshwar Kumar,Bhuvneshwar Kumar
+46,1,DC,Axar Patel,15,13,1,1,115.4,b Josh Hazlewood,Josh Hazlewood
+46,1,DC,Tristan Stubbs,34,18,5,1,188.9,c Josh Hazlewood b Bhuvneshwar Kumar,Bhuvneshwar Kumar
+46,1,DC,Ashutosh Sharma,2,3,0,0,66.7,b Bhuvneshwar Kumar,Bhuvneshwar Kumar
+46,1,DC,Vipraj Nigam,12,6,0,1,200.0,run out (Virat Kohli/Bhuvneshwar Kumar),
+46,1,DC,Dushmantha Chameera,0,1,0,0,0.0,not out,
+46,2,RCB,Jacob Bethell,12,6,1,1,200.0,c Karun Nair b Axar Patel,Axar Patel
+46,2,RCB,Virat Kohli,51,47,4,0,108.5,c Mitchell Starc b Dushmantha Chameera,Dushmantha Chameera
+46,2,RCB,Devdutt Padikkal,0,2,0,0,0.0,b Axar Patel,Axar Patel
+46,2,RCB,Rajat Patidar,6,6,1,0,100.0,run out (Karun Nair),
+46,2,RCB,Krunal Pandya,73,47,5,4,155.3,not out,
+46,2,RCB,Tim David,19,5,3,1,380.0,not out,
+47,1,GT,Sai Sudharsan,39,30,4,1,130.0,c Riyan Parag b Maheesh Theekshana,Maheesh Theekshana
+47,1,GT,Shubman Gill,84,50,5,4,168.0,c Riyan Parag b Maheesh Theekshana,Maheesh Theekshana
+47,1,GT,Jos Buttler,50,26,3,4,192.3,not out,
+47,1,GT,Washington Sundar,13,8,0,1,162.5,c Shimron Hetmyer b Sandeep Sharma,Sandeep Sharma
+47,1,GT,Rahul Tewatia,9,4,0,1,225.0,lbw b Jofra Archer,Jofra Archer
+47,1,GT,Shahrukh Khan,5,2,1,0,250.0,not out,
+47,2,RR,Yashasvi Jaiswal,70,40,9,2,175.0,not out,
+47,2,RR,Vaibhav Sooryavanshi,101,38,7,11,265.8,b Prasidh Krishna,Prasidh Krishna
+47,2,RR,Nitish Rana,4,2,1,0,200.0,lbw b Rashid Khan,Rashid Khan
+47,2,RR,Riyan Parag,32,15,2,2,213.3,not out,
+48,1,KKR,Rahmanullah Gurbaz,26,12,5,1,216.7,c Abhishek Porel b Mitchell Starc,Mitchell Starc
+48,1,KKR,Sunil Narine,27,16,2,2,168.8,lbw b Vipraj Nigam,Vipraj Nigam
+48,1,KKR,Ajinkya Rahane,26,14,4,1,185.7,lbw b Axar Patel,Axar Patel
+48,1,KKR,Angkrish Raghuvanshi,44,32,3,2,137.5,c Karun Nair b Dushmantha Chameera,Dushmantha Chameera
+48,1,KKR,Venkatesh Iyer,7,5,1,0,140.0,c Vipraj Nigam b Axar Patel,Axar Patel
+48,1,KKR,Rinku Singh,36,25,3,1,144.0,c Mitchell Starc b Vipraj Nigam,Vipraj Nigam
+48,1,KKR,Andre Russell,17,9,2,1,188.9,run out (Abhishek Porel),
+48,1,KKR,Rovman Powell,5,5,1,0,100.0,lbw b Mitchell Starc,Mitchell Starc
+48,1,KKR,Anukul Roy,0,1,0,0,0.0,c Dushmantha Chameera b Mitchell Starc,Mitchell Starc
+48,1,KKR,Harshit Rana,0,1,0,0,0.0,not out,
+48,1,KKR,Varun Chakaravarthy,1,1,0,0,100.0,not out,
+48,2,DC,Abhishek Porel,4,2,1,0,200.0,c Andre Russell b Anukul Roy,Anukul Roy
+48,2,DC,Faf du Plessis,62,45,7,2,137.8,c Rinku Singh b Sunil Narine,Sunil Narine
+48,2,DC,Karun Nair,15,13,2,0,115.4,lbw b Vaibhav Arora,Vaibhav Arora
+48,2,DC,KL Rahul,7,5,1,0,140.0,run out (Sunil Narine),
+48,2,DC,Axar Patel,43,23,4,3,187.0,c Harshit Rana b Sunil Narine,Sunil Narine
+48,2,DC,Tristan Stubbs,1,3,0,0,33.3,b Sunil Narine,Sunil Narine
+48,2,DC,Vipraj Nigam,38,19,5,2,200.0,b Andre Russell,Andre Russell
+48,2,DC,Ashutosh Sharma,7,6,0,1,116.7,c Sunil Narine b Varun Chakaravarthy,Varun Chakaravarthy
+48,2,DC,Mitchell Starc,0,1,0,0,0.0,c Rahmanullah Gurbaz b Varun Chakaravarthy,Varun Chakaravarthy
+48,2,DC,Dushmantha Chameera,2,3,0,0,66.7,not out,
+48,2,DC,Kuldeep Yadav,1,1,0,0,100.0,not out,
+49,1,CSK,Shaik Rasheed,11,12,1,1,91.7,c Shashank Singh b Arshdeep Singh,Arshdeep Singh
+49,1,CSK,Ayush Mhatre,7,6,1,0,116.7,c Shreyas Iyer b Marco Jansen,Marco Jansen
+49,1,CSK,Sam Curran,88,47,9,4,187.2,c Josh Inglis b Marco Jansen,Marco Jansen
+49,1,CSK,Ravindra Jadeja,17,12,4,0,141.7,c Josh Inglis b Harpreet Brar,Harpreet Brar
+49,1,CSK,Dewald Brevis,32,26,2,1,123.1,b Azmatullah Omarzai,Azmatullah Omarzai
+49,1,CSK,Shivam Dube,6,6,1,0,100.0,c Shashank Singh b Arshdeep Singh,Arshdeep Singh
+49,1,CSK,MS Dhoni,11,4,1,1,275.0,c Nehal Wadhera b Yuzvendra Chahal,Yuzvendra Chahal
+49,1,CSK,Deepak Hooda,2,2,0,0,100.0,c Priyansh Arya b Yuzvendra Chahal,Yuzvendra Chahal
+49,1,CSK,Anshul Kamboj,0,1,0,0,0.0,b Yuzvendra Chahal,Yuzvendra Chahal
+49,1,CSK,Noor Ahmad,0,1,0,0,0.0,c Marco Jansen b Yuzvendra Chahal,Yuzvendra Chahal
+49,2,PBKS,Priyansh Arya,23,15,5,0,153.3,c MS Dhoni b Khaleel Ahmed,Khaleel Ahmed
+49,2,PBKS,Prabhsimran Singh,54,36,5,3,150.0,c Dewald Brevis b Noor Ahmad,Noor Ahmad
+49,2,PBKS,Shreyas Iyer,72,41,5,4,175.6,b Matheesha Pathirana,Matheesha Pathirana
+49,2,PBKS,Nehal Wadhera,5,3,1,0,166.7,c Ravindra Jadeja b Matheesha Pathirana,Matheesha Pathirana
+49,2,PBKS,Shashank Singh,23,12,1,2,191.7,c Dewald Brevis b Ravindra Jadeja,Ravindra Jadeja
+49,2,PBKS,Josh Inglis,6,6,1,0,100.0,not out,
+49,2,PBKS,Suryansh Shedge,1,3,0,0,33.3,c Noor Ahmad b Khaleel Ahmed,Khaleel Ahmed
+49,2,PBKS,Marco Jansen,4,2,1,0,200.0,not out,
+50,1,MI,Ryan Rickelton,61,38,7,3,160.5,b Maheesh Theekshana,Maheesh Theekshana
+50,1,MI,Rohit Sharma,53,36,9,0,147.2,c Yashasvi Jaiswal b Riyan Parag,Riyan Parag
+50,1,MI,Suryakumar Yadav,48,23,4,3,208.7,not out,
+50,1,MI,Hardik Pandya,48,23,6,1,208.7,not out,
+50,2,RR,Yashasvi Jaiswal,13,6,0,2,216.7,b Trent Boult,Trent Boult
+50,2,RR,Vaibhav Sooryavanshi,0,2,0,0,0.0,c Will Jacks b Deepak Chahar,Deepak Chahar
+50,2,RR,Nitish Rana,9,11,2,0,81.8,c Tilak Varma b Trent Boult,Trent Boult
+50,2,RR,Riyan Parag,16,8,3,0,200.0,c Rohit Sharma b Jasprit Bumrah,Jasprit Bumrah
+50,2,RR,Dhruv Jurel,11,11,0,1,100.0,c & b Karn Sharma,Karn Sharma
+50,2,RR,Shimron Hetmyer,0,1,0,0,0.0,c Suryakumar Yadav b Jasprit Bumrah,Jasprit Bumrah
+50,2,RR,Shubham Dubey,15,9,2,1,166.7,c Trent Boult b Hardik Pandya,Hardik Pandya
+50,2,RR,Jofra Archer,30,27,2,2,111.1,c Jasprit Bumrah b Trent Boult,Trent Boult
+50,2,RR,Maheesh Theekshana,2,9,0,0,22.2,c Suryakumar Yadav b Karn Sharma,Karn Sharma
+50,2,RR,Kumar Kartikeya,2,4,0,0,50.0,c Deepak Chahar b Karn Sharma,Karn Sharma
+50,2,RR,Akash Madhwal,4,9,0,0,44.4,not out,
+51,1,GT,Sai Sudharsan,48,23,9,0,208.7,c Heinrich Klaasen b Zeeshan Ansari,Zeeshan Ansari
+51,1,GT,Shubman Gill,76,38,10,2,200.0,run out (Heinrich Klaasen/Harshal Patel),
+51,1,GT,Jos Buttler,64,37,3,4,173.0,c Abhishek Sharma b Pat Cummins,Pat Cummins
+51,1,GT,Washington Sundar,21,16,0,1,131.2,c Nitish Kumar Reddy b Jaydev Unadkat,Jaydev Unadkat
+51,1,GT,Shahrukh Khan,6,2,0,1,300.0,not out,
+51,1,GT,Rahul Tewatia,6,3,0,1,200.0,c Aniket Verma b Jaydev Unadkat,Jaydev Unadkat
+51,1,GT,Rashid Khan,0,1,0,0,0.0,c & b Jaydev Unadkat,Jaydev Unadkat
+51,2,SRH,Travis Head,20,16,4,0,125.0,c Rashid Khan b Prasidh Krishna,Prasidh Krishna
+51,2,SRH,Abhishek Sharma,74,41,4,6,180.5,c Mohammed Siraj b Ishant Sharma,Ishant Sharma
+51,2,SRH,Ishan Kishan,13,17,0,0,76.5,c Prasidh Krishna b Gerald Coetzee,Gerald Coetzee
+51,2,SRH,Heinrich Klaasen,23,18,1,1,127.8,c Jos Buttler b Prasidh Krishna,Prasidh Krishna
+51,2,SRH,Aniket Verma,3,7,0,0,42.9,c Shahrukh Khan b Mohammed Siraj,Mohammed Siraj
+51,2,SRH,Nitish Kumar Reddy,21,10,1,2,210.0,not out,
+51,2,SRH,Kamindu Mendis,0,1,0,0,0.0,c Jos Buttler b Mohammed Siraj,Mohammed Siraj
+51,2,SRH,Pat Cummins,19,10,1,1,190.0,not out,
+52,1,RCB,Jacob Bethell,55,33,8,2,166.7,c Dewald Brevis b Matheesha Pathirana,Matheesha Pathirana
+52,1,RCB,Virat Kohli,62,33,5,5,187.9,c Khaleel Ahmed b Sam Curran,Sam Curran
+52,1,RCB,Devdutt Padikkal,17,15,1,1,113.3,c Ravindra Jadeja b Matheesha Pathirana,Matheesha Pathirana
+52,1,RCB,Rajat Patidar,11,15,1,0,73.3,c Sam Curran b Matheesha Pathirana,Matheesha Pathirana
+52,1,RCB,Jitesh Sharma,7,8,1,0,87.5,c Dewald Brevis b Noor Ahmad,Noor Ahmad
+52,1,RCB,Tim David,2,3,0,0,66.7,not out,
+52,1,RCB,Romario Shepherd,53,14,4,6,378.6,not out,
+52,2,CSK,Ayush Mhatre,94,48,9,5,195.8,c Krunal Pandya b Lungi Ngidi,Lungi Ngidi
+52,2,CSK,Shaik Rasheed,14,11,1,1,127.3,c Romario Shepherd b Krunal Pandya,Krunal Pandya
+52,2,CSK,Sam Curran,5,5,1,0,100.0,c Jitesh Sharma b Lungi Ngidi,Lungi Ngidi
+52,2,CSK,Ravindra Jadeja,77,45,8,2,171.1,not out,
+52,2,CSK,Dewald Brevis,0,1,0,0,0.0,lbw b Lungi Ngidi,Lungi Ngidi
+52,2,CSK,MS Dhoni,12,8,0,1,150.0,lbw b Yash Dayal,Yash Dayal
+52,2,CSK,Shivam Dube,8,3,0,1,266.7,not out,
+53,1,KKR,Rahmanullah Gurbaz,35,25,4,1,140.0,c Shimron Hetmyer b Maheesh Theekshana,Maheesh Theekshana
+53,1,KKR,Sunil Narine,11,9,1,1,122.2,b Yudhvir Charak,Yudhvir Charak
+53,1,KKR,Ajinkya Rahane,30,24,1,2,125.0,c Dhruv Jurel b Riyan Parag,Riyan Parag
+53,1,KKR,Angkrish Raghuvanshi,44,31,5,0,141.9,c Ashok Sharma b Jofra Archer,Jofra Archer
+53,1,KKR,Andre Russell,57,25,4,6,228.0,not out,
+53,1,KKR,Rinku Singh,19,6,1,2,316.7,not out,
+53,2,RR,Yashasvi Jaiswal,34,21,5,1,161.9,c Rinku Singh b Moeen Ali,Moeen Ali
+53,2,RR,Vaibhav Sooryavanshi,4,2,1,0,200.0,c Ajinkya Rahane b Vaibhav Arora,Vaibhav Arora
+53,2,RR,Kunal Rathore,0,5,0,0,0.0,c Andre Russell b Moeen Ali,Moeen Ali
+53,2,RR,Riyan Parag,95,45,6,8,211.1,c Vaibhav Arora b Harshit Rana,Harshit Rana
+53,2,RR,Dhruv Jurel,0,1,0,0,0.0,b Varun Chakaravarthy,Varun Chakaravarthy
+53,2,RR,Wanindu Hasaranga,0,2,0,0,0.0,b Varun Chakaravarthy,Varun Chakaravarthy
+53,2,RR,Shimron Hetmyer,29,23,1,1,126.1,c Sunil Narine b Harshit Rana,Harshit Rana
+53,2,RR,Shubham Dubey,25,14,1,2,178.6,not out,
+53,2,RR,Jofra Archer,12,8,1,0,150.0,run out (Rinku Singh/Vaibhav Arora),
+54,1,PBKS,Priyansh Arya,1,4,0,0,25.0,c Mayank Yadav b Akash Singh,Akash Singh
+54,1,PBKS,Prabhsimran Singh,91,48,6,7,189.6,c Nicholas Pooran b Digvesh Rathi,Digvesh Rathi
+54,1,PBKS,Josh Inglis,30,14,1,4,214.3,c David Miller b Akash Singh,Akash Singh
+54,1,PBKS,Shreyas Iyer,45,25,4,2,180.0,c Mayank Yadav b Digvesh Rathi,Digvesh Rathi
+54,1,PBKS,Nehal Wadhera,16,9,2,1,177.8,b Prince Yadav,Prince Yadav
+54,1,PBKS,Shashank Singh,33,15,4,1,220.0,not out,
+54,1,PBKS,Marcus Stoinis,15,5,1,1,300.0,not out,
+54,2,LSG,Aiden Markram,13,10,1,1,130.0,b Arshdeep Singh,Arshdeep Singh
+54,2,LSG,Mitchell Marsh,0,5,0,0,0.0,c Nehal Wadhera b Arshdeep Singh,Arshdeep Singh
+54,2,LSG,Nicholas Pooran,6,5,1,0,120.0,lbw b Arshdeep Singh,Arshdeep Singh
+54,2,LSG,Rishabh Pant,18,17,2,1,105.9,c Shashank Singh b Azmatullah Omarzai,Azmatullah Omarzai
+54,2,LSG,Ayush Badoni,74,40,5,5,185.0,c Arshdeep Singh b Yuzvendra Chahal,Yuzvendra Chahal
+54,2,LSG,David Miller,11,8,0,1,137.5,c Shashank Singh b Azmatullah Omarzai,Azmatullah Omarzai
+54,2,LSG,Abdul Samad,45,24,2,4,187.5,c & b Marco Jansen,Marco Jansen
+54,2,LSG,Avesh Khan,19,10,3,1,190.0,not out,
+54,2,LSG,Prince Yadav,1,1,0,0,100.0,not out,
+55,1,DC,Karun Nair,0,1,0,0,0.0,c Ishan Kishan b Pat Cummins,Pat Cummins
+55,1,DC,Faf du Plessis,3,8,0,0,37.5,c Ishan Kishan b Pat Cummins,Pat Cummins
+55,1,DC,Abhishek Porel,8,10,1,0,80.0,c Ishan Kishan b Pat Cummins,Pat Cummins
+55,1,DC,KL Rahul,10,14,1,0,71.4,c Ishan Kishan b Jaydev Unadkat,Jaydev Unadkat
+55,1,DC,Axar Patel,6,7,1,0,85.7,c Pat Cummins b Harshal Patel,Harshal Patel
+55,1,DC,Tristan Stubbs,41,36,4,0,113.9,not out,
+55,1,DC,Vipraj Nigam,18,17,1,1,105.9,run out (Aniket Verma/Zeeshan Ansari),
+55,1,DC,Ashutosh Sharma,41,26,2,3,157.7,c Abhinav Manohar b Eshan Malinga,Eshan Malinga
+55,1,DC,Mitchell Starc,1,1,0,0,100.0,not out,
+56,1,MI,Ryan Rickelton,2,2,0,0,100.0,c Sai Sudharsan b Mohammed Siraj,Mohammed Siraj
+56,1,MI,Rohit Sharma,7,8,1,0,87.5,c Prasidh Krishna b Arshad Khan,Arshad Khan
+56,1,MI,Will Jacks,53,35,5,3,151.4,c Sai Sudharsan b Rashid Khan,Rashid Khan
+56,1,MI,Suryakumar Yadav,35,24,5,0,145.8,c Shahrukh Khan b R. Sai Kishore,R. Sai Kishore
+56,1,MI,Tilak Varma,7,7,0,0,100.0,c Shubman Gill b Gerald Coetzee,Gerald Coetzee
+56,1,MI,Hardik Pandya,1,3,0,0,33.3,c Shubman Gill b R. Sai Kishore,R. Sai Kishore
+56,1,MI,Naman Dhir,7,10,1,0,70.0,c Shubman Gill b Prasidh Krishna,Prasidh Krishna
+56,1,MI,Corbin Bosch,27,22,1,2,122.7,run out (Jos Buttler/Rashid Khan),
+56,1,MI,Deepak Chahar,8,8,1,0,100.0,not out,
+56,1,MI,Karn Sharma,1,1,0,0,100.0,not out,
+56,2,GT,Sai Sudharsan,5,5,1,0,100.0,c Ryan Rickelton b Trent Boult,Trent Boult
+56,2,GT,Shubman Gill,43,46,3,1,93.5,b Jasprit Bumrah,Jasprit Bumrah
+56,2,GT,Jos Buttler,30,27,3,1,111.1,c Ryan Rickelton b Ashwani Kumar,Ashwani Kumar
+56,2,GT,Sherfane Rutherford,28,15,2,2,186.7,lbw b Trent Boult,Trent Boult
+56,2,GT,Shahrukh Khan,6,6,1,0,100.0,b Jasprit Bumrah,Jasprit Bumrah
+56,2,GT,Rahul Tewatia,11,8,1,0,137.5,not out,
+56,2,GT,Rashid Khan,2,3,0,0,66.7,lbw b Ashwani Kumar,Ashwani Kumar
+56,2,GT,Gerald Coetzee,12,6,1,1,200.0,c Naman Dhir b Deepak Chahar,Deepak Chahar
+56,2,GT,Arshad Khan,1,1,0,0,100.0,not out,
+57,1,KKR,Rahmanullah Gurbaz,11,9,1,1,122.2,c Noor Ahmad b Anshul Kamboj,Anshul Kamboj
+57,1,KKR,Sunil Narine,26,17,4,1,152.9,st MS Dhoni b Noor Ahmad,Noor Ahmad
+57,1,KKR,Ajinkya Rahane,48,33,4,2,145.5,c Devon Conway b Ravindra Jadeja,Ravindra Jadeja
+57,1,KKR,Angkrish Raghuvanshi,1,2,0,0,50.0,c MS Dhoni b Noor Ahmad,Noor Ahmad
+57,1,KKR,Manish Pandey,36,28,1,1,128.6,not out,
+57,1,KKR,Andre Russell,38,21,4,3,181.0,c Dewald Brevis b Noor Ahmad,Noor Ahmad
+57,1,KKR,Rinku Singh,9,6,2,0,150.0,c Ayush Mhatre b Noor Ahmad,Noor Ahmad
+57,1,KKR,Ramandeep Singh,4,4,0,0,100.0,not out,
+57,2,CSK,Ayush Mhatre,0,2,0,0,0.0,c Harshit Rana b Vaibhav Arora,Vaibhav Arora
+57,2,CSK,Devon Conway,0,2,0,0,0.0,b Moeen Ali,Moeen Ali
+57,2,CSK,Urvil Patel,31,11,1,4,281.8,c Varun Chakaravarthy b Harshit Rana,Harshit Rana
+57,2,CSK,Ravichandran Ashwin,8,7,1,0,114.3,c Angkrish Raghuvanshi b Harshit Rana,Harshit Rana
+57,2,CSK,Ravindra Jadeja,19,10,2,1,190.0,b Varun Chakaravarthy,Varun Chakaravarthy
+57,2,CSK,Dewald Brevis,52,25,4,4,208.0,c Rinku Singh b Varun Chakaravarthy,Varun Chakaravarthy
+57,2,CSK,Shivam Dube,45,40,2,3,112.5,c Rinku Singh b Vaibhav Arora,Vaibhav Arora
+57,2,CSK,MS Dhoni,17,18,0,1,94.4,not out,
+57,2,CSK,Noor Ahmad,2,2,0,0,100.0,c Rinku Singh b Vaibhav Arora,Vaibhav Arora
+57,2,CSK,Anshul Kamboj,4,1,1,0,400.0,not out,
+59,1,PBKS,Priyansh Arya,9,7,1,0,128.6,c Shimron Hetmyer b Tushar Deshpande,Tushar Deshpande
+59,1,PBKS,Prabhsimran Singh,21,10,3,1,210.0,c Sanju Samson b Tushar Deshpande,Tushar Deshpande
+59,1,PBKS,Mitchell Owen,0,2,0,0,0.0,c Sanju Samson b Kwena Maphaka,Kwena Maphaka
+59,1,PBKS,Nehal Wadhera,70,37,5,5,189.2,c Shimron Hetmyer b Akash Madhwal,Akash Madhwal
+59,1,PBKS,Shreyas Iyer,30,25,5,0,120.0,c Yashasvi Jaiswal b Riyan Parag,Riyan Parag
+59,1,PBKS,Shashank Singh,59,30,5,3,196.7,not out,
+59,1,PBKS,Azmatullah Omarzai,21,9,3,1,233.3,not out,
+59,2,RR,Yashasvi Jaiswal,50,25,9,1,200.0,c Mitchell Owen b Harpreet Brar,Harpreet Brar
+59,2,RR,Vaibhav Sooryavanshi,40,15,4,4,266.7,c Xavier Bartlett b Harpreet Brar,Harpreet Brar
+59,2,RR,Sanju Samson,20,16,1,1,125.0,c Marco Jansen b Azmatullah Omarzai,Azmatullah Omarzai
+59,2,RR,Riyan Parag,13,11,0,1,118.2,b Harpreet Brar,Harpreet Brar
+59,2,RR,Dhruv Jurel,53,31,3,4,171.0,c Mitchell Owen b Marco Jansen,Marco Jansen
+59,2,RR,Shimron Hetmyer,11,12,1,0,91.7,c Xavier Bartlett b Azmatullah Omarzai,Azmatullah Omarzai
+59,2,RR,Shubham Dubey,7,7,0,0,100.0,not out,
+59,2,RR,Wanindu Hasaranga,0,1,0,0,0.0,c Prabhsimran Singh b Marco Jansen,Marco Jansen
+59,2,RR,Kwena Maphaka,8,2,2,0,400.0,not out,
+60,1,DC,KL Rahul,112,65,14,4,172.3,not out,
+60,1,DC,Faf du Plessis,5,10,0,0,50.0,c Mohammed Siraj b Arshad Khan,Arshad Khan
+60,1,DC,Abhishek Porel,30,19,1,3,157.9,c Jos Buttler b R. Sai Kishore,R. Sai Kishore
+60,1,DC,Axar Patel,25,16,2,1,156.2,c R. Sai Kishore b Prasidh Krishna,Prasidh Krishna
+60,1,DC,Tristan Stubbs,21,10,0,2,210.0,not out,
+60,2,GT,Sai Sudharsan,108,61,12,4,177.0,not out,
+60,2,GT,Shubman Gill,93,53,3,7,175.5,not out,
+61,1,LSG,Mitchell Marsh,65,39,6,4,166.7,c Eshan Malinga b Harsh Dubey,Harsh Dubey
+61,1,LSG,Aiden Markram,61,38,4,4,160.5,b Harshal Patel,Harshal Patel
+61,1,LSG,Rishabh Pant,7,6,1,0,116.7,c & b Eshan Malinga,Eshan Malinga
+61,1,LSG,Nicholas Pooran,45,26,6,1,173.1,run out (Ishan Kishan),
+61,1,LSG,Ayush Badoni,3,5,0,0,60.0,c Nitish Kumar Reddy b Eshan Malinga,Eshan Malinga
+61,1,LSG,Abdul Samad,3,6,0,0,50.0,b Nitish Kumar Reddy,Nitish Kumar Reddy
+61,1,LSG,Shardul Thakur,4,1,1,0,400.0,run out (Ishan Kishan/Nitish Kumar Reddy),
+61,1,LSG,Akash Deep,6,1,0,1,600.0,not out,
+61,2,SRH,Atharva Taide,13,9,3,0,144.4,c Digvesh Rathi b Will O'Rourke,Will O'Rourke
+61,2,SRH,Abhishek Sharma,59,20,4,6,295.0,c Shardul Thakur b Digvesh Rathi,Digvesh Rathi
+61,2,SRH,Ishan Kishan,35,28,3,2,125.0,b Digvesh Rathi,Digvesh Rathi
+61,2,SRH,Heinrich Klaasen,47,28,4,1,167.9,c Rishabh Pant b Shardul Thakur,Shardul Thakur
+61,2,SRH,Kamindu Mendis,32,21,3,0,152.4,retired hurt,
+61,2,SRH,Aniket Verma,5,2,1,0,250.0,not out,
+61,2,SRH,Nitish Kumar Reddy,5,2,1,0,250.0,not out,
+62,1,CSK,Ayush Mhatre,43,20,8,1,215.0,c Kwena Maphaka b Tushar Deshpande,Tushar Deshpande
+62,1,CSK,Devon Conway,10,8,2,0,125.0,c Riyan Parag b Yudhvir Charak,Yudhvir Charak
+62,1,CSK,Urvil Patel,0,2,0,0,0.0,c Kwena Maphaka b Yudhvir Charak,Yudhvir Charak
+62,1,CSK,Ravichandran Ashwin,13,8,1,1,162.5,c Shimron Hetmyer b Wanindu Hasaranga,Wanindu Hasaranga
+62,1,CSK,Ravindra Jadeja,1,5,0,0,20.0,c Dhruv Jurel b Yudhvir Charak,Yudhvir Charak
+62,1,CSK,Dewald Brevis,42,25,2,3,168.0,b Akash Madhwal,Akash Madhwal
+62,1,CSK,Shivam Dube,39,32,2,2,121.9,c Yashasvi Jaiswal b Akash Madhwal,Akash Madhwal
+62,1,CSK,MS Dhoni,16,17,0,1,94.1,c Tushar Deshpande b Akash Madhwal,Akash Madhwal
+62,1,CSK,Anshul Kamboj,5,3,1,0,166.7,not out,
+62,1,CSK,Noor Ahmad,2,1,0,0,200.0,not out,
+62,2,RR,Yashasvi Jaiswal,36,19,5,2,189.5,b Anshul Kamboj,Anshul Kamboj
+62,2,RR,Vaibhav Sooryavanshi,57,33,4,4,172.7,c Ravindra Jadeja b Ravichandran Ashwin,Ravichandran Ashwin
+62,2,RR,Sanju Samson,41,31,3,2,132.3,c Dewald Brevis b Ravichandran Ashwin,Ravichandran Ashwin
+62,2,RR,Riyan Parag,3,4,0,0,75.0,b Noor Ahmad,Noor Ahmad
+62,2,RR,Dhruv Jurel,31,12,2,3,258.3,not out,
+62,2,RR,Shimron Hetmyer,12,5,1,1,240.0,not out,
+63,1,MI,Ryan Rickelton,25,18,0,2,138.9,c Madhav Tiwari b Kuldeep Yadav,Kuldeep Yadav
+63,1,MI,Rohit Sharma,5,5,1,0,100.0,c Abhishek Porel b Mustafizur Rahman,Mustafizur Rahman
+63,1,MI,Will Jacks,21,13,3,1,161.5,c Vipraj Nigam b Mukesh Kumar,Mukesh Kumar
+63,1,MI,Suryakumar Yadav,73,43,7,4,169.8,not out,
+63,1,MI,Tilak Varma,27,27,1,1,100.0,c Sameer Rizvi b Mukesh Kumar,Mukesh Kumar
+63,1,MI,Hardik Pandya,3,6,0,0,50.0,c Mukesh Kumar b Dushmantha Chameera,Dushmantha Chameera
+63,1,MI,Naman Dhir,24,8,2,2,300.0,not out,
+63,2,DC,KL Rahul,11,6,2,0,183.3,c Ryan Rickelton b Trent Boult,Trent Boult
+63,2,DC,Faf du Plessis,6,7,1,0,85.7,c Mitchell Santner b Deepak Chahar,Deepak Chahar
+63,2,DC,Abhishek Porel,6,9,0,0,66.7,st Ryan Rickelton b Will Jacks,Will Jacks
+63,2,DC,Sameer Rizvi,39,35,6,1,111.4,b Mitchell Santner,Mitchell Santner
+63,2,DC,Vipraj Nigam,20,11,3,1,181.8,c & b Mitchell Santner,Mitchell Santner
+63,2,DC,Tristan Stubbs,2,4,0,0,50.0,lbw b Jasprit Bumrah,Jasprit Bumrah
+63,2,DC,Ashutosh Sharma,18,16,1,1,112.5,st Ryan Rickelton b Mitchell Santner,Mitchell Santner
+63,2,DC,Madhav Tiwari,3,4,0,0,75.0,b Jasprit Bumrah,Jasprit Bumrah
+63,2,DC,Dushmantha Chameera,8,10,0,0,80.0,not out,
+63,2,DC,Kuldeep Yadav,7,8,0,0,87.5,c Raj Angad Bawa b Karn Sharma,Karn Sharma
+63,2,DC,Mustafizur Rahman,0,1,0,0,0.0,b Jasprit Bumrah,Jasprit Bumrah
+64,1,LSG,Aiden Markram,36,24,3,2,150.0,c Shahrukh Khan b R. Sai Kishore,R. Sai Kishore
+64,1,LSG,Mitchell Marsh,117,64,10,8,182.8,c Sherfane Rutherford b Arshad Khan,Arshad Khan
+64,1,LSG,Nicholas Pooran,56,27,4,5,207.4,not out,
+64,1,LSG,Rishabh Pant,16,6,0,2,266.7,not out,
+64,2,GT,Sai Sudharsan,21,16,4,0,131.2,c Aiden Markram b Will O'Rourke,Will O'Rourke
+64,2,GT,Shubman Gill,35,20,7,0,175.0,c Abdul Samad b Avesh Khan,Avesh Khan
+64,2,GT,Jos Buttler,33,18,3,2,183.3,b Akash Singh,Akash Singh
+64,2,GT,Sherfane Rutherford,38,22,1,3,172.7,c Ravi Bishnoi b Will O'Rourke,Will O'Rourke
+64,2,GT,Shahrukh Khan,57,29,5,3,196.6,c Ravi Bishnoi b Avesh Khan,Avesh Khan
+64,2,GT,Rahul Tewatia,2,3,0,0,66.7,c Himmat Singh b Will O'Rourke,Will O'Rourke
+64,2,GT,Arshad Khan,1,3,0,0,33.3,c Will O'Rourke b Shahbaz Ahmed,Shahbaz Ahmed
+64,2,GT,Rashid Khan,4,4,0,0,100.0,not out,
+64,2,GT,Kagiso Rabada,2,3,0,0,66.7,b Ayush Badoni,Ayush Badoni
+64,2,GT,R. Sai Kishore,1,2,0,0,50.0,b Ayush Badoni,Ayush Badoni
+65,1,SRH,Abhishek Sharma,34,17,3,3,200.0,c Phil Salt b Lungi Ngidi,Lungi Ngidi
+65,1,SRH,Travis Head,17,10,3,0,170.0,c Romario Shepherd b Bhuvneshwar Kumar,Bhuvneshwar Kumar
+65,1,SRH,Ishan Kishan,94,48,7,5,195.8,not out,
+65,1,SRH,Heinrich Klaasen,24,13,2,2,184.6,c Romario Shepherd b Suyash Sharma,Suyash Sharma
+65,1,SRH,Aniket Verma,26,9,1,3,288.9,c Bhuvneshwar Kumar b Krunal Pandya,Krunal Pandya
+65,1,SRH,Nitish Kumar Reddy,4,7,0,0,57.1,c Krunal Pandya b Romario Shepherd,Romario Shepherd
+65,1,SRH,Abhinav Manohar,12,11,0,1,109.1,c Phil Salt b Romario Shepherd,Romario Shepherd
+65,1,SRH,Pat Cummins,13,6,0,1,216.7,not out,
+65,2,RCB,Phil Salt,62,32,4,5,193.8,c Harshal Patel b Pat Cummins,Pat Cummins
+65,2,RCB,Virat Kohli,43,25,7,1,172.0,c Abhishek Sharma b Harsh Dubey,Harsh Dubey
+65,2,RCB,Mayank Agarwal,11,10,1,0,110.0,c Ishan Kishan b Nitish Kumar Reddy,Nitish Kumar Reddy
+65,2,RCB,Rajat Patidar,18,16,1,0,112.5,run out (Eshan Malinga),
+65,2,RCB,Jitesh Sharma,24,15,1,2,160.0,c Abhinav Manohar b Jaydev Unadkat,Jaydev Unadkat
+65,2,RCB,Romario Shepherd,0,1,0,0,0.0,c & b Eshan Malinga,Eshan Malinga
+65,2,RCB,Krunal Pandya,8,6,2,0,133.3,hit wicket b Pat Cummins,Pat Cummins
+65,2,RCB,Tim David,1,5,0,0,20.0,c Heinrich Klaasen b Eshan Malinga,Eshan Malinga
+65,2,RCB,Bhuvneshwar Kumar,3,2,0,0,150.0,b Pat Cummins,Pat Cummins
+65,2,RCB,Yash Dayal,3,6,0,0,50.0,c Aniket Verma b Harshal Patel,Harshal Patel
+65,2,RCB,Lungi Ngidi,0,2,0,0,0.0,not out,
+66,1,PBKS,Priyansh Arya,6,9,1,0,66.7,c Tristan Stubbs b Mustafizur Rahman,Mustafizur Rahman
+66,1,PBKS,Prabhsimran Singh,28,18,4,1,155.6,b Vipraj Nigam,Vipraj Nigam
+66,1,PBKS,Josh Inglis,32,12,3,2,266.7,st Tristan Stubbs b Vipraj Nigam,Vipraj Nigam
+66,1,PBKS,Shreyas Iyer,53,34,5,2,155.9,c Mohit Sharma b Kuldeep Yadav,Kuldeep Yadav
+66,1,PBKS,Nehal Wadhera,16,16,1,0,100.0,c Faf du Plessis b Mukesh Kumar,Mukesh Kumar
+66,1,PBKS,Shashank Singh,11,10,0,0,110.0,c Tristan Stubbs b Mustafizur Rahman,Mustafizur Rahman
+66,1,PBKS,Marcus Stoinis,44,16,3,4,275.0,not out,
+66,1,PBKS,Azmatullah Omarzai,1,3,0,0,33.3,c Sameer Rizvi b Kuldeep Yadav,Kuldeep Yadav
+66,1,PBKS,Marco Jansen,0,2,0,0,0.0,c Tristan Stubbs b Mustafizur Rahman,Mustafizur Rahman
+66,1,PBKS,Harpreet Brar,7,2,0,1,350.0,not out,
+66,2,DC,KL Rahul,35,21,6,1,166.7,c Shashank Singh b Marco Jansen,Marco Jansen
+66,2,DC,Faf du Plessis,23,15,2,1,153.3,c Priyansh Arya b Harpreet Brar,Harpreet Brar
+66,2,DC,Karun Nair,44,27,5,2,163.0,b Harpreet Brar,Harpreet Brar
+66,2,DC,Sediqullah Atal,22,16,0,2,137.5,c Arshdeep Singh b Praveen Dubey,Praveen Dubey
+66,2,DC,Sameer Rizvi,58,25,3,5,232.0,not out,
+66,2,DC,Tristan Stubbs,18,14,2,0,128.6,not out,
+67,1,CSK,Ayush Mhatre,34,17,3,3,200.0,c Mohammed Siraj b Prasidh Krishna,Prasidh Krishna
+67,1,CSK,Devon Conway,52,35,6,2,148.6,b Rashid Khan,Rashid Khan
+67,1,CSK,Urvil Patel,37,19,4,2,194.7,c Shubman Gill b R. Sai Kishore,R. Sai Kishore
+67,1,CSK,Shivam Dube,17,8,0,2,212.5,c Gerald Coetzee b Shahrukh Khan,Shahrukh Khan
+67,1,CSK,Dewald Brevis,57,23,4,5,247.8,c Jos Buttler b Prasidh Krishna,Prasidh Krishna
+67,1,CSK,Ravindra Jadeja,21,18,1,1,116.7,not out,
+67,2,GT,Sai Sudharsan,41,28,6,0,146.4,c Shivam Dube b Ravindra Jadeja,Ravindra Jadeja
+67,2,GT,Shubman Gill,13,9,1,1,144.4,c Urvil Patel b Anshul Kamboj,Anshul Kamboj
+67,2,GT,Jos Buttler,5,7,0,0,71.4,c Anshul Kamboj b Khaleel Ahmed,Khaleel Ahmed
+67,2,GT,Sherfane Rutherford,0,4,0,0,0.0,c Ayush Mhatre b Anshul Kamboj,Anshul Kamboj
+67,2,GT,Shahrukh Khan,19,15,0,2,126.7,c Matheesha Pathirana b Ravindra Jadeja,Ravindra Jadeja
+67,2,GT,Rahul Tewatia,14,10,1,0,140.0,c Shivam Dube b Noor Ahmad,Noor Ahmad
+67,2,GT,Rashid Khan,12,8,1,1,150.0,c Urvil Patel b Noor Ahmad,Noor Ahmad
+67,2,GT,Gerald Coetzee,5,5,1,0,100.0,b Matheesha Pathirana,Matheesha Pathirana
+67,2,GT,Arshad Khan,20,14,0,3,142.9,b Noor Ahmad,Noor Ahmad
+67,2,GT,R. Sai Kishore,3,7,0,0,42.9,c MS Dhoni b Anshul Kamboj,Anshul Kamboj
+67,2,GT,Mohammed Siraj,3,4,0,0,75.0,not out,
+68,1,SRH,Abhishek Sharma,32,16,4,2,200.0,c Rinku Singh b Sunil Narine,Sunil Narine
+68,1,SRH,Travis Head,76,40,6,6,190.0,c Andre Russell b Sunil Narine,Sunil Narine
+68,1,SRH,Heinrich Klaasen,105,39,7,9,269.2,not out,
+68,1,SRH,Ishan Kishan,29,20,4,1,145.0,c Anrich Nortje b Vaibhav Arora,Vaibhav Arora
+68,1,SRH,Aniket Verma,12,6,1,1,200.0,not out,
+68,2,KKR,Quinton de Kock,9,13,0,0,69.2,c Abhinav Manohar b Eshan Malinga,Eshan Malinga
+68,2,KKR,Sunil Narine,31,16,3,3,193.8,b Jaydev Unadkat,Jaydev Unadkat
+68,2,KKR,Ajinkya Rahane,15,8,3,0,187.5,c Abhishek Sharma b Jaydev Unadkat,Jaydev Unadkat
+68,2,KKR,Angkrish Raghuvanshi,14,18,1,0,77.8,c Nitish Kumar Reddy b Eshan Malinga,Eshan Malinga
+68,2,KKR,Rinku Singh,9,6,0,1,150.0,c Nitish Kumar Reddy b Harsh Dubey,Harsh Dubey
+68,2,KKR,Andre Russell,0,1,0,0,0.0,lbw b Harsh Dubey,Harsh Dubey
+68,2,KKR,Manish Pandey,37,23,2,3,160.9,c Abhinav Manohar b Jaydev Unadkat,Jaydev Unadkat
+68,2,KKR,Ramandeep Singh,13,5,0,2,260.0,b Harsh Dubey,Harsh Dubey
+68,2,KKR,Harshit Rana,34,21,2,3,161.9,c & b Eshan Malinga,Eshan Malinga
+68,2,KKR,Vaibhav Arora,0,1,0,0,0.0,run out (Jaydev Unadkat),
+69,1,MI,Ryan Rickelton,27,20,5,0,135.0,c Shreyas Iyer b Marco Jansen,Marco Jansen
+69,1,MI,Rohit Sharma,24,21,2,1,114.3,c Nehal Wadhera b Harpreet Brar,Harpreet Brar
+69,1,MI,Suryakumar Yadav,57,39,6,2,146.2,lbw b Arshdeep Singh,Arshdeep Singh
+69,1,MI,Tilak Varma,1,4,0,0,25.0,c Arshdeep Singh b Vyshak Vijaykumar,Vyshak Vijaykumar
+69,1,MI,Will Jacks,17,8,2,1,212.5,c Marco Jansen b Vyshak Vijaykumar,Vyshak Vijaykumar
+69,1,MI,Hardik Pandya,26,15,2,2,173.3,c Josh Inglis b Marco Jansen,Marco Jansen
+69,1,MI,Naman Dhir,20,12,0,2,166.7,c Priyansh Arya b Arshdeep Singh,Arshdeep Singh
+69,1,MI,Mitchell Santner,1,1,0,0,100.0,not out,
+69,2,PBKS,Priyansh Arya,62,35,9,2,177.1,c Suryakumar Yadav b Mitchell Santner,Mitchell Santner
+69,2,PBKS,Prabhsimran Singh,13,16,1,1,81.2,c Ashwani Kumar b Jasprit Bumrah,Jasprit Bumrah
+69,2,PBKS,Josh Inglis,73,42,9,3,173.8,lbw b Mitchell Santner,Mitchell Santner
+69,2,PBKS,Shreyas Iyer,26,16,1,2,162.5,not out,
+69,2,PBKS,Nehal Wadhera,2,2,0,0,100.0,not out,
+70,1,LSG,Mitchell Marsh,67,37,4,5,181.1,c Jitesh Sharma b Bhuvneshwar Kumar,Bhuvneshwar Kumar
+70,1,LSG,Matthew Breetzke,14,12,1,1,116.7,b Nuwan Thushara,Nuwan Thushara
+70,1,LSG,Rishabh Pant,118,61,11,8,193.4,not out,
+70,1,LSG,Nicholas Pooran,13,10,1,0,130.0,c Yash Dayal b Romario Shepherd,Romario Shepherd
+70,1,LSG,Abdul Samad,1,1,0,0,100.0,not out,
+70,2,RCB,Phil Salt,30,19,6,0,157.9,c Digvesh Rathi b Akash Singh,Akash Singh
+70,2,RCB,Virat Kohli,54,30,10,0,180.0,c Ayush Badoni b Avesh Khan,Avesh Khan
+70,2,RCB,Rajat Patidar,14,7,1,1,200.0,c Abdul Samad b Will O'Rourke,Will O'Rourke
+70,2,RCB,Liam Livingstone,0,1,0,0,0.0,lbw b Will O'Rourke,Will O'Rourke
+70,2,RCB,Mayank Agarwal,41,23,5,0,178.3,not out,
+70,2,RCB,Jitesh Sharma,85,33,8,6,257.6,not out,
+71,1,PBKS,Priyansh Arya,7,5,1,0,140.0,c Krunal Pandya b Yash Dayal,Yash Dayal
+71,1,PBKS,Prabhsimran Singh,18,10,2,1,180.0,c Jitesh Sharma b Bhuvneshwar Kumar,Bhuvneshwar Kumar
+71,1,PBKS,Josh Inglis,4,7,0,0,57.1,c Bhuvneshwar Kumar b Josh Hazlewood,Josh Hazlewood
+71,1,PBKS,Shreyas Iyer,2,3,0,0,66.7,c Jitesh Sharma b Josh Hazlewood,Josh Hazlewood
+71,1,PBKS,Nehal Wadhera,8,10,1,0,80.0,b Yash Dayal,Yash Dayal
+71,1,PBKS,Marcus Stoinis,26,17,2,2,152.9,b Suyash Sharma,Suyash Sharma
+71,1,PBKS,Shashank Singh,3,5,0,0,60.0,b Suyash Sharma,Suyash Sharma
+71,1,PBKS,Musheer Khan,0,3,0,0,0.0,lbw b Suyash Sharma,Suyash Sharma
+71,1,PBKS,Azmatullah Omarzai,18,12,1,1,150.0,c Jitesh Sharma b Josh Hazlewood,Josh Hazlewood
+71,1,PBKS,Harpreet Brar,4,11,0,0,36.4,b Romario Shepherd,Romario Shepherd
+71,1,PBKS,Kyle Jamieson,0,3,0,0,0.0,not out,
+71,2,RCB,Phil Salt,56,27,6,3,207.4,not out,
+71,2,RCB,Virat Kohli,12,12,2,0,100.0,c Josh Inglis b Kyle Jamieson,Kyle Jamieson
+71,2,RCB,Mayank Agarwal,19,13,2,1,146.2,c Shreyas Iyer b Musheer Khan,Musheer Khan
+71,2,RCB,Rajat Patidar,15,8,1,1,187.5,not out,
+72,1,MI,Rohit Sharma,81,50,9,4,162.0,c Rashid Khan b Prasidh Krishna,Prasidh Krishna
+72,1,MI,Jonny Bairstow,47,22,4,3,213.6,c Gerald Coetzee b R. Sai Kishore,R. Sai Kishore
+72,1,MI,Suryakumar Yadav,33,20,1,3,165.0,c Washington Sundar b R. Sai Kishore,R. Sai Kishore
+72,1,MI,Tilak Varma,25,11,0,3,227.3,c Kusal Mendis b Mohammed Siraj,Mohammed Siraj
+72,1,MI,Hardik Pandya,22,9,0,3,244.4,not out,
+72,1,MI,Naman Dhir,9,6,0,1,150.0,c Rashid Khan b Prasidh Krishna,Prasidh Krishna
+72,1,MI,Mitchell Santner,0,2,0,0,0.0,not out,
+72,2,GT,Sai Sudharsan,80,49,10,1,163.3,b Richard Gleeson,Richard Gleeson
+72,2,GT,Shubman Gill,1,2,0,0,50.0,lbw b Trent Boult,Trent Boult
+72,2,GT,Kusal Mendis,20,10,1,2,200.0,hit wicket b Mitchell Santner,Mitchell Santner
+72,2,GT,Washington Sundar,48,24,5,3,200.0,b Jasprit Bumrah,Jasprit Bumrah
+72,2,GT,Sherfane Rutherford,24,15,4,0,160.0,c Tilak Varma b Trent Boult,Trent Boult
+72,2,GT,Rahul Tewatia,16,11,1,1,145.5,not out,
+72,2,GT,Shahrukh Khan,13,7,0,1,185.7,c Suryakumar Yadav b Ashwani Kumar,Ashwani Kumar
+72,2,GT,Rashid Khan,0,2,0,0,0.0,not out,
+73,1,MI,Rohit Sharma,8,7,1,0,114.3,c Vyshak Vijaykumar b Marcus Stoinis,Marcus Stoinis
+73,1,MI,Jonny Bairstow,38,24,3,2,158.3,c Josh Inglis b Vyshak Vijaykumar,Vyshak Vijaykumar
+73,1,MI,Tilak Varma,44,29,2,2,151.7,c Priyansh Arya b Kyle Jamieson,Kyle Jamieson
+73,1,MI,Suryakumar Yadav,44,26,4,3,169.2,c Nehal Wadhera b Yuzvendra Chahal,Yuzvendra Chahal
+73,1,MI,Hardik Pandya,15,13,1,0,115.4,c Josh Inglis b Azmatullah Omarzai,Azmatullah Omarzai
+73,1,MI,Naman Dhir,37,18,7,0,205.6,c Marcus Stoinis b Azmatullah Omarzai,Azmatullah Omarzai
+73,1,MI,Raj Angad Bawa,8,4,0,0,200.0,not out,
+73,1,MI,Mitchell Santner,0,1,0,0,0.0,not out,
+73,2,PBKS,Priyansh Arya,20,10,2,1,200.0,c Hardik Pandya b Ashwani Kumar,Ashwani Kumar
+73,2,PBKS,Prabhsimran Singh,6,9,1,0,66.7,c Reece Topley b Trent Boult,Trent Boult
+73,2,PBKS,Josh Inglis,38,21,5,2,181.0,c Jonny Bairstow b Hardik Pandya,Hardik Pandya
+73,2,PBKS,Shreyas Iyer,87,41,5,8,212.2,not out,
+73,2,PBKS,Nehal Wadhera,48,29,4,2,165.5,c Mitchell Santner b Ashwani Kumar,Ashwani Kumar
+73,2,PBKS,Shashank Singh,2,3,0,0,66.7,run out (Hardik Pandya),
+73,2,PBKS,Marcus Stoinis,2,2,0,0,100.0,not out,
+74,1,RCB,Phil Salt,16,9,2,1,177.8,c Shreyas Iyer b Kyle Jamieson,Kyle Jamieson
+74,1,RCB,Virat Kohli,43,35,3,0,122.9,c & b Azmatullah Omarzai,Azmatullah Omarzai
+74,1,RCB,Mayank Agarwal,24,18,2,1,133.3,c Arshdeep Singh b Yuzvendra Chahal,Yuzvendra Chahal
+74,1,RCB,Rajat Patidar,26,16,1,2,162.5,lbw b Kyle Jamieson,Kyle Jamieson
+74,1,RCB,Liam Livingstone,25,15,0,2,166.7,lbw b Kyle Jamieson,Kyle Jamieson
+74,1,RCB,Jitesh Sharma,24,10,2,2,240.0,b Vyshak Vijaykumar,Vyshak Vijaykumar
+74,1,RCB,Romario Shepherd,17,9,1,1,188.9,lbw b Arshdeep Singh,Arshdeep Singh
+74,1,RCB,Krunal Pandya,4,5,0,0,80.0,c Shreyas Iyer b Arshdeep Singh,Arshdeep Singh
+74,1,RCB,Bhuvneshwar Kumar,1,2,0,0,50.0,c Priyansh Arya b Arshdeep Singh,Arshdeep Singh
+74,1,RCB,Yash Dayal,1,1,0,0,100.0,not out,
+74,2,PBKS,Priyansh Arya,24,19,4,0,126.3,c Phil Salt b Josh Hazlewood,Josh Hazlewood
+74,2,PBKS,Prabhsimran Singh,26,22,0,2,118.2,c Bhuvneshwar Kumar b Krunal Pandya,Krunal Pandya
+74,2,PBKS,Josh Inglis,39,23,1,4,169.6,c Liam Livingstone b Krunal Pandya,Krunal Pandya
+74,2,PBKS,Shreyas Iyer,1,2,0,0,50.0,c Jitesh Sharma b Romario Shepherd,Romario Shepherd
+74,2,PBKS,Nehal Wadhera,15,18,0,1,83.3,c Krunal Pandya b Bhuvneshwar Kumar,Bhuvneshwar Kumar
+74,2,PBKS,Shashank Singh,61,30,3,6,203.3,not out,
+74,2,PBKS,Marcus Stoinis,6,2,0,1,300.0,c Yash Dayal b Bhuvneshwar Kumar,Bhuvneshwar Kumar
+74,2,PBKS,Azmatullah Omarzai,1,2,0,0,50.0,c Manoj Bhandage b Yash Dayal,Yash Dayal
+74,2,PBKS,Kyle Jamieson,0,2,0,0,0.0,not out,

@@ -1,0 +1,44 @@
+{
+ "2025": {
+  "points": {
+   "source": "https://en.wikipedia.org/wiki/2025_Indian_Premier_League (league table, cites ESPNcricinfo), read 5 Dec 2026",
+   "diffs": {
+    "DC": {
+     "reference": [
+      14,
+      7,
+      6,
+      1,
+      15,
+      "-0.011"
+     ],
+     "computed": [
+      14,
+      7,
+      6,
+      1,
+      15,
+      "+0.011"
+     ]
+    }
+   },
+   "orderMatches": true
+  }
+ },
+ "2026": {
+  "points": {
+   "source": "https://en.wikipedia.org/wiki/2026_Indian_Premier_League (league table, cites ESPNcricinfo), read 5 Dec 2026",
+   "diffs": {},
+   "orderMatches": true
+  },
+  "runsDiff": {},
+  "wktsDiff": {},
+  "pointsDiff": {},
+  "totals": {
+   "curatedRuns": 26151,
+   "generatedRuns": 26151,
+   "curatedWkts": 835,
+   "generatedWkts": 835
+  }
+ }
+}

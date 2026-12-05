@@ -1,0 +1,17 @@
+{
+ "_note": "Cricsheet name -> display name used across IPLBuzz. Official IPL spelling where known. Add an entry only after checking team and season.",
+ "cricsheet": {
+  "V Suryavanshi": "Vaibhav Sooryavanshi", "B Sai Sudharsan": "Sai Sudharsan", "CV Varun": "Varun Chakaravarthy",
+  "M Prasidh Krishna": "Prasidh Krishna", "Nithish Kumar Reddy": "Nitish Kumar Reddy", "R Sai Kishore": "R. Sai Kishore",
+  "MD Choudhary": "Mukul Choudhary", "MP Yadav": "Mayank Yadav", "RA Bawa": "Raj Angad Bawa", "SN Khan": "Sarfaraz Khan",
+  "SR Dubey": "Saurabh Dubey", "SB Dubey": "Shubham Dubey", "DS Rathi": "Digvesh Rathi", "PVSN Raju": "Satyanarayana Raju",
+  "Abishek Porel": "Abhishek Porel", "PHKD Mendis": "Kamindu Mendis", "Rasikh Salam": "Rasikh Dar", "GF Linde": "George Linde",
+  "PP Hinge": "Praful Hinge", "R Smaran": "Smaran Ravichandran", "T Dahiya": "Tejasvi Dahiya", "SU Parakh": "Sahil Parakh",
+  "SS Mishra": "Sushant Mishra", "DV Malewar": "Danish Malewar", "D Madushanka": "Dilshan Madushanka", "RS Ghosh": "Ramakrishna Ghosh",
+  "PVD Chameera": "Dushmantha Chameera", "PWH de Silva": "Wanindu Hasaranga", "MK Lomror": "Mahipal Lomror",
+  "Vijaykumar Vyshak": "Vyshak Vijaykumar", "MD Shanaka": "Dasun Shanaka", "Yudhvir Singh": "Yudhvir Charak", "Auqib Nabi": "Auqib Dar"
+ },
+ "curatedFixes": {
+  "Sai Kishore": "R. Sai Kishore", "Varun Chakravarthy": "Varun Chakaravarthy", "Raj Bawa": "Raj Angad Bawa"
+ }
+}
