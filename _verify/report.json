@@ -52,10 +52,7 @@
    "ok": true
   }
  ],
- "missing": [
-  "phone: 404 bg.jpg",
-  "desktop: 404 bg.jpg"
- ],
+ "missing": [],
  "optionalMissing": [
   "desktop: 404 players/AM_Ghazanfar.jpg",
   "desktop: 404 players/Abhishek_Sharma.jpg",
