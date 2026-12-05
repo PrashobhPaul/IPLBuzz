@@ -1,0 +1,2062 @@
+{
+ "season": 2026,
+ "type": "Mini auction",
+ "date": "2025-12-16",
+ "venue": "Abu Dhabi",
+ "official": {
+  "auctionSpend": 215.45,
+  "totalSpend": 1227.9,
+  "sold": 77,
+  "overseasSold": 29,
+  "uncappedSold": 38,
+  "topBuys": [
+   [
+    "Cameron Green",
+    "KKR",
+    25.2
+   ],
+   [
+    "Matheesha Pathirana",
+    "KKR",
+    18
+   ],
+   [
+    "Kartik Sharma",
+    "CSK",
+    14.2
+   ],
+   [
+    "Prashant Veer",
+    "CSK",
+    14.2
+   ],
+   [
+    "Liam Livingstone",
+    "SRH",
+    13
+   ],
+   [
+    "Mustafizur Rahman",
+    "KKR",
+    9.2
+   ],
+   [
+    "Josh Inglis",
+    "LSG",
+    8.6
+   ],
+   [
+    "Auqib Dar",
+    "DC",
+    8.4
+   ],
+   [
+    "Ravi Bishnoi",
+    "RR",
+    7.2
+   ],
+   [
+    "Jason Holder",
+    "GT",
+    7
+   ],
+   [
+    "Venkatesh Iyer",
+    "RCB",
+    7
+   ]
+  ]
+ },
+ "teams": {
+  "CSK": {
+   "retained": [
+    {
+     "name": "Ruturaj Gaikwad",
+     "country": "India",
+     "price": 18.0
+    },
+    {
+     "name": "Sanju Samson",
+     "country": "India",
+     "price": 18.0
+    },
+    {
+     "name": "Shivam Dube",
+     "country": "India",
+     "price": 12.0
+    },
+    {
+     "name": "Noor Ahmad",
+     "country": "Afghanistan",
+     "price": 10.0
+    },
+    {
+     "name": "Khaleel Ahmed",
+     "country": "India",
+     "price": 4.8
+    },
+    {
+     "name": "MS Dhoni",
+     "country": "India",
+     "price": 4.0
+    },
+    {
+     "name": "Anshul Kamboj",
+     "country": "India",
+     "price": 3.4
+    },
+    {
+     "name": "Dewald Brevis",
+     "country": "South Africa",
+     "price": 2.2
+    },
+    {
+     "name": "Gurjapneet Singh",
+     "country": "India",
+     "price": 2.2
+    },
+    {
+     "name": "Nathan Ellis",
+     "country": "Australia",
+     "price": 2.0
+    },
+    {
+     "name": "Jamie Overton",
+     "country": "England",
+     "price": 1.5
+    },
+    {
+     "name": "Mukesh Choudhary",
+     "country": "India",
+     "price": 0.3
+    },
+    {
+     "name": "Ramakrishna Ghosh",
+     "country": "India",
+     "price": 0.3
+    },
+    {
+     "name": "Shreyas Gopal",
+     "country": "India",
+     "price": 0.3
+    },
+    {
+     "name": "Ayush Mhatre",
+     "country": "India",
+     "price": 0.3
+    },
+    {
+     "name": "Urvil Patel",
+     "country": "India",
+     "price": 0.3
+    }
+   ],
+   "bought": [
+    {
+     "name": "Sarfaraz Khan",
+     "country": "India",
+     "team": "CSK",
+     "price": 0.75,
+     "base": 0.75
+    },
+    {
+     "name": "Matt Henry",
+     "country": "New Zealand",
+     "team": "CSK",
+     "price": 2.0,
+     "base": 2.0
+    },
+    {
+     "name": "Rahul Chahar",
+     "country": "India",
+     "team": "CSK",
+     "price": 5.2,
+     "base": 1.0,
+     "prevTeam": "SRH"
+    },
+    {
+     "name": "Akeal Hosein",
+     "country": "West Indies",
+     "team": "CSK",
+     "price": 2.0,
+     "base": 2.0
+    },
+    {
+     "name": "Prashant Veer",
+     "country": "India",
+     "team": "CSK",
+     "price": 14.2,
+     "base": 0.3
+    },
+    {
+     "name": "Kartik Sharma",
+     "country": "India",
+     "team": "CSK",
+     "price": 14.2,
+     "base": 0.3
+    },
+    {
+     "name": "Zak Foulkes",
+     "country": "New Zealand",
+     "team": "CSK",
+     "price": 0.75,
+     "base": 0.75,
+     "role": "All-rounder",
+     "category": "Capped"
+    },
+    {
+     "name": "Matthew Short",
+     "country": "Australia",
+     "team": "CSK",
+     "price": 1.5,
+     "base": 1.5,
+     "role": "All-rounder",
+     "category": "Capped"
+    },
+    {
+     "name": "Aman Khan",
+     "country": "India",
+     "team": "CSK",
+     "price": 0.4,
+     "base": 0.3,
+     "role": "All-rounder",
+     "category": "Uncapped"
+    }
+   ],
+   "tradedIn": [
+    {
+     "name": "Sanju Samson",
+     "price": 18.0,
+     "from": "RR",
+     "to": "CSK",
+     "date": "13 November 2025"
+    }
+   ],
+   "replacements": [
+    {
+     "out": "Nathan Ellis",
+     "outPrice": 2.0,
+     "team": "CSK",
+     "reason": "Hamstring injury",
+     "in": "Spencer Johnson",
+     "inPrice": 1.5
+    },
+    {
+     "out": "Khaleel Ahmed",
+     "outPrice": 4.8,
+     "team": "CSK",
+     "reason": "Quadriceps injury",
+     "in": "Kuldip Yadav",
+     "inPrice": 0.3
+    },
+    {
+     "out": "Ayush Mhatre",
+     "outPrice": 0.3,
+     "team": "CSK",
+     "reason": "Hamstring injury",
+     "in": "Akash Madhwal",
+     "inPrice": 0.3
+    },
+    {
+     "out": "Ramakrishna Ghosh",
+     "outPrice": 0.3,
+     "team": "CSK",
+     "reason": "Foot fracture",
+     "in": "Macneil Noronha",
+     "inPrice": 0.3
+    },
+    {
+     "out": "Jamie Overton",
+     "outPrice": 1.5,
+     "team": "CSK",
+     "reason": "Thigh injury",
+     "in": "Dian Forrester",
+     "inPrice": 0.75
+    }
+   ],
+   "purseLeft": 2.4
+  },
+  "DC": {
+   "retained": [
+    {
+     "name": "Axar Patel",
+     "country": "India",
+     "price": 16.5
+    },
+    {
+     "name": "KL Rahul",
+     "country": "India",
+     "price": 14.0
+    },
+    {
+     "name": "Kuldeep Yadav",
+     "country": "India",
+     "price": 13.25
+    },
+    {
+     "name": "Mitchell Starc",
+     "country": "Australia",
+     "price": 11.75
+    },
+    {
+     "name": "T. Natarajan",
+     "country": "India",
+     "price": 10.75
+    },
+    {
+     "name": "Tristan Stubbs",
+     "country": "South Africa",
+     "price": 10.0
+    },
+    {
+     "name": "Mukesh Kumar",
+     "country": "India",
+     "price": 8.0
+    },
+    {
+     "name": "Nitish Rana",
+     "country": "India",
+     "price": 4.2
+    },
+    {
+     "name": "Abhishek Porel",
+     "country": "India",
+     "price": 4.0
+    },
+    {
+     "name": "Ashutosh Sharma",
+     "country": "India",
+     "price": 3.8
+    },
+    {
+     "name": "Sameer Rizvi",
+     "country": "India",
+     "price": 0.95
+    },
+    {
+     "name": "Dushmantha Chameera",
+     "country": "Sri Lanka",
+     "price": 0.75
+    },
+    {
+     "name": "Karun Nair",
+     "country": "India",
+     "price": 0.5
+    },
+    {
+     "name": "Madhav Tiwari",
+     "country": "India",
+     "price": 0.4
+    },
+    {
+     "name": "Ajay Mandal",
+     "country": "India",
+     "price": 0.3
+    },
+    {
+     "name": "Tripurana Vijay",
+     "country": "India",
+     "price": 0.3
+    },
+    {
+     "name": "Vipraj Nigam",
+     "country": "India",
+     "price": 0.3
+    }
+   ],
+   "bought": [
+    {
+     "name": "David Miller",
+     "country": "South Africa",
+     "team": "DC",
+     "price": 2.0,
+     "base": 2.0,
+     "prevTeam": "LSG"
+    },
+    {
+     "name": "Prithvi Shaw",
+     "country": "India",
+     "team": "DC",
+     "price": 0.75,
+     "base": 0.75
+    },
+    {
+     "name": "Ben Duckett",
+     "country": "England",
+     "team": "DC",
+     "price": 2.0,
+     "base": 2.0
+    },
+    {
+     "name": "Auqib Dar",
+     "country": "India",
+     "team": "DC",
+     "price": 8.4,
+     "base": 0.3
+    },
+    {
+     "name": "Pathum Nissanka",
+     "country": "Sri Lanka",
+     "team": "DC",
+     "price": 4.0,
+     "base": 0.75,
+     "role": "Batter",
+     "category": "Capped"
+    },
+    {
+     "name": "Kyle Jamieson",
+     "country": "New Zealand",
+     "team": "DC",
+     "price": 2.0,
+     "base": 2.0,
+     "role": "Bowler",
+     "category": "Capped",
+     "prevTeam": "PBKS"
+    },
+    {
+     "name": "Lungi Ngidi",
+     "country": "South Africa",
+     "team": "DC",
+     "price": 2.0,
+     "base": 2.0,
+     "role": "Bowler",
+     "category": "Capped",
+     "prevTeam": "RCB"
+    },
+    {
+     "name": "Sahil Parekh",
+     "country": "India",
+     "team": "DC",
+     "price": 0.3,
+     "base": 0.3,
+     "role": "Batter",
+     "category": "Uncapped"
+    }
+   ],
+   "tradedIn": [
+    {
+     "name": "Nitish Rana",
+     "price": 4.2,
+     "from": "RR",
+     "to": "DC",
+     "date": "15 November 2025"
+    }
+   ],
+   "replacements": [
+    {
+     "out": "Ben Duckett",
+     "outPrice": 2.0,
+     "team": "DC",
+     "reason": "Personal reasons",
+     "in": "Rehan Ahmed",
+     "inPrice": 0.75
+    }
+   ],
+   "purseLeft": 0.35
+  },
+  "GT": {
+   "retained": [
+    {
+     "name": "Rashid Khan",
+     "country": "Afghanistan",
+     "price": 18.0
+    },
+    {
+     "name": "Shubman Gill",
+     "country": "India",
+     "price": 16.5
+    },
+    {
+     "name": "Jos Buttler",
+     "country": "England",
+     "price": 15.75
+    },
+    {
+     "name": "Mohammed Siraj",
+     "country": "India",
+     "price": 12.25
+    },
+    {
+     "name": "Kagiso Rabada",
+     "country": "South Africa",
+     "price": 10.75
+    },
+    {
+     "name": "Prasidh Krishna",
+     "country": "India",
+     "price": 9.5
+    },
+    {
+     "name": "Sai Sudharsan",
+     "country": "India",
+     "price": 8.5
+    },
+    {
+     "name": "Rahul Tewatia",
+     "country": "India",
+     "price": 4.0
+    },
+    {
+     "name": "Shahrukh Khan",
+     "country": "India",
+     "price": 4.0
+    },
+    {
+     "name": "Washington Sundar",
+     "country": "India",
+     "price": 3.2
+    },
+    {
+     "name": "Sai Kishore",
+     "country": "India",
+     "price": 2.0
+    },
+    {
+     "name": "Glenn Phillips",
+     "country": "New Zealand",
+     "price": 2.0
+    },
+    {
+     "name": "Arshad Khan",
+     "country": "India",
+     "price": 1.3
+    },
+    {
+     "name": "Gurnoor Brar",
+     "country": "India",
+     "price": 1.3
+    },
+    {
+     "name": "Ishant Sharma",
+     "country": "India",
+     "price": 0.75
+    },
+    {
+     "name": "Jayant Yadav",
+     "country": "India",
+     "price": 0.75
+    },
+    {
+     "name": "Kumar Kushagra",
+     "country": "India",
+     "price": 0.65
+    },
+    {
+     "name": "Anuj Rawat",
+     "country": "India",
+     "price": 0.3
+    },
+    {
+     "name": "Manav Suthar",
+     "country": "India",
+     "price": 0.3
+    },
+    {
+     "name": "Nishant Sindhu",
+     "country": "India",
+     "price": 0.3
+    }
+   ],
+   "bought": [
+    {
+     "name": "Ashok Sharma",
+     "country": "India",
+     "team": "GT",
+     "price": 0.9,
+     "base": 0.3,
+     "prevTeam": "RR"
+    },
+    {
+     "name": "Jason Holder",
+     "country": "West Indies",
+     "team": "GT",
+     "price": 7.0,
+     "base": 2.0,
+     "role": "All-rounder",
+     "category": "Capped"
+    },
+    {
+     "name": "Tom Banton",
+     "country": "England",
+     "team": "GT",
+     "price": 2.0,
+     "base": 2.0,
+     "role": "Wicket-keeper",
+     "category": "Capped"
+    },
+    {
+     "name": "Prithvi Raj",
+     "country": "India",
+     "team": "GT",
+     "price": 0.3,
+     "base": 0.3,
+     "role": "Bowler",
+     "category": "Uncapped"
+    },
+    {
+     "name": "Luke Wood",
+     "country": "England",
+     "team": "GT",
+     "price": 0.75,
+     "base": 0.75,
+     "role": "Bowler",
+     "category": "Capped"
+    }
+   ],
+   "tradedIn": [],
+   "replacements": [
+    {
+     "out": "Prithvi Raj Yarra",
+     "outPrice": 0.3,
+     "team": "GT",
+     "reason": "Injury",
+     "in": "Kulwant Khejroliya",
+     "inPrice": 0.3
+    },
+    {
+     "out": "Tom Banton",
+     "outPrice": 2.0,
+     "team": "GT",
+     "reason": "Finger injury",
+     "in": "Connor Esterhuizen",
+     "inPrice": 0.75
+    }
+   ],
+   "purseLeft": 1.95
+  },
+  "KKR": {
+   "retained": [
+    {
+     "name": "Rinku Singh",
+     "country": "India",
+     "price": 13.0
+    },
+    {
+     "name": "Sunil Narine",
+     "country": "West Indies",
+     "price": 12.0
+    },
+    {
+     "name": "Varun Chakravarthy",
+     "country": "India",
+     "price": 12.0
+    },
+    {
+     "name": "Harshit Rana",
+     "country": "India",
+     "price": 4.0
+    },
+    {
+     "name": "Ramandeep Singh",
+     "country": "India",
+     "price": 4.0
+    },
+    {
+     "name": "Angkrish Raghuvanshi",
+     "country": "India",
+     "price": 3.0
+    },
+    {
+     "name": "Vaibhav Arora",
+     "country": "India",
+     "price": 1.8
+    },
+    {
+     "name": "Ajinkya Rahane",
+     "country": "India",
+     "price": 1.5
+    },
+    {
+     "name": "Rovman Powell",
+     "country": "West Indies",
+     "price": 1.5
+    },
+    {
+     "name": "Manish Pandey",
+     "country": "India",
+     "price": 0.75
+    },
+    {
+     "name": "Umran Malik",
+     "country": "India",
+     "price": 0.75
+    },
+    {
+     "name": "Anukul Roy",
+     "country": "India",
+     "price": 0.4
+    }
+   ],
+   "bought": [
+    {
+     "name": "Cameron Green",
+     "country": "Australia",
+     "team": "KKR",
+     "price": 25.2,
+     "base": 2.0
+    },
+    {
+     "name": "Rachin Ravindra",
+     "country": "New Zealand",
+     "team": "KKR",
+     "price": 2.0,
+     "base": 2.0,
+     "prevTeam": "CSK"
+    },
+    {
+     "name": "Finn Allen",
+     "country": "New Zealand",
+     "team": "KKR",
+     "price": 2.0,
+     "base": 2.0
+    },
+    {
+     "name": "Akash Deep",
+     "country": "India",
+     "team": "KKR",
+     "price": 1.0,
+     "base": 1.0,
+     "prevTeam": "LSG"
+    },
+    {
+     "name": "Matheesha Pathirana",
+     "country": "Sri Lanka",
+     "team": "KKR",
+     "price": 18.0,
+     "base": 2.0,
+     "prevTeam": "CSK"
+    },
+    {
+     "name": "Tejasvi Singh",
+     "country": "India",
+     "team": "KKR",
+     "price": 3.0,
+     "base": 0.3
+    },
+    {
+     "name": "Kartik Tyagi",
+     "country": "India",
+     "team": "KKR",
+     "price": 0.3,
+     "base": 0.3
+    },
+    {
+     "name": "Prashant Solanki",
+     "country": "India",
+     "team": "KKR",
+     "price": 0.3,
+     "base": 0.3
+    },
+    {
+     "name": "Rahul Tripathi",
+     "country": "India",
+     "team": "KKR",
+     "price": 0.75,
+     "base": 0.75,
+     "role": "Batter",
+     "category": "Capped",
+     "prevTeam": "CSK"
+    },
+    {
+     "name": "Tim Seifert",
+     "country": "New Zealand",
+     "team": "KKR",
+     "price": 1.5,
+     "base": 1.5,
+     "role": "Wicket-keeper",
+     "category": "Capped",
+     "prevTeam": "RCB"
+    },
+    {
+     "name": "Mustafizur Rahman",
+     "country": "Bangladesh",
+     "team": "KKR",
+     "price": 9.2,
+     "base": 2.0,
+     "role": "Bowler",
+     "category": "Capped",
+     "prevTeam": "DC"
+    },
+    {
+     "name": "Sarthak Ranjan",
+     "country": "India",
+     "team": "KKR",
+     "price": 0.3,
+     "base": 0.3,
+     "role": "All-rounder",
+     "category": "Uncapped"
+    },
+    {
+     "name": "Daksh Kamra",
+     "country": "India",
+     "team": "KKR",
+     "price": 0.3,
+     "base": 0.3,
+     "role": "All-rounder",
+     "category": "Uncapped"
+    }
+   ],
+   "tradedIn": [],
+   "replacements": [
+    {
+     "out": "Mustafizur Rahman",
+     "outPrice": 9.2,
+     "team": "KKR",
+     "reason": "BCCI request",
+     "in": "Blessing Muzarabani",
+     "inPrice": 0.75
+    },
+    {
+     "out": "Harshit Rana",
+     "outPrice": 4.0,
+     "team": "KKR",
+     "reason": "Knee injury",
+     "in": "Navdeep Saini",
+     "inPrice": 0.75
+    },
+    {
+     "out": "Akash Deep",
+     "outPrice": 1.0,
+     "team": "KKR",
+     "reason": "Lower-back injury",
+     "in": "Saurabh Dubey",
+     "inPrice": 0.3
+    },
+    {
+     "out": "Matheesha Pathirana",
+     "outPrice": 18.0,
+     "team": "KKR",
+     "reason": "Hamstring injury",
+     "in": "Luvnith Sisodia",
+     "inPrice": 0.3
+    }
+   ],
+   "purseLeft": 0.45
+  },
+  "LSG": {
+   "retained": [
+    {
+     "name": "Rishabh Pant",
+     "country": "India",
+     "price": 27.0
+    },
+    {
+     "name": "Nicholas Pooran",
+     "country": "West Indies",
+     "price": 21.0
+    },
+    {
+     "name": "Mayank Yadav",
+     "country": "India",
+     "price": 11.0
+    },
+    {
+     "name": "Mohammed Shami",
+     "country": "India",
+     "price": 10.0
+    },
+    {
+     "name": "Avesh Khan",
+     "country": "India",
+     "price": 9.75
+    },
+    {
+     "name": "Abdul Samad",
+     "country": "India",
+     "price": 4.2
+    },
+    {
+     "name": "Ayush Badoni",
+     "country": "India",
+     "price": 4.0
+    },
+    {
+     "name": "Mohsin Khan",
+     "country": "India",
+     "price": 4.0
+    },
+    {
+     "name": "Mitchell Marsh",
+     "country": "Australia",
+     "price": 3.4
+    },
+    {
+     "name": "Shahbaz Ahmed",
+     "country": "India",
+     "price": 2.4
+    },
+    {
+     "name": "Aiden Markram",
+     "country": "South Africa",
+     "price": 2.0
+    },
+    {
+     "name": "Manimaran Siddharth",
+     "country": "India",
+     "price": 0.75
+    },
+    {
+     "name": "Matthew Breetzke",
+     "country": "South Africa",
+     "price": 0.75
+    },
+    {
+     "name": "Akash Singh",
+     "country": "India",
+     "price": 0.3
+    },
+    {
+     "name": "Arjun Tendulkar",
+     "country": "India",
+     "price": 0.3
+    },
+    {
+     "name": "Arshin Kulkarni",
+     "country": "India",
+     "price": 0.3
+    },
+    {
+     "name": "Himmat Singh",
+     "country": "India",
+     "price": 0.3
+    },
+    {
+     "name": "Digvesh Rathi",
+     "country": "India",
+     "price": 0.3
+    },
+    {
+     "name": "Prince Yadav",
+     "country": "India",
+     "price": 0.3
+    }
+   ],
+   "bought": [
+    {
+     "name": "Wanindu Hasaranga",
+     "country": "Sri Lanka",
+     "team": "LSG",
+     "price": 2.0,
+     "base": 2.0,
+     "prevTeam": "RR"
+    },
+    {
+     "name": "Anrich Nortje",
+     "country": "South Africa",
+     "team": "LSG",
+     "price": 2.0,
+     "base": 2.0,
+     "prevTeam": "KKR"
+    },
+    {
+     "name": "Mukul Choudhary",
+     "country": "India",
+     "team": "LSG",
+     "price": 2.6,
+     "base": 0.3
+    },
+    {
+     "name": "Naman Tiwari",
+     "country": "India",
+     "team": "LSG",
+     "price": 1.0,
+     "base": 0.3
+    },
+    {
+     "name": "Josh Inglis",
+     "country": "Australia",
+     "team": "LSG",
+     "price": 8.6,
+     "base": 2.0,
+     "role": "Wicket-keeper",
+     "category": "Capped",
+     "prevTeam": "PBKS"
+    },
+    {
+     "name": "Akshat Raghuwanshi",
+     "country": "India",
+     "team": "LSG",
+     "price": 2.2,
+     "base": 0.3,
+     "role": "Batter",
+     "category": "Uncapped"
+    }
+   ],
+   "tradedIn": [
+    {
+     "name": "Mohammed Shami",
+     "price": 10.0,
+     "from": "SRH",
+     "to": "LSG",
+     "date": "15 November 2025"
+    },
+    {
+     "name": "Arjun Tendulkar",
+     "price": 0.3,
+     "from": "MI",
+     "to": "LSG",
+     "date": "15 November 2025"
+    }
+   ],
+   "replacements": [
+    {
+     "out": "Wanindu Hasaranga",
+     "outPrice": 2.0,
+     "team": "LSG",
+     "reason": "NOC denied",
+     "in": "George Linde",
+     "inPrice": 1.0
+    },
+    {
+     "out": "Mitchell Marsh",
+     "outPrice": 3.4,
+     "team": "LSG",
+     "reason": "National duty",
+     "in": "—N/a",
+     "inPrice": null
+    }
+   ],
+   "purseLeft": 4.55
+  },
+  "MI": {
+   "retained": [
+    {
+     "name": "Jasprit Bumrah",
+     "country": "India",
+     "price": 18.0
+    },
+    {
+     "name": "Hardik Pandya",
+     "country": "India",
+     "price": 16.35
+    },
+    {
+     "name": "Suryakumar Yadav",
+     "country": "India",
+     "price": 16.35
+    },
+    {
+     "name": "Rohit Sharma",
+     "country": "India",
+     "price": 16.3
+    },
+    {
+     "name": "Trent Boult",
+     "country": "New Zealand",
+     "price": 12.5
+    },
+    {
+     "name": "Deepak Chahar",
+     "country": "India",
+     "price": 9.25
+    },
+    {
+     "name": "Tilak Varma",
+     "country": "India",
+     "price": 8.0
+    },
+    {
+     "name": "Will Jacks",
+     "country": "England",
+     "price": 5.25
+    },
+    {
+     "name": "Naman Dhir",
+     "country": "India",
+     "price": 5.25
+    },
+    {
+     "name": "AM Ghazanfar",
+     "country": "Afghanistan",
+     "price": 4.8
+    },
+    {
+     "name": "Sherfane Rutherford",
+     "country": "West Indies",
+     "price": 2.6
+    },
+    {
+     "name": "Shardul Thakur",
+     "country": "India",
+     "price": 2.0
+    },
+    {
+     "name": "Mitchell Santner",
+     "country": "New Zealand",
+     "price": 2.0
+    },
+    {
+     "name": "Ryan Rickelton",
+     "country": "South Africa",
+     "price": 1.0
+    },
+    {
+     "name": "Corbin Bosch",
+     "country": "South Africa",
+     "price": 0.75
+    },
+    {
+     "name": "Robin Minz",
+     "country": "India",
+     "price": 0.65
+    },
+    {
+     "name": "Raj Angad Bawa",
+     "country": "India",
+     "price": 0.3
+    },
+    {
+     "name": "Ashwani Kumar",
+     "country": "India",
+     "price": 0.3
+    },
+    {
+     "name": "Raghu Sharma",
+     "country": "India",
+     "price": 0.3
+    },
+    {
+     "name": "Mayank Markande",
+     "country": "India",
+     "price": 0.3
+    }
+   ],
+   "bought": [
+    {
+     "name": "Quinton de Kock",
+     "country": "South Africa",
+     "team": "MI",
+     "price": 1.0,
+     "base": 1.0,
+     "prevTeam": "KKR"
+    },
+    {
+     "name": "Danish Malewar",
+     "country": "India",
+     "team": "MI",
+     "price": 0.3,
+     "base": 0.3,
+     "role": "Batter",
+     "category": "Uncapped"
+    },
+    {
+     "name": "Mayank Rawat",
+     "country": "India",
+     "team": "MI",
+     "price": 0.3,
+     "base": 0.3,
+     "role": "All-rounder",
+     "category": "Uncapped"
+    },
+    {
+     "name": "Mohammad Izhar",
+     "country": "India",
+     "team": "MI",
+     "price": 0.3,
+     "base": 0.3,
+     "role": "Bowler",
+     "category": "Uncapped"
+    },
+    {
+     "name": "Atharva Ankolekar",
+     "country": "India",
+     "team": "MI",
+     "price": 0.3,
+     "base": 0.3,
+     "role": "All-rounder",
+     "category": "Uncapped"
+    }
+   ],
+   "tradedIn": [
+    {
+     "name": "Shardul Thakur",
+     "price": 2.0,
+     "from": "LSG",
+     "to": "MI",
+     "date": "13 November 2025"
+    },
+    {
+     "name": "Sherfane Rutherford",
+     "price": 2.6,
+     "from": "GT",
+     "to": "MI",
+     "date": "13 November 2025"
+    },
+    {
+     "name": "Mayank Markande",
+     "price": 0.3,
+     "from": "KKR",
+     "to": "MI",
+     "date": "15 November 2025"
+    }
+   ],
+   "replacements": [
+    {
+     "out": "Atharva Ankolekar",
+     "outPrice": 0.3,
+     "team": "MI",
+     "reason": "Knee injury",
+     "in": "Krish Bhagat",
+     "inPrice": 0.3
+    },
+    {
+     "out": "Mitchell Santner",
+     "outPrice": 2.0,
+     "team": "MI",
+     "reason": "Shoulder injury",
+     "in": "Keshav Maharaj",
+     "inPrice": 0.75
+    },
+    {
+     "out": "Quinton de Kock",
+     "outPrice": 1.0,
+     "team": "MI",
+     "reason": "Wrist injury",
+     "in": "Mahipal Lomror",
+     "inPrice": 0.5
+    },
+    {
+     "out": "Raj Angad Bawa",
+     "outPrice": 0.3,
+     "team": "MI",
+     "reason": "Ligament tear",
+     "in": "Ruchit Ahir",
+     "inPrice": 0.3
+    }
+   ],
+   "purseLeft": 0.55
+  },
+  "PBKS": {
+   "retained": [
+    {
+     "name": "Shreyas Iyer",
+     "country": "India",
+     "price": 26.75
+    },
+    {
+     "name": "Arshdeep Singh",
+     "country": "India",
+     "price": 18.0
+    },
+    {
+     "name": "Yuzvendra Chahal",
+     "country": "India",
+     "price": 18.0
+    },
+    {
+     "name": "Marcus Stoinis",
+     "country": "Australia",
+     "price": 11.0
+    },
+    {
+     "name": "Marco Jansen",
+     "country": "South Africa",
+     "price": 7.0
+    },
+    {
+     "name": "Shashank Singh",
+     "country": "India",
+     "price": 5.5
+    },
+    {
+     "name": "Nehal Wadhera",
+     "country": "India",
+     "price": 4.2
+    },
+    {
+     "name": "Prabhsimran Singh",
+     "country": "India",
+     "price": 4.0
+    },
+    {
+     "name": "Priyansh Arya",
+     "country": "India",
+     "price": 3.8
+    },
+    {
+     "name": "Mitchell Owen",
+     "country": "Australia",
+     "price": 3.0
+    },
+    {
+     "name": "Azmatullah Omarzai",
+     "country": "Afghanistan",
+     "price": 2.4
+    },
+    {
+     "name": "Lockie Ferguson",
+     "country": "New Zealand",
+     "price": 2.0
+    },
+    {
+     "name": "Vijaykumar Vyshak",
+     "country": "India",
+     "price": 1.8
+    },
+    {
+     "name": "Yash Thakur",
+     "country": "India",
+     "price": 1.6
+    },
+    {
+     "name": "Harpreet Brar",
+     "country": "India",
+     "price": 1.5
+    },
+    {
+     "name": "Vishnu Vinod",
+     "country": "India",
+     "price": 0.95
+    },
+    {
+     "name": "Xavier Bartlett",
+     "country": "Australia",
+     "price": 0.8
+    },
+    {
+     "name": "Pyla Avinash",
+     "country": "India",
+     "price": 0.3
+    },
+    {
+     "name": "Harnoor Pannu",
+     "country": "India",
+     "price": 0.3
+    },
+    {
+     "name": "Musheer Khan",
+     "country": "India",
+     "price": 0.3
+    },
+    {
+     "name": "Suryansh Shedge",
+     "country": "India",
+     "price": 0.3
+    }
+   ],
+   "bought": [
+    {
+     "name": "Ben Dwarshuis",
+     "country": "Australia",
+     "team": "PBKS",
+     "price": 4.4,
+     "base": 1.0,
+     "role": "All-rounder",
+     "category": "Capped"
+    },
+    {
+     "name": "Praveen Dubey",
+     "country": "India",
+     "team": "PBKS",
+     "price": 0.3,
+     "base": 0.3,
+     "role": "Bowler",
+     "category": "Uncapped",
+     "prevTeam": "PBKS"
+    },
+    {
+     "name": "Cooper Connolly",
+     "country": "Australia",
+     "team": "PBKS",
+     "price": 3.0,
+     "base": 2.0,
+     "role": "All-rounder",
+     "category": "Capped"
+    },
+    {
+     "name": "Vishal Nishad",
+     "country": "India",
+     "team": "PBKS",
+     "price": 0.3,
+     "base": 0.3,
+     "role": "All-rounder",
+     "category": "Uncapped"
+    }
+   ],
+   "tradedIn": [],
+   "replacements": [],
+   "purseLeft": 3.5
+  },
+  "RR": {
+   "retained": [
+    {
+     "name": "Yashasvi Jaiswal",
+     "country": "India",
+     "price": 18.0
+    },
+    {
+     "name": "Riyan Parag",
+     "country": "India",
+     "price": 14.0
+    },
+    {
+     "name": "Ravindra Jadeja",
+     "country": "India",
+     "price": 14.0
+    },
+    {
+     "name": "Dhruv Jurel",
+     "country": "India",
+     "price": 14.0
+    },
+    {
+     "name": "Jofra Archer",
+     "country": "England",
+     "price": 12.5
+    },
+    {
+     "name": "Shimron Hetmyer",
+     "country": "West Indies",
+     "price": 11.0
+    },
+    {
+     "name": "Tushar Deshpande",
+     "country": "India",
+     "price": 6.5
+    },
+    {
+     "name": "Sandeep Sharma",
+     "country": "India",
+     "price": 4.0
+    },
+    {
+     "name": "Nandre Burger",
+     "country": "South Africa",
+     "price": 3.5
+    },
+    {
+     "name": "Sam Curran",
+     "country": "England",
+     "price": 2.4
+    },
+    {
+     "name": "Kwena Maphaka",
+     "country": "South Africa",
+     "price": 1.5
+    },
+    {
+     "name": "Vaibhav Sooryavanshi",
+     "country": "India",
+     "price": 1.1
+    },
+    {
+     "name": "Donovan Ferreira",
+     "country": "South Africa",
+     "price": 1.0
+    },
+    {
+     "name": "Shubham Dubey",
+     "country": "India",
+     "price": 0.8
+    },
+    {
+     "name": "Yudhvir Singh",
+     "country": "India",
+     "price": 0.35
+    },
+    {
+     "name": "Lhuan-dre Pretorius",
+     "country": "South Africa",
+     "price": 0.3
+    }
+   ],
+   "bought": [
+    {
+     "name": "Ravi Bishnoi",
+     "country": "India",
+     "team": "RR",
+     "price": 7.2,
+     "base": 2.0,
+     "prevTeam": "LSG"
+    },
+    {
+     "name": "Sushant Mishra",
+     "country": "India",
+     "team": "RR",
+     "price": 0.9,
+     "base": 0.3
+    },
+    {
+     "name": "Yash Raj Punja",
+     "country": "India",
+     "team": "RR",
+     "price": 0.3,
+     "base": 0.3
+    },
+    {
+     "name": "Vignesh Puthur",
+     "country": "India",
+     "team": "RR",
+     "price": 0.3,
+     "base": 0.3,
+     "prevTeam": "MI"
+    },
+    {
+     "name": "Adam Milne",
+     "country": "New Zealand",
+     "team": "RR",
+     "price": 2.4,
+     "base": 2.0,
+     "role": "Bowler",
+     "category": "Capped"
+    },
+    {
+     "name": "Kuldeep Sen",
+     "country": "India",
+     "team": "RR",
+     "price": 0.75,
+     "base": 0.75,
+     "role": "Bowler",
+     "category": "Capped",
+     "prevTeam": "PBKS"
+    },
+    {
+     "name": "Aman Rao",
+     "country": "India",
+     "team": "RR",
+     "price": 0.3,
+     "base": 0.3,
+     "role": "Batter",
+     "category": "Uncapped"
+    },
+    {
+     "name": "Ravi Singh",
+     "country": "India",
+     "team": "RR",
+     "price": 0.95,
+     "base": 0.3,
+     "role": "Wicket-keeper",
+     "category": "Uncapped"
+    },
+    {
+     "name": "Brijesh Sharma",
+     "country": "India",
+     "team": "RR",
+     "price": 0.3,
+     "base": 0.3,
+     "role": "Bowler",
+     "category": "Uncapped"
+    }
+   ],
+   "tradedIn": [
+    {
+     "name": "Ravindra Jadeja",
+     "price": 14.0,
+     "from": "CSK",
+     "to": "RR",
+     "date": "13 November 2025"
+    },
+    {
+     "name": "Sam Curran",
+     "price": 2.4,
+     "from": "CSK",
+     "to": "RR",
+     "date": "13 November 2025"
+    },
+    {
+     "name": "Donovan Ferreira",
+     "price": 1.0,
+     "from": "DC",
+     "to": "RR",
+     "date": "15 November 2025"
+    }
+   ],
+   "replacements": [
+    {
+     "out": "Sam Curran",
+     "outPrice": 2.4,
+     "team": "RR",
+     "reason": "Groin injury",
+     "in": "Dasun Shanaka",
+     "inPrice": 2.0
+    },
+    {
+     "out": "Ravi Singh",
+     "outPrice": 0.95,
+     "team": "RR",
+     "reason": "Hamstring injury",
+     "in": "Emanjot Chahal",
+     "inPrice": 0.3
+    }
+   ],
+   "purseLeft": 2.65
+  },
+  "RCB": {
+   "retained": [
+    {
+     "name": "Virat Kohli",
+     "country": "India",
+     "price": 21.0
+    },
+    {
+     "name": "Josh Hazlewood",
+     "country": "Australia",
+     "price": 12.5
+    },
+    {
+     "name": "Phil Salt",
+     "country": "England",
+     "price": 11.5
+    },
+    {
+     "name": "Rajat Patidar",
+     "country": "India",
+     "price": 11.0
+    },
+    {
+     "name": "Jitesh Sharma",
+     "country": "India",
+     "price": 11.0
+    },
+    {
+     "name": "Bhuvneshwar Kumar",
+     "country": "India",
+     "price": 10.75
+    },
+    {
+     "name": "Rasikh Salam",
+     "country": "India",
+     "price": 6.0
+    },
+    {
+     "name": "Krunal Pandya",
+     "country": "India",
+     "price": 5.75
+    },
+    {
+     "name": "Yash Dayal",
+     "country": "India",
+     "price": 5.0
+    },
+    {
+     "name": "Tim David",
+     "country": "Australia",
+     "price": 3.0
+    },
+    {
+     "name": "Suyash Sharma",
+     "country": "India",
+     "price": 2.6
+    },
+    {
+     "name": "Jacob Bethell",
+     "country": "England",
+     "price": 2.6
+    },
+    {
+     "name": "Devdutt Padikkal",
+     "country": "India",
+     "price": 2.0
+    },
+    {
+     "name": "Nuwan Thushara",
+     "country": "Sri Lanka",
+     "price": 1.6
+    },
+    {
+     "name": "Romario Shepherd",
+     "country": "West Indies",
+     "price": 1.5
+    },
+    {
+     "name": "Swapnil Singh",
+     "country": "India",
+     "price": 0.5
+    },
+    {
+     "name": "Abhinandan Singh",
+     "country": "India",
+     "price": 0.3
+    }
+   ],
+   "bought": [
+    {
+     "name": "Venkatesh Iyer",
+     "country": "India",
+     "team": "RCB",
+     "price": 7.0,
+     "base": 2.0,
+     "prevTeam": "KKR"
+    },
+    {
+     "name": "Jacob Duffy",
+     "country": "New Zealand",
+     "team": "RCB",
+     "price": 2.0,
+     "base": 2.0
+    },
+    {
+     "name": "Jordan Cox",
+     "country": "England",
+     "team": "RCB",
+     "price": 0.75,
+     "base": 0.75,
+     "role": "Wicket-keeper",
+     "category": "Capped"
+    },
+    {
+     "name": "Satvik Deswal",
+     "country": "India",
+     "team": "RCB",
+     "price": 0.3,
+     "base": 0.3,
+     "role": "All-rounder",
+     "category": "Uncapped"
+    },
+    {
+     "name": "Vicky Ostwal",
+     "country": "India",
+     "team": "RCB",
+     "price": 0.3,
+     "base": 0.3,
+     "role": "All-rounder",
+     "category": "Uncapped"
+    },
+    {
+     "name": "Mangesh Yadav",
+     "country": "India",
+     "team": "RCB",
+     "price": 5.2,
+     "base": 0.3,
+     "role": "All-rounder",
+     "category": "Uncapped"
+    },
+    {
+     "name": "Vihaan Malhotra",
+     "country": "India",
+     "team": "RCB",
+     "price": 0.3,
+     "base": 0.3,
+     "role": "All-rounder",
+     "category": "Uncapped"
+    },
+    {
+     "name": "Kanishk Chouhan",
+     "country": "India",
+     "team": "RCB",
+     "price": 0.3,
+     "base": 0.3,
+     "role": "All-rounder",
+     "category": "Uncapped"
+    }
+   ],
+   "tradedIn": [],
+   "replacements": [
+    {
+     "out": "Yash Dayal",
+     "outPrice": 5.0,
+     "team": "RCB",
+     "reason": "Personal reasons",
+     "in": "—N/a",
+     "inPrice": null
+    },
+    {
+     "out": "Nuwan Thushara",
+     "outPrice": 1.6,
+     "team": "RCB",
+     "reason": "NOC denied",
+     "in": "Richard Gleeson",
+     "inPrice": 1.6
+    },
+    {
+     "out": "Jacob Bethell",
+     "outPrice": 2.6,
+     "team": "RCB",
+     "reason": "Finger injury",
+     "in": "—N/a",
+     "inPrice": null
+    }
+   ],
+   "purseLeft": 0.25
+  },
+  "SRH": {
+   "retained": [
+    {
+     "name": "Heinrich Klaasen",
+     "country": "South Africa",
+     "price": 23.0
+    },
+    {
+     "name": "Pat Cummins",
+     "country": "Australia",
+     "price": 18.0
+    },
+    {
+     "name": "Travis Head",
+     "country": "Australia",
+     "price": 14.0
+    },
+    {
+     "name": "Abhishek Sharma",
+     "country": "India",
+     "price": 14.0
+    },
+    {
+     "name": "Ishan Kishan",
+     "country": "India",
+     "price": 11.25
+    },
+    {
+     "name": "Harshal Patel",
+     "country": "India",
+     "price": 8.0
+    },
+    {
+     "name": "Nitish Kumar Reddy",
+     "country": "India",
+     "price": 6.0
+    },
+    {
+     "name": "Eshan Malinga",
+     "country": "Sri Lanka",
+     "price": 1.2
+    },
+    {
+     "name": "Brydon Carse",
+     "country": "England",
+     "price": 1.0
+    },
+    {
+     "name": "Jaydev Unadkat",
+     "country": "India",
+     "price": 1.0
+    },
+    {
+     "name": "Kamindu Mendis",
+     "country": "Sri Lanka",
+     "price": 0.75
+    },
+    {
+     "name": "Zeeshan Ansari",
+     "country": "India",
+     "price": 0.4
+    },
+    {
+     "name": "Smaran Ravichandran",
+     "country": "India",
+     "price": 0.3
+    },
+    {
+     "name": "Aniket Verma",
+     "country": "India",
+     "price": 0.3
+    },
+    {
+     "name": "Harsh Dubey",
+     "country": "India",
+     "price": 0.3
+    }
+   ],
+   "bought": [
+    {
+     "name": "Liam Livingstone",
+     "country": "England",
+     "team": "SRH",
+     "price": 13.0,
+     "base": 2.0,
+     "prevTeam": "RCB"
+    },
+    {
+     "name": "Shivam Mavi",
+     "country": "India",
+     "team": "SRH",
+     "price": 0.75,
+     "base": 0.75
+    },
+    {
+     "name": "Shivang Kumar",
+     "country": "India",
+     "team": "SRH",
+     "price": 0.3,
+     "base": 0.3
+    },
+    {
+     "name": "Salil Arora",
+     "country": "India",
+     "team": "SRH",
+     "price": 1.5,
+     "base": 0.3,
+     "role": "Wicket-keeper",
+     "category": "Uncapped"
+    },
+    {
+     "name": "Sakib Hussain",
+     "country": "India",
+     "team": "SRH",
+     "price": 0.3,
+     "base": 0.3,
+     "role": "Bowler",
+     "category": "Uncapped"
+    },
+    {
+     "name": "Onkar Tarmale",
+     "country": "India",
+     "team": "SRH",
+     "price": 0.3,
+     "base": 0.3,
+     "role": "Bowler",
+     "category": "Uncapped"
+    },
+    {
+     "name": "Amit Kumar",
+     "country": "India",
+     "team": "SRH",
+     "price": 0.3,
+     "base": 0.3,
+     "role": "Bowler",
+     "category": "Uncapped"
+    },
+    {
+     "name": "Praful Hinge",
+     "country": "India",
+     "team": "SRH",
+     "price": 0.3,
+     "base": 0.3,
+     "role": "Bowler",
+     "category": "Uncapped"
+    },
+    {
+     "name": "Krains Fuletra",
+     "country": "India",
+     "team": "SRH",
+     "price": 0.3,
+     "base": 0.3,
+     "role": "All-rounder",
+     "category": "Uncapped"
+    },
+    {
+     "name": "Jack Edwards",
+     "country": "Australia",
+     "team": "SRH",
+     "price": 3.0,
+     "base": 0.5,
+     "role": "All-rounder",
+     "category": "Uncapped"
+    }
+   ],
+   "tradedIn": [],
+   "replacements": [
+    {
+     "out": "Jack Edwards",
+     "outPrice": 3.0,
+     "team": "SRH",
+     "reason": "Foot injury",
+     "in": "David Payne",
+     "inPrice": 1.5
+    },
+    {
+     "out": "Brydon Carse",
+     "outPrice": 1.0,
+     "team": "SRH",
+     "reason": "Injury",
+     "in": "Dilshan Madushanka",
+     "inPrice": 0.75
+    },
+    {
+     "out": "David Payne",
+     "outPrice": 1.5,
+     "team": "SRH",
+     "reason": "Ankle injury",
+     "in": "Gerald Coetzee",
+     "inPrice": 2.0
+    },
+    {
+     "out": "Shivam Mavi",
+     "outPrice": 0.45,
+     "team": "SRH",
+     "reason": "Groin injury",
+     "in": "RS Ambrish",
+     "inPrice": 0.45
+    }
+   ],
+   "purseLeft": 5.45
+  }
+ },
+ "reconciliation": [
+  {
+   "check": "auction spend",
+   "ok": true,
+   "detail": "list ₹215.45 cr vs official ₹215.45 cr"
+  },
+  {
+   "check": "players sold",
+   "ok": true,
+   "detail": "list 77 vs official 77"
+  },
+  {
+   "check": "overseas sold",
+   "ok": true,
+   "detail": "list 29 vs official 29"
+  },
+  {
+   "check": "top buy Cameron Green",
+   "ok": true,
+   "detail": "list 25.2 vs official 25.2"
+  },
+  {
+   "check": "top buy Matheesha Pathirana",
+   "ok": true,
+   "detail": "list 18.0 vs official 18"
+  },
+  {
+   "check": "top buy Kartik Sharma",
+   "ok": true,
+   "detail": "list 14.2 vs official 14.2"
+  },
+  {
+   "check": "top buy Prashant Veer",
+   "ok": true,
+   "detail": "list 14.2 vs official 14.2"
+  },
+  {
+   "check": "top buy Liam Livingstone",
+   "ok": true,
+   "detail": "list 13.0 vs official 13"
+  },
+  {
+   "check": "top buy Mustafizur Rahman",
+   "ok": true,
+   "detail": "list 9.2 vs official 9.2"
+  },
+  {
+   "check": "top buy Josh Inglis",
+   "ok": true,
+   "detail": "list 8.6 vs official 8.6"
+  },
+  {
+   "check": "top buy Auqib Dar",
+   "ok": true,
+   "detail": "list 8.4 vs official 8.4"
+  },
+  {
+   "check": "top buy Ravi Bishnoi",
+   "ok": true,
+   "detail": "list 7.2 vs official 7.2"
+  },
+  {
+   "check": "top buy Jason Holder",
+   "ok": true,
+   "detail": "list 7.0 vs official 7"
+  },
+  {
+   "check": "top buy Venkatesh Iyer",
+   "ok": true,
+   "detail": "list 7.0 vs official 7"
+  },
+  {
+   "check": "retention total (info)",
+   "ok": true,
+   "detail": "retained ₹997.0 cr + auction ₹215.45 cr = ₹1212.45 cr; official total spent ₹1227.9 cr"
+  }
+ ],
+ "sources": [
+  {
+   "label": "IPL 2026 auction page (totals, top buys, purses left)",
+   "url": "https://www.iplt20.com/auction/2026"
+  },
+  {
+   "label": "Wikipedia, List of 2026 IPL personnel changes, revision 1389658431 (player-level prices)",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1389658431"
+  }
+ ]
+}

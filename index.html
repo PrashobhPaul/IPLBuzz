@@ -773,6 +773,7 @@ nav button.on::after{width:60%}
 }
 </style>
 <link rel="stylesheet" href="hub.css">
+<style>.season-select{background:rgba(0,0,0,.35);color:var(--gold);border:1px solid rgba(245,179,1,.35);border-radius:8px;padding:5px 8px;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:1px;font-size:12px;text-transform:uppercase;margin-left:8px}</style>
 </head>
 <body>
 
@@ -787,6 +788,7 @@ nav button.on::after{width:60%}
     <button id="nav-history" onclick="showView('history')">History</button>
   </div>
   <div class="nav-right">
+    <select id="season-select" class="season-select" aria-label="Season"><option>IPL 2026</option></select>
   </div>
 </nav>
 
@@ -800,13 +802,9 @@ nav button.on::after{width:60%}
 const CONFIG = {
   season: '2026',
   seasonLabel: 'IPL 2026',
-  // Static datasets (relative paths). Swap these each season.
-  data: {
-    schedule: './Schedule.csv', points: './Points.csv',
-    batting: './Batting.csv', bowling: './Bowling.csv',
-    fow: './FOW.csv', partnerships: './Partnerships.csv',
-    overs: './Overs.csv', squads: './Squads.csv', teams: './Teams.csv'
-  },
+  seasons: [],            // filled from data/seasons/index.json
+  // Per-season datasets live in data/seasons/<season>/. setSeason() points these at a season.
+  data: {},
   // LIVE mode — while a season is in progress, a Cloudflare Worker (worker.js)
   // polls CricAPI into Firebase and the app reads iplbuzz/live. Turn on next year.
   live: {
@@ -824,6 +822,41 @@ const CONFIG = {
 };
 
 // ═══ CORE DATA ═══
+
+function seasonPaths(y){
+  var b = './data/seasons/'+y+'/';
+  return { schedule:b+'Schedule.csv', points:b+'Points.csv', batting:b+'Batting.csv', bowling:b+'Bowling.csv',
+    fow:b+'FOW.csv', partnerships:b+'Partnerships.csv', overs:b+'Overs.csv', squads:b+'Squads.csv', teams:b+'Teams.csv' };
+}
+function setSeason(y){
+  CONFIG.season = String(y); CONFIG.seasonLabel = 'IPL '+y; CONFIG.data = seasonPaths(y);
+  document.title = 'IPLBuzz · IPL '+y;
+  document.querySelectorAll('[data-season-label]').forEach(function(el){ el.textContent = 'IPL '+y; });
+  try{ localStorage.setItem('iplbuzz-season', String(y)); }catch(e){}
+}
+async function initSeasons(){
+  var list = [2026];
+  try{
+    var idx = await fetch('./data/seasons/index.json', {cache:'no-cache'}).then(function(r){ return r.json(); });
+    list = idx.seasons.map(function(s){ return s.season; });
+  }catch(e){ console.warn('Season index unavailable; using 2026 only.', e); }
+  CONFIG.seasons = list.slice().sort(function(a,b){ return b-a; });
+  var saved = null; try{ saved = +localStorage.getItem('iplbuzz-season'); }catch(e){}
+  var q = +(new URLSearchParams(location.search).get('season')||0);
+  var pick = [q, saved].find(function(v){ return v && CONFIG.seasons.indexOf(v)>=0; }) || CONFIG.seasons[0];
+  setSeason(pick);
+  var sel = document.getElementById('season-select');
+  if(sel){
+    sel.innerHTML = CONFIG.seasons.map(function(y){ return '<option value="'+y+'"'+(y==pick?' selected':'')+'>IPL '+y+'</option>'; }).join('');
+    sel.onchange = async function(){
+      setSeason(+sel.value);
+      await loadSeasonDataFromCSVs();
+      var cur = document.querySelector('.view.on'); var id = cur ? cur.id.replace('view-','') : 'home';
+      if(id==='match-detail') id='matches';
+      showView(id);
+    };
+  }
+}
 
 const TEAMS = {
   CSK: { name: "Chennai Super Kings", color: "#FFFF01", logo: "logos/csk.png" },
@@ -1162,7 +1195,7 @@ async function loadSeasonDataFromCSVs(){
       attachOvers(inn1, byMatchInningsOvers[no+'|1']);
       attachOvers(inn2, byMatchInningsOvers[no+'|2']);
       return {
-        id:id, no:no, date:(r.date||'')+' 2026', time:r.time||'', venue:r.venue, t1:r.t1, t2:r.t2,
+        id:id, no:no, date:(r.date||'')+' '+CONFIG.season, time:r.time||'', venue:r.venue, t1:r.t1, t2:r.t2,
         status: completed ? 'completed' : 'upcoming',
         stage: r.stage||'', nr: String(r.nr).toLowerCase()==='true',
         toss:r.toss||'', result:r.result||'', playerOfMatch:(r.pom||'').split('·')[0].trim(),
@@ -1195,6 +1228,14 @@ async function loadSeasonDataFromCSVs(){
   }catch(e){
     console.warn('CSV load failed, using embedded fallback data.', e);
   }
+}
+
+// Factual one-line season summary (used for seasons without a written intro)
+function teamFactLine(code){
+  var p = POINTS.find(function(x){ return x.team===code; }); var f = teamFinish(code);
+  if(!p) return '';
+  return 'Finished the league with '+p.w+' wins and '+p.l+' losses'+(p.nr?' ('+p.nr+' no result)':'')+', '+p.pts+' points, NRR '+p.nrr+'. '+
+    (f.tone==='champ' ? 'Won the title.' : f.tone==='runner' ? 'Lost the final.' : f.label+'.');
 }
 
 // Short display role
@@ -1531,7 +1572,7 @@ function renderHome(){
 
   var sub = 'font-family:Teko,sans-serif;font-size:22px;font-weight:700;color:var(--txt);margin:0 0 12px';
   el.innerHTML = '<div class="main-w">' +
-    '<div class="sh"><h2>IPL 2026</h2><p>'+(seasonComplete?'Season Complete • Full Scorecards • Stats':'Live Scores • Points Table • Full Coverage')+'</p></div>' +
+    '<div class="sh"><h2>'+CONFIG.seasonLabel+'</h2><p>'+(seasonComplete?'Season Complete • Full Scorecards • Stats':'Live Scores • Points Table • Full Coverage')+'</p></div>' +
     champHtml +
     liveHtml +
     '<div style="margin:22px 0">' +
@@ -1729,7 +1770,7 @@ function renderStatCategory(cat){
 
   function pomTable(sorted){
     if(!sorted.length){
-      return '<div class="stats-note">No Player of the Match awards yet in IPL 2026.</div>';
+      return '<div class="stats-note">No Player of the Match awards yet in '+CONFIG.seasonLabel+'.</div>';
     }
     var maxVal = sorted[0].awards;
     return '<div style="border:1px solid var(--bd);border-radius:8px;overflow:hidden">'+
@@ -1750,7 +1791,7 @@ function renderStatCategory(cat){
     '</div>';
   }
 
-  var note = '<div class="stats-note" style="margin-top:10px">Full-season totals across all 74 matches of IPL 2026, including the playoffs.</div>';
+  var note = '<div class="stats-note" style="margin-top:10px">Full-season totals across all '+MATCHES.length+' matches of '+CONFIG.seasonLabel+', including the playoffs.</div>';
   var html = '';
 
   if(cat === 'bat-runs'){
@@ -1803,7 +1844,7 @@ function renderStatCategory(cat){
   } else if(cat === 'bat-100s'){
     var s = bat.filter(function(p){return p.hundreds>0;}).slice().sort(function(a,b){return b.hundreds-a.hundreds;});
     if(!s.length){
-      html = '<div class="stat-section-title">💯 Most Hundreds</div><div class="stats-note">No centuries scored yet in IPL 2026.</div>';
+      html = '<div class="stat-section-title">💯 Most Hundreds</div><div class="stats-note">No centuries scored yet in '+CONFIG.seasonLabel+'.</div>';
     } else {
       html = '<div class="stat-section-title">💯 Most Hundreds</div>'+
         batTable(s,
@@ -1881,7 +1922,7 @@ function renderStatCategory(cat){
   } else if(cat === 'bowl-5w'){
     var s = bowl.filter(function(p){return p.fifers>0;}).slice().sort(function(a,b){return b.fifers-a.fifers;});
     if(!s.length){
-      html = '<div class="stat-section-title">🏆 Most 5-Wicket Hauls</div><div class="stats-note">No 5-wicket hauls yet in IPL 2026.</div>';
+      html = '<div class="stat-section-title">🏆 Most 5-Wicket Hauls</div><div class="stats-note">No 5-wicket hauls yet in '+CONFIG.seasonLabel+'.</div>';
     } else {
       html = '<div class="stat-section-title">🏆 Most 5-Wicket Hauls</div>'+
         bowlTable(s,
@@ -2002,7 +2043,7 @@ function renderMatchDetail(matchId){
   var t1 = TEAMS[match.t1], t2 = TEAMS[match.t2];
   
   var html = '<div class="md-hero">' +
-    '<div class="md-hero-title">'+(match.stage ? match.stage+' · IPL 2026 Playoffs' : 'Match '+match.no+' · IPL 2026')+'</div>' +
+    '<div class="md-hero-title">'+(match.stage ? match.stage+' · '+CONFIG.seasonLabel+' Playoffs' : 'Match '+match.no+' · '+CONFIG.seasonLabel)+'</div>' +
     '<div class="md-scores">' +
       '<div class="md-team">' +
         '<div class="md-tname">' +
@@ -2471,7 +2512,7 @@ function renderTeams(){
   var recItem = function(v,l){ return '<div class="tc-record-item"><div class="tc-record-val">'+v+'</div><div class="tc-record-label">'+l+'</div></div>'; };
 
   var html = '<div class="main-w">' +
-    '<div class="sh"><h2>IPL 2026 Teams</h2><p>Squads · Key Performers · Where They Finished</p></div>' +
+    '<div class="sh"><h2>'+CONFIG.seasonLabel+' Teams</h2><p>Squads · Key Performers · Where They Finished</p></div>' +
     '<div class="team-list">';
 
   order.forEach(function(teamCode){
@@ -2523,7 +2564,7 @@ function renderTeams(){
           '</div>' +
           '<div class="tc-finish tc-finish-'+fin.tone+'">'+fin.label+'</div>' +
         '</div>' +
-        '<div class="tc-intro">'+(TEAM_INTROS[teamCode]||'')+'</div>' +
+        '<div class="tc-intro">'+(CONFIG.season==='2026' ? (TEAM_INTROS[teamCode]||'') : teamFactLine(teamCode))+'</div>' +
       '</div>' +
       '<div class="tc-section">' +
         '<div class="tc-section-hd">★ Key Players</div>' +
@@ -2565,12 +2606,12 @@ function renderSchedule(){
     ? 'Complete Fixture List • Full Season Results'
     : 'Complete Fixture List • Upcoming Matches • Results';
   var html = '<div class="main-w">' +
-    '<div class="sh"><h2>IPL 2026 Schedule</h2><p>'+subtitle+'</p></div>';
+    '<div class="sh"><h2>'+CONFIG.seasonLabel+' Schedule</h2><p>'+subtitle+'</p></div>';
 
   // Group all matches by date, preserving schedule order
   var days = [], byDate = {};
   MATCHES.forEach(function(m){
-    var key = m.date.replace(/ 2026$/, '');
+    var key = m.date.replace(new RegExp(' '+CONFIG.season+'$'), '');
     if(!byDate[key]){ byDate[key] = []; days.push(key); }
     byDate[key].push(m);
   });
@@ -2701,7 +2742,7 @@ function answerLocally(msg){
     if(finalM){
       var champ = finalM.result.split(' ')[0];
       var runner = finalM.t1===champ?finalM.t2:finalM.t1;
-      return '🏆 '+teamName(champ)+' are the IPL 2026 champions!\n\nThey beat '+teamName(runner)+' in the Final — '+finalM.result+'. Player of the Match: '+finalM.playerOfMatch+'.';
+      return '🏆 '+teamName(champ)+' are the '+CONFIG.seasonLabel+' champions!\n\nThey beat '+teamName(runner)+' in the Final — '+finalM.result+'. Player of the Match: '+finalM.playerOfMatch+'.';
     }
   }
   if(has('orange cap','most run','top run','highest run','leading run')){
@@ -2722,7 +2763,7 @@ function answerLocally(msg){
   }
   if(has('points','table','standing','final table','league')){
     var lines = POINTS.slice(0,6).map(function(p,i){ return (i+1)+'. '+p.team+' — '+p.pts+' pts ('+p.w+'W '+p.l+'L, NRR '+p.nrr+')'; });
-    return '📊 Final IPL 2026 standings:\n'+lines.join('\n')+'\n\nTop 4 qualified for the playoffs.';
+    return '📊 Final '+CONFIG.seasonLabel+' standings:\n'+lines.join('\n')+'\n\nTop 4 qualified for the playoffs.';
   }
   if(teamAb){
     var pt = POINTS.find(function(p){ return p.team===teamAb; });
@@ -2734,8 +2775,8 @@ function answerLocally(msg){
               : 'I have data on all 10 teams — try asking about their record or the points table.';
   }
   // Default
-  var champTxt = finalM ? teamName(finalM.result.split(' ')[0])+' won IPL 2026. ' : '';
-  return '🏏 IPL 2026 is complete! '+champTxt+'Ask me about the champions, the Orange Cap, the Purple Cap, the final points table, or any team\'s season.';
+  var champTxt = finalM ? teamName(finalM.result.split(' ')[0])+' won '+CONFIG.seasonLabel+'. ' : '';
+  return '🏏 '+CONFIG.seasonLabel+' is complete! '+champTxt+'Ask me about the champions, the Orange Cap, the Purple Cap, the final points table, or any team\'s season.';
 }
 
 function renderChatMessages(){
@@ -2765,7 +2806,7 @@ function toggleChat(){
       // Send welcome
       chatHistory.push({
         role:'assistant',
-        content: '🏏 Hey! I\'m IPLBuzz Bot — your IPL 2026 season analyst.\n\nThe season is done and dusted — ask me anything:\n• "Who won IPL 2026?"\n• "Who won the Orange Cap?"\n• "Who won the Purple Cap?"\n• "Show me the final points table"\n• "How did RCB\'s season go?"'
+        content: '🏏 Hey! I\'m IPLBuzz Bot — your IPL season analyst.\n\nPick a season at the top, then ask me anything:\n• "Who won IPL 2026?"\n• "Who won the Orange Cap?"\n• "Who won the Purple Cap?"\n• "Show me the final points table"\n• "How did RCB\'s season go?"'
       });
       renderChatMessages();
     }
@@ -2796,10 +2837,9 @@ function enableZeroCostCaching(){
 }
 
 function preloadHeavyAssets(){
-  var urls = [
-    './Points.csv','./Batting.csv','./Bowling.csv','./Schedule.csv','./Teams.csv',
-    './Squads.csv','./Partnerships.csv','./FOW.csv','./Overs.csv'
-  ];
+  // Warm the cache for the other seasons once the selected one has loaded.
+  var urls = [];
+  (CONFIG.seasons||[]).forEach(function(y){ if(String(y)!==CONFIG.season){ var d=seasonPaths(y); Object.keys(d).forEach(function(k){ urls.push(d[k]); }); } });
   urls.forEach(function(url){
     fetch(url, { cache: 'force-cache' }).catch(function(){});
   });
@@ -2807,8 +2847,9 @@ function preloadHeavyAssets(){
 
 document.addEventListener('DOMContentLoaded', async function(){
   enableZeroCostCaching();
-  preloadHeavyAssets();
+  await initSeasons();
   await loadSeasonDataFromCSVs();
+  setTimeout(preloadHeavyAssets, 4000);
   var startView=(location.hash||'').slice(1);
   showView(['auction','history','matches','stats','teams'].indexOf(startView)>=0?startView:'home');
   var backBtn = document.getElementById('match-back-btn');
@@ -2824,7 +2865,7 @@ document.addEventListener('DOMContentLoaded', async function(){
 <!-- MATCH CENTRE -->
 <div class="view" id="view-matches">
   <div class="main-w" style="max-width:920px;margin:0 auto;padding:22px 18px">
-    <div class="sh"><h2>Match Centre</h2><p>IPL 2026 · Detailed Scorecards &amp; Analytics</p></div>
+    <div class="sh"><h2>Match Centre</h2><p><span data-season-label>IPL 2026</span> · Detailed Scorecards &amp; Analytics</p></div>
     <div id="match-list"></div>
   </div>
 </div>
@@ -2849,7 +2890,7 @@ document.addEventListener('DOMContentLoaded', async function(){
 <!-- STATS VIEW -->
 <div class="view" id="view-stats">
   <div class="main-w" style="max-width:920px;margin:0 auto;padding:22px 18px">
-    <div class="sh"><h2>Tournament Stats</h2><p>IPL 2026 · Full Season Leaderboards</p></div>
+    <div class="sh"><h2>Tournament Stats</h2><p><span data-season-label>IPL 2026</span> · Full Season Leaderboards</p></div>
     <!-- Stats category tabs -->
     <div class="atabs" id="stats-tabs" style="margin-bottom:20px">
       <button class="atab on" onclick="switchStatTab('bat-runs',this)">Most Runs</button>
@@ -2900,7 +2941,7 @@ document.addEventListener('DOMContentLoaded', async function(){
   </div>
 
   <div id="chat-chips">
-    <button class="chat-chip" onclick="quickChat('Who won IPL 2026?')">🏆 Champions</button>
+    <button class="chat-chip" onclick="quickChat('Who won the title?')">🏆 Champions</button>
     <button class="chat-chip" onclick="quickChat('Who won the Orange Cap?')">🟠 Orange Cap</button>
     <button class="chat-chip" onclick="quickChat('Who won the Purple Cap?')">🟣 Purple Cap</button>
     <button class="chat-chip" onclick="quickChat('Show me the final points table')">📊 Points table</button>

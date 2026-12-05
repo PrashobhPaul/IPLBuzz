@@ -18,7 +18,7 @@ RCB,Bhuvneshwar Kumar,Bowler
 RCB,Jacob Duffy,Bowler
 RCB,Josh Hazlewood,Bowler
 RCB,Nuwan Thushara,Bowler
-RCB,Rasikh Salam,Bowler
+RCB,Rasikh Dar,Bowler
 RCB,Satvik Deswal,Bowler
 RCB,Suyash Sharma,Bowler
 RCB,Swapnil Singh,Bowler
@@ -38,7 +38,7 @@ MI,Corbin Bosch,Allrounder
 MI,Hardik Pandya,Allrounder
 MI,Mayank Rawat,Allrounder
 MI,Naman Dhir,Allrounder
-MI,Raj Bawa,Allrounder
+MI,Raj Angad Bawa,Allrounder
 MI,Mitchell Santner,Bowling Allrounder
 MI,Shardul Thakur,Bowling Allrounder
 MI,AM Ghazanfar,Bowler
@@ -102,7 +102,7 @@ KKR,Prashant Solanki,Bowler
 KKR,Saurabh Dubey,Bowler
 KKR,Umran Malik,Bowler
 KKR,Vaibhav Arora,Bowler
-KKR,Varun Chakravarthy,Bowler
+KKR,Varun Chakaravarthy,Bowler
 SRH,Heinrich Klaasen,Wicketkeeper Batter
 SRH,Ishan Kishan,Wicketkeeper Batter
 SRH,Salil Arora,Wicketkeeper Batter
@@ -154,7 +154,7 @@ RR,Sushant Mishra,Bowler
 RR,Tushar Deshpande,Bowler
 RR,Vignesh Puthur,Bowler
 RR,Yash Raj Punja,Bowler
-RR,Yudhvir Singh,Bowler
+RR,Yudhvir Charak,Bowler
 PBKS,Prabhsimran Singh,Wicketkeeper Batter
 PBKS,Vishnu Vinod,Wicketkeeper Batter
 PBKS,Harnoor Singh,Batter
@@ -175,12 +175,12 @@ PBKS,Ben Dwarshuis,Bowler
 PBKS,Harpreet Brar,Bowler
 PBKS,Lockie Ferguson,Bowler
 PBKS,Praveen Dubey,Bowler
-PBKS,Vijaykumar Vyshak,Bowler
+PBKS,Vyshak Vijaykumar,Bowler
 PBKS,Vishal Nishad,Bowler
 PBKS,Xavier Bartlett,Bowler
 PBKS,Yash Thakur,Bowler
 PBKS,Yuzvendra Chahal,Bowler
-DC,Abishek Porel,Wicketkeeper Batter
+DC,Abhishek Porel,Wicketkeeper Batter
 DC,Ben Duckett,Wicketkeeper Batter
 DC,KL Rahul,Wicketkeeper Batter
 DC,Tristan Stubbs,Wicketkeeper Batter
@@ -195,7 +195,7 @@ DC,Ajay Mandal,Allrounder
 DC,Axar Patel,Allrounder
 DC,Madhav Tiwari,Allrounder
 DC,Sameer Rizvi,Allrounder
-DC,Auqib Nabi,Bowler
+DC,Auqib Dar,Bowler
 DC,Dushmantha Chameera,Bowler
 DC,Kuldeep Yadav,Bowler
 DC,Kyle Jamieson,Bowler
@@ -230,7 +230,7 @@ GT,Luke Wood,Bowler
 GT,Mohammed Siraj,Bowler
 GT,Prasidh Krishna,Bowler
 GT,Prithvi Raj,Bowler
-GT,Sai Kishore,Bowler
+GT,R. Sai Kishore,Bowler
 LSG,Josh Inglis,Wicketkeeper Batter
 LSG,Nicholas Pooran,Wicketkeeper Batter
 LSG,Rishabh Pant,Wicketkeeper Batter

@@ -76,7 +76,7 @@ match_no,innings,wkt,runs,over,batsman
 6,2,7,154,14.3,Sunil Narine
 6,2,8,159,14.6,Ramandeep Singh
 6,2,9,161,15.5,Kartik Tyagi
-6,2,10,161,15.6,Varun Chakravarthy
+6,2,10,161,15.6,Varun Chakaravarthy
 7,1,1,14,1.6,Sanju Samson
 7,1,2,110,11.1,Ruturaj Gaikwad
 7,1,3,123,12.3,Ayush Mhatre
@@ -204,7 +204,7 @@ match_no,innings,wkt,runs,over,batsman
 18,2,4,76,7.6,Sameer Rizvi
 18,2,5,121,12.2,David Miller
 18,2,6,149,14.5,Ashutosh Sharma
-18,2,7,154,15.4,Auqib Nabi
+18,2,7,154,15.4,Auqib Dar
 18,2,8,183,18.3,Tristan Stubbs
 18,2,9,185,19.1,Kuldeep Yadav
 18,2,10,189,19.6,Lungi Ngidi
@@ -215,7 +215,7 @@ match_no,innings,wkt,runs,over,batsman
 19,1,5,109,14.3,Nicholas Pooran
 19,1,6,118,16.2,Abdul Samad
 19,1,7,131,18.1,Mukul Choudhary
-19,1,8,157,19.4,GF Linde
+19,1,8,157,19.4,George Linde
 19,2,1,45,5.1,Sai Sudharsan
 19,2,2,129,14.5,Shubman Gill
 19,2,3,135,15.4,Jos Buttler
@@ -262,7 +262,7 @@ match_no,innings,wkt,runs,over,batsman
 23,1,4,83,11.2,Abdul Samad
 23,1,5,118,15.5,Ayush Badoni
 23,1,6,124,16.5,Rishabh Pant
-23,1,7,137,18.3,GF Linde
+23,1,7,137,18.3,George Linde
 23,1,8,137,18.4,Mohammed Shami
 23,1,9,145,19.2,Mukul Choudhary
 23,1,10,146,19.6,Avesh Khan
@@ -351,7 +351,7 @@ match_no,innings,wkt,runs,over,batsman
 29,2,3,128,12.4,Rishabh Pant
 29,2,4,139,14.2,Nicholas Pooran
 29,2,5,199,19.5,Aiden Markram
-30,1,1,10,1.5,DV Malewar
+30,1,1,10,1.5,Danish Malewar
 30,1,2,25,3.3,Quinton de Kock
 30,1,3,44,5.5,Suryakumar Yadav
 30,1,4,96,12.3,Naman Dhir
@@ -399,7 +399,7 @@ match_no,innings,wkt,runs,over,batsman
 33,1,4,122,10.6,Dewald Brevis
 33,1,5,165,16.5,Kartik Sharma
 33,1,6,181,17.6,Jamie Overton
-33,2,1,7,0.6,DV Malewar
+33,2,1,7,0.6,Danish Malewar
 33,2,2,7,1.5,Quinton de Kock
 33,2,3,11,2.3,Naman Dhir
 33,2,4,84,11.5,Tilak Varma
@@ -456,11 +456,11 @@ match_no,innings,wkt,runs,over,batsman
 38,2,4,89,13.6,Nicholas Pooran
 38,2,5,93,15.2,Mukul Choudhary
 38,2,6,120,17.3,Ayush Badoni
-38,2,7,129,18.2,GF Linde
+38,2,7,129,18.2,George Linde
 38,2,8,148,19.3,Himmat Singh
 38,3,1,0,0.1,Nicholas Pooran
 38,3,2,1,0.3,Aiden Markram
-39,1,1,0,0.2,SU Parakh
+39,1,1,0,0.2,Sahil Parakh
 39,1,2,2,1.1,KL Rahul
 39,1,3,2,1.2,Sameer Rizvi
 39,1,4,7,2.1,Tristan Stubbs
@@ -469,7 +469,7 @@ match_no,innings,wkt,runs,over,batsman
 39,1,7,43,8.6,David Miller
 39,1,8,62,12.3,Kyle Jamieson
 39,1,9,71,15.3,Kuldeep Yadav
-39,1,10,75,16.3,Abishek Porel
+39,1,10,75,16.3,Abhishek Porel
 39,2,1,26,2.5,Jacob Bethell
 40,1,1,37,2.5,Priyansh Arya
 40,1,2,96,8.2,Cooper Connolly
@@ -525,7 +525,7 @@ match_no,innings,wkt,runs,over,batsman
 45,1,1,44,3.4,Abhishek Sharma
 45,1,2,105,8.6,Travis Head
 45,1,3,117,10.4,Heinrich Klaasen
-45,1,4,122,11.3,R Smaran
+45,1,4,122,11.3,Smaran Ravichandran
 45,1,5,135,13.4,Aniket Verma
 45,1,6,139,15.1,Salil Arora
 45,1,7,148,15.6,Ishan Kishan
@@ -631,7 +631,7 @@ match_no,innings,wkt,runs,over,batsman
 54,1,4,110,12.3,Naman Dhir
 54,1,5,132,15.2,Will Jacks
 54,1,6,155,17.6,Tilak Varma
-54,1,7,161,18.6,Raj Bawa
+54,1,7,161,18.6,Raj Angad Bawa
 54,2,1,10,0.4,Virat Kohli
 54,2,2,24,2.6,Devdutt Padikkal
 54,2,3,39,5.1,Rajat Patidar
@@ -645,9 +645,9 @@ match_no,innings,wkt,runs,over,batsman
 55,1,3,180,17.4,Cooper Connolly
 55,1,4,187,18.1,Marcus Stoinis
 55,1,5,187,18.2,Shashank Singh
-55,2,1,10,1.5,Abishek Porel
+55,2,1,10,1.5,Abhishek Porel
 55,2,2,14,2.3,KL Rahul
-55,2,3,33,4.3,SU Parakh
+55,2,3,33,4.3,Sahil Parakh
 55,2,4,74,8.2,Tristan Stubbs
 55,2,5,138,13.6,Axar Patel
 55,2,6,170,16.3,David Miller
@@ -660,13 +660,13 @@ match_no,innings,wkt,runs,over,batsman
 56,2,1,0,0.4,Travis Head
 56,2,2,6,1.4,Abhishek Sharma
 56,2,3,23,3.1,Ishan Kishan
-56,2,4,32,5.5,R Smaran
+56,2,4,32,5.5,Smaran Ravichandran
 56,2,5,56,9.4,Salil Arora
 56,2,6,56,10.1,Heinrich Klaasen
 56,2,7,60,10.4,Nitish Kumar Reddy
 56,2,8,72,12.2,Shivang Kumar
 56,2,9,82,13.4,Pat Cummins
-56,2,10,86,14.5,PP Hinge
+56,2,10,86,14.5,Praful Hinge
 57,1,1,23,2.3,Finn Allen
 57,1,2,48,4.4,Ajinkya Rahane
 57,1,3,116,12.2,Cameron Green
@@ -721,8 +721,8 @@ match_no,innings,wkt,runs,over,batsman
 62,1,6,173,16.5,Shubham Dubey
 62,1,7,187,18.5,Dasun Shanaka
 62,1,8,191,19.4,Dhruv Jurel
-62,2,1,105,10.1,Abishek Porel
-62,2,2,122,12.3,SU Parakh
+62,2,1,105,10.1,Abhishek Porel
+62,2,2,122,12.3,Sahil Parakh
 62,2,3,133,14.3,KL Rahul
 62,2,4,153,16.2,Tristan Stubbs
 62,2,5,175,18.1,David Miller
@@ -759,7 +759,7 @@ match_no,innings,wkt,runs,over,batsman
 65,2,3,54,7.1,Cameron Green
 65,2,4,118,14.6,Manish Pandey
 65,2,5,124,15.2,Rovman Powell
-65,2,6,140,17.5,T Dahiya
+65,2,6,140,17.5,Tejasvi Dahiya
 66,1,1,125,12.2,Shubman Gill
 66,1,2,207,18.2,Sai Sudharsan
 66,1,3,207,18.3,Rahul Tewatia
@@ -808,8 +808,8 @@ match_no,innings,wkt,runs,over,batsman
 69,2,7,152,16.3,Corbin Bosch
 69,2,8,158,17.3,Suryakumar Yadav
 69,2,9,167,18.3,Deepak Chahar
-70,1,1,40,4.3,Abishek Porel
-70,1,2,87,9.3,SU Parakh
+70,1,1,40,4.3,Abhishek Porel
+70,1,2,87,9.3,Sahil Parakh
 70,1,3,125,12.4,KL Rahul
 70,1,4,166,16.5,Axar Patel
 70,1,5,201,19.4,David Miller
@@ -818,11 +818,11 @@ match_no,innings,wkt,runs,over,batsman
 70,2,3,96,9.4,Cameron Green
 70,2,4,128,13.2,Ajinkya Rahane
 70,2,5,128,13.3,Rinku Singh
-70,2,6,129,14.1,T Dahiya
+70,2,6,129,14.1,Tejasvi Dahiya
 70,2,7,154,17.1,Rovman Powell
 70,2,8,154,17.2,Anukul Roy
 70,2,9,155,17.4,Kartik Tyagi
-70,2,10,163,18.4,Varun Chakravarthy
+70,2,10,163,18.4,Varun Chakaravarthy
 71,1,1,21,1.6,Venkatesh Iyer
 71,1,2,93,8.2,Virat Kohli
 71,1,3,94,8.4,Devdutt Padikkal
@@ -848,7 +848,7 @@ match_no,innings,wkt,runs,over,batsman
 72,1,8,240,19.2,Nandre Burger
 72,2,1,0,0.2,Abhishek Sharma
 72,2,2,51,2.5,Ishan Kishan
-72,2,3,52,3.3,R Smaran
+72,2,3,52,3.3,Smaran Ravichandran
 72,2,4,57,4.4,Travis Head
 72,2,5,81,6.5,Heinrich Klaasen
 72,2,6,137,10.5,Nitish Kumar Reddy

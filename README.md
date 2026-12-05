@@ -60,11 +60,11 @@ Premium, animated UI that adapts to mobile, tablet and desktop.
 
 ## Data model
 
-All data lives in CSV files loaded at startup (no backend required):
+Each season (2025 onward) lives in `data/seasons/<season>/` and is picked with the season selector at the top of the app. All data is loaded at startup (no backend required):
 
 | File | What |
 |---|---|
-| `Schedule.csv` | All 74 matches — teams, venue, result, scores, POM, toss, playoff stage |
+| `data/seasons/<season>/Schedule.csv` | All matches — teams, venue, result, scores, POM, toss, playoff stage |
 | `Points.csv` | Final league points table (P/W/L/NR/Pts/NRR) |
 | `Batting.csv` · `Bowling.csv` | Per-innings batting & bowling scorecards |
 | `FOW.csv` · `Partnerships.csv` | Fall of wickets and partnerships per innings |
