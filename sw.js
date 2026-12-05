@@ -1,4 +1,4 @@
-const VERSION = 'iplbuzz-v7';
+const VERSION = 'iplbuzz-v8';
 const STATIC_CACHE = `${VERSION}-static`;
 const DATA_CACHE = `${VERSION}-data`;
 
@@ -13,15 +13,7 @@ const APP_SHELL = [
   './hub.js',
   './hub.css',
   './data/auction/2027.json',
-  './Points.csv',
-  './Batting.csv',
-  './Bowling.csv',
-  './Schedule.csv',
-  './Teams.csv',
-  './Squads.csv',
-  './Partnerships.csv',
-  './FOW.csv',
-  './Overs.csv'
+  './data/seasons/index.json'
 ];
 
 self.addEventListener('install', (event) => {

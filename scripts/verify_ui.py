@@ -37,6 +37,16 @@ with sync_playwright() as p:
         page.evaluate("showView('history')"); page.wait_for_timeout(1500)
         check(page, f"{label} history seasons=19", "document.querySelectorAll('.hb-season').length===19")
         page.screenshot(path=f"{OUT}/{label}-history.png", full_page=True)
+        # season switch: 2025 must load its own 74 fixtures and champion
+        if page.evaluate("CONFIG.seasons.length") > 1:
+            page.select_option("#season-select", "2025"); page.wait_for_timeout(1500)
+            check(page, f"{label} 2025 season loaded", "CONFIG.season==='2025' && MATCHES.length===74")
+            page.evaluate("showView('matches')"); page.wait_for_timeout(700)
+            page.screenshot(path=f"{OUT}/{label}-2025-matches.png")
+            page.evaluate("showView('teams')"); page.wait_for_timeout(700)
+            page.screenshot(path=f"{OUT}/{label}-2025-teams.png")
+            page.select_option("#season-select", "2026"); page.wait_for_timeout(1500)
+            check(page, f"{label} back to 2026", "CONFIG.season==='2026' && MATCHES.length===74")
         for v in ("matches", "stats", "teams"):
             page.evaluate(f"showView('{v}')"); page.wait_for_timeout(700)
             page.screenshot(path=f"{OUT}/{label}-{v}.png")
