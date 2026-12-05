@@ -1,0 +1,5 @@
+2025 matches 74 unresolved names 0
+2026 matches 74 unresolved names 0
+2025 points vs reference: order ok {'DC': {'reference': [14, 7, 6, 1, 15, '-0.011'], 'computed': [14, 7, 6, 1, 15, '+0.011']}}
+2026 curated vs generated: {'curatedRuns': 26151, 'generatedRuns': 26151, 'curatedWkts': 835, 'generatedWkts': 835} runs diffs 0 wkts diffs 0 points diffs 0
+2026 points vs reference: order ok {}
