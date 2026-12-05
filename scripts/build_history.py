@@ -295,8 +295,20 @@ def main():
                     "winPct": round(100 * r["w"] / (r["p"] - r["nr"]), 1) if r["p"] - r["nr"] else None,
                     "defunct": t in DEFUNCT, "name": DEFUNCT.get(t)}
 
+    # Partial-data guard: Cricsheet only ever adds matches, so a smaller set
+    # than the one already published means a truncated or broken download.
+    # Fail before writing anything, so the published files stay as they are.
+    try:
+        with open(os.path.join(OUT, "meta.json")) as f:
+            published = json.load(f).get("matches", 0)
+    except (OSError, ValueError):
+        published = 0
+    if len(matches) < published or len(season_rows) < len(VERIFY_CHAMPION):
+        raise SystemExit(f"Refusing to write: {len(matches)} matches / {len(season_rows)} seasons "
+                         f"is less than the {published} matches / {len(VERIFY_CHAMPION)} seasons already published")
+
     os.makedirs(OUT, exist_ok=True)
-    now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    now =datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     def dump(name, obj):
         with open(os.path.join(OUT, name), "w") as f:
             json.dump(obj, f, separators=(",", ":"), ensure_ascii=False)

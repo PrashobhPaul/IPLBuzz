@@ -25,11 +25,15 @@ jobs:
           python-version: "3.12"
       - run: pip install playwright==1.48.0 && python -m playwright install --with-deps chromium
       - name: Serve and render
+        # A failed render or check fails this step and the run goes red.
         run: |
           python -m http.server 8000 >/dev/null 2>&1 &
           sleep 2
-          python scripts/verify_ui.py || echo "VERIFY_FAILED=1" >> "$GITHUB_ENV"
+          python scripts/verify_ui.py
       - name: Commit screenshots
+        # Runs even when the render step failed, so the screenshots of a
+        # failure are still on the branch for review. The run stays red.
+        if: ${{ !cancelled() && hashFiles('_verify/report.json') != '' }}
         run: |
           git config user.name "iplbuzz-verify-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
