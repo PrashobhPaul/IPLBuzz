@@ -31,6 +31,8 @@ jobs:
         # (plain `run:` is `bash -e`, where `tee` would hide the exit code).
         # A failed step skips the commit below, so stale data is never pushed.
         shell: bash
+        env:
+          CRICSHEET_ZIP: README.md  # TEMP forced-failure test, reverted next commit
         run: python scripts/build_history.py | tee build-log.txt
       - name: Commit data if it changed
         run: |
