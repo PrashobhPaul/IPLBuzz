@@ -27,7 +27,6 @@ jobs:
       - name: Serve and render
         # A failed render or check fails this step and the run goes red.
         run: |
-          mv bg.jpg /tmp/bg.jpg  # TEMP forced-failure test, reverted next commit
           python -m http.server 8000 >/dev/null 2>&1 &
           sleep 2
           python scripts/verify_ui.py
