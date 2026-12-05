@@ -1,13 +1,25 @@
 #!/usr/bin/env python3
 """Render check: opens the app in headless Chromium at phone and desktop sizes,
 visits each view, records console errors and writes screenshots to _verify/."""
-import json, os, sys
+import json, os, re, sys
 from playwright.sync_api import sync_playwright
 
 BASE = os.environ.get("BASE", "http://localhost:8000/index.html")
 OUT = "_verify"
 os.makedirs(OUT, exist_ok=True)
-report = {"errors": [], "checks": []}
+report = {"errors": [], "checks": [], "missing": [], "optionalMissing": []}
+
+# Player photos are optional by design: playerPhoto() in index.html requests
+# players/<Name>.jpg and swaps in initials on error. Any other HTTP error
+# (data JSON, CSV, script, style, logo) fails the check.
+OPTIONAL = re.compile(r"^players/[^/]+\.jpg$")
+
+def on_response(r, label):
+    if r.status < 400:
+        return
+    path = r.url.replace("http://localhost:8000/", "")
+    key = "optionalMissing" if OPTIONAL.match(path) else "missing"
+    report[key].append(f"{label}: {r.status} {path}")
 
 def check(page, name, cond):
     ok = bool(page.evaluate(cond))
@@ -19,7 +31,7 @@ with sync_playwright() as p:
         ctx = b.new_context(viewport=vp, device_scale_factor=2 if label == "phone" else 1, service_workers="block")
         page = ctx.new_page()
         page.on("console", lambda m, l=label: m.type == "error" and "Failed to load resource" not in m.text and report["errors"].append(f"{l}: {m.text}"))
-        page.on("response", lambda r, l=label: r.status >= 400 and report.setdefault("missing", []).append(f"{l}: {r.status} {r.url.replace('http://localhost:8000/', '')}"))
+        page.on("response", lambda r, l=label: on_response(r, l))
         page.on("pageerror", lambda e, l=label: report["errors"].append(f"{l}: pageerror {e}"))
         page.goto(BASE, wait_until="networkidle")
         page.wait_for_timeout(1200)
@@ -43,6 +55,9 @@ with sync_playwright() as p:
         ctx.close()
     b.close()
 
+report["optionalMissing"] = sorted(set(report["optionalMissing"]))
+failed = report["errors"] or report["missing"] or not all(c["ok"] for c in report["checks"])
 json.dump(report, open(f"{OUT}/report.json", "w"), indent=1)
 print(json.dumps(report, indent=1))
-sys.exit(1 if report["errors"] or not all(c["ok"] for c in report["checks"]) else 0)
+print("RENDER CHECK FAILED" if failed else "Render check passed")
+sys.exit(1 if failed else 0)

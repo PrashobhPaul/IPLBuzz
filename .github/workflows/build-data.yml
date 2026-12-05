@@ -27,6 +27,10 @@ jobs:
         with:
           python-version: "3.12"
       - name: Build history from Cricsheet
+        # shell: bash adds -o pipefail, so a builder failure fails this step
+        # (plain `run:` is `bash -e`, where `tee` would hide the exit code).
+        # A failed step skips the commit below, so stale data is never pushed.
+        shell: bash
         run: python scripts/build_history.py | tee build-log.txt
       - name: Commit data if it changed
         run: |
