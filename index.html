@@ -2666,7 +2666,9 @@ window._pImgErr = function(img, playerName, teamCode){
 function playerPhoto(playerName, teamCode, size, extraStyle){
   size = size || 32;
   extraStyle = extraStyle || '';
-  var safeName = playerName.replace(/[^a-zA-Z0-9]/g, '_');
+  // Photos in players/ are named in kebab case: "Virat Kohli" -> virat-kohli.jpg.
+  // A player with no photo falls back to initials via _pImgErr.
+  var safeName = playerName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
   return '<img class="pimg" src="players/' + safeName + '.jpg" ' +
     'style="width:' + size + 'px;height:' + size + 'px;' + extraStyle + '" ' +
     'onerror="_pImgErr(this, \'' + playerName + '\', \'' + teamCode + '\')" ' +
