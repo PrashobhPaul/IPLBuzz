@@ -21,10 +21,11 @@ METHOD
      replacement player would add in those matches.  No 2025-26 IPL matches -> no fair price.
   2. Price curve.  Realised Runs Added explains under 1% of auction price (r about 0.07 over
      117 graded 2025-26 buys), so inverting a fitted price-vs-impact line would put nearly
-     every player at the same price.  Instead the curve is matched by rank: a value at the
-     p-th percentile of the same value for every player with 2025-26 IPL matches is priced
-     at the p-th percentile of prices paid in the 2026 mini auction (the 2027 auction is
-     also a mini auction; mega-auction prices run higher and are not used).
+     every player at the same price.  Instead the curve is matched by rank, the way a mini
+     auction actually prices players: against the others on offer.  A player at the p-th
+     percentile of value within this auction's pool (players with 2025-26 IPL data) is
+     priced at the p-th percentile of prices paid in the 2026 mini auction (the 2027 auction
+     is also a mini auction; mega-auction prices run higher and are not used).
   3. Range.  The projection's standard error comes from match-to-match noise, estimated
      from players with 5+ matches in both seasons; the range is the price curve at
      value -/+ 1 SE.  Fewer matches -> wider range.
@@ -101,8 +102,13 @@ def main():
     r = sum((a - mlp) * (b - mim) for a, b in zip(lp, im)) / math.sqrt(
         sum((a - mlp) ** 2 for a in lp) * sum((b - mim) ** 2 for b in im))
 
+    def pos(v):
+        """Plotting position (r + 0.5) / n of v within the pool's values."""
+        n = len(imp_ref)
+        return (pct(imp_ref, v) * (n - 1) + 0.5) / n
+
     def curve(v):
-        return quantile([math.log(p) for p in mini_prices], pct(imp_ref, v))
+        return quantile([math.log(p) for p in mini_prices], pos(v))
 
     # ── match-to-match noise: players with MIN_BOTH+ matches in both seasons
     both = [(I[2025][n], I[2026][n]) for n in I[2025] if n in I[2026]
@@ -135,14 +141,6 @@ def main():
         exp_m = min(MAX_M, sum(W[y] * s["m"] for y, s in seasons.items()) / ws)
         se = k * sigma * math.sqrt(sum(W[y] ** 2 * s["m"] for y, s in seasons.items())) / sa
         return rate * exp_m, (rate - repl) * exp_m, se * exp_m, exp_m, rate, M
-
-    # reference: value over replacement for every player with 2025-26 IPL matches
-    everyone = {}
-    for y in W:
-        for n, rec in I[y].items():
-            if rec["m"] > 0:
-                everyone.setdefault(n, {})[y] = rec
-    imp_ref = sorted(project(v)[1] for v in everyone.values())
 
     keepers = set()
     with open(os.path.join(ROOT, "data/seasons/2026/Squads.csv")) as f:
@@ -245,13 +243,22 @@ def main():
             out.append(e)
             continue
         proj, var, se, exp_m, rate, M = project(seasons)
-        base = q["base"] or 0
-        fair, lo, hi = (max(base, math.exp(curve(v))) for v in (var, var - se, var + se))
         e.update({"proj": round(proj, 1), "rate": round(rate, 2), "expM": round(exp_m, 1), "matches": M,
-                  "fair": round(fair, 2), "lo": round(lo, 2), "hi": round(hi, 2),
-                  "var": round(var, 1), "pct": round(100 * pct(imp_ref, var)), "small": M < 7,
-                  "atBase": bool(base) and math.exp(curve(var)) <= base})
+                  "var": round(var, 1), "small": M < 7, "_v": var, "_se": se})
         out.append(e)
+
+    # ── price: rank within this auction's pool (players with 2025-26 data who are on the
+    #    final list, or all released players before it exists) -> same rank among 2026 prices
+    ref = [e for e in out if "_v" in e and (e["inFinal"] is not False)]
+    imp_ref = sorted(e["_v"] for e in ref)
+    for e in out:
+        if "_v" not in e:
+            continue
+        base = e["base"] or 0
+        v, se = e.pop("_v"), e.pop("_se")
+        fair, lo, hi = (max(base, math.exp(curve(x))) for x in (v, v - se, v + se))
+        e.update({"fair": round(fair, 2), "lo": round(lo, 2), "hi": round(hi, 2),
+                  "pct": round(100 * pos(v)), "atBase": bool(base) and math.exp(curve(v)) <= base})
 
     if warn:
         print(f"note: {len(warn)} final-list players with a 2026 team have no 2026 matches on record "
@@ -330,7 +337,7 @@ def main():
         "model": {
             "projection": "0.6 x 2026 + 0.4 x 2025 Runs Added per match (weights applied per match played; renormalised for one season), pulled toward the replacement rate by M/(M+4), x expected matches (weighted mean, max 14)",
             "replacementPerMatch": round(repl, 2), "replacement": "matches-weighted Runs Added per match of players with 1-4 matches in a season, 2025-26",
-            "curve": "rank-matched: percentile of value over replacement among all players with 2025-26 IPL matches -> same percentile of 2026 mini-auction prices",
+            "curve": "rank-matched: rank of value over replacement within this auction's pool (players with 2025-26 IPL data) -> same rank among 2026 mini-auction prices, plotting position (r+0.5)/n",
             "curvePlayers": len(imp_ref), "priceImpactBuys": len(graded), "miniPrices": len(mini_prices),
             "miniMedian": round(quantile(mini_prices, 0.5), 2), "miniMax": mini_prices[-1],
             "priceImpactR": round(r, 3), "yearToYearR": round(yoy, 3), "yearToYearPlayers": len(both),
