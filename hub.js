@@ -152,9 +152,27 @@
     if (more) more.onclick = function () { poolState.all = true; renderPool(A); };
   }
 
+  // Auction view = two tabs: the IPL 2027 hub (live) and report cards for past auctions.
+  var auctionTab = 'live';
   function renderAuction() {
-    var root = document.getElementById('auction-content');
-    if (!root) return;
+    var host = document.getElementById('auction-content');
+    if (!host) return;
+    host.innerHTML = '<div class="hb" style="padding-bottom:0"><div class="atabs hb-atabs" id="hb-auc-tabs">' +
+      [['live', 'IPL 2027 auction'], ['report', 'Report cards 2025–26']].map(function (t) {
+        return '<button class="atab' + (auctionTab === t[0] ? ' on' : '') + '" data-t="' + t[0] + '">' + t[1] + '</button>';
+      }).join('') + '</div></div><div id="hb-auc-body"></div>';
+    host.querySelectorAll('#hb-auc-tabs .atab').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (auctionTab === b.getAttribute('data-t')) return;
+        auctionTab = b.getAttribute('data-t');
+        renderAuction();
+      });
+    });
+    var body = document.getElementById('hb-auc-body');
+    if (auctionTab === 'report') renderReport(body); else renderLive(body);
+  }
+
+  function renderLive(root) {
     root.innerHTML = '<div class="hb-loading">Loading the auction hub…</div>';
     Promise.all([getJSON(AUCTION_URL), getJSON(H + 'players.json').catch(function () { return null; })]).then(function (res) {
       var A = res[0];
@@ -165,7 +183,7 @@
       var R = A.rules, T = A.totals, G = A.register;
 
       var html = '<div class="hb">' +
-        '<div class="hb-hero reveal"><div class="hb-kicker">TATA IPL ' + A.season + ' · Player Auction</div>' +
+        '<div class="hb-hero reveal in"><div class="hb-kicker">TATA IPL ' + A.season + ' · Player Auction</div>' +
         '<h2>The ' + esc(A.type.toLowerCase()) + ' is on</h2>' +
         '<div class="hb-meta"><span><b>Wed, 16 Dec 2026</b></span><span><b>' + esc(A.event.venue) + '</b></span><span><b>11:00 AM IST</b></span></div>' +
         '<div class="hb-count" data-hb-count>' + countdownHTML() + '</div>' +
@@ -236,6 +254,176 @@
       });
     }).catch(function (e) {
       root.innerHTML = '<div class="hb"><div class="hb-empty">The auction data could not load. Check your connection and try again.</div></div>';
+      console.error(e);
+    });
+  }
+
+  // ═══════════════ AUCTION REPORT CARDS (2025 mega, 2026 mini) ═══════════════
+  // Data: data/auction/report-<season>.json, built by scripts/build_report_cards.py
+  // from the reconciled auction lists and that season's Runs Added figures.
+  var rcState = { year: 2025, team: null };
+  var GRADE_CLS = { Steal: 'steal', Good: 'good', Fair: 'fair', Overpaid: 'over', Bust: 'bust' };
+  var STATUS = { replaced: 'Did not play · replaced', partial: 'Partial season · replaced', unused: 'Did not play', limited: 'Too few games' };
+  function signed(n, d) { n = Number(n); return (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n).toFixed(d == null ? 1 : d); }
+  function price(n) { return '₹' + (Number(n) % 1 ? Number(n).toFixed(2).replace(/0$/, '') : Number(n)) + ' cr'; }
+  function auctionMonth(d) {
+    var t = d ? new Date(d + 'T12:00:00') : null;
+    return t && !isNaN(t) ? t.toLocaleString('en-GB', { month: 'long', year: 'numeric' }) : '';
+  }
+  function gradeChip(b) {
+    if (b.grade) return '<span class="rc-g ' + GRADE_CLS[b.grade] + '">' + b.grade + '</span>';
+    return '<span class="rc-g st">' + (STATUS[b.status] || b.status) + '</span>';
+  }
+  function statLine(b) {
+    var out = [b.m + (b.m === 1 ? ' match' : ' matches')];
+    var bat = b.bat, bowl = b.bowl;
+    var showBowl = bowl && (bowl.balls >= 24 || bowl.wkts > 0), showBat = bat && (bat.balls >= 10 || !showBowl);
+    var batTxt = showBat ? fmt(bat.runs) + ' runs · SR ' + bat.sr : null;
+    var bowlTxt = showBowl ? bowl.wkts + (bowl.wkts === 1 ? ' wkt' : ' wkts') + ' · Econ ' + bowl.econ : null;
+    var bowlFirst = showBowl && (!showBat || bowl.balls / 6 > bat.balls / 3);
+    if (bowlFirst) { if (bowlTxt) out.push(bowlTxt); if (batTxt) out.push(batTxt); }
+    else { if (batTxt) out.push(batTxt); if (bowlTxt) out.push(bowlTxt); }
+    return out.join(' · ');
+  }
+  function impactCell(b) {
+    if (!b.m) return '<td class="n rc-dim">–</td>';
+    return '<td class="n"><b class="' + (b.impact.total >= 0 ? 'rc-pos' : 'rc-neg') + '">' + signed(b.impact.total) + '</b>' +
+      '<div class="rc-sm2">' + signed(b.impact.perMatch, 1) + '/m</div></td>';
+  }
+  function buyRow(b, kindTag) {
+    var notes = [];
+    if (b.expected != null) notes.push('Price curve expects ' + signed(b.expected, 0));
+    if (b.small) notes.push('small sample');
+    if (b.replaced) notes.push((b.status === 'graded' ? 'Replaced late' : 'Replaced') + ' (' + esc(b.replaced.reason) + (b.replaced.by ? ', by ' + esc(b.replaced.by) : '') + ')');
+    if (b.per10 != null) notes.push('<span class="rc-only-sm">' + price(b.per10) + ' per 10 runs</span>');
+    return '<tr><td><b>' + esc(b.name) + '</b>' + (kindTag || '') +
+      '<div class="rc-line">' + esc(statLine(b)) + '</div>' +
+      (notes.length ? '<div class="rc-line rc-dim">' + notes.join(' · ') + '</div>' : '') + '</td>' +
+      '<td class="n">' + price(b.price) + '</td>' + impactCell(b) +
+      '<td class="n hide-sm">' + (b.per10 != null ? price(b.per10) : '<span class="rc-dim">–</span>') + '</td>' +
+      (kindTag === undefined ? '<td class="rc-gc">' + gradeChip(b) + '</td>' : '') + '</tr>';
+  }
+  function rcTeamDetail(code, t, R) {
+    var mega = /mega/i.test(R.auction);
+    var head = '<thead><tr><th>Player · ' + R.season + ' season</th><th class="n">Price</th><th class="n">Impact</th><th class="n hide-sm">₹ / 10 runs</th>';
+    var keepNote = mega
+      ? 'Retention prices are fixed slabs set by the IPL rules, not bids, so retentions are not graded.'
+      : 'These players carried over on their existing contracts (or came by trade), so their prices are not bids and they are not graded.';
+    return '<div class="hb-card rc-detail">' +
+      '<div class="hb-thead">' + logo(code) + '<div><h3 style="margin:0">' + esc(team(code).name) + '</h3>' +
+      '<div class="hb-chips"><span class="hb-chip gold">' + price(t.spend) + ' on ' + t.buys.length + ' buys</span>' +
+      '<span class="hb-chip">' + t.graded + ' graded</span>' +
+      (t.idleSpend ? '<span class="hb-chip warn">' + price(t.idleSpend) + ' on buys with under 5 games</span>' : '') +
+      '<span class="hb-chip">Runs Added by buys ' + signed(t.impact) + '</span></div></div></div>' +
+      '<div class="hb-grp">Auction buys</div><div class="hb-scroll"><table class="hb-tbl rc-tbl">' + head + '<th>Grade</th></tr></thead><tbody>' +
+      t.buys.map(function (b) { return buyRow(b); }).join('') + '</tbody></table></div>' +
+      (t.retained.length ? '<div class="hb-grp">' + (mega ? 'Retentions' : 'Retained squad and trades') + ' · not graded</div>' +
+        '<div class="hb-sub" style="margin:4px 0 0;font-size:12px">' + keepNote + '</div>' +
+        '<div class="hb-scroll"><table class="hb-tbl rc-tbl">' + head + '</tr></thead><tbody>' +
+        t.retained.map(function (e) {
+          var tag = e.kind === 'traded' ? '<span class="hb-tag tr">Traded in</span>' : '';
+          if (e.status !== 'graded') tag += '<span class="hb-tag st">' + esc(STATUS[e.status]) + '</span>';
+          return buyRow(e, tag);
+        }).join('') + '</tbody></table></div>' : '') +
+      '</div>';
+  }
+  function rcList(list, title, sub) {
+    return '<div class="hb-card"><h3 style="margin-bottom:4px">' + title + '</h3><div class="hb-sub" style="margin:0 0 8px;font-size:12px">' + sub + '</div>' +
+      list.map(function (b, i) {
+        return '<div class="rc-li"><span class="hb-rk' + (i === 0 ? ' r1' : '') + '">' + (i + 1) + '</span>' + logo(b.team, 'sm') +
+          '<div class="rc-li-main"><b>' + esc(b.name) + '</b><div class="rc-line">' + price(b.price) + ' · ' + b.m + ' matches · ' +
+          signed(b.impact.total) + ' runs added</div></div>' + gradeChip(b) + '</div>';
+      }).join('') + '</div>';
+  }
+  function renderReport(root) {
+    root.innerHTML = '<div class="hb-loading">Loading report cards…</div>';
+    var year = rcState.year;
+    getJSON('data/auction/report-' + year + '.json').then(function (R) {
+      if (rcState.year !== year) return;
+      var codes = R.order, M = R.model, C = R.counts;
+      var idle = 0, idleN = 0, spend = 0;
+      codes.forEach(function (c) {
+        R.teams[c].buys.forEach(function (b) {
+          spend += b.price;
+          if (b.status === 'unused' || b.status === 'replaced') { idle += b.price; idleN++; }
+        });
+      });
+      var mega = /mega/i.test(R.auction);
+      var html = '<div class="hb">' +
+        '<div class="hb-hero"><div class="hb-kicker">IPL ' + R.season + ' · ' + esc(R.auction) + ' report cards</div>' +
+        '<h2>Who bought well?</h2>' +
+        '<div class="hb-meta"><span>Every buy from the ' + esc(auctionMonth(R.auctionDate)) + ' ' + (mega ? 'mega' : 'mini') + ' auction, graded on what it delivered in IPL ' + R.season + '.</span></div>' +
+        '<div class="hb-filters" style="margin:14px 0 0"><span class="hb-seg" id="rc-year">' + [2025, 2026].map(function (y) {
+          return '<button data-y="' + y + '" class="' + (y === year ? 'on' : '') + '">' + y + (y === 2025 ? ' mega' : ' mini') + '</button>';
+        }).join('') + '</span></div>' +
+        '<div class="hb-kpis">' +
+        '<div class="hb-kpi"><b>' + M.gradedBuys + '</b><span>Buys graded</span></div>' +
+        '<div class="hb-kpi"><b class="rc-pos">' + (C.Steal || 0) + '</b><span>Steals</span></div>' +
+        '<div class="hb-kpi"><b class="rc-neg">' + (C.Bust || 0) + '</b><span>Busts</span></div>' +
+        '<div class="hb-kpi"><b>' + price(idle) + '</b><span>On ' + idleN + ' buys who never played</span></div>' +
+        '</div></div>' +
+
+        '<div class="hb-sec"><h3>Team grades</h3><div class="hb-sub" style="margin:-6px 0 12px">Best to worst. Tap a team for every buy.</div><div class="rc-grid">' +
+        codes.map(function (c, i) {
+          var t = R.teams[c];
+          var g = t.grade || '–';
+          return '<div class="rc-card" data-team="' + c + '" style="--c:' + team(c).color + '">' +
+            '<div class="rc-top">' + logo(c) + '<div class="rc-name"><div class="hb-rname">' + esc(team(c).name) + '</div>' +
+            '<div class="hb-chips"><span class="hb-chip">' + price(t.spend) + ' · ' + t.buys.length + ' buys</span>' +
+            '<span class="hb-chip">' + t.graded + ' graded</span>' +
+            (t.thin ? '<span class="hb-chip warn">Thin sample</span>' : '') + '</div></div>' +
+            '<div class="rc-letter g' + (t.grade || 'N') + '">' + g + '</div></div>' +
+            (t.best ? '<div class="rc-bw"><span>Best</span><b>' + esc(t.best.name) + '</b>' + gradeChip(t.best) + '</div>' +
+              (t.worst.name !== t.best.name ? '<div class="rc-bw"><span>Worst</span><b>' + esc(t.worst.name) + '</b>' + gradeChip(t.worst) + '</div>' : '')
+              : '<div class="rc-bw"><span>No grade</span><b style="font-weight:400;color:var(--dim2)">None of its ' + t.buys.length + ' buys played 5 matches</b></div>') +
+            '</div><div class="rc-slot" id="rc-slot-' + c + '"></div>';
+        }).join('') + '</div></div>' +
+
+        '<div class="hb-sec rc-two">' +
+        rcList(R.steals, 'Top steals', 'Most runs added beyond what the price suggested') +
+        rcList(R.busts, 'Biggest busts', 'Furthest below what the price suggested') + '</div>' +
+
+        '<div class="hb-sec"><h3>How grades work</h3><div class="hb-card rc-how">' +
+        '<p><b>Runs Added.</b> Every ball moves a side’s expected total. A batter gets credit for the runs and the balls used, a bowler for the runs and wickets that follow. Zero is an average IPL player that season. Fielding, keeping and captaincy are not counted.</p>' +
+        '<p><b>Price curve.</b> Across the ' + M.gradedBuys + ' buys who played at least ' + M.minMatches + ' matches, we fit how many runs added a price usually buys (a curve on the log of the price). Each buy is then measured against that curve: <span class="rc-g steal">Steal</span> well above it, <span class="rc-g good">Good</span>, <span class="rc-g fair">Fair</span> close to it, <span class="rc-g over">Overpaid</span>, <span class="rc-g bust">Bust</span> well below.</p>' +
+        '<p><b>Team grade.</b> The average of a team’s graded buys, weighted by what it paid, from A to E. “Thin sample” means fewer than 3 graded buys, or most of the money went on players with under 5 games.</p>' +
+        '<p><b>Not graded.</b> Players who were replaced, never played, or played under 5 matches are listed but not graded. Retentions are shown with the same numbers but no grade, because their prices are not bids.</p>' +
+        '<p><b>Limits.</b> One season of data per auction, and big buys are often bought for more than one season. Under 7 matches is flagged as a small sample. ' +
+        (mega ? '' : 'A mini auction has few buys, so the 2026 price curve is flatter and team grades rest on one to four players each. ') +
+        'The model sees only runs and wickets; it cannot see leadership, matchups or a player’s role.</p></div></div>' +
+
+        '<div class="hb-note">Prices: ' + R.sources.map(function (s) { return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.label) + '</a>'; }).join(' · ') +
+        '. Season figures from <a href="https://cricsheet.org" target="_blank" rel="noopener">Cricsheet</a> ball-by-ball records (ODbL). Price curve: Runs Added = ' + M.a + ' + ' + M.b + ' × ln(price in ₹ crore), spread ±' + M.residualSd + '.</div>' +
+        '</div>';
+      root.innerHTML = html;
+
+      root.querySelectorAll('#rc-year button').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var y = Number(b.getAttribute('data-y'));
+          if (y === rcState.year) return;
+          rcState.year = y; rcState.team = null;
+          renderReport(root);
+        });
+      });
+      function open(c) {
+        root.querySelectorAll('.rc-slot').forEach(function (s) { s.innerHTML = ''; });
+        root.querySelectorAll('.rc-card').forEach(function (k) { k.classList.toggle('on', k.getAttribute('data-team') === c); });
+        rcState.team = c;
+        if (!c) return;
+        var slot = document.getElementById('rc-slot-' + c);
+        slot.innerHTML = rcTeamDetail(c, R.teams[c], R);
+        return slot;
+      }
+      root.querySelectorAll('.rc-card').forEach(function (card) {
+        card.addEventListener('click', function () {
+          var c = card.getAttribute('data-team');
+          var slot = open(rcState.team === c ? null : c);
+          if (slot) slot.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      });
+      if (rcState.team) open(rcState.team);
+    }).catch(function (e) {
+      root.innerHTML = '<div class="hb"><div class="hb-empty">The report cards could not load. Check your connection and try again.</div></div>';
       console.error(e);
     });
   }
@@ -384,5 +572,8 @@
     startTimer();
   }
 
-  window.Hub = { renderAuction: renderAuction, renderHistory: renderHistory, homeBanner: homeBanner };
+  window.Hub = {
+    renderAuction: renderAuction, renderHistory: renderHistory, homeBanner: homeBanner,
+    auctionTab: function (t) { auctionTab = t === 'report' ? 'report' : 'live'; }
+  };
 })();

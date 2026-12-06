@@ -1,4 +1,4 @@
-const VERSION = 'iplbuzz-v8';
+const VERSION = 'iplbuzz-v9';
 const STATIC_CACHE = `${VERSION}-static`;
 const DATA_CACHE = `${VERSION}-data`;
 
@@ -13,6 +13,8 @@ const APP_SHELL = [
   './hub.js',
   './hub.css',
   './data/auction/2027.json',
+  './data/auction/report-2025.json',
+  './data/auction/report-2026.json',
   './data/seasons/index.json'
 ];
 
