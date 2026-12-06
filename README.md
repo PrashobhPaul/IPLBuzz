@@ -94,4 +94,4 @@ Single-file app (`index.html`) + CSV data + a Service Worker (`sw.js`) for insta
 
 ---
 
-<div align="center"><sub>Match data © <a href="https://cricsheet.org">Cricsheet</a> (ODbL). Team logos are property of their respective franchises.</sub></div>
+<div align="center"><sub>Match data © <a href="https://cricsheet.org">Cricsheet</a> (ODbL) and official IPL releases. Independent fan analytics, not affiliated with the BCCI, the IPL or any franchise. Team badges and player avatars are original designs drawn in code (badges.js).</sub></div>

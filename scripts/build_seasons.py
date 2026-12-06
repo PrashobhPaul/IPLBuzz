@@ -590,7 +590,8 @@ def main():
         y = int(m["info"]["dates"][0][:4])
         if y >= FIRST_SEASON:
             by_season[y].append(m)
-    index = {"seasons": [], "model": {"expectedRuns": E_json, "fittedOn": f"first innings, IPL {MODEL_SEASONS_FROM} onward"}}
+    index = {"generatedAt": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+             "seasons": [], "model": {"expectedRuns": E_json, "fittedOn": f"first innings, IPL {MODEL_SEASONS_FROM} onward"}}
     report = {}
     for y in sorted(by_season):
         cur = y in curated

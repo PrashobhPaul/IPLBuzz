@@ -771,6 +771,16 @@ nav button.on::after{width:60%}
   .st-full{display:none}.st-abbr{display:block}
   .st-n{font-size:13px}.st-pts{font-size:16px}
 }
+/* Data refreshed stamp + legal footer */
+.data-stamp{max-width:920px;margin:10px auto 0;padding:0 18px;display:flex;align-items:center;justify-content:flex-end;gap:7px;font-size:11.5px;color:var(--dim);letter-spacing:.2px}
+.data-stamp[hidden]{display:none}
+.data-stamp b{color:var(--dim2);font-weight:500}
+.ds-dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 6px rgba(63,185,110,.6);flex-shrink:0}
+@media (max-width:560px){.data-stamp{justify-content:flex-start;padding:0 16px}}
+.site-foot{max-width:920px;margin:28px auto 0;padding:18px 18px 90px;border-top:1px solid var(--bd);font-size:11.5px;line-height:1.55;color:var(--dim)}
+.site-foot p+p{margin-top:6px}
+.site-foot b{color:var(--dim2)}
+.site-foot a{color:var(--dim2)}
 </style>
 <link rel="stylesheet" href="hub.css">
 <style>.season-select{background:rgba(0,0,0,.35);color:var(--gold);border:1px solid rgba(245,179,1,.35);border-radius:8px;padding:5px 8px;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:1px;font-size:12px;text-transform:uppercase;margin-left:8px}</style>
@@ -792,6 +802,7 @@ nav button.on::after{width:60%}
   </div>
 </nav>
 
+<script src="badges.js"></script>
 <script src="hub.js"></script>
 <script>
 // ═══════════════════════════════════════════════════════════════════
@@ -839,6 +850,7 @@ async function initSeasons(){
   try{
     var idx = await fetch('./data/seasons/index.json', {cache:'no-cache'}).then(function(r){ return r.json(); });
     list = idx.seasons.map(function(s){ return s.season; });
+    CONFIG.dataBuiltAt = idx.generatedAt || null;
   }catch(e){ console.warn('Season index unavailable; using 2026 only.', e); }
   CONFIG.seasons = list.slice().sort(function(a,b){ return b-a; });
   var saved = null; try{ saved = +localStorage.getItem('iplbuzz-season'); }catch(e){}
@@ -859,16 +871,16 @@ async function initSeasons(){
 }
 
 const TEAMS = {
-  CSK: { name: "Chennai Super Kings", color: "#FFFF01", logo: "logos/csk.png" },
-  MI:  { name: "Mumbai Indians", color: "#004BA0", logo: "logos/mi.png" },
-  RCB: { name: "Royal Challengers Bengaluru", color: "#EC1C24", logo: "logos/rcb.png" },
-  KKR: { name: "Kolkata Knight Riders", color: "#3A225D", logo: "logos/kkr.png" },
-  SRH: { name: "Sunrisers Hyderabad", color: "#FF822A", logo: "logos/srh.png" },
-  DC:  { name: "Delhi Capitals", color: "#17479E", logo: "logos/dc.png" },
-  PBKS:{ name: "Punjab Kings", color: "#ED1B24", logo: "logos/pbks.png" },
-  RR:  { name: "Rajasthan Royals", color: "#004C93", logo: "logos/rr.png" },
-  GT:  { name: "Gujarat Titans", color: "#1B2951", logo: "logos/gt.png" },
-  LSG: { name: "Lucknow Super Giants", color: "#00A8CC", logo: "logos/lsg.png" }
+  CSK: { name: "Chennai Super Kings", color: "#FFFF01", logo: Badges.team("CSK") },
+  MI:  { name: "Mumbai Indians", color: "#004BA0", logo: Badges.team("MI") },
+  RCB: { name: "Royal Challengers Bengaluru", color: "#EC1C24", logo: Badges.team("RCB") },
+  KKR: { name: "Kolkata Knight Riders", color: "#3A225D", logo: Badges.team("KKR") },
+  SRH: { name: "Sunrisers Hyderabad", color: "#FF822A", logo: Badges.team("SRH") },
+  DC:  { name: "Delhi Capitals", color: "#17479E", logo: Badges.team("DC") },
+  PBKS:{ name: "Punjab Kings", color: "#ED1B24", logo: Badges.team("PBKS") },
+  RR:  { name: "Rajasthan Royals", color: "#004C93", logo: Badges.team("RR") },
+  GT:  { name: "Gujarat Titans", color: "#1B2951", logo: Badges.team("GT") },
+  LSG: { name: "Lucknow Super Giants", color: "#00A8CC", logo: Badges.team("LSG") }
 };
 
 var SQUADS = {}; // 2026 squads loaded from Squads.csv at runtime
@@ -1346,6 +1358,32 @@ function attachOvers(inn, rows){
 var chatHistory = [];
 var chatOpen = false;
 
+// ═══ DATA REFRESHED STAMP ═══
+// One line under the nav on every view: when the data behind it was last built.
+// Seasons, matches, stats, teams and the auction are rebuilt daily (Build season
+// data writes generatedAt into data/seasons/index.json); all-time history weekly
+// (Build history data writes data/history/meta.json). Shown in IST.
+var _histBuiltAt = null, _histMetaReq = null;
+function fmtIST(iso){
+  var d = new Date(iso);
+  if(!iso || isNaN(d)) return '';
+  return d.toLocaleString('en-IN', { timeZone:'Asia/Kolkata', day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit', hour12:true }) + ' IST';
+}
+function updateDataStamp(viewId){
+  var el = document.getElementById('data-stamp');
+  if(!el) return;
+  if(!_histMetaReq){
+    _histMetaReq = fetch('./data/history/meta.json', {cache:'no-cache'}).then(function(r){ return r.ok ? r.json() : {}; })
+      .then(function(m){ _histBuiltAt = m.generatedAt || null; }).catch(function(){});
+  }
+  _histMetaReq.then(function(){
+    var iso = viewId === 'history' ? (_histBuiltAt || CONFIG.dataBuiltAt) : (CONFIG.dataBuiltAt || _histBuiltAt);
+    var txt = fmtIST(iso);
+    el.hidden = !txt;
+    if(txt) el.innerHTML = '<span class="ds-dot"></span>Data refreshed <b>' + txt + '</b>';
+  });
+}
+
 function showView(viewId){
   document.querySelectorAll('.view').forEach(function(v){ v.classList.remove('on'); });
   document.querySelectorAll('nav button').forEach(function(b){ b.classList.remove('on'); });
@@ -1362,6 +1400,7 @@ function showView(viewId){
   else if(viewId==='teams') renderTeams();
   // 'schedule' view retired — Match Centre covers fixtures & results.
   // renderSchedule() is kept below for reuse in future seasons with upcoming fixtures.
+  updateDataStamp(viewId);
   if(targetView){ window.scrollTo({top:0,behavior:'auto'}); Premium.enhance(targetView); }
   if(navBtn && history.replaceState) history.replaceState(null,'',viewId==='home'?location.pathname:'#'+viewId);
 }
@@ -1443,8 +1482,8 @@ var Premium = (function(){
   return { enhance: enhance };
 })();
 
-// ═══ TEAM LOGO HELPER ═══
-// Renders the team crest (logos/{abbr}.png) from a TEAMS object; falls back to a colour dot.
+// ═══ TEAM BADGE HELPER ═══
+// Renders our own team roundel (badges.js, drawn in code) from a TEAMS object; falls back to a colour dot.
 function teamLogoObj(t, size){
   size = size || 20;
   if(t && t.logo) return '<img class="tlogo" src="'+t.logo+'" alt="" style="width:'+size+'px;height:'+size+'px">';
@@ -2648,31 +2687,16 @@ function renderSchedule(){
   el.innerHTML = html;
 }
 
-// ═══ PHOTO SYSTEM ═══
-
-// Global error handler for player photos
-window._pImgErr = function(img, playerName, teamCode){
-  var team = TEAMS[teamCode];
-  var initials = playerName.split(' ').map(function(n){ return n[0]; }).join('').toUpperCase().slice(0,2);
-  var fallback = document.createElement('div');
-  fallback.className = 'player-avatar-fallback';
-  fallback.style.background = team ? team.color : '#888';
-  fallback.style.width = img.style.width || img.width + 'px';
-  fallback.style.height = img.style.height || img.height + 'px';
-  fallback.textContent = initials;
-  img.parentNode.replaceChild(fallback, img);
-};
-
+// ═══ PLAYER AVATARS ═══
+// No player photos: every player gets the same original avatar from badges.js —
+// initials on a circle in the team's colour.
 function playerPhoto(playerName, teamCode, size, extraStyle){
   size = size || 32;
   extraStyle = extraStyle || '';
-  // Photos in players/ are named in kebab case: "Virat Kohli" -> virat-kohli.jpg.
-  // A player with no photo falls back to initials via _pImgErr.
-  var safeName = playerName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-  return '<img class="pimg" src="players/' + safeName + '.jpg" ' +
-    'style="width:' + size + 'px;height:' + size + 'px;' + extraStyle + '" ' +
-    'onerror="_pImgErr(this, \'' + playerName + '\', \'' + teamCode + '\')" ' +
-    'alt="' + playerName + '">';
+  var t = TEAMS[teamCode];
+  var safe = String(playerName||'').replace(/[&<>"']/g, '');
+  return '<img class="pimg" src="' + Badges.avatar(playerName, teamCode, t && t.color) + '" ' +
+    'style="width:' + size + 'px;height:' + size + 'px;' + extraStyle + '" alt="' + safe + '">';
 }
 
 // ═══ CHATBOT SYSTEM ═══
@@ -2858,6 +2882,8 @@ document.addEventListener('DOMContentLoaded', async function(){
 });
 </script>
 
+<div class="data-stamp" id="data-stamp" hidden></div>
+
 <!-- HOME VIEW -->
 <div class="view on" id="view-home">
   <div id="home-content"></div>
@@ -2919,6 +2945,11 @@ document.addEventListener('DOMContentLoaded', async function(){
 <div class="view" id="view-teams">
   <div id="teams-content"></div>
 </div>
+
+<footer class="site-foot">
+  <p><b>IPLBuzz</b> is independent fan analytics. It is not affiliated with, endorsed by or sponsored by the BCCI, the Indian Premier League or any franchise. Team badges and player avatars are our own designs; team names are used only to identify the teams.</p>
+  <p>Data: ball-by-ball records from <a href="https://cricsheet.org/" target="_blank" rel="noopener">Cricsheet</a> (ODbL) and official IPL releases.</p>
+</footer>
 
 <!-- SCHEDULE VIEW -->
 <!-- ═══ CHATBOT ═══ -->
