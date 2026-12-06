@@ -2851,6 +2851,7 @@ document.addEventListener('DOMContentLoaded', async function(){
   await loadSeasonDataFromCSVs();
   setTimeout(preloadHeavyAssets, 4000);
   var startView=(location.hash||'').slice(1);
+  if(startView==='report-cards'){ if(window.Hub) Hub.auctionTab('report'); startView='auction'; }
   showView(['auction','history','matches','stats','teams'].indexOf(startView)>=0?startView:'home');
   var backBtn = document.getElementById('match-back-btn');
   if(backBtn) backBtn.onclick = function(){ showView('matches'); };

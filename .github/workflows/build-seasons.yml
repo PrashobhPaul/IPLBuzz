@@ -2,8 +2,9 @@ name: Build season data
 
 # Rebuilds data/auction/<season>.json (2025 onward, reconciled to official totals)
 # and data/seasons/<season>/ from Cricsheet: scorecards, points table, squads and
-# the Runs Added impact model. Any failed reconciliation fails the run and
-# nothing is committed.
+# the Runs Added impact model, then data/auction/report-<season>.json (auction
+# report cards) from both. Any failed reconciliation fails the run and nothing
+# is committed.
 on:
   workflow_dispatch:
   schedule:
@@ -13,6 +14,7 @@ on:
     paths:
       - "scripts/build_seasons.py"
       - "scripts/build_auctions.py"
+      - "scripts/build_report_cards.py"
       - "data/names.json"
       - "data/seasons/*/abandoned.json"
       - "data/seasons/*/excluded.json"
@@ -42,6 +44,9 @@ jobs:
       - name: Seasons and impact model
         shell: bash
         run: python scripts/build_seasons.py | tee data/seasons/build-log.txt
+      - name: Auction report cards (grades from the season's Runs Added)
+        shell: bash
+        run: python scripts/build_report_cards.py
       - name: Commit data if it changed
         shell: bash
         run: |

@@ -13,5 +13,10 @@
  },
  "curatedFixes": {
   "Sai Kishore": "R. Sai Kishore", "Varun Chakravarthy": "Varun Chakaravarthy", "Raj Bawa": "Raj Angad Bawa"
+ },
+ "_auctionNote": "Official auction spelling (data/auction/<season>.json) -> display name used in impact.json and in the auction file's replacement lists. Read by scripts/build_report_cards.py together with the two maps above. Add an entry only after checking team and season.",
+ "auction": {
+  "Digvesh Singh": "Digvesh Rathi", "Sahil Parekh": "Sahil Parakh", "Shahrukh Khan": "M Shahrukh Khan",
+  "Tejasvi Singh": "Tejasvi Dahiya", "AM Ghazanfar": "Allah Mohammad Ghazanfar", "Prithvi Raj": "Prithvi Raj Yarra"
  }
 }
