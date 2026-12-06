@@ -1,0 +1,121 @@
+{
+ "status": 200,
+ "data": {
+  "competition": "ipl",
+  "seasonYear": 2027,
+  "auctionStatus": "live",
+  "meta": {
+   "total": 8,
+   "page": 1,
+   "limit": 400,
+   "totalPages": 1
+  },
+  "players": [
+   {
+    "id": "1004",
+    "displayName": "Karun Nair",
+    "nationality": "India",
+    "isOverseas": false,
+    "role": "Batter",
+    "capped": true,
+    "basePrice": 0.75,
+    "basePriceDisplay": "₹0.75 Cr",
+    "rtmUsed": false,
+    "age": 35,
+    "status": "unsold"
+   },
+   {
+    "id": "1008",
+    "displayName": "Ben Stokes",
+    "nationality": "England",
+    "isOverseas": true,
+    "role": "All-Rounder",
+    "capped": true,
+    "basePrice": 2.0,
+    "basePriceDisplay": "₹2 Cr",
+    "rtmUsed": false,
+    "age": 35,
+    "status": "unsold"
+   },
+   {
+    "id": "1010",
+    "displayName": "Dian Forrester",
+    "nationality": "South Africa",
+    "isOverseas": true,
+    "role": "All-Rounder",
+    "capped": true,
+    "basePrice": 0.75,
+    "basePriceDisplay": "₹0.75 Cr",
+    "rtmUsed": false,
+    "age": 26,
+    "status": "unsold"
+   },
+   {
+    "id": "1012",
+    "displayName": "Nathan Smith",
+    "nationality": "New Zealand",
+    "isOverseas": true,
+    "role": "All-Rounder",
+    "capped": true,
+    "basePrice": 1.0,
+    "basePriceDisplay": "₹1 Cr",
+    "rtmUsed": false,
+    "age": 28,
+    "status": "unsold"
+   },
+   {
+    "id": "1016",
+    "displayName": "Connor Esterhuizen",
+    "nationality": "South Africa",
+    "isOverseas": true,
+    "role": "Wicketkeeper",
+    "capped": true,
+    "basePrice": 0.75,
+    "basePriceDisplay": "₹0.75 Cr",
+    "rtmUsed": false,
+    "age": 25,
+    "status": "unsold"
+   },
+   {
+    "id": "1020",
+    "displayName": "Akash Deep",
+    "nationality": "India",
+    "isOverseas": false,
+    "role": "Bowler",
+    "capped": true,
+    "basePrice": 1.0,
+    "basePriceDisplay": "₹1 Cr",
+    "rtmUsed": false,
+    "age": 30,
+    "status": "unsold"
+   },
+   {
+    "id": "1024",
+    "displayName": "Jaydev Unadkat",
+    "nationality": "India",
+    "isOverseas": false,
+    "role": "Bowler",
+    "capped": true,
+    "basePrice": 1.0,
+    "basePriceDisplay": "₹1 Cr",
+    "rtmUsed": false,
+    "age": 35,
+    "status": "unsold"
+   },
+   {
+    "id": "1028",
+    "displayName": "Allah Mohammad Ghazanfar",
+    "nationality": "Afghanistan",
+    "isOverseas": true,
+    "role": "Bowler",
+    "capped": true,
+    "basePrice": 1.5,
+    "basePriceDisplay": "₹1.5 Cr",
+    "rtmUsed": false,
+    "age": 21,
+    "status": "unsold"
+   }
+  ]
+ },
+ "error": {}
+}

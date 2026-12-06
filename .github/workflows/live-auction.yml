@@ -1,0 +1,88 @@
+name: Live auction tracker
+
+# IPL 2027 auction day (16 Dec 2026, 11:00 IST): polls the official iplt20.com auction feeds
+# and commits data/auction/live-2027.json when it changes. See scripts/poll_auction.py.
+#
+# - Scheduled every 5 minutes (GitHub's minimum) on 16 and 17 Dec only; the script also checks
+#   the exact window (AUCTION_WINDOWS, below) and fetches nothing outside it. GitHub can start
+#   scheduled runs late or skip them when busy, so updates may lag by more than 5 minutes.
+# - Editing data/auction/live-2027-manual.json on main (the fallback) re-merges straight away.
+# - Run it by hand from the Actions tab (Run workflow); tick "force" to poll outside the window.
+# - On working branches it only runs the tests and a read-only check of the official feeds.
+on:
+  schedule:
+    - cron: "*/5 4-20 16,17 12 *"   # 09:30-02:25 IST, 16-17 Dec (UTC hours 4-20)
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Poll even outside the auction window"
+        type: boolean
+        default: false
+  push:
+    branches: ["main", "claude/**"]
+    paths:
+      - "data/auction/live-2027-manual.json"
+      - "scripts/poll_auction.py"
+      - "scripts/test_poll_auction.py"
+      - "scripts/sim_auction_feed.py"
+      - "tests/fixtures/auction-*/**"
+      - ".github/workflows/live-auction.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: live-auction-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  AUCTION_WINDOWS: "2026-12-16T10:00+05:30/2026-12-17T01:30+05:30,2026-12-17T10:00+05:30/2026-12-18T01:30+05:30"
+
+jobs:
+  test:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Parser, merge and fallback tests (real 2026 feeds + simulated 2027 feed)
+        run: python scripts/test_poll_auction.py
+      - name: Read-only check of the official feeds (not committed)
+        if: github.ref != 'refs/heads/main'
+        run: |
+          python - <<'EOF'
+          import sys; sys.path.insert(0, 'scripts')
+          import poll_auction as P
+          for season in (2026, 2027):
+              for feed in P.FEEDS:
+                  try:
+                      st, rows = P.PARSERS[feed](P.fetch(season, feed), season)
+                      print(season, feed, 'OK', st, len(rows))
+                  except P.FeedError as e:
+                      print(season, feed, 'FAILED', e)
+                      if season == 2026: sys.exit(1)
+          EOF
+
+  poll:
+    if: always() && github.ref == 'refs/heads/main' && (github.event_name != 'push' || needs.test.result == 'success')
+    needs: [test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Poll and merge
+        run: python scripts/poll_auction.py ${{ inputs.force && '--force' || '' }}
+      - name: Commit if the data changed
+        run: |
+          git config user.name "iplbuzz-auction-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/auction/live-2027.json
+          if git diff --cached --quiet; then echo "No change."; exit 0; fi
+          git commit -q -m "data: live auction update"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 5; done
+          exit 1

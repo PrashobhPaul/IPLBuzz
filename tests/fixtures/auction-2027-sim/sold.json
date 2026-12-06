@@ -1,0 +1,589 @@
+{
+ "status": 200,
+ "data": {
+  "competition": "ipl",
+  "seasonYear": 2027,
+  "auctionStatus": "live",
+  "meta": {
+   "total": 22,
+   "page": 1,
+   "limit": 400,
+   "totalPages": 1
+  },
+  "players": [
+   {
+    "id": "1015",
+    "displayName": "Wanindu Hasaranga",
+    "nationality": "Sri Lanka",
+    "isOverseas": true,
+    "role": "All-Rounder",
+    "capped": true,
+    "basePrice": 2.0,
+    "basePriceDisplay": "₹2 Cr",
+    "rtmUsed": false,
+    "age": 29,
+    "winningBid": 14.2,
+    "winningBidDisplay": "₹14.2 Cr",
+    "status": "sold",
+    "squadStatus": "new",
+    "team": {
+     "id": "CSK",
+     "name": "Chennai Super Kings",
+     "shortName": "CSK"
+    },
+    "soldTeam": {
+     "id": "CSK",
+     "name": "Chennai Super Kings",
+     "shortName": "CSK"
+    }
+   },
+   {
+    "id": "1026",
+    "displayName": "Trent Boult",
+    "nationality": "New Zealand",
+    "isOverseas": true,
+    "role": "Bowler",
+    "capped": true,
+    "basePrice": 2.0,
+    "basePriceDisplay": "₹2 Cr",
+    "rtmUsed": false,
+    "age": 37,
+    "winningBid": 8.4,
+    "winningBidDisplay": "₹8.4 Cr",
+    "status": "sold",
+    "squadStatus": "new",
+    "team": {
+     "id": "LSG",
+     "name": "Lucknow Super Giants",
+     "shortName": "LSG"
+    },
+    "soldTeam": {
+     "id": "LSG",
+     "name": "Lucknow Super Giants",
+     "shortName": "LSG"
+    }
+   },
+   {
+    "id": "1006",
+    "displayName": "Shimron Hetmyer",
+    "nationality": "West Indies",
+    "isOverseas": true,
+    "role": "Batter",
+    "capped": true,
+    "basePrice": 2.0,
+    "basePriceDisplay": "₹2 Cr",
+    "rtmUsed": false,
+    "age": 30,
+    "winningBid": 7.2,
+    "winningBidDisplay": "₹7.2 Cr",
+    "status": "sold",
+    "squadStatus": "new",
+    "team": {
+     "id": "SRH",
+     "name": "Sunrisers Hyderabad",
+     "shortName": "SRH"
+    },
+    "soldTeam": {
+     "id": "SRH",
+     "name": "Sunrisers Hyderabad",
+     "shortName": "SRH"
+    }
+   },
+   {
+    "id": "1003",
+    "displayName": "Jake Fraser-McGurk",
+    "nationality": "Australia",
+    "isOverseas": true,
+    "role": "Batter",
+    "capped": true,
+    "basePrice": 2.0,
+    "basePriceDisplay": "₹2 Cr",
+    "rtmUsed": false,
+    "age": 24,
+    "winningBid": 4.4,
+    "winningBidDisplay": "₹4.4 Cr",
+    "status": "sold",
+    "squadStatus": "new",
+    "team": {
+     "id": "RCB",
+     "name": "Royal Challengers Bengaluru",
+     "shortName": "RCB"
+    },
+    "soldTeam": {
+     "id": "RCB",
+     "name": "Royal Challengers Bengaluru",
+     "shortName": "RCB"
+    }
+   },
+   {
+    "id": "1021",
+    "displayName": "Anrich Nortje",
+    "nationality": "South Africa",
+    "isOverseas": true,
+    "role": "Bowler",
+    "capped": true,
+    "basePrice": 2.0,
+    "basePriceDisplay": "₹2 Cr",
+    "rtmUsed": false,
+    "age": 33,
+    "winningBid": 4.4,
+    "winningBidDisplay": "₹4.4 Cr",
+    "status": "sold",
+    "squadStatus": "new",
+    "team": {
+     "id": "SRH",
+     "name": "Sunrisers Hyderabad",
+     "shortName": "SRH"
+    },
+    "soldTeam": {
+     "id": "SRH",
+     "name": "Sunrisers Hyderabad",
+     "shortName": "SRH"
+    }
+   },
+   {
+    "id": "1025",
+    "displayName": "Matheesha Pathirana",
+    "nationality": "Sri Lanka",
+    "isOverseas": true,
+    "role": "Bowler",
+    "capped": true,
+    "basePrice": 2.0,
+    "basePriceDisplay": "₹2 Cr",
+    "rtmUsed": false,
+    "age": 24,
+    "winningBid": 3.0,
+    "winningBidDisplay": "₹3 Cr",
+    "status": "sold",
+    "squadStatus": "new",
+    "team": {
+     "id": "RR",
+     "name": "Rajasthan Royals",
+     "shortName": "RR"
+    },
+    "soldTeam": {
+     "id": "RR",
+     "name": "Rajasthan Royals",
+     "shortName": "RR"
+    }
+   },
+   {
+    "id": "1013",
+    "displayName": "Rachin Ravindra",
+    "nationality": "New Zealand",
+    "isOverseas": true,
+    "role": "All-Rounder",
+    "capped": true,
+    "basePrice": 2.0,
+    "basePriceDisplay": "₹2 Cr",
+    "rtmUsed": false,
+    "age": 27,
+    "winningBid": 2.6,
+    "winningBidDisplay": "₹2.6 Cr",
+    "status": "sold",
+    "squadStatus": "new",
+    "team": {
+     "id": "GT",
+     "name": "Gujarat Titans",
+     "shortName": "GT"
+    },
+    "soldTeam": {
+     "id": "GT",
+     "name": "Gujarat Titans",
+     "shortName": "GT"
+    }
+   },
+   {
+    "id": "1027",
+    "displayName": "Tushar Deshpande",
+    "nationality": "India",
+    "isOverseas": false,
+    "role": "Bowler",
+    "capped": true,
+    "basePrice": 1.0,
+    "basePriceDisplay": "₹1 Cr",
+    "rtmUsed": false,
+    "age": 31,
+    "winningBid": 2.4,
+    "winningBidDisplay": "₹2.4 Cr",
+    "status": "sold",
+    "squadStatus": "new",
+    "team": {
+     "id": "LSG",
+     "name": "Lucknow Super Giants",
+     "shortName": "LSG"
+    },
+    "soldTeam": {
+     "id": "LSG",
+     "name": "Lucknow Super Giants",
+     "shortName": "LSG"
+    }
+   },
+   {
+    "id": "1030",
+    "displayName": "Maheesh Theekshana",
+    "nationality": "Sri Lanka",
+    "isOverseas": true,
+    "role": "Bowler",
+    "capped": true,
+    "basePrice": 1.0,
+    "basePriceDisplay": "₹1 Cr",
+    "rtmUsed": false,
+    "age": 26,
+    "winningBid": 2.4,
+    "winningBidDisplay": "₹2.4 Cr",
+    "status": "sold",
+    "squadStatus": "new",
+    "team": {
+     "id": "SRH",
+     "name": "Sunrisers Hyderabad",
+     "shortName": "SRH"
+    },
+    "soldTeam": {
+     "id": "SRH",
+     "name": "Sunrisers Hyderabad",
+     "shortName": "SRH"
+    }
+   },
+   {
+    "id": "1023",
+    "displayName": "Deepak Chahar",
+    "nationality": "India",
+    "isOverseas": false,
+    "role": "Bowler",
+    "capped": true,
+    "basePrice": 2.0,
+    "basePriceDisplay": "₹2 Cr",
+    "rtmUsed": false,
+    "age": 34,
+    "winningBid": 2.2,
+    "winningBidDisplay": "₹2.2 Cr",
+    "status": "sold",
+    "squadStatus": "new",
+    "team": {
+     "id": "PBKS",
+     "name": "Punjab Kings",
+     "shortName": "PBKS"
+    },
+    "soldTeam": {
+     "id": "PBKS",
+     "name": "Punjab Kings",
+     "shortName": "PBKS"
+    }
+   },
+   {
+    "id": "1001",
+    "displayName": "Bevon Jacobs",
+    "nationality": "New Zealand",
+    "isOverseas": true,
+    "role": "Batter",
+    "capped": true,
+    "basePrice": 2.0,
+    "basePriceDisplay": "₹2 Cr",
+    "rtmUsed": false,
+    "age": 24,
+    "winningBid": 2.0,
+    "winningBidDisplay": "₹2 Cr",
+    "status": "sold",
+    "squadStatus": "new",
+    "team": {
+     "id": "CSK",
+     "name": "Chennai Super Kings",
+     "shortName": "CSK"
+    },
+    "soldTeam": {
+     "id": "CSK",
+     "name": "Chennai Super Kings",
+     "shortName": "CSK"
+    }
+   },
+   {
+    "id": "1002",
+    "displayName": "Daryl Mitchell",
+    "nationality": "New Zealand",
+    "isOverseas": true,
+    "role": "Batter",
+    "capped": true,
+    "basePrice": 2.0,
+    "basePriceDisplay": "₹2 Cr",
+    "rtmUsed": false,
+    "age": 35,
+    "winningBid": 2.0,
+    "winningBidDisplay": "₹2 Cr",
+    "status": "sold",
+    "squadStatus": "new",
+    "team": {
+     "id": "MI",
+     "name": "Mumbai Indians",
+     "shortName": "MI"
+    },
+    "soldTeam": {
+     "id": "MI",
+     "name": "Mumbai Indians",
+     "shortName": "MI"
+    }
+   },
+   {
+    "id": "1009",
+    "displayName": "Deepak Hooda",
+    "nationality": "India",
+    "isOverseas": false,
+    "role": "All-Rounder",
+    "capped": true,
+    "basePrice": 0.75,
+    "basePriceDisplay": "₹0.75 Cr",
+    "rtmUsed": false,
+    "age": 31,
+    "winningBid": 2.0,
+    "winningBidDisplay": "₹2 Cr",
+    "status": "sold",
+    "squadStatus": "new",
+    "team": {
+     "id": "PBKS",
+     "name": "Punjab Kings",
+     "shortName": "PBKS"
+    },
+    "soldTeam": {
+     "id": "PBKS",
+     "name": "Punjab Kings",
+     "shortName": "PBKS"
+    }
+   },
+   {
+    "id": "1017",
+    "displayName": "Kusal Mendis",
+    "nationality": "Sri Lanka",
+    "isOverseas": true,
+    "role": "Wicketkeeper",
+    "capped": true,
+    "basePrice": 1.0,
+    "basePriceDisplay": "₹1 Cr",
+    "rtmUsed": false,
+    "age": 32,
+    "winningBid": 2.0,
+    "winningBidDisplay": "₹2 Cr",
+    "status": "sold",
+    "squadStatus": "new",
+    "team": {
+     "id": "MI",
+     "name": "Mumbai Indians",
+     "shortName": "MI"
+    },
+    "soldTeam": {
+     "id": "MI",
+     "name": "Mumbai Indians",
+     "shortName": "MI"
+    }
+   },
+   {
+    "id": "1018",
+    "displayName": "Rahul Tripathi",
+    "nationality": "India",
+    "isOverseas": false,
+    "role": "Wicketkeeper",
+    "capped": true,
+    "basePrice": 0.75,
+    "basePriceDisplay": "₹0.75 Cr",
+    "rtmUsed": false,
+    "age": 36,
+    "winningBid": 2.0,
+    "winningBidDisplay": "₹2 Cr",
+    "status": "sold",
+    "squadStatus": "new",
+    "team": {
+     "id": "RCB",
+     "name": "Royal Challengers Bengaluru",
+     "shortName": "RCB"
+    },
+    "soldTeam": {
+     "id": "RCB",
+     "name": "Royal Challengers Bengaluru",
+     "shortName": "RCB"
+    }
+   },
+   {
+    "id": "1019",
+    "displayName": "Shai Hope",
+    "nationality": "West Indies",
+    "isOverseas": true,
+    "role": "Wicketkeeper",
+    "capped": true,
+    "basePrice": 2.0,
+    "basePriceDisplay": "₹2 Cr",
+    "rtmUsed": false,
+    "age": 33,
+    "winningBid": 2.0,
+    "winningBidDisplay": "₹2 Cr",
+    "status": "sold",
+    "squadStatus": "new",
+    "team": {
+     "id": "KKR",
+     "name": "Kolkata Knight Riders",
+     "shortName": "KKR"
+    },
+    "soldTeam": {
+     "id": "KKR",
+     "name": "Kolkata Knight Riders",
+     "shortName": "KKR"
+    }
+   },
+   {
+    "id": "1022",
+    "displayName": "Avesh Khan",
+    "nationality": "India",
+    "isOverseas": false,
+    "role": "Bowler",
+    "capped": true,
+    "basePrice": 2.0,
+    "basePriceDisplay": "₹2 Cr",
+    "rtmUsed": false,
+    "age": 30,
+    "winningBid": 2.0,
+    "winningBidDisplay": "₹2 Cr",
+    "status": "sold",
+    "squadStatus": "new",
+    "team": {
+     "id": "DC",
+     "name": "Delhi Capitals",
+     "shortName": "DC"
+    },
+    "soldTeam": {
+     "id": "DC",
+     "name": "Delhi Capitals",
+     "shortName": "DC"
+    }
+   },
+   {
+    "id": "1005",
+    "displayName": "Pathum Nissanka",
+    "nationality": "Sri Lanka",
+    "isOverseas": true,
+    "role": "Batter",
+    "capped": true,
+    "basePrice": 0.75,
+    "basePriceDisplay": "₹0.75 Cr",
+    "rtmUsed": false,
+    "age": 28,
+    "winningBid": 1.0,
+    "winningBidDisplay": "₹1 Cr",
+    "status": "sold",
+    "squadStatus": "new",
+    "team": {
+     "id": "KKR",
+     "name": "Kolkata Knight Riders",
+     "shortName": "KKR"
+    },
+    "soldTeam": {
+     "id": "KKR",
+     "name": "Kolkata Knight Riders",
+     "shortName": "KKR"
+    }
+   },
+   {
+    "id": "1011",
+    "displayName": "Duan Jansen",
+    "nationality": "South Africa",
+    "isOverseas": true,
+    "role": "All-Rounder",
+    "capped": true,
+    "basePrice": 1.0,
+    "basePriceDisplay": "₹1 Cr",
+    "rtmUsed": false,
+    "age": 26,
+    "winningBid": 1.0,
+    "winningBidDisplay": "₹1 Cr",
+    "status": "sold",
+    "squadStatus": "new",
+    "team": {
+     "id": "RR",
+     "name": "Rajasthan Royals",
+     "shortName": "RR"
+    },
+    "soldTeam": {
+     "id": "RR",
+     "name": "Rajasthan Royals",
+     "shortName": "RR"
+    }
+   },
+   {
+    "id": "1007",
+    "displayName": "Sineth Jayawardena",
+    "nationality": "Sri Lanka",
+    "isOverseas": true,
+    "role": "Batter",
+    "capped": true,
+    "basePrice": 0.75,
+    "basePriceDisplay": "₹0.75 Cr",
+    "rtmUsed": false,
+    "age": 22,
+    "winningBid": 0.75,
+    "winningBidDisplay": "₹0.75 Cr",
+    "status": "sold",
+    "squadStatus": "new",
+    "team": {
+     "id": "DC",
+     "name": "Delhi Capitals",
+     "shortName": "DC"
+    },
+    "soldTeam": {
+     "id": "DC",
+     "name": "Delhi Capitals",
+     "shortName": "DC"
+    }
+   },
+   {
+    "id": "1014",
+    "displayName": "Shamar Springer",
+    "nationality": "West Indies",
+    "isOverseas": true,
+    "role": "All-Rounder",
+    "capped": true,
+    "basePrice": 0.75,
+    "basePriceDisplay": "₹0.75 Cr",
+    "rtmUsed": false,
+    "age": 29,
+    "winningBid": 0.75,
+    "winningBidDisplay": "₹0.75 Cr",
+    "status": "sold",
+    "squadStatus": "new",
+    "team": {
+     "id": "LSG",
+     "name": "Lucknow Super Giants",
+     "shortName": "LSG"
+    },
+    "soldTeam": {
+     "id": "LSG",
+     "name": "Lucknow Super Giants",
+     "shortName": "LSG"
+    }
+   },
+   {
+    "id": "1029",
+    "displayName": "Arab Gul",
+    "nationality": "Afghanistan",
+    "isOverseas": true,
+    "role": "Bowler",
+    "capped": true,
+    "basePrice": 0.75,
+    "basePriceDisplay": "₹0.75 Cr",
+    "rtmUsed": false,
+    "age": 21,
+    "winningBid": 0.75,
+    "winningBidDisplay": "₹0.75 Cr",
+    "status": "sold",
+    "squadStatus": "new",
+    "team": {
+     "id": "KKR",
+     "name": "Kolkata Knight Riders",
+     "shortName": "KKR"
+    },
+    "soldTeam": {
+     "id": "KKR",
+     "name": "Kolkata Knight Riders",
+     "shortName": "KKR"
+    }
+   }
+  ]
+ },
+ "error": {}
+}
