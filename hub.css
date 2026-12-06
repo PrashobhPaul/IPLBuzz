@@ -170,3 +170,4 @@
   .fp-grid{grid-template-columns:1fr}
   .hb-filters .hb-seg{flex-wrap:wrap}
 }
+.fp-need{font-size:10px;letter-spacing:.4px;text-transform:uppercase;padding:1px 5px;border-radius:5px;background:rgba(245,179,1,.14);color:var(--gold);margin-left:2px}

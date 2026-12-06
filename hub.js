@@ -126,6 +126,8 @@
   // ── Auction pool with fair prices. Data: data/auction/fair-2027.json, built daily by
   // scripts/build_fair_prices.py (official final list when published, else the released players).
   var ROLE = { bat: 'Batter', bowl: 'Bowler', ar: 'All-rounder', wk: 'Keeper' };
+  var ROLE_PL = {};
+  Object.keys(ROLE).forEach(function (k) { ROLE_PL[k] = function (n) { var w = ROLE[k].toLowerCase(); return n === 1 ? w : w + 's'; }; });
   var poolState = { q: '', team: '', os: 'all', role: '', sort: 'fair', all: false };
   function crs(n) { return n == null ? '–' : '₹' + (Number(n) >= 10 ? Number(n).toFixed(1) : Number(n).toFixed(2)); }
   function sgn(n) { n = Number(n); return (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n).toFixed(0); }
@@ -180,7 +182,7 @@
       base: function (r) { return r.p.base == null ? -1 : r.p.base + (r.p.fair || 0) / 1e3; },
       list: function (r) { return -(r.p.sr || 999); }
     }[poolState.sort] || function () { return 0; };
-    rows.sort(function (a, b) { return key(b) - key(a); });
+    rows.sort(function (a, b) { return ((a.p.inFinal === false) - (b.p.inFinal === false)) || key(b) - key(a); });
     var el = document.getElementById('hb-pool-body');
     if (!el) return;
     var total = rows.length, shown = poolState.all || q ? rows : rows.slice(0, 15);
@@ -189,7 +191,7 @@
       shown.map(function (r) {
         var e = r.p;
         return '<tr><td><b>' + esc(e.name) + '</b>' + (e.overseas ? '<span class="hb-tag os">Overseas</span>' : '') +
-          (r.from ? '<span class="hb-tag st">Released by ' + esc(r.from) + '</span>' : '') +
+          (r.from ? '<span class="hb-tag st">Ex-' + esc(r.from) + '</span>' : '') +
           fairLine(e) + '</td>' + fairCell(e) +
           (F && F.finalList ? '<td class="n hide-sm">' + crs(e.base) + '</td>' : '') + '</tr>';
       }).join('') + '</tbody></table></div>' +
@@ -214,17 +216,19 @@
   function targetsSection(A, F) {
     if (!F) return '';
     var codes = Object.keys(A.teams).sort(function (a, b) { return A.teams[b].purseLeft - A.teams[a].purseLeft; });
-    return '<div class="hb-sec"><h3>Best value targets</h3><div class="hb-sub" style="margin:-6px 0 12px">For each team: the players who add the most runs over a fringe player for the money, at fair price, within its slots, overseas slots and purse. The best value in the pool is the same for everyone, so the lists differ mainly by purse and slots.</div>' +
+    return '<div class="hb-sec"><h3>Best value targets</h3><div class="hb-sub" style="margin:-6px 0 12px">For each team: the players who add the most runs over a fringe player for the money, at fair price, within its slots, overseas slots and purse. A player in a role the retained squad is short of counts a little more (squad template: 2 keepers, 5 batters, 6 all-rounders, 8 bowlers). Only about a quarter of the pool has recent IPL form to price, so the same few names lead most lists.</div>' +
       '<div class="fp-grid">' + codes.map(function (c) {
         var t = A.teams[c], P = F.teams[c];
         if (!P) return '';
         return '<div class="hb-card fp-team" style="--c:' + team(c).color + '"><div class="hb-thead">' + logo(c, 'sm') +
           '<div style="min-width:0"><div class="hb-rname">' + esc(team(c).name) + '</div>' +
-          '<div class="hb-chips"><span class="hb-chip gold">' + cr(t.purseLeft) + '</span><span class="hb-chip">' + t.slots + ' slots · ' + t.overseasSlots + ' overseas</span></div></div></div>' +
+          '<div class="hb-chips"><span class="hb-chip gold">' + cr(t.purseLeft) + '</span><span class="hb-chip">' + t.slots + ' slots · ' + t.overseasSlots + ' overseas</span>' +
+          (Object.keys(P.needs || {}).length ? '<span class="hb-chip warn">Short of ' + Object.keys(P.needs).map(function (k) { return P.needs[k] + ' ' + ROLE_PL[k](P.needs[k]); }).join(', ') + '</span>' : '') +
+          '</div></div></div>' +
           (P.targets.length ? P.targets.slice(0, 5).map(function (x, i) {
             return '<div class="fp-li"><span class="hb-rk' + (i === 0 ? ' r1' : '') + '">' + (i + 1) + '</span><div style="min-width:0"><b>' + esc(x.name) + '</b>' +
               (x.overseas ? '<span class="hb-tag os">OS</span>' : '') +
-              '<div class="rc-line rc-dim">' + (ROLE[x.role] || '') + ' · <span class="rc-pos">' + sgn(x.var) + '</span> runs</div></div>' +
+              '<div class="rc-line rc-dim">' + (ROLE[x.role] || '') + (x.need ? ' <span class="fp-need">fills a gap</span>' : '') + ' · <span class="rc-pos">' + sgn(x.var) + '</span> runs</div></div>' +
               '<div class="n"><b class="fp-v">' + crs(x.fair) + '</b><div class="rc-sm2">' + crs(x.lo) + '–' + crs(x.hi) + '</div></div></div>';
           }).join('') : '<div class="hb-empty">No priced player fits.</div>') +
           '<div class="rc-line rc-dim" style="margin-top:8px">' + (P.targets.length > 5 ? (P.targets.length - 5) + ' more in the plan · ' : '') +

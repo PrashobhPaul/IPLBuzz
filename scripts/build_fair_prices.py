@@ -41,6 +41,8 @@ SHRINK_K = 4
 MAX_M = 14
 MIN_BOTH = 5
 FLOOR = 0.3  # lowest reserve price; an unfilled slot costs at least this
+TEMPLATE = {"wk": 2, "bat": 5, "ar": 6, "bowl": 8}  # minimum of each role in a 25-man squad
+NEED_BONUS = 1.3
 # Released-list spelling -> final-list spelling of the same player. Each was checked by team:
 # the final list names the releasing team as the player's 2026 team (the builder re-checks).
 SAME = {"AM Ghazanfar": "Allah Mohammad Ghazanfar", "Mahipal Lamror": "Mahipal Lomror",
@@ -261,31 +263,59 @@ def main():
     avail = [e for e in out if e["fair"] is not None and e.get("var", 0) > 0 and e["inFinal"] is not False
              and norm(e["name"]) not in retained]
 
+    # role needs: retained squad (2026 squad roles) against a simple 25-man template
+    roles26 = {}
+    with open(os.path.join(ROOT, "data/seasons/2026/Squads.csv")) as f:
+        for row in csv.DictReader(f):
+            r_ = row.get("role") or ""
+            roles26[norm(row["player"])] = ("wk" if "keeper" in r_.lower() else "bowl" if r_ == "Bowler"
+                                            else "ar" if "allrounder" in r_.lower() else "bat" if r_ else None)
+
+    def needs(t):
+        have = {k: 0 for k in TEMPLATE}
+        for p in t["retained"]:
+            r_ = roles26.get(norm(p["name"]))
+            if r_:
+                have[r_] += 1
+        return {k: TEMPLATE[k] - have[k] for k in TEMPLATE if have[k] < TEMPLATE[k]}
+
     def plan(t):
         n, os_, purse = t["slots"], t["overseasSlots"], t["purseLeft"]
+        need = needs(t)
 
         def pick(lam):
-            ch, spend, nos = [], 0.0, 0
-            for e in sorted(avail, key=lambda e: -(e["var"] - lam * e["fair"])):
-                if e["var"] - lam * e["fair"] <= 0 or len(ch) == n:
+            ch, spend, nos, left = [], 0.0, 0, dict(need)
+            pool_ = list(avail)
+            while pool_ and len(ch) < n:
+                # a player in a role the squad is short of counts NEED_BONUS times his value
+                sc = lambda e: e["var"] * (NEED_BONUS if left.get(e["role"], 0) > 0 else 1) - lam * e["fair"]
+                ok = [e for e in pool_ if not (e["overseas"] and nos >= os_)
+                      and spend + e["fair"] + FLOOR * (n - len(ch) - 1) <= purse and sc(e) > 0]
+                if not ok:
                     break
-                if e["overseas"] and nos >= os_:
-                    continue
-                if spend + e["fair"] + FLOOR * (n - len(ch) - 1) > purse:
-                    continue
+                e = max(ok, key=sc)
+                pool_.remove(e)
                 ch.append(e); spend += e["fair"]; nos += e["overseas"]
+                if left.get(e["role"], 0) > 0:
+                    left[e["role"]] -= 1
             return ch, spend
         best = None
-        for lam in [x / 4 for x in range(0, 201)]:  # impact given up per crore spent
+        for lam in [x / 2 for x in range(0, 101)]:  # value given up per crore spent
             ch, spend = pick(lam)
-            tot = sum(e["var"] for e in ch)
+            tot = sum(e["var"] * (NEED_BONUS if e["role"] in need else 1) for e in ch)
             if best is None or tot > best[0] + 1e-9:
                 best = (tot, ch, spend, lam)
         tot, ch, spend, lam = best
+        left, fills = dict(need), set()
+        for e in sorted(ch, key=lambda e: -e["var"] * (NEED_BONUS if e["role"] in need else 1)):
+            if left.get(e["role"], 0) > 0:
+                left[e["role"]] -= 1
+                fills.add(e["name"])
         return {"targets": [{"name": e["name"], "fair": e["fair"], "lo": e["lo"], "hi": e["hi"], "proj": e["proj"],
-                             "var": e["var"], "role": e["role"], "overseas": e["overseas"], "base": e["base"]}
-                            for e in sorted(ch, key=lambda e: -e["var"])],
-                "spend": round(spend, 2), "var": round(tot, 1),
+                             "var": e["var"], "role": e["role"], "overseas": e["overseas"], "base": e["base"],
+                             "need": e["name"] in fills}
+                            for e in sorted(ch, key=lambda e: -e["var"] * (NEED_BONUS if e["name"] in fills else 1))],
+                "spend": round(spend, 2), "var": round(sum(e["var"] for e in ch), 1), "needs": need,
                 "fill": n - len(ch), "left": round(t["purseLeft"] - spend, 2)}
 
     teams = {c: plan(t) for c, t in A["teams"].items()}
@@ -306,7 +336,7 @@ def main():
             "priceImpactR": round(r, 3), "yearToYearR": round(yoy, 3), "yearToYearPlayers": len(both),
             "matchSd": round(sigma, 1), "shrinkK": SHRINK_K, "maxMatches": MAX_M,
             "range": "price curve at projection -/+ 1 standard error", "floor": "never below the official reserve price",
-            "targets": "most value over replacement for the purse, within slots and overseas slots, at fair price; leftover slots costed at 0.30 cr",
+            "targets": "most value over replacement for the purse, within slots and overseas slots, at fair price; a role the retained squad is short of (template: 2 keepers, 5 batters, 6 all-rounders, 8 bowlers) counts 1.3x; leftover slots costed at 0.30 cr",
         },
         "counts": {"pool": len(out), "priced": sum(e["fair"] is not None for e in out),
                    "noData": sum(e["fair"] is None for e in out), "atBase": sum(bool(e.get("atBase")) for e in out)},
