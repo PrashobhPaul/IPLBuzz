@@ -183,7 +183,7 @@
       var R = A.rules, T = A.totals, G = A.register;
 
       var html = '<div class="hb">' +
-        '<div class="hb-hero reveal"><div class="hb-kicker">TATA IPL ' + A.season + ' · Player Auction</div>' +
+        '<div class="hb-hero reveal in"><div class="hb-kicker">TATA IPL ' + A.season + ' · Player Auction</div>' +
         '<h2>The ' + esc(A.type.toLowerCase()) + ' is on</h2>' +
         '<div class="hb-meta"><span><b>Wed, 16 Dec 2026</b></span><span><b>' + esc(A.event.venue) + '</b></span><span><b>11:00 AM IST</b></span></div>' +
         '<div class="hb-count" data-hb-count>' + countdownHTML() + '</div>' +
@@ -277,7 +277,7 @@
   function statLine(b) {
     var out = [b.m + (b.m === 1 ? ' match' : ' matches')];
     var bat = b.bat, bowl = b.bowl;
-    var showBowl = bowl && bowl.balls >= 12, showBat = bat && (bat.balls >= 10 || !showBowl);
+    var showBowl = bowl && (bowl.balls >= 24 || bowl.wkts > 0), showBat = bat && (bat.balls >= 10 || !showBowl);
     var batTxt = showBat ? fmt(bat.runs) + ' runs · SR ' + bat.sr : null;
     var bowlTxt = showBowl ? bowl.wkts + (bowl.wkts === 1 ? ' wkt' : ' wkts') + ' · Econ ' + bowl.econ : null;
     var bowlFirst = showBowl && (!showBat || bowl.balls / 6 > bat.balls / 3);
@@ -350,7 +350,7 @@
       });
       var mega = /mega/i.test(R.auction);
       var html = '<div class="hb">' +
-        '<div class="hb-hero reveal"><div class="hb-kicker">IPL ' + R.season + ' · ' + esc(R.auction) + ' report cards</div>' +
+        '<div class="hb-hero"><div class="hb-kicker">IPL ' + R.season + ' · ' + esc(R.auction) + ' report cards</div>' +
         '<h2>Who bought well?</h2>' +
         '<div class="hb-meta"><span>Every buy from the ' + esc(auctionMonth(R.auctionDate)) + ' ' + (mega ? 'mega' : 'mini') + ' auction, graded on what it delivered in IPL ' + R.season + '.</span></div>' +
         '<div class="hb-filters" style="margin:14px 0 0"><span class="hb-seg" id="rc-year">' + [2025, 2026].map(function (y) {
@@ -389,7 +389,7 @@
         '<p><b>Team grade.</b> The average of a team’s graded buys, weighted by what it paid, from A to E. “Thin sample” means fewer than 3 graded buys, or most of the money went on players with under 5 games.</p>' +
         '<p><b>Not graded.</b> Players who were replaced, never played, or played under 5 matches are listed but not graded. Retentions are shown with the same numbers but no grade, because their prices are not bids.</p>' +
         '<p><b>Limits.</b> One season of data per auction, and big buys are often bought for more than one season. Under 7 matches is flagged as a small sample. ' +
-        (mega ? '' : 'A mini auction has few buys, so the 2026 price curve is flatter and team grades rest on two to four players each. ') +
+        (mega ? '' : 'A mini auction has few buys, so the 2026 price curve is flatter and team grades rest on one to four players each. ') +
         'The model sees only runs and wickets; it cannot see leadership, matchups or a player’s role.</p></div></div>' +
 
         '<div class="hb-note">Prices: ' + R.sources.map(function (s) { return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.label) + '</a>'; }).join(' · ') +
