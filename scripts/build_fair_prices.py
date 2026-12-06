@@ -11,7 +11,8 @@ Inputs (all generated or hand-checked elsewhere):
 
 METHOD
   1. Projected impact.  Per-match Runs Added, weighted 0.6 x 2026 + 0.4 x 2025 (weights
-     renormalised when a player has one season).  Runs Added is measured against the
+     renormalised when a player has one season; each season's weight is applied per match
+     played, so a 3-match season cannot outweigh a 16-match one).  Runs Added is measured against the
      average player (0), but a team's real alternative is a fringe player: those who played
      1-4 matches in a season average about -5 per match (the replacement rate, computed
      here).  Rates from few matches are pulled toward that replacement rate by M / (M + 4),
@@ -40,6 +41,10 @@ SHRINK_K = 4
 MAX_M = 14
 MIN_BOTH = 5
 FLOOR = 0.3  # lowest reserve price; an unfilled slot costs at least this
+# Released-list spelling -> final-list spelling of the same player. Each was checked by team:
+# the final list names the releasing team as the player's 2026 team (the builder re-checks).
+SAME = {"AM Ghazanfar": "Allah Mohammad Ghazanfar", "Mahipal Lamror": "Mahipal Lomror",
+        "Pravin Dubey": "Praveen Dubey", "Emanjot Chahal": "Emanjot Singh Chahal"}
 
 
 def load(p):
@@ -117,13 +122,16 @@ def main():
 
     def project(seasons):
         """(projected Runs Added, value over replacement, its SE, expected matches, rate, matches)."""
-        ws = sum(W[y] for y in seasons)
-        rate = sum(W[y] * s["impact"]["perMatch"] for y, s in seasons.items()) / ws
+        # season weights 0.6 / 0.4 applied per match, so a 3-match season cannot outweigh a 16-match one
+        a = {y: W[y] * s["m"] for y, s in seasons.items()}
+        sa = sum(a.values())
+        rate = sum(a[y] * s["impact"]["perMatch"] for y, s in seasons.items()) / sa
         M = sum(s["m"] for s in seasons.values())
         k = M / (M + SHRINK_K)
         rate = repl + k * (rate - repl)  # few matches -> pulled toward a fringe player's rate
+        ws = sum(W[y] for y in seasons)
         exp_m = min(MAX_M, sum(W[y] * s["m"] for y, s in seasons.items()) / ws)
-        se = k * sigma * math.sqrt(sum((W[y] / ws) ** 2 / s["m"] for y, s in seasons.items()))
+        se = k * sigma * math.sqrt(sum(W[y] ** 2 * s["m"] for y, s in seasons.items())) / sa
         return rate * exp_m, (rate - repl) * exp_m, se * exp_m, exp_m, rate, M
 
     # reference: value over replacement for every player with 2025-26 IPL matches
@@ -151,20 +159,28 @@ def main():
                      "team26": p.get("ipl2026"), "status": p.get("status"), "inFinal": True})
         seen.add(norm(p["name"]))
     for n, (c, p) in released.items():
-        if norm(n) in seen:
+        if norm(SAME.get(n, n)) in seen:
             for q in pool:
-                if norm(q["name"]) == norm(n):
+                if norm(q["name"]) == norm(SAME.get(n, n)):
+                    if n in SAME and q.get("team26") != c:
+                        raise SystemExit(f"{n} -> {q['name']}: final list gives 2026 team {q.get('team26')}, released by {c}")
                     q["releasedBy"] = c
+                    if n != q["name"]:
+                        q["alsoKnownAs"] = n
             continue
         pool.append({"name": n, "overseas": bool(p.get("overseas")), "base": None, "role": None,
                      "team26": c, "releasedBy": c, "inFinal": False if final else None})
 
     retained = {norm(p["name"]) for t in A["teams"].values() for p in t["retained"]}
+    LINK = {q["name"]: q["alsoKnownAs"] for q in pool if q.get("alsoKnownAs")}
 
     def resolve(name, y, team=None):
         """Display name in impact[y]: exact, alias, normalised; a team narrows a clash."""
         P = I[y]
-        cands = [name, CS.get(name), AL.get(name), AL.get(CS.get(name) or "")]
+        cands = []
+        for nm in (name, LINK.get(name)):
+            if nm:
+                cands += [nm, CS.get(nm), AL.get(nm), AL.get(CS.get(nm) or "")]
         for c in cands:
             if c and c in P and (team is None or y != 2026 or P[c]["team"] == team):
                 return c
@@ -184,8 +200,8 @@ def main():
             if d_ and d_ in claimed[y] and claimed[y][d_] != q["name"]:
                 other = by_name[claimed[y][d_]]
                 # a released player listed under another spelling in the final list: same
-                # 2026 record on the same team -> same player
-                if not q["inFinal"] and other["inFinal"] and y == 2026 and I[y][d_]["team"] == q.get("team26"):
+                # record, and the final list names the releasing team as his 2026 team
+                if not q["inFinal"] and other["inFinal"] and other.get("team26") == q.get("team26"):
                     other["releasedBy"] = q["releasedBy"]
                     other.setdefault("alsoKnownAs", q["name"])
                     dup = other
@@ -282,7 +298,7 @@ def main():
         "pool": "official final list" if F else "released players (final list not yet published or not reachable)",
         "finalList": {k: F[k] for k in ("date", "url", "pdf", "count")} if F else None,
         "model": {
-            "projection": "0.6 x 2026 + 0.4 x 2025 Runs Added per match (renormalised for one season), pulled toward the replacement rate by M/(M+4), x expected matches (weighted mean, max 14)",
+            "projection": "0.6 x 2026 + 0.4 x 2025 Runs Added per match (weights applied per match played; renormalised for one season), pulled toward the replacement rate by M/(M+4), x expected matches (weighted mean, max 14)",
             "replacementPerMatch": round(repl, 2), "replacement": "matches-weighted Runs Added per match of players with 1-4 matches in a season, 2025-26",
             "curve": "rank-matched: percentile of value over replacement among all players with 2025-26 IPL matches -> same percentile of 2026 mini-auction prices",
             "curvePlayers": len(imp_ref), "priceImpactBuys": len(graded), "miniPrices": len(mini_prices),
