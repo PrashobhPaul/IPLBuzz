@@ -608,6 +608,12 @@ def main():
             print(y, "curated vs generated:", r["totals"], "runs diffs", len(r["runsDiff"]), "wkts diffs", len(r["wktsDiff"]), "points diffs", len(r["pointsDiff"]))
         if r.get("points"):
             print(y, "points vs reference:", "order ok" if r["points"]["orderMatches"] else "ORDER DIFFERS", r["points"]["diffs"])
+    # A points table that disagrees with its official reference must not be
+    # published: fail here, so the workflow skips the commit step.
+    bad = {y: r["points"] for y, r in report.items()
+           if r.get("points") and (r["points"]["diffs"] or not r["points"]["orderMatches"])}
+    if bad:
+        raise SystemExit(f"Points table does not reconcile with the official reference: {json.dumps(bad)}")
 
 
 if __name__ == "__main__":

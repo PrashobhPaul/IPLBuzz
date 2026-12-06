@@ -64,7 +64,9 @@ with sync_playwright() as p:
             page.evaluate(f"showView('{v}')"); page.wait_for_timeout(700)
             page.screenshot(path=f"{OUT}/{label}-{v}.png")
             photos.update(page.evaluate("Array.from(document.querySelectorAll('img.pimg')).filter(i=>i.complete&&i.naturalWidth>0).map(i=>i.alt)"))
-        report["checks"].append({"name": f"{label} player photos loaded", "ok": True, "value": sorted(photos)})
+        # Several squad players have photos in players/, so at least one must load;
+        # none loading means the photo URL mapping is broken.
+        report["checks"].append({"name": f"{label} player photos loaded", "ok": len(photos) > 0, "value": sorted(photos)})
         ctx.close()
     b.close()
 

@@ -17,6 +17,7 @@ on:
       - "data/seasons/*/abandoned.json"
       - "data/seasons/*/excluded.json"
       - "data/seasons/curated.json"
+      - "data/seasons/*/points-check.json"
       - ".github/workflows/build-seasons.yml"
 
 permissions:
