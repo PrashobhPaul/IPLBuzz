@@ -248,13 +248,16 @@
   }
 
   // Auction view = two tabs: the IPL 2027 hub (live) and report cards for past auctions.
-  var auctionTab = 'live';
+  var LIVE_URL = 'data/auction/live-2027.json';
+  var onAuctionDay = Date.now() > AUCTION_START - 2 * 3600e3 && Date.now() < AUCTION_START + 40 * 3600e3;
+  var auctionTab = onAuctionDay ? 'track' : 'live';
   function renderAuction() {
     var host = document.getElementById('auction-content');
     if (!host) return;
     host.innerHTML = '<div class="hb" style="padding-bottom:0"><div class="atabs hb-atabs" id="hb-auc-tabs">' +
-      [['live', 'IPL 2027 auction'], ['report', 'Report cards 2025–26']].map(function (t) {
-        return '<button class="atab' + (auctionTab === t[0] ? ' on' : '') + '" data-t="' + t[0] + '">' + t[1] + '</button>';
+      [['live', 'IPL 2027 auction'], ['track', 'Live tracker'], ['report', 'Report cards 2025–26']].map(function (t) {
+        return '<button class="atab' + (auctionTab === t[0] ? ' on' : '') + '" data-t="' + t[0] + '">' +
+          (t[0] === 'track' ? '<i class="lt-dot"></i>' : '') + t[1] + '</button>';
       }).join('') + '</div></div><div id="hb-auc-body"></div>';
     host.querySelectorAll('#hb-auc-tabs .atab').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -264,7 +267,8 @@
       });
     });
     var body = document.getElementById('hb-auc-body');
-    if (auctionTab === 'report') renderReport(body); else renderLive(body);
+    clearTimeout(trackTimer);
+    if (auctionTab === 'report') renderReport(body); else if (auctionTab === 'track') renderTrack(body); else renderLive(body);
   }
 
   function renderLive(root) {
@@ -351,6 +355,164 @@
       });
     }).catch(function (e) {
       root.innerHTML = '<div class="hb"><div class="hb-empty">The auction data could not load. Check your connection and try again.</div></div>';
+      console.error(e);
+    });
+  }
+
+  // ═══════════════ LIVE AUCTION TRACKER ═══════════════
+  // Data: data/auction/live-2027.json, written by scripts/poll_auction.py (Live auction tracker
+  // workflow) from the official iplt20.com auction feeds, with a hand-edited fallback file.
+  var trackTimer = null, trackState = { all: false, team: null };
+  var VERDICT = { bargain: ['Bargain', 'steal'], fair: ['Fair', 'fair'], over: ['Overpaid', 'over'], none: ['No fair price', 'st'] };
+  function hhmm(iso) {
+    var d = iso ? new Date(iso) : null;
+    if (!d || isNaN(d)) return '–';
+    return d.toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: true }) + ' IST';
+  }
+  function fairIndex(F) {
+    var m = {};
+    if (F) F.players.forEach(function (p) { m[p.name] = p; });
+    return m;
+  }
+  function verdict(r, FI) {
+    var f = FI[r.player];
+    if (!f || f.fair == null) return 'none';
+    if (r.price < f.lo - 0.001) return 'bargain';
+    if (r.price > f.hi + 0.001) return 'over';
+    return 'fair';
+  }
+  function verdictChip(v) { return '<span class="rc-g ' + VERDICT[v][1] + '">' + VERDICT[v][0] + '</span>'; }
+  function saleRow(r, FI) {
+    var f = FI[r.player], v = verdict(r, FI);
+    var bits = [esc(team(r.team).name)];
+    if (r.set) bits.push('Set ' + esc(r.set));
+    if (r.base != null) bits.push('Base ' + crs(r.base));
+    return '<div class="lt-sale">' + logo(r.team) +
+      '<div style="min-width:0"><b>' + esc(r.player) + '</b>' + (r.overseas ? '<span class="hb-tag os">OS</span>' : '') +
+      (r.source === 'manual' ? '<span class="hb-tag st">Entered by hand</span>' : '') +
+      '<div class="rc-line">' + bits.join(' · ') + '</div>' +
+      '<div class="rc-line rc-dim">' + (f && f.fair != null ? 'Fair ' + crs(f.fair) + ' (' + crs(f.lo) + '–' + crs(f.hi) + ')' : (f ? 'No IPL data 2025–26' : 'Not in our fair-price pool')) +
+      ' · seen ' + hhmm(r.seenAt) + '</div></div>' +
+      '<div class="lt-px"><b>' + crs(r.price) + '</b><span>cr</span>' + verdictChip(v) + '</div></div>';
+  }
+  function trackPurses(L, A, FI) {
+    var codes = Object.keys(L.purses).sort(function (a, b) {
+      var pa = L.purses[a], pb = L.purses[b];
+      return (pb.official ? pb.official.left : pb.left) - (pa.official ? pa.official.left : pa.left);
+    });
+    var maxP = Math.max.apply(null, codes.map(function (c) { return L.purses[c].start; }));
+    return '<div class="hb-race">' + codes.map(function (c) {
+      var e = L.purses[c], left = e.left, col = team(c).color;
+      var buys = L.sold.filter(function (r) { return r.team === c; });
+      var must = Math.max(0, A.rules.squadMin - e.squad);
+      return '<div class="hb-rrow lt-row" data-team="' + c + '">' + logo(c) +
+        '<div><div class="hb-rname">' + esc(team(c).name) + '</div>' +
+        '<div class="hb-bar"><i style="width:' + Math.max(0, 100 * left / maxP).toFixed(1) + '%;background:linear-gradient(90deg,' + col + ',var(--gold))"></i></div>' +
+        '<div class="hb-chips">' + (e.bought ? '<span class="hb-chip">' + e.bought + ' bought · ' + crs(e.spent) + ' cr</span>' : '') +
+        '<span class="hb-chip">' + e.slotsLeft + ' slots left</span><span class="hb-chip">' + e.overseasLeft + ' overseas left</span>' +
+        (must ? '<span class="hb-chip warn">Must buy ' + must + '</span>' : '') +
+        (e.check === 'diff' ? '<span class="hb-chip warn">Official purse ' + crs(e.official.left) + ' cr</span>' : '') + '</div></div>' +
+        '<div class="hb-rnum"><b>' + Number(left).toFixed(2) + '</b><span>₹ cr left</span></div></div>' +
+        '<div class="hb-tslot" id="lt-team-' + c + '">' + (trackState.team === c ?
+          '<div class="hb-card lt-buys">' + (buys.length ? buys.slice().reverse().map(function (r) { return saleRow(r, FI); }).join('') : '<div class="hb-empty">No buys yet.</div>') + '</div>' : '') + '</div>';
+    }).join('') + '</div>';
+  }
+  function watchSection(A, F) {
+    if (!F) return '';
+    var codes = Object.keys(A.teams).sort(function (a, b) { return A.teams[b].purseLeft - A.teams[a].purseLeft; });
+    return '<div class="hb-sec"><h3>What to watch</h3><div class="hb-sub" style="margin:-6px 0 12px">The three highest fair prices in each team’s best-value plan. When the bidding starts, each sale is marked Bargain, Fair or Overpaid against the fair range.</div>' +
+      '<div class="fp-grid">' + codes.map(function (c) {
+        var t = A.teams[c], P = F.teams[c];
+        if (!P) return '';
+        var top = P.targets.slice().sort(function (a, b) { return b.fair - a.fair; }).slice(0, 3);
+        return '<div class="hb-card fp-team" style="--c:' + team(c).color + '"><div class="hb-thead">' + logo(c, 'sm') +
+          '<div style="min-width:0"><div class="hb-rname">' + esc(team(c).name) + '</div>' +
+          '<div class="hb-chips"><span class="hb-chip gold">' + cr(t.purseLeft) + '</span><span class="hb-chip">' + t.slots + ' slots · ' + t.overseasSlots + ' overseas</span></div></div></div>' +
+          (top.length ? top.map(function (x, i) {
+            return '<div class="fp-li"><span class="hb-rk' + (i === 0 ? ' r1' : '') + '">' + (i + 1) + '</span><div style="min-width:0"><b>' + esc(x.name) + '</b>' +
+              (x.overseas ? '<span class="hb-tag os">OS</span>' : '') + '<div class="rc-line rc-dim">' + (ROLE[x.role] || '') + ' · base ' + crs(x.base) + '</div></div>' +
+              '<div class="n"><b class="fp-v">' + crs(x.fair) + '</b><div class="rc-sm2">' + crs(x.lo) + '–' + crs(x.hi) + '</div></div></div>';
+          }).join('') : '<div class="hb-empty">No priced player fits.</div>') + '</div>';
+      }).join('') + '</div></div>';
+  }
+  function trackNote(L) {
+    return '<div class="hb-note">Source: <a href="' + esc(L.source.page) + '" target="_blank" rel="noopener">official IPL auction page</a> (its sold, unsold and teams feeds), polled about every 5 minutes on auction day. ' +
+      'GitHub can start scheduled runs late, so a sale can take longer to show here. This page refreshes itself every 60 seconds while the auction is live. ' +
+      'Purses are each team’s official purse after retentions minus its buys, checked against the official purse figures. Sale times are when the tracker first saw the sale. ' +
+      'Verdicts compare the price with our fair range (see How fair prices work in the IPL 2027 auction tab).</div>';
+  }
+  function renderTrack(root, quiet) {
+    if (!quiet) root.innerHTML = '<div class="hb-loading">Loading the live tracker…</div>';
+    Promise.all([fetch(LIVE_URL + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error(LIVE_URL + ' ' + r.status);
+      return r.json();
+    }), getJSON(AUCTION_URL), getJSON('data/auction/fair-2027.json').catch(function () { return null; })]).then(function (res) {
+      if (auctionTab !== 'track' || !root.isConnected) return;
+      var L = res[0], A = res[1], F = res[2], FI = fairIndex(F);
+      var started = Date.now() >= AUCTION_START, pre = L.status === 'pre';
+      var src = L.source || {}, errs = src.errors || [];
+      var stale = L.status === 'live' && L.checked && Date.now() - new Date(L.checked) > 20 * 6e4;
+      var counts = { bargain: 0, fair: 0, over: 0, none: 0 };
+      L.sold.forEach(function (r) { counts[verdict(r, FI)]++; });
+      var recent = L.sold.slice().reverse(), shown = trackState.all ? recent : recent.slice(0, 10);
+      var top = L.sold.slice().sort(function (a, b) { return b.price - a.price; })[0];
+
+      var html = '<div class="hb" id="hb-track">' +
+        '<div class="hb-hero reveal in"><div class="hb-kicker">TATA IPL ' + L.season + ' · Live auction tracker</div>' +
+        '<h2>' + (L.status === 'done' ? 'Auction complete' : L.status === 'live' ? '<i class="lt-dot big"></i>Live from Goa' : started ? 'Waiting for the first sale' : 'Starts Wed 16 Dec, 11:00 AM IST') + '</h2>' +
+        (pre && !started ? '<div class="hb-count" data-hb-count>' + countdownHTML() + '</div>' : '') +
+        '<div class="hb-meta lt-stamp"><span>Updated <b>' + hhmm(L.updated) + '</b></span>' +
+        (L.checked && L.checked !== L.updated ? '<span>Last checked <b>' + hhmm(L.checked) + '</b></span>' : '') +
+        '<span>' + (src.ok ? 'Official feed OK' : src.lastOk ? 'Official feed last read ' + hhmm(src.lastOk) : 'Official feed not read yet') + '</span></div>' +
+        (pre ? '' : '<div class="hb-kpis">' +
+          '<div class="hb-kpi"><b>' + L.counts.sold + '</b><span>Sold</span></div>' +
+          '<div class="hb-kpi"><b>' + crs(L.counts.spent) + ' cr</b><span>Spent</span></div>' +
+          '<div class="hb-kpi"><b>' + L.counts.unsold + '</b><span>Unsold</span></div>' +
+          '<div class="hb-kpi"><b>' + (top ? crs(top.price) + ' cr' : '–') + '</b><span>' + (top ? 'Top buy · ' + esc(top.player) : 'Top buy') + '</span></div></div>') +
+        '</div>' +
+
+        (errs.length ? '<div class="hb-card lt-warn">The official feed could not be read since ' + hhmm(errs[0].since) + ' (' + errs.map(function (e) { return esc(e.feed); }).join(', ') +
+          '). Showing the last good data' + (L.counts.manual ? ', plus ' + L.counts.manual + ' row' + (L.counts.manual > 1 ? 's' : '') + ' entered by hand' : '') + '.</div>' : '') +
+        (stale ? '<div class="hb-card lt-warn">No update for ' + Math.round((Date.now() - new Date(L.checked)) / 6e4) + ' minutes. GitHub may be running the scheduled poll late.</div>' : '') +
+
+        (pre ? '' :
+          '<div class="hb-sec"><h3>Latest sales</h3><div class="hb-chips lt-vsum" style="margin:-4px 0 12px">' +
+          ['bargain', 'fair', 'over', 'none'].map(function (k) { return '<span class="rc-g ' + VERDICT[k][1] + '">' + VERDICT[k][0] + ' · ' + counts[k] + '</span>'; }).join('') + '</div>' +
+          '<div class="hb-card lt-ticker">' + (shown.length ? shown.map(function (r) { return saleRow(r, FI); }).join('') : '<div class="hb-empty">No sales yet.</div>') + '</div>' +
+          (recent.length > shown.length ? '<div style="text-align:center;margin-top:12px"><button class="hb-chip gold" id="lt-more" style="cursor:pointer;font-size:13px;padding:6px 14px">Show all ' + recent.length + ' sales</button></div>' : '') + '</div>') +
+
+        '<div class="hb-sec"><h3>Purse race</h3><div class="hb-sub" style="margin:-6px 0 12px">' + (pre ? 'Money, slots and overseas slots each team takes into the auction.' : 'Money left, slots and overseas slots after each sale. Tap a team for its buys.') + '</div>' +
+        trackPurses(L, A, FI) + '</div>' +
+
+        (pre ? watchSection(A, F) :
+          '<div class="hb-sec"><h3>Unsold · ' + L.unsold.length + '</h3><div class="hb-card">' + (L.unsold.length ? '<div class="lt-unsold">' + L.unsold.map(function (r) {
+            return '<span class="lt-u">' + esc(r.player) + (r.overseas ? ' <i>OS</i>' : '') + (r.base != null ? ' <small>' + crs(r.base) + '</small>' : '') + '</span>';
+          }).join('') + '</div><div class="rc-line rc-dim" style="margin-top:8px">Unsold players can come back in the accelerated rounds; a later sale moves them to the sales list.</div>' : '<div class="hb-empty">No unsold players yet.</div>') + '</div></div>') +
+        trackNote(L) + '</div>';
+      root.innerHTML = html;
+      if (pre && !started) startTimer();
+      var more = document.getElementById('lt-more');
+      if (more) more.onclick = function () { trackState.all = true; renderTrack(root, true); };
+      root.querySelectorAll('.lt-row').forEach(function (row) {
+        row.addEventListener('click', function () {
+          if (pre) return;
+          var c = row.getAttribute('data-team');
+          trackState.team = trackState.team === c ? null : c;
+          renderTrack(root, true);
+        });
+      });
+      // Refresh every 60 s while live (and from 30 min before the start, to catch the switch to live).
+      clearTimeout(trackTimer);
+      if (L.status === 'live' || (pre && Date.now() > AUCTION_START - 30 * 6e4)) {
+        trackTimer = setTimeout(function refresh() {
+          if (auctionTab !== 'track' || !root.isConnected) return;
+          if (document.hidden) { trackTimer = setTimeout(refresh, 60e3); return; }
+          renderTrack(root, true);
+        }, 60e3);
+      }
+    }).catch(function (e) {
+      if (!quiet) root.innerHTML = '<div class="hb"><div class="hb-empty">The live tracker could not load. Check your connection and try again.</div></div>';
+      else { clearTimeout(trackTimer); trackTimer = setTimeout(function () { renderTrack(root, true); }, 60e3); }
       console.error(e);
     });
   }
@@ -671,6 +833,6 @@
 
   window.Hub = {
     renderAuction: renderAuction, renderHistory: renderHistory, homeBanner: homeBanner,
-    auctionTab: function (t) { auctionTab = t === 'report' ? 'report' : 'live'; }
+    auctionTab: function (t) { auctionTab = t === 'report' || t === 'track' ? t : 'live'; }
   };
 })();

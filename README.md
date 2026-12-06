@@ -48,6 +48,7 @@ python3 -m http.server 8000
 ## Features
 
 - **Auction 2027** — countdown to the 16 Dec mini auction in Goa, the purse race for all ten teams, retained and released squads with each player's IPL career, the released-player pool, the 1,220-player register and the rules. Figures come from the official IPL media advisories (18 and 25 Nov 2026).
+- **Live auction tracker** — on auction day (16 Dec 2026, 11:00 IST) the Auction view's Live tracker tab shows each sale with a Bargain / Fair / Overpaid verdict against our fair range, the purse race (purse, slots and overseas slots left), the unsold list, and refreshes every 60 s. Before the auction it shows a countdown and what to watch for each team.
 - **History** — every IPL season from 2008: champions, Orange and Purple Caps, title count, all-time records, head to head and all-time team records, built from Cricsheet and checked against the official winners.
 - **Home** — champions banner, final standings (with playoff cut-off) and season awards
 - **Matches** — every match with detailed scorecards and analytics
@@ -72,6 +73,8 @@ Each season (2025 onward) lives in `data/seasons/<season>/` and is picked with t
 | `Teams.csv` · `Squads.csv` | Team metadata (captain/coach) and full squads |
 
 All-time history lives in `data/history/*.json`. The **Build history data** GitHub Action (`.github/workflows/build-data.yml`) rebuilds it from Cricsheet every Monday, or on demand, and fails loudly in `meta.json` if a champion or cap winner disagrees with the official record. Auction data lives in `data/auction/2027.json`.
+
+**Live auction data.** The **Live auction tracker** Action (`.github/workflows/live-auction.yml`, `scripts/poll_auction.py`) reads the official sold, unsold and teams feeds behind iplt20.com/auction/2027 every 5 minutes on 16–17 Dec and commits `data/auction/live-2027.json` when something changes; GitHub can start scheduled runs late, so updates may lag. If the official feed is down or wrong, it keeps the last good data and records the error. As a fallback you can open `data/auction/live-2027-manual.json` in the GitHub web UI, add one row per sale to `sold` (`{"player": "Name as on the official list", "team": "CSK", "price": 2.5}`, price in crore) and unsold names to `unsold`, then commit: the Action merges it within a couple of minutes. Official rows always win over hand-entered ones, and names not on the official list are skipped.
 
 Match data is sourced from **[Cricsheet](https://cricsheet.org)** ball-by-ball records (ODbL). All leaderboards, the points table and analytics are computed in-browser, so every number reconciles with the scorecards.
 

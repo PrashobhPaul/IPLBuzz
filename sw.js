@@ -1,4 +1,4 @@
-const VERSION = 'iplbuzz-v9';
+const VERSION = 'iplbuzz-v10';
 const STATIC_CACHE = `${VERSION}-static`;
 const DATA_CACHE = `${VERSION}-data`;
 
@@ -39,6 +39,8 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
+  // Live auction file: always from the network (the page polls it with a cache-busting query).
+  if (/\/data\/auction\/live-\d+\.json$/.test(url.pathname)) return;
   const isData = /\.(csv|json)$/i.test(url.pathname);
 
   if (isData) {

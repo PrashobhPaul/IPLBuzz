@@ -1,0 +1,5 @@
+{
+ "_howto": "Fallback only, for when the official feed fails on auction day. Add one row per sale to 'sold' as {\"player\": \"Name as on the official list\", \"team\": \"CSK\", \"price\": 2.5} (price in crore) and unsold names to 'unsold'. Commit from the GitHub web UI; the Live auction tracker workflow merges it within a minute or two. Official rows always win over these.",
+ "sold": [],
+ "unsold": []
+}

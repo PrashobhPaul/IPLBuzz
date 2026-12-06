@@ -1,0 +1,121 @@
+{
+ "status": 200,
+ "data": {
+  "competition": "ipl",
+  "seasonYear": 2027,
+  "auctionStatus": "live",
+  "teams": [
+   {
+    "id": "CSK",
+    "name": "Chennai Super Kings",
+    "shortName": "CSK",
+    "purseTotal": 130,
+    "purseSpent": 118.15,
+    "purseRemaining": 11.85,
+    "totalPlayers": 21,
+    "playersBought": 2,
+    "overseas": 8
+   },
+   {
+    "id": "DC",
+    "name": "Delhi Capitals",
+    "shortName": "DC",
+    "purseTotal": 130,
+    "purseSpent": 93.25,
+    "purseRemaining": 36.75,
+    "totalPlayers": 18,
+    "playersBought": 2,
+    "overseas": 5
+   },
+   {
+    "id": "GT",
+    "name": "Gujarat Titans",
+    "shortName": "GT",
+    "purseTotal": 130,
+    "purseSpent": 123.85,
+    "purseRemaining": 6.15,
+    "totalPlayers": 23,
+    "playersBought": 1,
+    "overseas": 7
+   },
+   {
+    "id": "KKR",
+    "name": "Kolkata Knight Riders",
+    "shortName": "KKR",
+    "purseTotal": 130,
+    "purseSpent": 92.1,
+    "purseRemaining": 37.9,
+    "totalPlayers": 20,
+    "playersBought": 3,
+    "overseas": 8
+   },
+   {
+    "id": "LSG",
+    "name": "Lucknow Super Giants",
+    "shortName": "LSG",
+    "purseTotal": 130,
+    "purseSpent": 94.1,
+    "purseRemaining": 35.9,
+    "totalPlayers": 21,
+    "playersBought": 3,
+    "overseas": 7
+   },
+   {
+    "id": "MI",
+    "name": "Mumbai Indians",
+    "shortName": "MI",
+    "purseTotal": 130,
+    "purseSpent": 103.75,
+    "purseRemaining": 26.25,
+    "totalPlayers": 18,
+    "playersBought": 2,
+    "overseas": 8
+   },
+   {
+    "id": "PBKS",
+    "name": "Punjab Kings",
+    "shortName": "PBKS",
+    "purseTotal": 130,
+    "purseSpent": 115.6,
+    "purseRemaining": 14.4,
+    "totalPlayers": 21,
+    "playersBought": 2,
+    "overseas": 6
+   },
+   {
+    "id": "RCB",
+    "name": "Royal Challengers Bengaluru",
+    "shortName": "RCB",
+    "purseTotal": 130,
+    "purseSpent": 122.25,
+    "purseRemaining": 7.75,
+    "totalPlayers": 22,
+    "playersBought": 2,
+    "overseas": 8
+   },
+   {
+    "id": "RR",
+    "name": "Rajasthan Royals",
+    "shortName": "RR",
+    "purseTotal": 130,
+    "purseSpent": 106.95,
+    "purseRemaining": 23.05,
+    "totalPlayers": 21,
+    "playersBought": 2,
+    "overseas": 7
+   },
+   {
+    "id": "SRH",
+    "name": "Sunrisers Hyderabad",
+    "shortName": "SRH",
+    "purseTotal": 130,
+    "purseSpent": 103.85,
+    "purseRemaining": 26.15,
+    "totalPlayers": 21,
+    "playersBought": 3,
+    "overseas": 8
+   }
+  ]
+ },
+ "error": {}
+}

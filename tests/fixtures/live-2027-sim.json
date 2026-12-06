@@ -1,0 +1,629 @@
+{
+ "season": 2027,
+ "status": "live",
+ "officialStatus": "live",
+ "start": "2026-12-16T11:00:00+05:30",
+ "updated": "2026-12-16T07:45:00Z",
+ "checked": "2026-12-16T07:45:00Z",
+ "source": {
+  "label": "iplt20.com auction feeds (the JSON behind the official auction page)",
+  "page": "https://www.iplt20.com/auction/2027",
+  "feeds": "https://www.iplt20.com/api/bff/auction/2027/{sold,unsold,teams}",
+  "ok": true,
+  "lastOk": "2026-12-16T07:45:00Z",
+  "errors": []
+ },
+ "counts": {
+  "sold": 23,
+  "unsold": 8,
+  "spent": 70.95,
+  "overseasSold": 17,
+  "manual": 1
+ },
+ "sold": [
+  {
+   "player": "Bevon Jacobs",
+   "team": "CSK",
+   "price": 2.0,
+   "base": 2.0,
+   "overseas": true,
+   "role": "bat",
+   "rtm": false,
+   "source": "official",
+   "set": "BA1",
+   "lot": 1,
+   "seenAt": "2026-12-16T06:30:00Z"
+  },
+  {
+   "player": "Daryl Mitchell",
+   "team": "MI",
+   "price": 2.0,
+   "base": 2.0,
+   "overseas": true,
+   "role": "bat",
+   "rtm": false,
+   "source": "official",
+   "set": "BA1",
+   "lot": 2,
+   "seenAt": "2026-12-16T06:30:00Z"
+  },
+  {
+   "player": "Jake Fraser-McGurk",
+   "team": "RCB",
+   "price": 4.4,
+   "base": 2.0,
+   "overseas": true,
+   "role": "bat",
+   "rtm": false,
+   "source": "official",
+   "set": "BA1",
+   "lot": 3,
+   "seenAt": "2026-12-16T06:30:00Z"
+  },
+  {
+   "player": "Pathum Nissanka",
+   "team": "KKR",
+   "price": 1.0,
+   "base": 0.75,
+   "overseas": true,
+   "role": "bat",
+   "rtm": false,
+   "source": "official",
+   "set": "BA1",
+   "lot": 5,
+   "seenAt": "2026-12-16T06:30:00Z"
+  },
+  {
+   "player": "Shimron Hetmyer",
+   "team": "SRH",
+   "price": 7.2,
+   "base": 2.0,
+   "overseas": true,
+   "role": "bat",
+   "rtm": false,
+   "source": "official",
+   "set": "BA1",
+   "lot": 6,
+   "seenAt": "2026-12-16T06:30:00Z"
+  },
+  {
+   "player": "Sineth Jayawardena",
+   "team": "DC",
+   "price": 0.75,
+   "base": 0.75,
+   "overseas": true,
+   "role": "bat",
+   "rtm": false,
+   "source": "official",
+   "set": "BA1",
+   "lot": 7,
+   "seenAt": "2026-12-16T06:30:00Z"
+  },
+  {
+   "player": "Deepak Hooda",
+   "team": "PBKS",
+   "price": 2.0,
+   "base": 0.75,
+   "overseas": false,
+   "role": "ar",
+   "rtm": false,
+   "source": "official",
+   "set": "AL1",
+   "lot": 9,
+   "seenAt": "2026-12-16T06:30:00Z"
+  },
+  {
+   "player": "Duan Jansen",
+   "team": "RR",
+   "price": 1.0,
+   "base": 1.0,
+   "overseas": true,
+   "role": "ar",
+   "rtm": false,
+   "source": "official",
+   "set": "AL1",
+   "lot": 11,
+   "seenAt": "2026-12-16T06:30:00Z"
+  },
+  {
+   "player": "Rachin Ravindra",
+   "team": "GT",
+   "price": 2.6,
+   "base": 2.0,
+   "overseas": true,
+   "role": "ar",
+   "rtm": false,
+   "source": "official",
+   "set": "AL1",
+   "lot": 13,
+   "seenAt": "2026-12-16T06:30:00Z"
+  },
+  {
+   "player": "Shamar Springer",
+   "team": "LSG",
+   "price": 0.75,
+   "base": 0.75,
+   "overseas": true,
+   "role": "ar",
+   "rtm": false,
+   "source": "official",
+   "set": "AL1",
+   "lot": 14,
+   "seenAt": "2026-12-16T06:30:00Z"
+  },
+  {
+   "player": "Wanindu Hasaranga",
+   "team": "CSK",
+   "price": 14.2,
+   "base": 2.0,
+   "overseas": true,
+   "role": "ar",
+   "rtm": false,
+   "source": "official",
+   "set": "AL1",
+   "lot": 15,
+   "seenAt": "2026-12-16T06:30:00Z"
+  },
+  {
+   "player": "Kusal Mendis",
+   "team": "MI",
+   "price": 2.0,
+   "base": 1.0,
+   "overseas": true,
+   "role": "wk",
+   "rtm": false,
+   "source": "official",
+   "set": "WK1",
+   "lot": 17,
+   "seenAt": "2026-12-16T07:45:00Z"
+  },
+  {
+   "player": "Rahul Tripathi",
+   "team": "RCB",
+   "price": 2.0,
+   "base": 0.75,
+   "overseas": false,
+   "role": "wk",
+   "rtm": false,
+   "source": "official",
+   "set": "WK1",
+   "lot": 18,
+   "seenAt": "2026-12-16T07:45:00Z"
+  },
+  {
+   "player": "Shai Hope",
+   "team": "KKR",
+   "price": 2.0,
+   "base": 2.0,
+   "overseas": true,
+   "role": "wk",
+   "rtm": false,
+   "source": "official",
+   "set": "WK1",
+   "lot": 19,
+   "seenAt": "2026-12-16T07:45:00Z"
+  },
+  {
+   "player": "Anrich Nortje",
+   "team": "SRH",
+   "price": 4.4,
+   "base": 2.0,
+   "overseas": true,
+   "role": "bowl",
+   "rtm": false,
+   "source": "official",
+   "set": "FA1",
+   "lot": 21,
+   "seenAt": "2026-12-16T07:45:00Z"
+  },
+  {
+   "player": "Avesh Khan",
+   "team": "DC",
+   "price": 2.0,
+   "base": 2.0,
+   "overseas": false,
+   "role": "bowl",
+   "rtm": false,
+   "source": "official",
+   "set": "FA1",
+   "lot": 22,
+   "seenAt": "2026-12-16T07:45:00Z"
+  },
+  {
+   "player": "Deepak Chahar",
+   "team": "PBKS",
+   "price": 2.2,
+   "base": 2.0,
+   "overseas": false,
+   "role": "bowl",
+   "rtm": false,
+   "source": "official",
+   "set": "FA1",
+   "lot": 23,
+   "seenAt": "2026-12-16T07:45:00Z"
+  },
+  {
+   "player": "Matheesha Pathirana",
+   "team": "RR",
+   "price": 3.0,
+   "base": 2.0,
+   "overseas": true,
+   "role": "bowl",
+   "rtm": false,
+   "source": "official",
+   "set": "FA1",
+   "lot": 25,
+   "seenAt": "2026-12-16T07:45:00Z"
+  },
+  {
+   "player": "Trent Boult",
+   "team": "LSG",
+   "price": 8.4,
+   "base": 2.0,
+   "overseas": true,
+   "role": "bowl",
+   "rtm": false,
+   "source": "official",
+   "set": "FA1",
+   "lot": 26,
+   "seenAt": "2026-12-16T07:45:00Z"
+  },
+  {
+   "player": "Tushar Deshpande",
+   "team": "LSG",
+   "price": 2.4,
+   "base": 1.0,
+   "overseas": false,
+   "role": "bowl",
+   "rtm": false,
+   "source": "official",
+   "set": "FA1",
+   "lot": 27,
+   "seenAt": "2026-12-16T07:45:00Z"
+  },
+  {
+   "player": "Arab Gul",
+   "team": "KKR",
+   "price": 0.75,
+   "base": 0.75,
+   "overseas": true,
+   "role": "bowl",
+   "rtm": false,
+   "source": "official",
+   "set": "SP1",
+   "lot": 29,
+   "seenAt": "2026-12-16T07:45:00Z"
+  },
+  {
+   "player": "Maheesh Theekshana",
+   "team": "SRH",
+   "price": 2.4,
+   "base": 1.0,
+   "overseas": true,
+   "role": "bowl",
+   "rtm": false,
+   "source": "official",
+   "set": "SP1",
+   "lot": 30,
+   "seenAt": "2026-12-16T07:45:00Z"
+  },
+  {
+   "player": "Krish Bhagat",
+   "team": "DC",
+   "price": 1.5,
+   "base": 0.3,
+   "overseas": false,
+   "role": "ar",
+   "rtm": false,
+   "source": "manual",
+   "set": "UAL1",
+   "lot": 41,
+   "seenAt": "2026-12-16T07:45:00Z"
+  }
+ ],
+ "unsold": [
+  {
+   "player": "Karun Nair",
+   "base": 0.75,
+   "overseas": false,
+   "role": "bat",
+   "source": "official",
+   "set": "BA1",
+   "lot": 4
+  },
+  {
+   "player": "Ben Stokes",
+   "base": 2.0,
+   "overseas": true,
+   "role": "ar",
+   "source": "official",
+   "set": "AL1",
+   "lot": 8
+  },
+  {
+   "player": "Dian Forrester",
+   "base": 0.75,
+   "overseas": true,
+   "role": "ar",
+   "source": "official",
+   "set": "AL1",
+   "lot": 10
+  },
+  {
+   "player": "Nathan Smith",
+   "base": 1.0,
+   "overseas": true,
+   "role": "ar",
+   "source": "official",
+   "set": "AL1",
+   "lot": 12
+  },
+  {
+   "player": "Connor Esterhuizen",
+   "base": 0.75,
+   "overseas": true,
+   "role": "wk",
+   "source": "official",
+   "set": "WK1",
+   "lot": 16
+  },
+  {
+   "player": "Akash Deep",
+   "base": 1.0,
+   "overseas": false,
+   "role": "bowl",
+   "source": "official",
+   "set": "FA1",
+   "lot": 20
+  },
+  {
+   "player": "Jaydev Unadkat",
+   "base": 1.0,
+   "overseas": false,
+   "role": "bowl",
+   "source": "official",
+   "set": "FA1",
+   "lot": 24
+  },
+  {
+   "player": "Allah Mohammad Ghazanfar",
+   "base": 1.5,
+   "overseas": true,
+   "role": "bowl",
+   "source": "official",
+   "set": "SP1",
+   "lot": 28
+  }
+ ],
+ "purses": {
+  "CSK": {
+   "start": 28.05,
+   "spent": 16.2,
+   "left": 11.85,
+   "bought": 2,
+   "squad": 21,
+   "slotsLeft": 4,
+   "overseasLeft": 0,
+   "overseas": 8,
+   "official": {
+    "left": 11.85,
+    "squad": 21,
+    "overseas": 8
+   },
+   "check": "ok"
+  },
+  "MI": {
+   "start": 30.25,
+   "spent": 4.0,
+   "left": 26.25,
+   "bought": 2,
+   "squad": 18,
+   "slotsLeft": 7,
+   "overseasLeft": 0,
+   "overseas": 8,
+   "official": {
+    "left": 26.25,
+    "squad": 18,
+    "overseas": 8
+   },
+   "check": "ok"
+  },
+  "RCB": {
+   "start": 14.15,
+   "spent": 6.4,
+   "left": 7.75,
+   "bought": 2,
+   "squad": 22,
+   "slotsLeft": 3,
+   "overseasLeft": 0,
+   "overseas": 8,
+   "official": {
+    "left": 7.75,
+    "squad": 22,
+    "overseas": 8
+   },
+   "check": "ok"
+  },
+  "KKR": {
+   "start": 41.65,
+   "spent": 3.75,
+   "left": 37.9,
+   "bought": 3,
+   "squad": 20,
+   "slotsLeft": 5,
+   "overseasLeft": 0,
+   "overseas": 8,
+   "official": {
+    "left": 37.9,
+    "squad": 20,
+    "overseas": 8
+   },
+   "check": "ok"
+  },
+  "SRH": {
+   "start": 40.15,
+   "spent": 14.0,
+   "left": 26.15,
+   "bought": 3,
+   "squad": 21,
+   "slotsLeft": 4,
+   "overseasLeft": 0,
+   "overseas": 8,
+   "official": {
+    "left": 26.15,
+    "squad": 21,
+    "overseas": 8
+   },
+   "check": "ok"
+  },
+  "DC": {
+   "start": 39.5,
+   "spent": 4.25,
+   "left": 35.25,
+   "bought": 3,
+   "squad": 19,
+   "slotsLeft": 6,
+   "overseasLeft": 3,
+   "overseas": 5,
+   "official": {
+    "left": 36.75,
+    "squad": 18,
+    "overseas": 5
+   },
+   "check": "diff"
+  },
+  "PBKS": {
+   "start": 18.6,
+   "spent": 4.2,
+   "left": 14.4,
+   "bought": 2,
+   "squad": 21,
+   "slotsLeft": 4,
+   "overseasLeft": 2,
+   "overseas": 6,
+   "official": {
+    "left": 14.4,
+    "squad": 21,
+    "overseas": 6
+   },
+   "check": "ok"
+  },
+  "RR": {
+   "start": 27.05,
+   "spent": 4.0,
+   "left": 23.05,
+   "bought": 2,
+   "squad": 21,
+   "slotsLeft": 4,
+   "overseasLeft": 1,
+   "overseas": 7,
+   "official": {
+    "left": 23.05,
+    "squad": 21,
+    "overseas": 7
+   },
+   "check": "ok"
+  },
+  "GT": {
+   "start": 8.75,
+   "spent": 2.6,
+   "left": 6.15,
+   "bought": 1,
+   "squad": 23,
+   "slotsLeft": 2,
+   "overseasLeft": 1,
+   "overseas": 7,
+   "official": {
+    "left": 6.15,
+    "squad": 23,
+    "overseas": 7
+   },
+   "check": "ok"
+  },
+  "LSG": {
+   "start": 47.45,
+   "spent": 11.55,
+   "left": 35.9,
+   "bought": 3,
+   "squad": 21,
+   "slotsLeft": 4,
+   "overseasLeft": 1,
+   "overseas": 7,
+   "official": {
+    "left": 35.9,
+    "squad": 21,
+    "overseas": 7
+   },
+   "check": "ok"
+  }
+ },
+ "officialTeams": {
+  "CSK": {
+   "left": 11.85,
+   "players": 21,
+   "overseas": 8,
+   "bought": 2
+  },
+  "DC": {
+   "left": 36.75,
+   "players": 18,
+   "overseas": 5,
+   "bought": 2
+  },
+  "GT": {
+   "left": 6.15,
+   "players": 23,
+   "overseas": 7,
+   "bought": 1
+  },
+  "KKR": {
+   "left": 37.9,
+   "players": 20,
+   "overseas": 8,
+   "bought": 3
+  },
+  "LSG": {
+   "left": 35.9,
+   "players": 21,
+   "overseas": 7,
+   "bought": 3
+  },
+  "MI": {
+   "left": 26.25,
+   "players": 18,
+   "overseas": 8,
+   "bought": 2
+  },
+  "PBKS": {
+   "left": 14.4,
+   "players": 21,
+   "overseas": 6,
+   "bought": 2
+  },
+  "RCB": {
+   "left": 7.75,
+   "players": 22,
+   "overseas": 8,
+   "bought": 2
+  },
+  "RR": {
+   "left": 23.05,
+   "players": 21,
+   "overseas": 7,
+   "bought": 2
+  },
+  "SRH": {
+   "left": 26.15,
+   "players": 21,
+   "overseas": 8,
+   "bought": 3
+  }
+ },
+ "checks": [
+  {
+   "check": "purses vs official teams feed",
+   "ok": false,
+   "detail": "differs for DC (ours 35.25, official 36.75)"
+  }
+ ]
+}
