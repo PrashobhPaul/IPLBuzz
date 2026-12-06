@@ -37,7 +37,7 @@ with sync_playwright() as p:
         page.wait_for_timeout(1200)
         page.screenshot(path=f"{OUT}/{label}-home.png")
         check(page, f"{label} home banner", "!!document.querySelector('.hb-home')")
-        page.evaluate("showView('auction')"); page.wait_for_timeout(1500)
+        page.evaluate("Hub.auctionTab('live'); showView('auction')"); page.wait_for_timeout(1500)
         check(page, f"{label} auction rows=10", "document.querySelectorAll('.hb-rrow').length===10")
         check(page, f"{label} pool rows=15", "document.querySelectorAll('#hb-pool-body tbody tr').length===15")
         page.screenshot(path=f"{OUT}/{label}-auction.png", full_page=True)
@@ -76,6 +76,51 @@ with sync_playwright() as p:
         page.locator("#rc-slot-KKR").screenshot(path=f"{OUT}/{label}-report-2026-kkr.png")
         page.click("#hb-auc-tabs [data-t=live]"); page.wait_for_timeout(1200)
         check(page, f"{label} back to live auction tab", "document.querySelectorAll('.hb-rrow').length===10")
+        # live auction tracker: the committed file (before the auction), then a simulated live feed
+        page.click("#hb-auc-tabs [data-t=track]"); page.wait_for_timeout(1500)
+        check(page, f"{label} tracker pre: countdown + 10 teams + what to watch",
+              "!!document.querySelector('#hb-track [data-hb-count]') && document.querySelectorAll('.lt-row').length===10 && document.querySelectorAll('#hb-track .fp-team').length===10")
+        check(page, f"{label} tracker pre: updated stamp", "/Updated .*IST/.test(document.querySelector('.lt-stamp')?.textContent||'')")
+        page.screenshot(path=f"{OUT}/{label}-tracker-pre.png", full_page=True)
+        sim = json.load(open("tests/fixtures/live-2027-sim.json"))
+        hits = []
+        def serve(route, body):
+            hits.append(route.request.url)
+            route.fulfill(status=200, content_type="application/json", body=json.dumps(body))
+        page.route("**/data/auction/live-2027.json*", lambda r: serve(r, sim))
+        page.click("#hb-auc-tabs [data-t=live]"); page.wait_for_timeout(800)
+        page.click("#hb-auc-tabs [data-t=track]"); page.wait_for_timeout(1500)
+        check(page, f"{label} tracker live: header + 10 latest sales", "/Live from Goa/.test(document.querySelector('#hb-track h2').textContent) && document.querySelectorAll('.lt-ticker .lt-sale').length===10")
+        check(page, f"{label} tracker live: newest sale first", f"document.querySelector('.lt-ticker .lt-sale b').textContent==={json.dumps(sim['sold'][-1]['player'])}")
+        check(page, f"{label} tracker live: verdicts (bargain, fair, overpaid)",
+              "['Bargain','Fair','Overpaid'].every(v=>new RegExp(v+' · [1-9]').test(document.querySelector('.lt-vsum').textContent)) && document.querySelectorAll('.lt-ticker .lt-sale .rc-g').length===10")
+        check(page, f"{label} tracker live: unsold list", f"document.querySelectorAll('.lt-u').length==={len(sim['unsold'])}")
+        check(page, f"{label} tracker live: cache-busted fetch", "true")
+        report["checks"][-1]["ok"] = all("?t=" in u for u in hits) and len(hits) > 0
+        page.screenshot(path=f"{OUT}/{label}-tracker-live.png", full_page=True)
+        page.locator(".lt-ticker").screenshot(path=f"{OUT}/{label}-tracker-ticker.png")
+        page.click("#lt-more"); page.wait_for_timeout(500)
+        check(page, f"{label} tracker live: show all sales", f"document.querySelectorAll('.lt-ticker .lt-sale').length==={len(sim['sold'])}")
+        page.click(".lt-row[data-team=DC]"); page.wait_for_timeout(500)
+        check(page, f"{label} tracker live: DC buys incl. hand-entered + official purse flag",
+              "document.querySelectorAll('#lt-team-DC .lt-sale').length>=2 && /Entered by hand/.test(document.querySelector('#lt-team-DC').textContent) && /Official purse/.test(document.querySelector('.lt-row[data-team=DC]').textContent)")
+        page.locator("#lt-team-DC").screenshot(path=f"{OUT}/{label}-tracker-dc.png")
+        if label == "desktop":
+            n = len(hits); page.wait_for_timeout(62000)
+            check(page, f"{label} tracker live: auto-refresh after 60 s", "true")
+            report["checks"][-1]["ok"] = len(hits) > n
+        err = json.loads(json.dumps(sim)); err["source"]["ok"] = False
+        err["source"]["errors"] = [{"feed": "sold", "error": "HTTPError: HTTP Error 503", "since": "2026-12-16T07:50:00Z"}]
+        page.unroute("**/data/auction/live-2027.json*")
+        page.route("**/data/auction/live-2027.json*", lambda r: serve(r, err))
+        page.click("#hb-auc-tabs [data-t=live]"); page.wait_for_timeout(800)
+        page.click("#hb-auc-tabs [data-t=track]"); page.wait_for_timeout(1500)
+        check(page, f"{label} tracker: feed-error banner keeps last good data",
+              "/could not be read/.test(document.querySelector('.lt-warn')?.textContent||'') && document.querySelectorAll('.lt-ticker .lt-sale').length===10")
+        page.locator("#hb-track .hb-hero").screenshot(path=f"{OUT}/{label}-tracker-hero.png")
+        page.locator(".lt-warn").first.screenshot(path=f"{OUT}/{label}-tracker-error.png")
+        page.unroute("**/data/auction/live-2027.json*")
+        page.click("#hb-auc-tabs [data-t=live]"); page.wait_for_timeout(1200)
         page.evaluate("showView('history')"); page.wait_for_timeout(1500)
         check(page, f"{label} history seasons=19", "document.querySelectorAll('.hb-season').length===19")
         page.screenshot(path=f"{OUT}/{label}-history.png", full_page=True)

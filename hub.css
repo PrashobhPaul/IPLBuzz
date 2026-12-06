@@ -171,3 +171,26 @@
   .hb-filters .hb-seg{flex-wrap:wrap}
 }
 .fp-need{font-size:10px;letter-spacing:.4px;text-transform:uppercase;padding:1px 5px;border-radius:5px;background:rgba(245,179,1,.14);color:var(--gold);margin-left:2px}
+/* live auction tracker */
+.lt-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:6px;vertical-align:2px;animation:pulse 1.4s infinite}
+.lt-dot.big{width:11px;height:11px;margin-right:10px;vertical-align:6px}
+.lt-stamp{font-variant-numeric:tabular-nums}
+.lt-sale{display:grid;grid-template-columns:36px 1fr auto;gap:10px;align-items:center;padding:10px 2px;border-bottom:var(--hair)}
+.lt-sale:last-child{border-bottom:none}
+.lt-sale b{font-size:14.5px}
+.lt-px{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-variant-numeric:tabular-nums}
+.lt-px b{font-family:'Teko',sans-serif;font-size:26px;line-height:.9;color:var(--gold)}
+.lt-px span{font-size:10.5px;color:var(--dim);margin-top:-4px}
+.lt-row{cursor:pointer}
+.lt-buys{margin-top:8px;padding:6px 14px}
+.lt-warn{margin-top:12px;border-color:rgba(242,135,42,.45);color:#ffd9a8;font-size:13.5px}
+.lt-unsold{display:flex;flex-wrap:wrap;gap:6px}
+.lt-u{font-size:12.5px;padding:3px 9px;border-radius:14px;background:rgba(255,255,255,.05);border:var(--hair);color:var(--dim2)}
+.lt-u i{font-style:normal;font-size:10px;color:#8fe3b0}
+.lt-u small{color:var(--dim);font-variant-numeric:tabular-nums}
+.hb-rnum,.hb-kpi b{font-variant-numeric:tabular-nums}
+@media (max-width:640px){
+  .lt-sale{grid-template-columns:30px 1fr auto;gap:8px}
+  .lt-sale .hb-logo{width:30px;height:30px}
+  .lt-px b{font-size:23px}
+}

@@ -8,7 +8,7 @@ handed out to the first lots of the official 2027 list, so a mid-auction state l
 some sales above, at and below the fair range, a few unsold players, purses and slots that
 stay within the official limits. Deterministic: same input, same output.
 """
-import json, os
+import json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'tests', 'fixtures', 'auction-2027-sim')
@@ -86,6 +86,29 @@ def main(lots_done=LOTS, out=OUT):
     print('simulated %d sold (%.2f cr), %d unsold' % (len(srows), sum(x[2] for x in sold), len(urows)))
 
 
+def make_live():
+    """tests/fixtures/live-2027-sim.json: the poller run on two simulated stages (15 lots at
+    12:00 IST, 30 lots at 13:15 IST) plus one hand-entered sale, as the UI check loads it."""
+    import shutil, tempfile, sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import poll_auction as P
+    tmp = tempfile.mkdtemp()
+    try:
+        out, manual = os.path.join(tmp, 'live.json'), os.path.join(tmp, 'manual.json')
+        main(15, os.path.join(tmp, 's15'))
+        P.main(['--fixture-dir', os.path.join(tmp, 's15'), '--out', out, '--manual', manual, '--now', '2026-12-16T06:30:00Z'])
+        A = json.load(open(os.path.join(ROOT, 'data/auction/2027.json')))
+        lots = sorted(A['finalList']['players'], key=lambda p: p['sr'])
+        pick = next(p for p in lots[40:] if not p['overseas'])
+        with open(manual, 'w', encoding='utf-8') as f:
+            json.dump({'sold': [{'player': pick['name'], 'team': 'DC', 'price': max(pick['base'], 1.5)}], 'unsold': []}, f)
+        P.main(['--fixture-dir', OUT, '--out', out, '--manual', manual, '--now', '2026-12-16T07:45:00Z'])
+        shutil.copy(out, os.path.join(ROOT, 'tests', 'fixtures', 'live-2027-sim.json'))
+    finally:
+        shutil.rmtree(tmp)
+
+
 if __name__ == '__main__':
-    import sys
+    if sys.argv[1:] == ['--live']:
+        make_live(); raise SystemExit
     main(int(sys.argv[1]) if len(sys.argv) > 1 else LOTS, sys.argv[2] if len(sys.argv) > 2 else OUT)
