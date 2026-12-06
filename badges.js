@@ -51,15 +51,14 @@
     var key = 't:' + code + ':' + (color || '');
     if (memo[key]) return memo[key];
     var c = colours(code, color), main = c[0], accent = c[1], txt = ink(main);
-    var len = code.length, size = len <= 2 ? 22 : len === 3 ? 19 : 15.5, width = len <= 2 ? 25 : len === 3 ? 33 : 37;
+    var len = code.length, size = len <= 2 ? 27 : len === 3 ? 24 : 19, width = len <= 2 ? 32 : len === 3 ? 42 : 46;
     var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">' +
       '<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">' +
       '<stop offset="0" stop-color="' + shade(main, 0.18) + '"/><stop offset="1" stop-color="' + shade(main, -0.22) + '"/></linearGradient></defs>' +
-      '<circle cx="32" cy="32" r="31" fill="' + accent + '"/>' +
-      '<circle cx="32" cy="32" r="27.5" fill="url(#g)"/>' +
-      '<circle cx="32" cy="32" r="23.5" fill="none" stroke="' + txt + '" stroke-opacity=".28" stroke-width="1"/>' +
-      '<path d="M14 41.5h36" stroke="' + accent + '" stroke-width="2.2" stroke-linecap="round" opacity=".9"/>' +
-      '<text x="32" y="' + (31 + size * 0.36).toFixed(1) + '" text-anchor="middle" font-family="' + FONT + '" font-weight="900" font-size="' + size + '"' +
+      '<circle cx="32" cy="32" r="32" fill="' + accent + '"/>' +
+      '<circle cx="32" cy="32" r="29" fill="url(#g)"/>' +
+      '<circle cx="32" cy="32" r="26.6" fill="none" stroke="' + txt + '" stroke-opacity=".22" stroke-width=".8"/>' +
+      '<text x="32" y="' + (32 + size * 0.36).toFixed(1) + '" text-anchor="middle" font-family="' + FONT + '" font-weight="900" font-size="' + size + '"' +
       ' textLength="' + width + '" lengthAdjust="spacingAndGlyphs" fill="' + txt + '">' + esc(code) + '</text></svg>';
     return (memo[key] = uri(svg));
   }
