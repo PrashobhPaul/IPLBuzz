@@ -174,19 +174,33 @@ def main():
         return hits[0] if len(hits) == 1 else None
 
     claimed = {y: {} for y in W}
-    out = []
+    out, by_name, warn = [], {}, []
     for q in pool:
         e = dict(q)
         seasons = {}
+        dup = None
         for y in W:
             d_ = resolve(q["name"], y, q.get("team26") if y == 2026 else None)
             if d_ and d_ in claimed[y] and claimed[y][d_] != q["name"]:
+                other = by_name[claimed[y][d_]]
+                # a released player listed under another spelling in the final list: same
+                # 2026 record on the same team -> same player
+                if not q["inFinal"] and other["inFinal"] and y == 2026 and I[y][d_]["team"] == q.get("team26"):
+                    other["releasedBy"] = q["releasedBy"]
+                    other.setdefault("alsoKnownAs", q["name"])
+                    dup = other
+                    break
                 raise SystemExit(f"{q['name']}: {y} record {d_} already matched to {claimed[y][d_]}")
             if d_:
                 claimed[y][d_] = q["name"]
                 rec = I[y][d_]
                 if rec["m"] > 0:
                     seasons[y] = rec
+        if dup:
+            continue
+        by_name[q["name"]] = e
+        if q.get("team26") and q["inFinal"] and 2026 not in seasons:
+            warn.append(f"{q['name']} ({q['team26']})")
         if q.get("team26") and 2026 in seasons and seasons[2026]["team"] != q["team26"]:
             raise SystemExit(f"{q['name']}: listed with {q['team26']} in 2026 but matched a {seasons[2026]['team']} record")
         e["seasons"] = {str(y): {"team": s["team"], "m": s["m"], "impact": s["impact"]["total"],
@@ -221,6 +235,9 @@ def main():
                   "atBase": bool(base) and math.exp(curve(var)) <= base})
         out.append(e)
 
+    if warn:
+        print(f"note: {len(warn)} final-list players with a 2026 team have no 2026 matches on record "
+              "(did not play, or a spelling to check):", ", ".join(warn))
     out.sort(key=lambda e: (e["fair"] is None, -(e["fair"] or 0), -(e.get("proj") or 0)))
 
     # ── best value targets per team: most value over replacement for the purse, within slots
