@@ -14,6 +14,26 @@
    "ok": true
   },
   {
+   "name": "phone fair prices: refresh stamp",
+   "ok": true
+  },
+  {
+   "name": "phone fair prices: top rows priced",
+   "ok": true
+  },
+  {
+   "name": "phone fair prices: 10 team target cards",
+   "ok": true
+  },
+  {
+   "name": "phone fair prices: how-it-works note",
+   "ok": true
+  },
+  {
+   "name": "phone fair prices: sort by value",
+   "ok": true
+  },
+  {
    "name": "phone MI retained=16",
    "ok": true
   },
@@ -81,6 +101,26 @@
   },
   {
    "name": "desktop pool rows=15",
+   "ok": true
+  },
+  {
+   "name": "desktop fair prices: refresh stamp",
+   "ok": true
+  },
+  {
+   "name": "desktop fair prices: top rows priced",
+   "ok": true
+  },
+  {
+   "name": "desktop fair prices: 10 team target cards",
+   "ok": true
+  },
+  {
+   "name": "desktop fair prices: how-it-works note",
+   "ok": true
+  },
+  {
+   "name": "desktop fair prices: sort by value",
    "ok": true
   },
   {
