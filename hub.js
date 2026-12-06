@@ -123,33 +123,128 @@
       '</div>';
   }
 
-  var poolState = { q: '', team: '', os: 'all', all: false };
-  function renderPool(A) {
+  // ── Auction pool with fair prices. Data: data/auction/fair-2027.json, built daily by
+  // scripts/build_fair_prices.py (official final list when published, else the released players).
+  var ROLE = { bat: 'Batter', bowl: 'Bowler', ar: 'All-rounder', wk: 'Keeper' };
+  var ROLE_PL = {};
+  Object.keys(ROLE).forEach(function (k) { ROLE_PL[k] = function (n) { var w = ROLE[k].toLowerCase(); return n === 1 ? w : w + 's'; }; });
+  var poolState = { q: '', team: '', os: 'all', role: '', sort: 'fair', all: false };
+  function crs(n) { return n == null ? '–' : '₹' + (Number(n) >= 10 ? Number(n).toFixed(1) : Number(n).toFixed(2)); }
+  function sgn(n) { n = Number(n); return (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n).toFixed(0); }
+  function stamp(iso) {
+    var d = iso ? new Date(iso) : null;
+    if (!d || isNaN(d)) return '';
+    return d.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true }) + ' IST';
+  }
+  function poolRows(A, F) {
+    if (F) return F.players.map(function (e) { return { p: e, from: e.releasedBy || null }; });
     var rows = [];
     Object.keys(A.teams).forEach(function (c) {
-      A.teams[c].released.forEach(function (p) { rows.push({ p: p, from: c, car: findCareer(p.name) }); });
+      A.teams[c].released.forEach(function (p) { rows.push({ p: { name: p.name, overseas: p.overseas, fair: null, why: 'fair prices not built yet' }, from: c }); });
     });
+    return rows;
+  }
+  function fairLine(e) {
+    var bits = [];
+    if (e.role) bits.push(ROLE[e.role]);
+    if (e.set) bits.push('Set ' + esc(e.set));
+    if (e.base) bits.push('Base ' + crs(e.base));
+    if (e.inFinal === false) bits.push('<span class="rc-neg">Not in the final list</span>');
+    var line2;
+    if (e.fair == null) line2 = esc(e.why || 'No IPL data 2025–26');
+    else {
+      var yrs = Object.keys(e.seasons || {});
+      line2 = e.matches + (e.matches === 1 ? ' match' : ' matches') + ' in ' + yrs.join(' & ') + ' · ' +
+        '<span class="' + (e.var >= 0 ? 'rc-pos' : 'rc-neg') + '">' + sgn(e.var) + '</span> runs over a fringe player' +
+        (e.small ? ' · small sample' : '');
+    }
+    return '<div class="rc-line">' + bits.join(' · ') + '</div><div class="rc-line rc-dim">' + line2 + '</div>';
+  }
+  function fairCell(e) {
+    if (e.fair == null) return '<td class="n rc-dim">–</td>';
+    return '<td class="n"><b class="fp-v">' + crs(e.fair) + '</b><div class="rc-sm2">' + crs(e.lo) + '–' + crs(e.hi) + '</div>' +
+      (e.atBase ? '<div class="rc-sm2">at base</div>' : '') + '</td>';
+  }
+  function renderPool(A, F) {
+    var rows = poolRows(A, F);
     var q = poolState.q.toLowerCase();
     rows = rows.filter(function (r) {
-      if (q && r.p.name.toLowerCase().indexOf(q) < 0) return false;
-      if (poolState.team && r.from !== poolState.team) return false;
+      if (q && r.p.name.toLowerCase().indexOf(q) < 0 && String(r.p.alsoKnownAs || '').toLowerCase().indexOf(q) < 0) return false;
+      if (poolState.team && r.from !== poolState.team && r.p.team26 !== poolState.team) return false;
       if (poolState.os === 'os' && !r.p.overseas) return false;
       if (poolState.os === 'ind' && r.p.overseas) return false;
+      if (poolState.role && r.p.role !== poolState.role) return false;
       return true;
-    }).sort(function (a, b) { return (b.car ? b.car.rec.m : 0) - (a.car ? a.car.rec.m : 0); });
+    });
+    var key = {
+      fair: function (r) { return r.p.fair == null ? -1 : r.p.fair + (r.p.var || 0) / 1e4; },
+      value: function (r) { return r.p.var == null ? -1e9 : r.p.var; },
+      base: function (r) { return r.p.base == null ? -1 : r.p.base + (r.p.fair || 0) / 1e3; },
+      list: function (r) { return -(r.p.sr || 999); }
+    }[poolState.sort] || function () { return 0; };
+    rows.sort(function (a, b) { return ((a.p.inFinal === false) - (b.p.inFinal === false)) || key(b) - key(a); });
     var el = document.getElementById('hb-pool-body');
     if (!el) return;
     var total = rows.length, shown = poolState.all || q ? rows : rows.slice(0, 15);
-    el.innerHTML = total ? '<table class="hb-tbl"><thead><tr><th>Player · IPL career</th><th>Released by</th></tr></thead><tbody>' +
+    el.innerHTML = total ? '<div class="hb-scroll"><table class="hb-tbl fp-tbl"><thead><tr><th>Player</th><th class="n">Fair price</th>' +
+      (F && F.finalList ? '<th class="n hide-sm">Base</th>' : '') + '</tr></thead><tbody>' +
       shown.map(function (r) {
-        return '<tr><td><b>' + esc(r.p.name) + '</b>' + (r.p.overseas ? '<span class="hb-tag os">Overseas</span>' : '') +
-          '<div class="hb-sub" style="margin:2px 0 0;font-size:12px">' + esc(careerLine(r.p.name)) + '</div></td>' +
-          '<td><span class="hb-pl">' + logo(r.from, 'sm') + esc(r.from) + '</span></td></tr>';
-      }).join('') + '</tbody></table>' +
+        var e = r.p;
+        return '<tr><td><b>' + esc(e.name) + '</b>' + (e.overseas ? '<span class="hb-tag os">Overseas</span>' : '') +
+          (r.from ? '<span class="hb-tag st">Ex-' + esc(r.from) + '</span>' : '') +
+          fairLine(e) + '</td>' + fairCell(e) +
+          (F && F.finalList ? '<td class="n hide-sm">' + crs(e.base) + '</td>' : '') + '</tr>';
+      }).join('') + '</tbody></table></div>' +
       (shown.length < total ? '<div style="text-align:center;margin-top:12px"><button class="hb-chip gold" id="hb-pool-more" style="cursor:pointer;font-size:13px;padding:6px 14px">Show all ' + total + '</button></div>' : '')
-      : '<div class="hb-empty">No released player matches that filter.</div>';
+      : '<div class="hb-empty">No player matches that filter.</div>';
     var more = document.getElementById('hb-pool-more');
-    if (more) more.onclick = function () { poolState.all = true; renderPool(A); };
+    if (more) more.onclick = function () { poolState.all = true; renderPool(A, F); };
+  }
+  function poolSection(A, F) {
+    var T = A.totals, FL = F && F.finalList;
+    var sub = FL
+      ? 'The official final list: ' + FL.count + ' players for ' + T.slots + ' slots (' + T.overseasSlots + ' overseas). Fair price is our estimate, with a range; sort by fair price, value or base price.'
+      : T.released + ' players released by the ten teams (' + T.releasedOverseas + ' overseas). The final list is not available yet, so this shows the released players.';
+    return '<div class="hb-sec"><h3>' + (FL ? 'Auction pool · fair prices' : 'Released players') + '</h3><div class="hb-sub" style="margin:-6px 0 12px">' + sub + '</div>' +
+      '<div class="hb-filters"><input class="hb-input" id="hb-pool-q" placeholder="Search a player" value="' + esc(poolState.q) + '">' +
+      '<select class="hb-select" id="hb-pool-team"><option value="">All 2026 teams</option>' + CURRENT.map(function (c) { return '<option' + (poolState.team === c ? ' selected' : '') + '>' + c + '</option>'; }).join('') + '</select>' +
+      '<select class="hb-select" id="hb-pool-role"><option value="">All roles</option>' + Object.keys(ROLE).map(function (k) { return '<option value="' + k + '"' + (poolState.role === k ? ' selected' : '') + '>' + ROLE[k] + '</option>'; }).join('') + '</select>' +
+      '<span class="hb-seg" id="hb-pool-os">' + [['all', 'All'], ['ind', 'Indian'], ['os', 'Overseas']].map(function (x) { return '<button data-v="' + x[0] + '" class="' + (poolState.os === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</span>' +
+      (F ? '<span class="hb-seg" id="hb-pool-sort">' + [['fair', 'Fair price'], ['value', 'Value'], ['base', 'Base']].concat(FL ? [['list', 'List order']] : []).map(function (x) { return '<button data-v="' + x[0] + '" class="' + (poolState.sort === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</span>' : '') +
+      '</div><div class="hb-card" id="hb-pool-body"></div></div>';
+  }
+  function targetsSection(A, F) {
+    if (!F) return '';
+    var codes = Object.keys(A.teams).sort(function (a, b) { return A.teams[b].purseLeft - A.teams[a].purseLeft; });
+    return '<div class="hb-sec"><h3>Best value targets</h3><div class="hb-sub" style="margin:-6px 0 12px">For each team: the players who add the most runs over a fringe player for the money, at fair price, within its slots, overseas slots and purse. A player in a role the retained squad is short of counts a little more (squad template: 2 keepers, 5 batters, 6 all-rounders, 8 bowlers). Only about a quarter of the pool has recent IPL form to price, so the same few names lead most lists.</div>' +
+      '<div class="fp-grid">' + codes.map(function (c) {
+        var t = A.teams[c], P = F.teams[c];
+        if (!P) return '';
+        return '<div class="hb-card fp-team" style="--c:' + team(c).color + '"><div class="hb-thead">' + logo(c, 'sm') +
+          '<div style="min-width:0"><div class="hb-rname">' + esc(team(c).name) + '</div>' +
+          '<div class="hb-chips"><span class="hb-chip gold">' + cr(t.purseLeft) + '</span><span class="hb-chip">' + t.slots + ' slots · ' + t.overseasSlots + ' overseas</span>' +
+          (Object.keys(P.needs || {}).length ? '<span class="hb-chip warn">Short of ' + Object.keys(P.needs).map(function (k) { return P.needs[k] + ' ' + ROLE_PL[k](P.needs[k]); }).join(', ') + '</span>' : '') +
+          '</div></div></div>' +
+          (P.targets.length ? P.targets.slice(0, 5).map(function (x, i) {
+            return '<div class="fp-li"><span class="hb-rk' + (i === 0 ? ' r1' : '') + '">' + (i + 1) + '</span><div style="min-width:0"><b>' + esc(x.name) + '</b>' +
+              (x.overseas ? '<span class="hb-tag os">OS</span>' : '') +
+              '<div class="rc-line rc-dim">' + (ROLE[x.role] || '') + (x.need ? ' <span class="fp-need">fills a gap</span>' : '') + ' · <span class="rc-pos">' + sgn(x.var) + '</span> runs</div></div>' +
+              '<div class="n"><b class="fp-v">' + crs(x.fair) + '</b><div class="rc-sm2">' + crs(x.lo) + '–' + crs(x.hi) + '</div></div></div>';
+          }).join('') : '<div class="hb-empty">No priced player fits.</div>') +
+          '<div class="rc-line rc-dim" style="margin-top:8px">' + (P.targets.length > 5 ? (P.targets.length - 5) + ' more in the plan · ' : '') +
+          'Plan costs ' + crs(P.spend) + ' cr' + (P.fill ? ', ' + P.fill + ' slot' + (P.fill > 1 ? 's' : '') + ' left for base-price picks' : '') + '</div></div>';
+      }).join('') + '</div></div>';
+  }
+  function howSection(F) {
+    if (!F) return '';
+    var M = F.model, FL = F.finalList;
+    return '<div class="hb-sec"><h3>How fair prices work</h3><div class="hb-card rc-how">' +
+      '<p><b>Form.</b> Runs Added per match from IPL 2026 (60%) and 2025 (40%), times the matches a player usually plays (up to 14). Few matches pull a player toward a fringe player’s level. Value is the runs the player adds over a fringe player (those who played 1–4 games average ' + M.replacementPerMatch + ' a match).</p>' +
+      '<p><b>Price.</b> Players are ranked on value against everyone who played in 2025–26, and that rank is given the same rank among the ' + M.miniPrices + ' prices paid at the 2026 mini auction (median ₹' + M.miniMedian + ' cr, top ₹' + M.miniMax + ' cr). The 2027 auction is a mini auction too; mega-auction prices run higher and are not used. A fair price never goes below the official base price.</p>' +
+      '<p><b>Range.</b> One standard error of the form estimate either side: the fewer matches, the wider the range.</p>' +
+      '<p><b>Be careful.</b> Runs Added repeats weakly from one season to the next (r = ' + M.yearToYearR + ' over ' + M.yearToYearPlayers + ' players), and past prices barely track it (r = ' + M.priceImpactR + '), so read fair prices as a guide to recent IPL form, not a forecast. Players with no IPL matches in 2025–26 get no fair price. Fielding, keeping, captaincy, other leagues and international form are not counted.</p></div>' +
+      '<div class="hb-note">' + (FL ? 'Pool: <a href="' + esc(FL.url) + '" target="_blank" rel="noopener">IPL final auction list, ' + esc(FL.date) + '</a> (<a href="' + esc(FL.pdf) + '" target="_blank" rel="noopener">PDF</a>), reconciled with the advisory’s counts. ' : 'The official final list could not be read, so the pool is the released players. ') +
+      'Prices: 2026 mini auction. Form: <a href="https://cricsheet.org" target="_blank" rel="noopener">Cricsheet</a> ball-by-ball records (ODbL).</div></div>';
   }
 
   // Auction view = two tabs: the IPL 2027 hub (live) and report cards for past auctions.
@@ -174,8 +269,9 @@
 
   function renderLive(root) {
     root.innerHTML = '<div class="hb-loading">Loading the auction hub…</div>';
-    Promise.all([getJSON(AUCTION_URL), getJSON(H + 'players.json').catch(function () { return null; })]).then(function (res) {
-      var A = res[0];
+    Promise.all([getJSON(AUCTION_URL), getJSON(H + 'players.json').catch(function () { return null; }),
+      getJSON('data/auction/fair-2027.json').catch(function () { return null; })]).then(function (res) {
+      var A = res[0], F = res[2];
       ALIAS = A.cricsheetNames || {};
       if (res[1] && !idx) idx = buildIndex(res[1]);
       var codes = Object.keys(A.teams).sort(function (a, b) { return A.teams[b].purseLeft - A.teams[a].purseLeft; });
@@ -187,6 +283,7 @@
         '<h2>The ' + esc(A.type.toLowerCase()) + ' is on</h2>' +
         '<div class="hb-meta"><span><b>Wed, 16 Dec 2026</b></span><span><b>' + esc(A.event.venue) + '</b></span><span><b>11:00 AM IST</b></span></div>' +
         '<div class="hb-count" data-hb-count>' + countdownHTML() + '</div>' +
+        (F ? '<div class="hb-meta fp-stamp"><span>Data refreshed <b>' + esc(stamp(F.generatedAt)) + '</b></span></div>' : '') +
         '<div class="hb-kpis">' +
         '<div class="hb-kpi"><b>' + cr(T.purseLeft) + '</b><span>Combined purse</span></div>' +
         '<div class="hb-kpi"><b>' + T.slots + '</b><span>Slots to fill</span></div>' +
@@ -207,14 +304,10 @@
             '<div class="hb-tslot" id="hb-team-' + c + '"></div>';
         }).join('') + '</div></div>' +
 
-        '<div class="hb-sec"><h3>Released players</h3><div class="hb-sub" style="margin:-6px 0 12px">' + T.released + ' players released by the ten teams (' + T.releasedOverseas + ' overseas). Most are back in the auction pool.</div>' +
-        '<div class="hb-filters"><input class="hb-input" id="hb-pool-q" placeholder="Search a player" value="' + esc(poolState.q) + '">' +
-        '<select class="hb-select" id="hb-pool-team"><option value="">All teams</option>' + CURRENT.map(function (c) { return '<option' + (poolState.team === c ? ' selected' : '') + '>' + c + '</option>'; }).join('') + '</select>' +
-        '<span class="hb-seg" id="hb-pool-os">' + [['all', 'All'], ['ind', 'Indian'], ['os', 'Overseas']].map(function (x) { return '<button data-v="' + x[0] + '" class="' + (poolState.os === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</span></div>' +
-        '<div class="hb-card" id="hb-pool-body"></div></div>' +
+        poolSection(A, F) + targetsSection(A, F) +
 
         '<div class="hb-sec"><h3>Who is in the register</h3><div class="hb-card">' +
-        '<div class="hb-sub" style="margin:0 0 10px">' + fmt(G.total) + ' players: ' + fmt(G.indian) + ' Indian and ' + G.overseas + ' overseas from ' + G.countries + ' countries. The final shortlist and sets come out before the auction.</div>' +
+        '<div class="hb-sub" style="margin:0 0 10px">' + fmt(G.total) + ' players: ' + fmt(G.indian) + ' Indian and ' + G.overseas + ' overseas from ' + G.countries + ' countries.' + (F && F.finalList ? ' The official final list of ' + F.finalList.count + ' players (' + esc(F.finalList.date) + ') is the auction pool above.' : ' The final shortlist and sets come out before the auction.') + '</div>' +
         barList(G.categories) + '<div class="hb-grp">Overseas players by country</div>' +
         barList(Object.keys(G.byCountry).filter(function (k) { return k !== 'India'; }).reduce(function (o, k) { o[k] = G.byCountry[k]; return o; }, {})) +
         '</div></div>' +
@@ -226,13 +319,14 @@
         '<div class="hb-kpi"><b>' + (R.rtm ? 'Yes' : 'No') + '</b><span>Right to Match</span></div></div>' +
         '<div class="hb-note">At most ' + R.overseasInXI + ' overseas players in a playing XI. ' + esc(A.rulesSource) + '.</div></div></div>' +
 
+        howSection(F) +
         '<div class="hb-note">Sources: ' + A.sources.map(function (s) { return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.label) + '</a>'; }).join(' · ') +
         '. Checked ' + esc(A.verifiedAt) + '. ' + A.notes.map(esc).join(' ') +
         (idx ? ' Career figures are IPL only, from Cricsheet ball-by-ball records.' : ' Career figures load once the history data is built.') + '</div>' +
         '</div>';
       root.innerHTML = html;
       startTimer();
-      renderPool(A);
+      renderPool(A, F);
 
       root.querySelectorAll('.hb-rrow').forEach(function (row) {
         row.addEventListener('click', function () {
@@ -243,13 +337,16 @@
           slot.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         });
       });
-      document.getElementById('hb-pool-q').addEventListener('input', function (e) { poolState.q = e.target.value; renderPool(A); });
-      document.getElementById('hb-pool-team').addEventListener('change', function (e) { poolState.team = e.target.value; renderPool(A); });
-      document.querySelectorAll('#hb-pool-os button').forEach(function (b) {
-        b.addEventListener('click', function () {
-          poolState.os = b.getAttribute('data-v');
-          document.querySelectorAll('#hb-pool-os button').forEach(function (x) { x.classList.toggle('on', x === b); });
-          renderPool(A);
+      document.getElementById('hb-pool-q').addEventListener('input', function (e) { poolState.q = e.target.value; renderPool(A, F); });
+      document.getElementById('hb-pool-team').addEventListener('change', function (e) { poolState.team = e.target.value; renderPool(A, F); });
+      document.getElementById('hb-pool-role').addEventListener('change', function (e) { poolState.role = e.target.value; renderPool(A, F); });
+      ['os', 'sort'].forEach(function (k) {
+        document.querySelectorAll('#hb-pool-' + k + ' button').forEach(function (b) {
+          b.addEventListener('click', function () {
+            poolState[k] = b.getAttribute('data-v');
+            document.querySelectorAll('#hb-pool-' + k + ' button').forEach(function (x) { x.classList.toggle('on', x === b); });
+            renderPool(A, F);
+          });
         });
       });
     }).catch(function (e) {
