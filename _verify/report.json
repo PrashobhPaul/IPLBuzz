@@ -108,7 +108,7 @@
   },
   {
    "name": "phone tracker: feed-error banner keeps last good data",
-   "ok": false
+   "ok": true
   },
   {
    "name": "phone history seasons=19",
@@ -242,7 +242,7 @@
   },
   {
    "name": "desktop tracker: feed-error banner keeps last good data",
-   "ok": false
+   "ok": true
   },
   {
    "name": "desktop history seasons=19",
