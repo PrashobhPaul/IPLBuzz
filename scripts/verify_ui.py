@@ -9,10 +9,9 @@ OUT = "_verify"
 os.makedirs(OUT, exist_ok=True)
 report = {"errors": [], "checks": [], "missing": [], "optionalMissing": []}
 
-# Player photos are optional by design: playerPhoto() in index.html requests
-# players/<Name>.jpg and swaps in initials on error. Any other HTTP error
-# (data JSON, CSV, script, style, logo) fails the check.
-OPTIONAL = re.compile(r"^players/[^/]+\.jpg$")
+# Any HTTP error (data JSON, CSV, script, style, image) fails the check.
+# Nothing is optional: team badges and player avatars are drawn in code.
+OPTIONAL = re.compile(r"^$")
 
 def on_response(r, label):
     if r.status < 400:
@@ -37,6 +36,11 @@ with sync_playwright() as p:
         page.wait_for_timeout(1200)
         page.screenshot(path=f"{OUT}/{label}-home.png")
         check(page, f"{label} home banner", "!!document.querySelector('.hb-home')")
+        STAMP = "/^Data refreshed .+ IST$/.test(document.getElementById('data-stamp')?.textContent||'') && !document.getElementById('data-stamp').hidden"
+        check(page, f"{label} home: data refreshed stamp", STAMP)
+        check(page, f"{label} footer disclaimer", "/not affiliated with.*BCCI/.test(document.querySelector('.site-foot')?.textContent||'')")
+        NO_IMG = "Array.from(document.images).every(i=>i.src.startsWith('data:image/svg+xml')||/\\/logo(-192)?\\.png$/.test(i.src))"
+        check(page, f"{label} home: only our own images", NO_IMG)
         page.evaluate("Hub.auctionTab('live'); showView('auction')"); page.wait_for_timeout(1500)
         check(page, f"{label} auction rows=10", "document.querySelectorAll('.hb-rrow').length===10")
         check(page, f"{label} pool rows=15", "document.querySelectorAll('#hb-pool-body tbody tr').length===15")
@@ -121,8 +125,12 @@ with sync_playwright() as p:
         page.locator(".lt-warn").first.screenshot(path=f"{OUT}/{label}-tracker-error.png")
         page.unroute("**/data/auction/live-2027.json*")
         page.click("#hb-auc-tabs [data-t=live]"); page.wait_for_timeout(1200)
+        check(page, f"{label} auction: data refreshed stamp", STAMP)
+        check(page, f"{label} auction: only our own images", NO_IMG)
         page.evaluate("showView('history')"); page.wait_for_timeout(1500)
         check(page, f"{label} history seasons=19", "document.querySelectorAll('.hb-season').length===19")
+        check(page, f"{label} history: data refreshed stamp", STAMP)
+        check(page, f"{label} history: only our own images", NO_IMG)
         page.screenshot(path=f"{OUT}/{label}-history.png", full_page=True)
         # season switch: 2025 must load its own 74 fixtures and champion
         if page.evaluate("CONFIG.seasons.length") > 1:
@@ -134,14 +142,23 @@ with sync_playwright() as p:
             page.screenshot(path=f"{OUT}/{label}-2025-teams.png")
             page.select_option("#season-select", "2026"); page.wait_for_timeout(1500)
             check(page, f"{label} back to 2026", "CONFIG.season==='2026' && MATCHES.length===74")
-        photos = set()
+        avatars = 0
         for v in ("matches", "stats", "teams"):
             page.evaluate(f"showView('{v}')"); page.wait_for_timeout(700)
             page.screenshot(path=f"{OUT}/{label}-{v}.png")
-            photos.update(page.evaluate("Array.from(document.querySelectorAll('img.pimg')).filter(i=>i.complete&&i.naturalWidth>0).map(i=>i.alt)"))
-        # Several squad players have photos in players/, so at least one must load;
-        # none loading means the photo URL mapping is broken.
-        report["checks"].append({"name": f"{label} player photos loaded", "ok": len(photos) > 0, "value": sorted(photos)})
+            check(page, f"{label} {v}: data refreshed stamp", STAMP)
+            check(page, f"{label} {v}: only our own images", NO_IMG)
+            avatars += page.evaluate("Array.from(document.querySelectorAll('img.pimg')).filter(i=>i.complete&&i.naturalWidth>0).length")
+        report["checks"].append({"name": f"{label} player avatars drawn", "ok": avatars > 0, "value": avatars})
+        # close-ups of the badges and avatars, to judge them at phone size
+        page.evaluate("showView('home')"); page.wait_for_timeout(700)
+        st = page.locator(".st-row").nth(1)
+        if st.count(): st.screenshot(path=f"{OUT}/{label}-badge-standings.png")
+        page.evaluate("showView('teams')"); page.wait_for_timeout(700)
+        tc = page.locator(".team-card").first
+        if tc.count(): tc.screenshot(path=f"{OUT}/{label}-badge-teamcard.png")
+        page.evaluate("showView('stats')"); page.wait_for_timeout(700)
+        page.locator("#stats-content").screenshot(path=f"{OUT}/{label}-avatars-stats.png")
         ctx.close()
     b.close()
 

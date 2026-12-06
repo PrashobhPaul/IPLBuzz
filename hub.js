@@ -26,7 +26,8 @@
   }
   function logo(c, cls) {
     var t = team(c);
-    if (t.logo) return '<img class="hb-logo ' + (cls || '') + '" src="' + t.logo + '" alt="' + esc(c) + '" loading="lazy">';
+    var src = window.Badges ? Badges.team(c, t.color) : '';
+    if (src) return '<img class="hb-logo ' + (cls || '') + '" src="' + src + '" alt="' + esc(c) + '">';
     return '<span class="hb-logo hb-fb ' + (cls || '') + '" style="background:' + t.color + '">' + esc(c) + '</span>';
   }
   function cr(n) { return '₹' + Number(n).toFixed(2) + ' cr'; }
@@ -283,7 +284,7 @@
       var R = A.rules, T = A.totals, G = A.register;
 
       var html = '<div class="hb">' +
-        '<div class="hb-hero reveal in"><div class="hb-kicker">TATA IPL ' + A.season + ' · Player Auction</div>' +
+        '<div class="hb-hero reveal in"><div class="hb-kicker">IPL ' + A.season + ' · Player Auction</div>' +
         '<h2>The ' + esc(A.type.toLowerCase()) + ' is on</h2>' +
         '<div class="hb-meta"><span><b>Wed, 16 Dec 2026</b></span><span><b>' + esc(A.event.venue) + '</b></span><span><b>11:00 AM IST</b></span></div>' +
         '<div class="hb-count" data-hb-count>' + countdownHTML() + '</div>' +
@@ -458,7 +459,7 @@
       var top = L.sold.slice().sort(function (a, b) { return b.price - a.price; })[0];
 
       var html = '<div class="hb" id="hb-track">' +
-        '<div class="hb-hero reveal in"><div class="hb-kicker">TATA IPL ' + L.season + ' · Live auction tracker</div>' +
+        '<div class="hb-hero reveal in"><div class="hb-kicker">IPL ' + L.season + ' · Live auction tracker</div>' +
         '<h2>' + (L.status === 'done' ? 'Auction complete' : L.status === 'live' ? '<i class="lt-dot big"></i>Live from Goa' : started ? 'Waiting for the first sale' : 'Starts Wed 16 Dec, 11:00 AM IST') + '</h2>' +
         (pre && !started ? '<div class="hb-count" data-hb-count>' + countdownHTML() + '</div>' : '') +
         '<div class="hb-meta lt-stamp"><span>Updated <b>' + hhmm(L.updated) + '</b></span>' +

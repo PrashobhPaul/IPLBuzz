@@ -1,4 +1,4 @@
-const VERSION = 'iplbuzz-v10';
+const VERSION = 'iplbuzz-v11';
 const STATIC_CACHE = `${VERSION}-static`;
 const DATA_CACHE = `${VERSION}-data`;
 
@@ -10,12 +10,14 @@ const APP_SHELL = [
   './logo-192.png',
   './bg.jpg',
   './stats-engine.js',
+  './badges.js',
   './hub.js',
   './hub.css',
   './data/auction/2027.json',
   './data/auction/report-2025.json',
   './data/auction/report-2026.json',
-  './data/seasons/index.json'
+  './data/seasons/index.json',
+  './data/history/meta.json'
 ];
 
 self.addEventListener('install', (event) => {
