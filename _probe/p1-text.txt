@@ -1,0 +1,996 @@
+News
+Videos
+Matches
+Teams
+Auction
+More
+TATA IPL Auction
+Select auction season
+2026
+Overview
+Sold
+Unsold
+Teams
+Videos
+	
+Player
+	Role
+	Capped
+	
+Base Price
+
+1	
+Shreevatsha Acharya
+	Bowler		₹0.3 Cr
+2	
+Purav Agarwal
+	Batter		₹0.3 Cr
+3	
+Tanmay Agarwal
+	All-Rounder		₹0.3 Cr
+4	
+Ruchit Ahir
+	Wicketkeeper		₹0.3 Cr
+5	
+Mohamed Ali
+	All-Rounder		₹0.3 Cr
+6	
+R.S Ambrish
+	All-Rounder		₹0.3 Cr
+7	
+Murugan Ashwin
+	Bowler		₹0.3 Cr
+8	
+Esakkimuthu Ayyakutti
+	Bowler		₹0.3 Cr
+9	
+Madhav Bajaj
+	All-Rounder		₹0.3 Cr
+10	
+Akshu Bajwa
+	All-Rounder		₹0.3 Cr
+11	
+Tejas Baroka
+	Bowler		₹0.3 Cr
+12	
+Abdul Bazith
+	All-Rounder		₹0.3 Cr
+13	
+Vansh Bedi
+	Wicketkeeper		₹0.3 Cr
+14	
+Krish Bhagat
+	All-Rounder		₹0.3 Cr
+15	
+Manoj Bhandage
+	All-Rounder		₹0.3 Cr
+16	
+Manan Bhardwaj
+	Bowler		₹0.3 Cr
+17	
+Ricky Bhui
+	Wicketkeeper		₹0.3 Cr
+18	
+Himanshu Bisht
+	All-Rounder		₹0.3 Cr
+19	
+Jikku Bright
+	Bowler		₹0.3 Cr
+20	
+Rahul Buddhi
+	Wicketkeeper		₹0.3 Cr
+21	
+K.C. Cariappa
+	Bowler		₹0.3 Cr
+22	
+Kartik Chadha
+	Bowler		₹0.3 Cr
+23	
+Emanjot Chahal
+	All-Rounder		₹0.3 Cr
+24	
+Shreyan Chakraborty
+	All-Rounder		₹0.3 Cr
+25	
+Kunal Chandela
+	Wicketkeeper		₹0.3 Cr
+26	
+Yuvraj Chaudhary
+	All-Rounder		₹0.3 Cr
+27	
+Rishabh Chauhan
+	All-Rounder		₹0.3 Cr
+28	
+Shreyas Chavan
+	Bowler		₹0.3 Cr
+29	
+Swastik Chikara
+	Batter		₹0.3 Cr
+30	
+Saurav Chuahan
+	Wicketkeeper		₹0.3 Cr
+31	
+Mayank Dagar
+	All-Rounder		₹0.3 Cr
+32	
+Yashvardhan Dalal
+	Wicketkeeper		₹0.3 Cr
+33	
+Aarya Desai
+	Batter		₹0.3 Cr
+34	
+Parikshit Dhanak
+	Bowler		₹0.3 Cr
+35	
+Sachin Dhas
+	Batter		₹0.3 Cr
+36	
+Yash Dhull
+	Batter		₹0.3 Cr
+37	
+Yash Dicholkar
+	Bowler		₹0.3 Cr
+38	
+Ayush Doseja
+	Batter		₹0.3 Cr
+39	
+Prerit Dutta
+	All-Rounder		₹0.3 Cr
+40	
+Abhimanyu Easwaran
+	Batter		₹0.3 Cr
+41	
+Connor Esterhuizen
+	Wicketkeeper	
+	₹0.3 Cr
+42	
+Dian Forrester
+	All-Rounder	
+	₹0.3 Cr
+43	
+Sammar Gajjar
+	All-Rounder		₹0.3 Cr
+44	
+Chintal Gandhi
+	Bowler		₹0.3 Cr
+45	
+Sayan Ghosh
+	Bowler		₹0.3 Cr
+46	
+Raghav Goyal
+	All-Rounder		₹0.3 Cr
+47	
+Money Grewal
+	Bowler		₹0.3 Cr
+48	
+Arpit Guleria
+	Bowler		₹0.3 Cr
+49	
+Ajitesh Guruswamy
+	Wicketkeeper		₹0.3 Cr
+50	
+Mayank Gusain
+	All-Rounder		₹0.3 Cr
+51	
+Miles Hammond
+	Batter		₹0.3 Cr
+52	
+Rakibul Hasan
+	Bowler		₹0.3 Cr
+53	
+Shubhang Hegde
+	All-Rounder		₹0.3 Cr
+54	
+Sadek Hussain
+	Bowler		₹0.3 Cr
+55	
+Ahammed Imran
+	Batter		₹0.3 Cr
+56	
+Qamran Iqbal
+	Batter		₹0.3 Cr
+57	
+Sayed Irfan Aftab
+	Bowler		₹0.3 Cr
+58	
+Dharmendrasinh Jadeja
+	Bowler		₹0.3 Cr
+59	
+Vishvarajsinh Jadeja
+	Batter		₹0.3 Cr
+60	
+Saransh Jain
+	All-Rounder		₹0.3 Cr
+61	
+Pankaj Jaswal
+	Bowler		₹0.3 Cr
+62	
+Siddharth Joon
+	Wicketkeeper		₹0.3 Cr
+63	
+Arsh Kabir Ranga
+	Batter		₹0.3 Cr
+64	
+Shubham Kapse
+	Bowler		₹0.3 Cr
+65	
+Kumar Kartikeya Singh
+	Bowler		₹0.3 Cr
+66	
+Vidwath Kaverappa
+	Bowler		₹0.3 Cr
+67	
+Aaqib Khan
+	Bowler		₹0.3 Cr
+68	
+Ayaz Khan
+	Batter		₹0.3 Cr
+69	
+Sabir Khan
+	Bowler		₹0.3 Cr
+70	
+Waseem Khanday
+	Bowler		₹0.3 Cr
+71	
+Kulwant Khejroliya
+	Bowler		₹0.3 Cr
+72	
+Tanush Kotian
+	All-Rounder		₹0.3 Cr
+73	
+Bal Krishna
+	All-Rounder		₹0.3 Cr
+74	
+Ankit Kumar
+	Batter		₹0.3 Cr
+75	
+M.Dheeraj Kumar
+	Batter		₹0.3 Cr
+76	
+Manvanth Kumar
+	All-Rounder		₹0.3 Cr
+77	
+Rajan Kumar
+	Bowler		₹0.3 Cr
+78	
+Ravi Kumar
+	Bowler		₹0.3 Cr
+79	
+Sunil Kumar
+	Bowler		₹0.3 Cr
+80	
+Vijay Kumar
+	Bowler		₹0.3 Cr
+81	
+Rohan Kunnummal
+	Batter		₹0.3 Cr
+82	
+Karan Lal
+	All-Rounder		₹0.3 Cr
+83	
+Daniel Lategan
+	Batter		₹0.3 Cr
+84	
+Raj Limbani
+	Bowler		₹0.3 Cr
+85	
+Nasir Lone
+	All-Rounder		₹0.3 Cr
+86	
+Tristan Luus
+	Bowler		₹0.3 Cr
+87	
+Akash Madhwal
+	Bowler		₹0.3 Cr
+88	
+Bayanda Majola
+	Bowler		₹0.3 Cr
+89	
+Vishal Mandwal
+	All-Rounder		₹0.3 Cr
+90	
+Pukhraj Mann
+	Batter		₹0.3 Cr
+91	
+Abhinav Manohar
+	Batter		₹0.3 Cr
+92	
+Traveen Mathew
+	Bowler		₹0.3 Cr
+93	
+Dhurmil Matkar
+	All-Rounder		₹0.3 Cr
+94	
+Chama Milind
+	All-Rounder		₹0.3 Cr
+95	
+Arfaz Mohammad
+	All-Rounder		₹0.3 Cr
+96	
+Rajesh Mohanty
+	Bowler		₹0.3 Cr
+97	
+Shams Mulani
+	All-Rounder		₹0.3 Cr
+98	
+Ishan Mulchandani
+	All-Rounder		₹0.3 Cr
+99	
+Abid Mushtaq
+	All-Rounder		₹0.3 Cr
+100	
+Atif Mushtaq
+	Bowler		₹0.3 Cr
+101	
+Kamlesh Nagarkoti
+	All-Rounder		₹0.3 Cr
+102	
+Srihari Nair
+	Bowler		₹0.3 Cr
+103	
+Darshan Nalkande
+	All-Rounder		₹0.3 Cr
+104	
+Salman Nizar
+	Batter		₹0.3 Cr
+105	
+Macneil Noronha
+	Batter		₹0.3 Cr
+106	
+Saumy Pandey
+	Bowler		₹0.3 Cr
+107	
+Bhanu Pania
+	Batter		₹0.3 Cr
+108	
+Hemang Patel
+	All-Rounder		₹0.3 Cr
+109	
+Khilan Patel
+	All-Rounder		₹0.3 Cr
+110	
+Ripal Patel
+	All-Rounder		₹0.3 Cr
+111	
+Safvan Patel
+	Bowler		₹0.3 Cr
+112	
+Abhishek Pathak
+	Wicketkeeper		₹0.3 Cr
+113	
+Sairaj Patil
+	All-Rounder		₹0.3 Cr
+114	
+Vidyadhar Patil
+	Bowler		₹0.3 Cr
+115	
+Ishan Porel
+	Bowler		₹0.3 Cr
+116	
+Delano Potgieter
+	All-Rounder		₹0.3 Cr
+117	
+Suyash Prabhudessai
+	All-Rounder		₹0.3 Cr
+118	
+Akash Pugazhanthi
+	All-Rounder		₹0.3 Cr
+119	
+Naman Pushpak
+	Bowler		₹0.3 Cr
+120	
+Tushar Raheja
+	Wicketkeeper		₹0.3 Cr
+121	
+Atal Rai
+	Bowler		₹0.3 Cr
+122	
+Prince Rai
+	All-Rounder		₹0.3 Cr
+123	
+Rahul Raj Namala
+	Batter		₹0.3 Cr
+124	
+Varun Raj Singh Bisht
+	All-Rounder		₹0.3 Cr
+125	
+Hardik Raj
+	All-Rounder		₹0.3 Cr
+126	
+R Rajkumar
+	All-Rounder		₹0.3 Cr
+127	
+Abhimanyusingh Rajput
+	All-Rounder		₹0.3 Cr
+128	
+PV.Satyanarayana Raju
+	Bowler		₹0.3 Cr
+129	
+Arpit Rana
+	All-Rounder		₹0.3 Cr
+130	
+Shubham Rana
+	All-Rounder		₹0.3 Cr
+131	
+Siddhant Rana
+	Batter		₹0.3 Cr
+132	
+Mohit Rathee
+	Bowler		₹0.3 Cr
+133	
+Kunal Rathore
+	Wicketkeeper		₹0.3 Cr
+134	
+Ninad Rathva
+	All-Rounder		₹0.3 Cr
+135	
+C.Rakshann Readdi
+	Bowler		₹0.3 Cr
+136	
+Manish Reddy
+	Bowler		₹0.3 Cr
+137	
+Maramreddy Reddy
+	All-Rounder		₹0.3 Cr
+138	
+Parth Rekhade
+	All-Rounder		₹0.3 Cr
+139	
+Nitin Sai Yadav
+	All-Rounder		₹0.3 Cr
+140	
+Swastik Samal
+	Batter		₹0.3 Cr
+141	
+Sunny Sandhu
+	All-Rounder		₹0.3 Cr
+142	
+Sooraj Sangaraju
+	Batter		₹0.3 Cr
+143	
+Mani Sankar Mura Singh
+	All-Rounder		₹0.3 Cr
+144	
+Nishanth Saranu
+	Bowler		₹0.3 Cr
+145	
+Bipin Saurabh
+	Wicketkeeper		₹0.3 Cr
+146	
+Izaz Sawariya
+	Bowler		₹0.3 Cr
+147	
+Akhil Scaria
+	All-Rounder		₹0.3 Cr
+148	
+Vijay Shankar
+	All-Rounder		₹0.3 Cr
+149	
+Muhammed Sharafuddeen
+	All-Rounder		₹0.3 Cr
+150	
+Divesh Sharma
+	Bowler		₹0.3 Cr
+151	
+Himanshu Sharma
+	Bowler		₹0.3 Cr
+152	
+Shivalik Sharma
+	All-Rounder		₹0.3 Cr
+153	
+Vivrant Sharma
+	All-Rounder		₹0.3 Cr
+154	
+Aman Shekhawat
+	Bowler		₹0.3 Cr
+155	
+Atit Sheth
+	All-Rounder		₹0.3 Cr
+156	
+Abhilash Shetty
+	Bowler		₹0.3 Cr
+157	
+Hritik Shokeen
+	All-Rounder		₹0.3 Cr
+158	
+K.L. Shrijith
+	Wicketkeeper		₹0.3 Cr
+159	
+Shivam Shukla
+	Bowler		₹0.3 Cr
+160	
+Aryaman Singh Dhaliwal
+	All-Rounder		₹0.3 Cr
+161	
+Adarsh Singh
+	Batter		₹0.3 Cr
+162	
+Anmolpreet Singh
+	Batter		₹0.3 Cr
+163	
+Deependra Singh
+	Bowler		₹0.3 Cr
+164	
+K.Ajay Singh
+	All-Rounder		₹0.3 Cr
+165	
+Sanvir Singh
+	All-Rounder		₹0.3 Cr
+166	
+Shiva Singh
+	All-Rounder		₹0.3 Cr
+167	
+Simarjeet Singh
+	Bowler		₹0.3 Cr
+168	
+Tripuresh Singh
+	All-Rounder		₹0.3 Cr
+169	
+Utkarsh Singh
+	All-Rounder		₹0.3 Cr
+170	
+Virandeep Singh
+	All-Rounder		₹0.3 Cr
+171	
+Virat Singh
+	Batter		₹0.3 Cr
+172	
+Sagar Solanki
+	All-Rounder		₹0.3 Cr
+173	
+Vishnu Solanki
+	Wicketkeeper		₹0.3 Cr
+174	
+Jhathavedh Subramanyan
+	Bowler		₹0.3 Cr
+175	
+Jagadeesha Suchith
+	All-Rounder		₹0.3 Cr
+176	
+Mridul Surroch
+	All-Rounder		₹0.3 Cr
+177	
+Ritik Tada
+	All-Rounder		₹0.3 Cr
+178	
+Atharva Taide
+	Batter		₹0.3 Cr
+179	
+Hardik Tamore
+	Wicketkeeper		₹0.3 Cr
+180	
+Abhinav Tejrana
+	Batter		₹0.3 Cr
+181	
+Anuj Thakral
+	Batter		₹0.3 Cr
+182	
+Tanay Thyagarajann
+	All-Rounder		₹0.3 Cr
+183	
+Edhen Tom
+	All-Rounder		₹0.3 Cr
+184	
+Harsh Tyagi
+	All-Rounder		₹0.3 Cr
+185	
+Irfan Umair
+	Bowler		₹0.3 Cr
+186	
+Luckyrajsinh Vaghela
+	All-Rounder		₹0.3 Cr
+187	
+Parikshit Valsangkar
+	All-Rounder		₹0.3 Cr
+188	
+Tiaan Van Vuuren
+	All-Rounder		₹0.3 Cr
+189	
+Aaron Varghese
+	Batter		₹0.3 Cr
+190	
+Ayush Vartak
+	All-Rounder		₹0.3 Cr
+191	
+Parth Vats
+	All-Rounder		₹0.3 Cr
+192	
+Rajat Verma
+	Bowler		₹0.3 Cr
+193	
+Manan Vohra
+	Batter		₹0.3 Cr
+194	
+Roshan Wagshare
+	Bowler		₹0.3 Cr
+195	
+Kuldip Yadav
+	Bowler		₹0.3 Cr
+196	
+Lalit Yadav
+	Bowler		₹0.3 Cr
+197	
+R.Sonu Yadav
+	All-Rounder		₹0.3 Cr
+198	
+Rohit Yadav
+	Bowler		₹0.3 Cr
+199	
+Sanjay Yadav
+	All-Rounder		₹0.3 Cr
+200	
+Siddharth Yadav
+	All-Rounder		₹0.3 Cr
+201	
+Bailapudi Yeswanth
+	Bowler		₹0.3 Cr
+202	
+Wahidullah Zadran
+	Bowler		₹0.3 Cr
+203	
+Shubham Agrawal
+	Bowler		₹0.4 Cr
+204	
+K.M Asif
+	Bowler		₹0.4 Cr
+205	
+Nikhil Chaudhary
+	All-Rounder	
+	₹0.4 Cr
+206	
+Arab Gul
+	Bowler	
+	₹0.4 Cr
+207	
+Rajvardhan Hangargekar
+	All-Rounder		₹0.4 Cr
+208	
+Tom Moores
+	Wicketkeeper		₹0.4 Cr
+209	
+Jalaj Saxena
+	All-Rounder		₹0.4 Cr
+210	
+Joe Clarke
+	Wicketkeeper		₹0.5 Cr
+211	
+Mahipal Lomror
+	Batter		₹0.5 Cr
+212	
+Karn Sharma
+	Bowler		₹0.5 Cr
+213	
+Muhammad Abbas
+	All-Rounder	
+	₹0.75 Cr
+214	
+Wesley Agar
+	Bowler	
+	₹0.75 Cr
+215	
+Mayank Agarawal
+	Batter	
+	₹0.75 Cr
+216	
+Qais Ahmad
+	Bowler	
+	₹0.75 Cr
+217	
+Rehan Ahmed
+	Batter	
+	₹0.75 Cr
+218	
+Taskin Ahmed
+	Bowler	
+	₹0.75 Cr
+219	
+Sediqullah Atal
+	Batter	
+	₹0.75 Cr
+220	
+Ackeem Auguste
+	Batter	
+	₹0.75 Cr
+221	
+K.S. Bharat
+	Wicketkeeper	
+	₹0.75 Cr
+222	
+Eathan Bosch
+	All-Rounder	
+	₹0.75 Cr
+223	
+Binura Fernando
+	Bowler	
+	₹0.75 Cr
+224	
+George Garton
+	All-Rounder	
+	₹0.75 Cr
+225	
+Richard Gleeson
+	Bowler	
+	₹0.75 Cr
+226	
+Chris Green
+	All-Rounder	
+	₹0.75 Cr
+227	
+Tanzim Hasan Sakib
+	Bowler	
+	₹0.75 Cr
+228	
+Deepak Hooda
+	All-Rounder	
+	₹0.75 Cr
+229	
+Rishad Hossain
+	Bowler	
+	₹0.75 Cr
+230	
+Bevon-John Jacobs
+	Batter	
+	₹0.75 Cr
+231	
+Shamar Joseph
+	Bowler	
+	₹0.75 Cr
+232	
+Joshua Little
+	Bowler	
+	₹0.75 Cr
+233	
+Obed McCoy
+	Bowler	
+	₹0.75 Cr
+234	
+Benjamin McDermott
+	Wicketkeeper	
+	₹0.75 Cr
+235	
+Kusal Mendis
+	Wicketkeeper	
+	₹0.75 Cr
+236	
+Blessing Muzarabani
+	Bowler	
+	₹0.75 Cr
+237	
+Matthew Potts
+	Bowler	
+	₹0.75 Cr
+238	
+Nahid Rana
+	Bowler	
+	₹0.75 Cr
+239	
+Tim Robinson
+	Batter	
+	₹0.75 Cr
+240	
+Navdeep Saini
+	Bowler	
+	₹0.75 Cr
+241	
+Chetan Sakariya
+	Bowler		₹0.75 Cr
+242	
+Dasun Shanaka
+	Batter	
+	₹0.75 Cr
+243	
+Md Shoriful Islam
+	Bowler	
+	₹0.75 Cr
+244	
+Nathan Smith
+	All-Rounder	
+	₹0.75 Cr
+245	
+Billy Stanlake
+	Bowler	
+	₹0.75 Cr
+246	
+Viyaskanth Vijayakanth
+	Bowler	
+	₹0.75 Cr
+247	
+Sandeep Warrier
+	Bowler	
+	₹0.75 Cr
+248	
+Dunith Wellalage
+	All-Rounder	
+	₹0.75 Cr
+249	
+Charith Asalanka
+	All-Rounder	
+	₹1 Cr
+250	
+Jonny Bairstow
+	Wicketkeeper	
+	₹1 Cr
+251	
+Fazalhaq Farooqi
+	Bowler	
+	₹1 Cr
+252	
+Reeza Hendricks
+	Batter	
+	₹1 Cr
+253	
+George Linde
+	All-Rounder	
+	₹1 Cr
+254	
+Wiaan Mulder
+	All-Rounder	
+	₹1 Cr
+255	
+Gulbadin Naib
+	All-Rounder	
+	₹1 Cr
+256	
+Kusal Perera
+	Wicketkeeper	
+	₹1 Cr
+257	
+Dwaine Pretorius
+	All-Rounder	
+	₹1 Cr
+258	
+Daniel Sams
+	All-Rounder	
+	₹1 Cr
+259	
+William Sutherland
+	All-Rounder	
+	₹1 Cr
+260	
+Joshua Tongue
+	Bowler	
+	₹1 Cr
+261	
+Mohammad Waqar Salamkheil
+	Bowler	
+	₹1 Cr
+262	
+Roston Chase
+	All-Rounder	
+	₹1.25 Cr
+263	
+Kyle Mayers
+	All-Rounder	
+	₹1.25 Cr
+264	
+Olly Stone
+	Bowler	
+	₹1.25 Cr
+265	
+Kyle Verreynne
+	Wicketkeeper	
+	₹1.25 Cr
+266	
+Beau Webster
+	All-Rounder	
+	₹1.25 Cr
+267	
+Jason Behrendorff
+	Bowler	
+	₹1.5 Cr
+268	
+Rahmanullah Gurbaz
+	Wicketkeeper	
+	₹1.5 Cr
+269	
+Spencer Johnson
+	Bowler	
+	₹1.5 Cr
+270	
+Saqib Mahmood
+	Bowler	
+	₹1.5 Cr
+271	
+Riley Meredith
+	Bowler	
+	₹1.5 Cr
+272	
+Jhye Richardson
+	Bowler	
+	₹1.5 Cr
+273	
+Ben Sears
+	Bowler	
+	₹1.5 Cr
+274	
+Umesh Yadav
+	Bowler	
+	₹1.5 Cr
+275	
+Sean Abbott
+	All-Rounder	
+	₹2 Cr
+276	
+Gus Atkinson
+	All-Rounder	
+	₹2 Cr
+277	
+Michael Bracewell
+	All-Rounder	
+	₹2 Cr
+278	
+Gerald Coetzee
+	Bowler	
+	₹2 Cr
+279	
+Devon Conway
+	Batter	
+	₹2 Cr
+280	
+Tom Curran
+	All-Rounder	
+	₹2 Cr
+281	
+Liam Dawson
+	All-Rounder	
+	₹2 Cr
+282	
+Jake Fraser-McGurk
+	Batter	
+	₹2 Cr
+283	
+Shai Hope
+	Wicketkeeper	
+	₹2 Cr
+284	
+Alzarri Joseph
+	Bowler	
+	₹2 Cr
+285	
+Daniel Lawrence
+	All-Rounder	
+	₹2 Cr
+286	
+Daryl Mitchell
+	Batter	
+	₹2 Cr
+287	
+William Orourke
+	Bowler	
+	₹2 Cr
+288	
+Mujeeb Rahman
+	Bowler	
+	₹2 Cr
+289	
+Jamie Smith
+	Wicketkeeper	
+	₹2 Cr
+290	
+Steve Smith
+	Batter	
+	₹2 Cr
+291	
+Maheesh Theekshana
+	Bowler	
+	₹2 Cr
+292	
+Naveen Ul Haq
+	Bowler	
+	₹2 Cr
+About
+Guidelines
+Teams
+Contact Us
+
+© IPL 2026. All rights reserved.
+
+Privacy Policy
+·
+Terms & Conditions
+Appearance
+IPL uses cookies
+We and selected third parties use cookies or similar technologies for technical purposes and, with your consent, for other purposes as specified in the Cookie Policy.
+Accept All Cookies
+Essential Only
+Manage Cookies

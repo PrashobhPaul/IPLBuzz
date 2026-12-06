@@ -1,0 +1,1392 @@
+[
+ {
+  "page": "https://www.iplt20.com/auction/2026",
+  "requests": [
+   {
+    "url": "https://www.iplt20.com/auction/2026",
+    "type": "document",
+    "status": 200,
+    "ct": "text/html; charset=utf-8",
+    "len": 357947,
+    "saved": "_probe/p0-r0.txt"
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/212-d-igy7xyx.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 31182
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/0xlt7vv7bbm9r.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 8626
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/2lccr4ufuxxg_.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 31441
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/3qeqk2e2w9fiu.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 69875,
+    "hits": [
+     "/api/team-assets"
+    ]
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/1dbuipn0d_i_7.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 969598,
+    "hits": [
+     "${s.auctionDate}T${s.auctionTime}",
+     "/api/bff",
+     "/api/team-assets?brand=${s}&pathname=${l}",
+     "/auction/${String(t)}/videos",
+     "/auction/${a}/sold",
+     "/auction/${o}/sold",
+     "/auction/${o}/squad",
+     "/auction/${t}/details",
+     "/auction/${t}/sold",
+     "/auction/${t}/teams",
+     "/auction/${t}/to-be-auctioned",
+     "/auction/${t}/unsold",
+     "Auction",
+     "AuctionOverviewClient",
+     "auction",
+     "auction-logo.svg",
+     "auction-overview-dialog-title",
+     "auction-purse-background.svg",
+     "auction-teams",
+     "auction-videos-title",
+     "to-be-auctioned",
+     "})(oy.auctionTime)},{Icon:Y.LocationPinIcon,id:",
+     "}).format(l)})(oy.auctionDate)},{Icon:Y.ClockIcon,id:"
+    ]
+   },
+   {
+    "url": "https://www.googletagmanager.com/gtm.js?id=GTM-TM4CGWDH",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=UTF-8",
+    "len": 391498,
+    "hits": [
+     "aw_feed_country",
+     "aw_feed_language",
+     "merchant_feed_label",
+     "merchant_feed_language"
+    ]
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/2s23jgd1xwwav.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 1050965,
+    "hits": [
+     "https://stream.${l}/${e}/metadata.json"
+    ]
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/turbopack-1gdiunb5sovrg.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 10986
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/3dbty63ark15-.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 27575
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/1ex-nr8hr9x2a.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 32131
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/11ifxgajhlrkn.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 283100,
+    "hits": [
+     "/api/team-assets"
+    ]
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/32ie_in6doe9n.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 32580,
+    "hits": [
+     "to-be-auctioned"
+    ]
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/07mdsg1j91sdz.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 155982
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/36uz3d2w-8waq.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 233334
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/1nr72whmxm72z.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 5459781,
+    "hits": [
+     "${g.FEED_MATCHES_BASE_PATH}/${A.trim()}/recent-matches",
+     "${g.FEED_MATCHES_BASE_PATH}/${A.trim()}/scorecard",
+     "),g.FeedMatchStatusDtoSchema=x.z.enum([",
+     "),name:x.z.string().min(1),slug:x.z.string().min(1),configuration:g.CmsFixturesAndResultsRibbonConfigurationDtoSchema,teams:x.z.array(L.CmsCompetitionFeedTeamDtoSchema).optional(),sections:x.z.array(g.CmsFixturesAndResultsRibbonSectionDtoSchema)})},201406,(A,O,g)=>{",
+     "),points:x.z.array(g.FeedScorecardPointsRowDtoSchema).optional(),innings:x.z.array(g.FeedScorecardInningsDtoSchema).optional(),reviews:g.FeedScorecardReviewsDtoSchema.optional(),bonusPoints:g.FeedScorecardBonusPointsDtoSchema.optional(),videos:g.FeedScorecardVideosDtoSchema.optional()})},30563,(A,O,g)=>{",
+     ");return{years:Array.from({length:g.CMS_COMPETITION_FEED_FILTER_YEAR_START-g.CMS_COMPETITION_FEED_FILTER_YEAR_END+1},(A,O)=>k(String(g.CMS_COMPETITION_FEED_FILTER_YEAR_START-O))),levels:[S,...g.CMS_COMPETITION_FEED_LEVELS.map(A=>k(A))],formats:[S,...g.CMS_COMPETITION_FEED_FORMATS.map(A=>k(A))],tags:N}}},92592,(A,O,g)=>{",
+     ",blockAuctionTab:",
+     ",g.FEED_MATCHES_BASE_PATH=",
+     ",g.FEED_MATCHES_LIST_PATH=",
+     ",g.FEED_MATCHES_LIVE_PATH=",
+     ",g.FEED_MATCHES_RIBBON_PATH=",
+     ",slug:q.CMS_COMPETITION_FEED_ALL_FILTER_VALUE},...null!=(O=A.competitionGender)?O:[]]},eG={1:",
+     ",{timeZone:A}).resolvedOptions().timeZone}catch{return!1}},g.FeedTimeZoneDtoSchema=x.z.string().refine(g.isIanaTimeZone,",
+     "/api/bff",
+     "/api/bff/cms/players/${encodeURIComponent(q)}/stats${Z?",
+     "/api/team-assets",
+     "/api/team-assets?pathname=${encodeURIComponent(j)}&brand=${L}&fallback=${S}",
+     "]),g.FeedInningsScoreDtoSchema=x.z.object({inningsNumber:x.z.number().int().optional(),isBatting:x.z.boolean().optional(),score:x.z.string().trim().min(1),overs:x.z.string().trim().min(1).optional()}),g.FeedMatchTeamDtoSchema=x.z.object({id:x.z.string().trim().min(1).optional(),name:x.z.string().trim().min(1),shortName:x.z.string().trim().min(1).optional(),abbreviation:x.z.string().trim().min(1).optional(),primaryColor:x.z.string().trim().min(1).optional(),secondaryColor:x.z.string().trim().min(1).optional(),logoUrl:x.z.string().trim().min(1).optional(),isPlaceholder:x.z.boolean().optional(),score:x.z.string().trim().min(1).optional(),scores:x.z.array(g.FeedInningsScoreDtoSchema).optional()}),g.FeedMatchDtoSchema=x.z.object({id:x.z.string().trim().min(1),gid:x.z.string().trim().min(1).optional(),competitionId:x.z.string().trim().min(1).optional(),competitionGid:x.z.string().trim().min(1).optional(),competitionName:x.z.string().trim().min(1).optional(),groundId:x.z.string().trim().min(1).optional(),name:x.z.string().trim().min(1),title:x.z.string().trim().min(1).optional(),status:g.FeedMatchStatusDtoSchema,statusLabel:x.z.string().trim().min(1),liveStatusId:x.z.number().int().optional(),showLiveIndicator:x.z.boolean(),subStatusLabel:x.z.string().trim().min(1).optional(),resultString:x.z.string().trim().min(1).optional(),startDateTimeUtc:g.FeedUtcInstantDtoSchema.optional(),venueTimeZone:g.FeedTimeZoneDtoSchema.optional(),endDate:g.FeedCalendarDateDtoSchema.optional(),dateString:x.z.string().trim().min(1).optional(),groundName:x.z.string().trim().min(1).optional(),groundShortName:x.z.string().trim().min(1).optional(),groundLocation:x.z.string().trim().min(1).optional(),formatLabel:x.z.string().trim().min(1).optional(),seasonLabel:x.z.string().trim().min(1).optional(),tournamentMatchNumber:x.z.string().trim().min(1).optional(),winnerTeamId:x.z.string().trim().min(1).optional(),hasMatchCentre:x.z.boolean().optional(),highlightsUrl:x.z.string().trim().min(1).optional(),matchStatsUrl:x.z.string().trim().min(1).optional(),reportUrl:x.z.string().trim().min(1).optional(),buyTicketsUrl:x.z.string().trim().min(1).optional(),teams:x.z.array(g.FeedMatchTeamDtoSchema)}),g.FeedMatchesListMetaDtoSchema=x.z.object({page:x.z.number().int().positive(),pageSize:x.z.number().int().positive(),hasMore:x.z.boolean(),totalPages:x.z.number().int().positive().optional(),totalMatches:x.z.number().int().nonnegative().optional()}),g.FeedMatchesListResponseDtoSchema=x.z.object({generatedAt:x.z.string().trim().min(1),matches:x.z.array(g.FeedMatchDtoSchema),meta:g.FeedMatchesListMetaDtoSchema}),g.FeedLiveScoresResponseDtoSchema=x.z.object({generatedAt:x.z.string().trim().min(1),refreshIntervalSeconds:x.z.number().int().positive(),matches:x.z.array(g.FeedMatchDtoSchema)}),g.FeedRecentMatchesTeamDtoSchema=x.z.object({teamId:x.z.string().trim().min(1),matches:x.z.array(g.FeedMatchDtoSchema)}),g.FeedRecentMatchesResponseDtoSchema=x.z.object({generatedAt:x.z.string().trim().min(1),teams:x.z.array(g.FeedRecentMatchesTeamDtoSchema)}),g.FeedRibbonMatchesResponseDtoSchema=x.z.object({generatedAt:x.z.string().trim().min(1),matches:x.z.array(g.FeedMatchDtoSchema)})},503652,(A,O,g)=>{",
+     "]),g.FeedScorecardTeamDtoSchema=x.z.object({id:x.z.string().trim().min(1),name:x.z.string().trim().min(1),shortName:x.z.string().trim().min(1).optional(),abbreviation:x.z.string().trim().min(1).optional(),logoUrl:x.z.string().trim().min(1).optional(),primaryColor:x.z.string().trim().min(1).optional(),secondaryColor:x.z.string().trim().min(1).optional(),isPlaceholder:x.z.boolean(),score:x.z.string().trim().min(1).optional(),scores:x.z.array(v.FeedInningsScoreDtoSchema)}),g.FeedScorecardClassRowDtoSchema=x.z.object({id:x.z.string().trim().min(1).optional(),name:x.z.string().trim().min(1).optional(),number:x.z.string().trim().min(1).optional(),type:x.z.string().trim().min(1).optional(),valid:x.z.string().trim().min(1).optional()}),g.FeedScorecardOfficialRowDtoSchema=x.z.object({label:x.z.string().trim().min(1),names:x.z.array(x.z.string().trim().min(1))}),g.FeedScorecardPlayerAwardDtoSchema=x.z.object({backgroundImageUrl:x.z.string(),firstName:x.z.string(),lastName:x.z.string(),matchTitle:x.z.string(),playerId:x.z.string().trim().min(1),playerImageUrl:x.z.string(),playerTeamLogoUrl:x.z.string().optional(),playerTeamId:x.z.string().optional(),runs:x.z.object({balls:x.z.string(),isOut:x.z.boolean(),score:x.z.string()}),teamLogoUrl:x.z.string(),versusString:x.z.string().optional(),wickets:x.z.object({runsConceded:x.z.string(),wicketsDown:x.z.string()})}),g.FeedScorecardPointsRowDtoSchema=x.z.object({points:x.z.number(),teamId:x.z.string().trim().min(1),teamLabel:x.z.string().trim().min(1)}),g.FeedScorecardDetailsDtoSchema=x.z.object({competitionId:x.z.string().trim().min(1).optional(),competitionLabel:x.z.string().trim().min(1).optional(),competitionSeason:x.z.string().trim().min(1).optional(),competitionType:x.z.string().trim().min(1).optional(),countryId:x.z.string().trim().min(1).optional(),dateString:x.z.string().trim().min(1).optional(),endDate:v.FeedCalendarDateDtoSchema.optional(),officials:x.z.array(g.FeedScorecardOfficialRowDtoSchema),playerOfTheMatch:g.FeedScorecardPlayerAwardDtoSchema.optional(),playerOfTheSeries:g.FeedScorecardPlayerAwardDtoSchema.optional(),primaryEventId:x.z.string().trim().min(1).optional(),startDateTimeUtc:v.FeedUtcInstantDtoSchema.optional(),venueTimeZone:v.FeedTimeZoneDtoSchema.optional(),tossLabel:x.z.string().trim().min(1).optional(),venueLabel:x.z.string().trim().min(1).optional()}),g.FeedScorecardMatchDtoSchema=x.z.object({id:x.z.string().trim().min(1),gid:x.z.string().trim().min(1).optional(),shortTitle:x.z.string().trim().min(1).optional(),title:x.z.string().trim().min(1),status:g.FeedScorecardMatchStatusDtoSchema,statusLabel:x.z.string().trim().min(1),liveStatusId:x.z.number().int().optional(),liveStatusName:x.z.string().trim().min(1).optional(),resultString:x.z.string().trim().min(1).optional(),startDateTimeUtc:v.FeedUtcInstantDtoSchema.optional(),venueTimeZone:v.FeedTimeZoneDtoSchema.optional(),endDate:v.FeedCalendarDateDtoSchema.optional(),endDateTimeUtc:v.FeedUtcInstantDtoSchema.optional(),dateString:x.z.string().trim().min(1).optional(),venueLabel:x.z.string().trim().min(1).optional(),formatLabel:x.z.string().trim().min(1).optional(),competitionLabel:x.z.string().trim().min(1).optional(),matchNumberLabel:x.z.string().trim().min(1).optional(),dayLabel:x.z.string().trim().min(1).optional(),teams:x.z.array(g.FeedScorecardTeamDtoSchema),classes:x.z.array(g.FeedScorecardClassRowDtoSchema)}),g.FeedScorecardBattingRowDtoSchema=x.z.object({playerId:x.z.string().trim().min(1),playerName:x.z.string().trim().min(1).optional(),playingRole:x.z.string().trim().min(1).optional(),isCaptain:x.z.boolean().optional(),isViceCaptain:x.z.boolean().optional(),isWicketKeeper:x.z.boolean().optional(),battingStyle:x.z.string().trim().min(1).optional(),battingStyleLabel:x.z.string().trim().min(1).optional(),dismissalString:x.z.string().trim().min(1).optional(),dismissalId:x.z.string().trim().min(1).optional(),isRetired:x.z.boolean().optional(),isStriker:x.z.boolean().optional(),isNonStriker:x.z.boolean().optional(),runs:x.z.number().optional(),balls:x.z.number().optional(),dotBalls:x.z.number().optional(),fours:x.z.number().optional(),sixes:x.z.number().optional(),strikeRate:x.z.string().trim().min(1).optional(),substitution:x.z.object({type:x.z.string().trim().min(1)}).optional(),isDebut:x.z.boolean().optional()}),g.FeedScorecardDidNotBatRowDtoSchema=x.z.object({playerId:x.z.string().trim().min(1),playerName:x.z.string().trim().min(1).optional(),battingStyle:x.z.string().trim().min(1).optional(),battingStyleLabel:x.z.string().trim().min(1).optional()}),g.FeedScorecardBowlingRowDtoSchema=x.z.object({playerId:x.z.string().trim().min(1),playerName:x.z.string().trim().min(1).optional(),bowlingStyle:x.z.string().trim().min(1).optional(),bowlingStyleLabel:x.z.string().trim().min(1).optional(),overs:x.z.string().trim().min(1).optional(),maidens:x.z.number().optional(),runsConceded:x.z.number().optional(),wickets:x.z.number().optional(),economyRate:x.z.string().trim().min(1).optional(),noBalls:x.z.number().optional(),wides:x.z.number().optional(),isCurrentBowler:x.z.boolean().optional()}),g.FeedScorecardExtrasDtoSchema=x.z.object({byes:x.z.number().optional(),legByes:x.z.number().optional(),wides:x.z.number().optional(),noBalls:x.z.number().optional(),penalties:x.z.number().optional(),total:x.z.number().optional()}),g.FeedScorecardFallOfWicketDtoSchema=x.z.object({wicketNumber:x.z.number().optional(),scoreAtFall:x.z.string().trim().min(1).optional(),over:x.z.string().trim().min(1).optional(),playerId:x.z.string().trim().min(1).optional(),playerName:x.z.string().trim().min(1).optional(),partnership:x.z.object({runs:x.z.number().optional(),balls:x.z.number().optional(),batter1:x.z.object({playerId:x.z.string().trim().min(1).optional(),playerName:x.z.string().trim().min(1).optional()}).optional(),batter2:x.z.object({playerId:x.z.string().trim().min(1).optional(),playerName:x.z.string().trim().min(1).optional()}).optional()}).optional()}),g.FeedScorecardInningsDtoSchema=x.z.object({label:x.z.string().trim().min(1),teamId:x.z.string().trim().min(1).optional(),inningsNumber:x.z.number().int().optional(),isSuperOver:x.z.boolean(),isDeclared:x.z.boolean(),isFollowOn:x.z.boolean(),score:x.z.string().trim().min(1).optional(),overs:x.z.string().trim().min(1).optional(),battingRows:x.z.array(g.FeedScorecardBattingRowDtoSchema),didNotBat:x.z.array(g.FeedScorecardDidNotBatRowDtoSchema),bowlingRows:x.z.array(g.FeedScorecardBowlingRowDtoSchema),extras:g.FeedScorecardExtrasDtoSchema.optional(),fallOfWickets:x.z.array(g.FeedScorecardFallOfWicketDtoSchema),target:x.z.string().trim().min(1).optional(),requiredRunRate:x.z.string().trim().min(1).optional(),isAdjustedTarget:x.z.boolean().optional()}),g.FeedScorecardTeamReviewsDtoSchema=x.z.object({teamId:x.z.string().trim().min(1).optional(),teamLabel:x.z.string().trim().min(1).optional(),used:x.z.number().optional(),remaining:x.z.number().optional(),successful:x.z.number().optional(),unsuccessful:x.z.number().optional()}),g.FeedScorecardReviewsDtoSchema=x.z.array(g.FeedScorecardTeamReviewsDtoSchema).min(1),g.FeedScorecardBonusPointsRowDtoSchema=x.z.object({teamId:x.z.string().trim().min(1).optional(),battingBonus:x.z.number().optional(),bowlingBonus:x.z.number().optional()}),g.FeedScorecardBonusPointsDtoSchema=x.z.array(g.FeedScorecardBonusPointsRowDtoSchema).min(1),g.FeedScorecardVideoRefDtoSchema=y.CmsVideoComponentDtoSchema.omit({type:!0,iframeUrl:!0,analytics:!0}).extend({slug:x.z.string().min(1)}),g.FeedScorecardPlayerVideosDtoSchema=x.z.object({playerId:x.z.string().trim().min(1),highlights:x.z.array(g.FeedScorecardVideoRefDtoSchema),wickets:x.z.array(g.FeedScorecardVideoRefDtoSchema)}),g.FeedScorecardVideosDtoSchema=x.z.object({players:x.z.array(g.FeedScorecardPlayerVideosDtoSchema),playAllWickets:x.z.array(g.FeedScorecardVideoRefDtoSchema)}),g.FeedScorecardMatchHeaderDtoSchema=x.z.object({teamNames:x.z.array(x.z.string().trim().min(1)),competitionName:x.z.string().trim().min(1).optional(),matchNumberLabel:x.z.string().trim().min(1).optional(),venueName:x.z.string().trim().min(1).optional(),startDateTimeUtc:v.FeedUtcInstantDtoSchema.optional(),venueTimeZone:v.FeedTimeZoneDtoSchema.optional(),status:v.FeedMatchStatusDtoSchema,statusLabel:x.z.string().trim().min(1),resultString:x.z.string().trim().min(1).optional()}),g.FeedMatchScorecardResponseDtoSchema=x.z.object({generatedAt:x.z.string().trim().min(1),matchHeader:g.FeedScorecardMatchHeaderDtoSchema,details:g.FeedScorecardDetailsDtoSchema,match:g.FeedScorecardMatchDtoSchema,source:x.z.literal(",
+     "],g.CMS_COMPETITION_FEED_ALL_FILTER_VALUE=",
+     "],g.CMS_COMPETITION_FEED_FORMATS=[",
+     "auction-logo.svg",
+     "auction-purse-background.svg",
+     "http://json-schema.org/draft-04/schema#",
+     "http://json-schema.org/draft-07/schema#",
+     "https://json-schema.org/draft/2020-12/schema",
+     "},auctionPage:{pageAuction:"
+    ]
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/1t2yjlvffto1t.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 8755
+   },
+   {
+    "url": "https://www.iplt20.com/36b6092ecd3fd1ac/script.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 4518
+   },
+   {
+    "url": "https://www.iplt20.com/117ed51fb53bf02d/script.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 20277
+   },
+   {
+    "url": "https://www.googletagmanager.com/gtag/js?id=G-VHLTEJRMR0&cx=c&gtm=4e6c21",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=UTF-8",
+    "len": 498280,
+    "hits": [
+     "aw_feed_country",
+     "aw_feed_language",
+     "merchant_feed_label",
+     "merchant_feed_language"
+    ]
+   },
+   {
+    "url": "https://www.iplt20.com/api/bff/auction/2026/teams",
+    "type": "fetch",
+    "status": 200,
+    "ct": "application/json; charset=utf-8",
+    "len": 3321,
+    "saved": "_probe/p0-r20.txt"
+   },
+   {
+    "url": "https://www.iplt20.com/api/bff/cms/albums/auction-2026",
+    "type": "fetch",
+    "status": 200,
+    "ct": "application/json; charset=utf-8",
+    "len": 32429,
+    "saved": "_probe/p0-r21.txt"
+   },
+   {
+    "url": "https://analytics.google.com/g/collect?v=2&tid=G-VHLTEJRMR0&gtm=45je6c21v872525483za20ozb9245030390zd9245030390xf1&_p=1796576826166&_gaz=1&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAGA&are=1&cid=469664689.1796576826&frm=0&pscdl=noapi&rcb=3&sr=1280x720&uaa=x64&uab=64&uafvl=Chromium%3B130.0.6723.31%7CHeadlessChrome%3B130.0.6723.31%7CNot%253FA_Brand%3B99.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&gaf=2&_s=1&tag_exp=115938466~115938469~118012007~120213116~120385422~121049589~124324574~124324582~124664542&sid=1796576826&sct=1&seg=0&dl=https%3A%2F%2Fwww.iplt20.com%2Fauction%2F2026&dt=TATA%20IPL%20Auction&en=page_view&_fv=1&_nsi=1&_ss=1&_c=1&ep.client_ga_id=&ep.environment=staging&ep.content_type=auction%202026&ep.platform_type=web&tfd=1673",
+    "type": "fetch",
+    "status": 204,
+    "ct": "text/plain",
+    "err": "ImplToApiMapping.wrapper_func: Protocol error (Network.getResponseBody): No data found for resource with given identifier"
+   },
+   {
+    "url": "https://www.iplt20.com/api/bff/auction/2026/sold?filter=top_buys",
+    "type": "fetch",
+    "status": 200,
+    "ct": "application/json; charset=utf-8",
+    "len": 4941,
+    "saved": "_probe/p0-r23.txt"
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/2m5onbr9pc3uo.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 6884
+   },
+   {
+    "url": "https://www.iplt20.com/api/bff/auction/2026/sold",
+    "type": "fetch",
+    "status": 200,
+    "ct": "application/json; charset=utf-8",
+    "len": 33159,
+    "saved": "_probe/p0-r25.txt"
+   },
+   {
+    "url": "https://www.iplt20.com/api/bff/auction/2026/details",
+    "type": "fetch",
+    "status": 200,
+    "ct": "application/json; charset=utf-8",
+    "len": 8956,
+    "saved": "_probe/p0-r26.txt"
+   },
+   {
+    "url": "https://www.iplt20.com/auction/2026/teams?_rsc=sspMEY2NoazzwBfL",
+    "type": "fetch",
+    "status": 200,
+    "ct": "text/x-component",
+    "len": 100379,
+    "saved": "_probe/p0-r27.txt"
+   },
+   {
+    "url": "https://www.iplt20.com/auction/2026/unsold?_rsc=sspMEY2NoazzwBfL",
+    "type": "fetch",
+    "status": 200,
+    "ct": "text/x-component",
+    "len": 100390,
+    "saved": "_probe/p0-r28.txt"
+   },
+   {
+    "url": "https://www.iplt20.com/auction/2026/videos?_rsc=sspMEY2NoazzwBfL",
+    "type": "fetch",
+    "status": 200,
+    "ct": "text/x-component",
+    "len": 100390,
+    "saved": "_probe/p0-r29.txt"
+   },
+   {
+    "url": "https://www.iplt20.com/auction/2026/sold?_rsc=sspMEY2NoazzwBfL",
+    "type": "fetch",
+    "status": 200,
+    "ct": "text/x-component",
+    "len": 100368,
+    "saved": "_probe/p0-r30.txt"
+   }
+  ]
+ },
+ {
+  "page": "https://www.iplt20.com/auction/2026/unsold",
+  "requests": [
+   {
+    "url": "https://www.iplt20.com/auction/2026/unsold",
+    "type": "document",
+    "status": 200,
+    "ct": "text/html; charset=utf-8",
+    "len": 294305,
+    "saved": "_probe/p1-r0.txt"
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/0xlt7vv7bbm9r.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 8626
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/1ex-nr8hr9x2a.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 32131
+   },
+   {
+    "url": "https://www.googletagmanager.com/gtm.js?id=GTM-TM4CGWDH",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=UTF-8",
+    "len": 391498,
+    "hits": [
+     "aw_feed_country",
+     "aw_feed_language",
+     "merchant_feed_label",
+     "merchant_feed_language"
+    ]
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/turbopack-1gdiunb5sovrg.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 10986
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/32ie_in6doe9n.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 32580,
+    "hits": [
+     "to-be-auctioned"
+    ]
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/3dbty63ark15-.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 27575
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/2lccr4ufuxxg_.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 31441
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/212-d-igy7xyx.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 31182
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/07mdsg1j91sdz.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 155982
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/3qeqk2e2w9fiu.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 69875,
+    "hits": [
+     "/api/team-assets"
+    ]
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/11ifxgajhlrkn.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 283100,
+    "hits": [
+     "/api/team-assets"
+    ]
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/36uz3d2w-8waq.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 233334
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/1t2yjlvffto1t.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 8755
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/1dbuipn0d_i_7.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 969598,
+    "hits": [
+     "${s.auctionDate}T${s.auctionTime}",
+     "/api/bff",
+     "/api/team-assets?brand=${s}&pathname=${l}",
+     "/auction/${String(t)}/videos",
+     "/auction/${a}/sold",
+     "/auction/${o}/sold",
+     "/auction/${o}/squad",
+     "/auction/${t}/details",
+     "/auction/${t}/sold",
+     "/auction/${t}/teams",
+     "/auction/${t}/to-be-auctioned",
+     "/auction/${t}/unsold",
+     "Auction",
+     "AuctionOverviewClient",
+     "auction",
+     "auction-logo.svg",
+     "auction-overview-dialog-title",
+     "auction-purse-background.svg",
+     "auction-teams",
+     "auction-videos-title",
+     "to-be-auctioned",
+     "})(oy.auctionTime)},{Icon:Y.LocationPinIcon,id:",
+     "}).format(l)})(oy.auctionDate)},{Icon:Y.ClockIcon,id:"
+    ]
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/2s23jgd1xwwav.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 1050965,
+    "hits": [
+     "https://stream.${l}/${e}/metadata.json"
+    ]
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/1nr72whmxm72z.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 5459781,
+    "hits": [
+     "${g.FEED_MATCHES_BASE_PATH}/${A.trim()}/recent-matches",
+     "${g.FEED_MATCHES_BASE_PATH}/${A.trim()}/scorecard",
+     "),g.FeedMatchStatusDtoSchema=x.z.enum([",
+     "),name:x.z.string().min(1),slug:x.z.string().min(1),configuration:g.CmsFixturesAndResultsRibbonConfigurationDtoSchema,teams:x.z.array(L.CmsCompetitionFeedTeamDtoSchema).optional(),sections:x.z.array(g.CmsFixturesAndResultsRibbonSectionDtoSchema)})},201406,(A,O,g)=>{",
+     "),points:x.z.array(g.FeedScorecardPointsRowDtoSchema).optional(),innings:x.z.array(g.FeedScorecardInningsDtoSchema).optional(),reviews:g.FeedScorecardReviewsDtoSchema.optional(),bonusPoints:g.FeedScorecardBonusPointsDtoSchema.optional(),videos:g.FeedScorecardVideosDtoSchema.optional()})},30563,(A,O,g)=>{",
+     ");return{years:Array.from({length:g.CMS_COMPETITION_FEED_FILTER_YEAR_START-g.CMS_COMPETITION_FEED_FILTER_YEAR_END+1},(A,O)=>k(String(g.CMS_COMPETITION_FEED_FILTER_YEAR_START-O))),levels:[S,...g.CMS_COMPETITION_FEED_LEVELS.map(A=>k(A))],formats:[S,...g.CMS_COMPETITION_FEED_FORMATS.map(A=>k(A))],tags:N}}},92592,(A,O,g)=>{",
+     ",blockAuctionTab:",
+     ",g.FEED_MATCHES_BASE_PATH=",
+     ",g.FEED_MATCHES_LIST_PATH=",
+     ",g.FEED_MATCHES_LIVE_PATH=",
+     ",g.FEED_MATCHES_RIBBON_PATH=",
+     ",slug:q.CMS_COMPETITION_FEED_ALL_FILTER_VALUE},...null!=(O=A.competitionGender)?O:[]]},eG={1:",
+     ",{timeZone:A}).resolvedOptions().timeZone}catch{return!1}},g.FeedTimeZoneDtoSchema=x.z.string().refine(g.isIanaTimeZone,",
+     "/api/bff",
+     "/api/bff/cms/players/${encodeURIComponent(q)}/stats${Z?",
+     "/api/team-assets",
+     "/api/team-assets?pathname=${encodeURIComponent(j)}&brand=${L}&fallback=${S}",
+     "]),g.FeedInningsScoreDtoSchema=x.z.object({inningsNumber:x.z.number().int().optional(),isBatting:x.z.boolean().optional(),score:x.z.string().trim().min(1),overs:x.z.string().trim().min(1).optional()}),g.FeedMatchTeamDtoSchema=x.z.object({id:x.z.string().trim().min(1).optional(),name:x.z.string().trim().min(1),shortName:x.z.string().trim().min(1).optional(),abbreviation:x.z.string().trim().min(1).optional(),primaryColor:x.z.string().trim().min(1).optional(),secondaryColor:x.z.string().trim().min(1).optional(),logoUrl:x.z.string().trim().min(1).optional(),isPlaceholder:x.z.boolean().optional(),score:x.z.string().trim().min(1).optional(),scores:x.z.array(g.FeedInningsScoreDtoSchema).optional()}),g.FeedMatchDtoSchema=x.z.object({id:x.z.string().trim().min(1),gid:x.z.string().trim().min(1).optional(),competitionId:x.z.string().trim().min(1).optional(),competitionGid:x.z.string().trim().min(1).optional(),competitionName:x.z.string().trim().min(1).optional(),groundId:x.z.string().trim().min(1).optional(),name:x.z.string().trim().min(1),title:x.z.string().trim().min(1).optional(),status:g.FeedMatchStatusDtoSchema,statusLabel:x.z.string().trim().min(1),liveStatusId:x.z.number().int().optional(),showLiveIndicator:x.z.boolean(),subStatusLabel:x.z.string().trim().min(1).optional(),resultString:x.z.string().trim().min(1).optional(),startDateTimeUtc:g.FeedUtcInstantDtoSchema.optional(),venueTimeZone:g.FeedTimeZoneDtoSchema.optional(),endDate:g.FeedCalendarDateDtoSchema.optional(),dateString:x.z.string().trim().min(1).optional(),groundName:x.z.string().trim().min(1).optional(),groundShortName:x.z.string().trim().min(1).optional(),groundLocation:x.z.string().trim().min(1).optional(),formatLabel:x.z.string().trim().min(1).optional(),seasonLabel:x.z.string().trim().min(1).optional(),tournamentMatchNumber:x.z.string().trim().min(1).optional(),winnerTeamId:x.z.string().trim().min(1).optional(),hasMatchCentre:x.z.boolean().optional(),highlightsUrl:x.z.string().trim().min(1).optional(),matchStatsUrl:x.z.string().trim().min(1).optional(),reportUrl:x.z.string().trim().min(1).optional(),buyTicketsUrl:x.z.string().trim().min(1).optional(),teams:x.z.array(g.FeedMatchTeamDtoSchema)}),g.FeedMatchesListMetaDtoSchema=x.z.object({page:x.z.number().int().positive(),pageSize:x.z.number().int().positive(),hasMore:x.z.boolean(),totalPages:x.z.number().int().positive().optional(),totalMatches:x.z.number().int().nonnegative().optional()}),g.FeedMatchesListResponseDtoSchema=x.z.object({generatedAt:x.z.string().trim().min(1),matches:x.z.array(g.FeedMatchDtoSchema),meta:g.FeedMatchesListMetaDtoSchema}),g.FeedLiveScoresResponseDtoSchema=x.z.object({generatedAt:x.z.string().trim().min(1),refreshIntervalSeconds:x.z.number().int().positive(),matches:x.z.array(g.FeedMatchDtoSchema)}),g.FeedRecentMatchesTeamDtoSchema=x.z.object({teamId:x.z.string().trim().min(1),matches:x.z.array(g.FeedMatchDtoSchema)}),g.FeedRecentMatchesResponseDtoSchema=x.z.object({generatedAt:x.z.string().trim().min(1),teams:x.z.array(g.FeedRecentMatchesTeamDtoSchema)}),g.FeedRibbonMatchesResponseDtoSchema=x.z.object({generatedAt:x.z.string().trim().min(1),matches:x.z.array(g.FeedMatchDtoSchema)})},503652,(A,O,g)=>{",
+     "]),g.FeedScorecardTeamDtoSchema=x.z.object({id:x.z.string().trim().min(1),name:x.z.string().trim().min(1),shortName:x.z.string().trim().min(1).optional(),abbreviation:x.z.string().trim().min(1).optional(),logoUrl:x.z.string().trim().min(1).optional(),primaryColor:x.z.string().trim().min(1).optional(),secondaryColor:x.z.string().trim().min(1).optional(),isPlaceholder:x.z.boolean(),score:x.z.string().trim().min(1).optional(),scores:x.z.array(v.FeedInningsScoreDtoSchema)}),g.FeedScorecardClassRowDtoSchema=x.z.object({id:x.z.string().trim().min(1).optional(),name:x.z.string().trim().min(1).optional(),number:x.z.string().trim().min(1).optional(),type:x.z.string().trim().min(1).optional(),valid:x.z.string().trim().min(1).optional()}),g.FeedScorecardOfficialRowDtoSchema=x.z.object({label:x.z.string().trim().min(1),names:x.z.array(x.z.string().trim().min(1))}),g.FeedScorecardPlayerAwardDtoSchema=x.z.object({backgroundImageUrl:x.z.string(),firstName:x.z.string(),lastName:x.z.string(),matchTitle:x.z.string(),playerId:x.z.string().trim().min(1),playerImageUrl:x.z.string(),playerTeamLogoUrl:x.z.string().optional(),playerTeamId:x.z.string().optional(),runs:x.z.object({balls:x.z.string(),isOut:x.z.boolean(),score:x.z.string()}),teamLogoUrl:x.z.string(),versusString:x.z.string().optional(),wickets:x.z.object({runsConceded:x.z.string(),wicketsDown:x.z.string()})}),g.FeedScorecardPointsRowDtoSchema=x.z.object({points:x.z.number(),teamId:x.z.string().trim().min(1),teamLabel:x.z.string().trim().min(1)}),g.FeedScorecardDetailsDtoSchema=x.z.object({competitionId:x.z.string().trim().min(1).optional(),competitionLabel:x.z.string().trim().min(1).optional(),competitionSeason:x.z.string().trim().min(1).optional(),competitionType:x.z.string().trim().min(1).optional(),countryId:x.z.string().trim().min(1).optional(),dateString:x.z.string().trim().min(1).optional(),endDate:v.FeedCalendarDateDtoSchema.optional(),officials:x.z.array(g.FeedScorecardOfficialRowDtoSchema),playerOfTheMatch:g.FeedScorecardPlayerAwardDtoSchema.optional(),playerOfTheSeries:g.FeedScorecardPlayerAwardDtoSchema.optional(),primaryEventId:x.z.string().trim().min(1).optional(),startDateTimeUtc:v.FeedUtcInstantDtoSchema.optional(),venueTimeZone:v.FeedTimeZoneDtoSchema.optional(),tossLabel:x.z.string().trim().min(1).optional(),venueLabel:x.z.string().trim().min(1).optional()}),g.FeedScorecardMatchDtoSchema=x.z.object({id:x.z.string().trim().min(1),gid:x.z.string().trim().min(1).optional(),shortTitle:x.z.string().trim().min(1).optional(),title:x.z.string().trim().min(1),status:g.FeedScorecardMatchStatusDtoSchema,statusLabel:x.z.string().trim().min(1),liveStatusId:x.z.number().int().optional(),liveStatusName:x.z.string().trim().min(1).optional(),resultString:x.z.string().trim().min(1).optional(),startDateTimeUtc:v.FeedUtcInstantDtoSchema.optional(),venueTimeZone:v.FeedTimeZoneDtoSchema.optional(),endDate:v.FeedCalendarDateDtoSchema.optional(),endDateTimeUtc:v.FeedUtcInstantDtoSchema.optional(),dateString:x.z.string().trim().min(1).optional(),venueLabel:x.z.string().trim().min(1).optional(),formatLabel:x.z.string().trim().min(1).optional(),competitionLabel:x.z.string().trim().min(1).optional(),matchNumberLabel:x.z.string().trim().min(1).optional(),dayLabel:x.z.string().trim().min(1).optional(),teams:x.z.array(g.FeedScorecardTeamDtoSchema),classes:x.z.array(g.FeedScorecardClassRowDtoSchema)}),g.FeedScorecardBattingRowDtoSchema=x.z.object({playerId:x.z.string().trim().min(1),playerName:x.z.string().trim().min(1).optional(),playingRole:x.z.string().trim().min(1).optional(),isCaptain:x.z.boolean().optional(),isViceCaptain:x.z.boolean().optional(),isWicketKeeper:x.z.boolean().optional(),battingStyle:x.z.string().trim().min(1).optional(),battingStyleLabel:x.z.string().trim().min(1).optional(),dismissalString:x.z.string().trim().min(1).optional(),dismissalId:x.z.string().trim().min(1).optional(),isRetired:x.z.boolean().optional(),isStriker:x.z.boolean().optional(),isNonStriker:x.z.boolean().optional(),runs:x.z.number().optional(),balls:x.z.number().optional(),dotBalls:x.z.number().optional(),fours:x.z.number().optional(),sixes:x.z.number().optional(),strikeRate:x.z.string().trim().min(1).optional(),substitution:x.z.object({type:x.z.string().trim().min(1)}).optional(),isDebut:x.z.boolean().optional()}),g.FeedScorecardDidNotBatRowDtoSchema=x.z.object({playerId:x.z.string().trim().min(1),playerName:x.z.string().trim().min(1).optional(),battingStyle:x.z.string().trim().min(1).optional(),battingStyleLabel:x.z.string().trim().min(1).optional()}),g.FeedScorecardBowlingRowDtoSchema=x.z.object({playerId:x.z.string().trim().min(1),playerName:x.z.string().trim().min(1).optional(),bowlingStyle:x.z.string().trim().min(1).optional(),bowlingStyleLabel:x.z.string().trim().min(1).optional(),overs:x.z.string().trim().min(1).optional(),maidens:x.z.number().optional(),runsConceded:x.z.number().optional(),wickets:x.z.number().optional(),economyRate:x.z.string().trim().min(1).optional(),noBalls:x.z.number().optional(),wides:x.z.number().optional(),isCurrentBowler:x.z.boolean().optional()}),g.FeedScorecardExtrasDtoSchema=x.z.object({byes:x.z.number().optional(),legByes:x.z.number().optional(),wides:x.z.number().optional(),noBalls:x.z.number().optional(),penalties:x.z.number().optional(),total:x.z.number().optional()}),g.FeedScorecardFallOfWicketDtoSchema=x.z.object({wicketNumber:x.z.number().optional(),scoreAtFall:x.z.string().trim().min(1).optional(),over:x.z.string().trim().min(1).optional(),playerId:x.z.string().trim().min(1).optional(),playerName:x.z.string().trim().min(1).optional(),partnership:x.z.object({runs:x.z.number().optional(),balls:x.z.number().optional(),batter1:x.z.object({playerId:x.z.string().trim().min(1).optional(),playerName:x.z.string().trim().min(1).optional()}).optional(),batter2:x.z.object({playerId:x.z.string().trim().min(1).optional(),playerName:x.z.string().trim().min(1).optional()}).optional()}).optional()}),g.FeedScorecardInningsDtoSchema=x.z.object({label:x.z.string().trim().min(1),teamId:x.z.string().trim().min(1).optional(),inningsNumber:x.z.number().int().optional(),isSuperOver:x.z.boolean(),isDeclared:x.z.boolean(),isFollowOn:x.z.boolean(),score:x.z.string().trim().min(1).optional(),overs:x.z.string().trim().min(1).optional(),battingRows:x.z.array(g.FeedScorecardBattingRowDtoSchema),didNotBat:x.z.array(g.FeedScorecardDidNotBatRowDtoSchema),bowlingRows:x.z.array(g.FeedScorecardBowlingRowDtoSchema),extras:g.FeedScorecardExtrasDtoSchema.optional(),fallOfWickets:x.z.array(g.FeedScorecardFallOfWicketDtoSchema),target:x.z.string().trim().min(1).optional(),requiredRunRate:x.z.string().trim().min(1).optional(),isAdjustedTarget:x.z.boolean().optional()}),g.FeedScorecardTeamReviewsDtoSchema=x.z.object({teamId:x.z.string().trim().min(1).optional(),teamLabel:x.z.string().trim().min(1).optional(),used:x.z.number().optional(),remaining:x.z.number().optional(),successful:x.z.number().optional(),unsuccessful:x.z.number().optional()}),g.FeedScorecardReviewsDtoSchema=x.z.array(g.FeedScorecardTeamReviewsDtoSchema).min(1),g.FeedScorecardBonusPointsRowDtoSchema=x.z.object({teamId:x.z.string().trim().min(1).optional(),battingBonus:x.z.number().optional(),bowlingBonus:x.z.number().optional()}),g.FeedScorecardBonusPointsDtoSchema=x.z.array(g.FeedScorecardBonusPointsRowDtoSchema).min(1),g.FeedScorecardVideoRefDtoSchema=y.CmsVideoComponentDtoSchema.omit({type:!0,iframeUrl:!0,analytics:!0}).extend({slug:x.z.string().min(1)}),g.FeedScorecardPlayerVideosDtoSchema=x.z.object({playerId:x.z.string().trim().min(1),highlights:x.z.array(g.FeedScorecardVideoRefDtoSchema),wickets:x.z.array(g.FeedScorecardVideoRefDtoSchema)}),g.FeedScorecardVideosDtoSchema=x.z.object({players:x.z.array(g.FeedScorecardPlayerVideosDtoSchema),playAllWickets:x.z.array(g.FeedScorecardVideoRefDtoSchema)}),g.FeedScorecardMatchHeaderDtoSchema=x.z.object({teamNames:x.z.array(x.z.string().trim().min(1)),competitionName:x.z.string().trim().min(1).optional(),matchNumberLabel:x.z.string().trim().min(1).optional(),venueName:x.z.string().trim().min(1).optional(),startDateTimeUtc:v.FeedUtcInstantDtoSchema.optional(),venueTimeZone:v.FeedTimeZoneDtoSchema.optional(),status:v.FeedMatchStatusDtoSchema,statusLabel:x.z.string().trim().min(1),resultString:x.z.string().trim().min(1).optional()}),g.FeedMatchScorecardResponseDtoSchema=x.z.object({generatedAt:x.z.string().trim().min(1),matchHeader:g.FeedScorecardMatchHeaderDtoSchema,details:g.FeedScorecardDetailsDtoSchema,match:g.FeedScorecardMatchDtoSchema,source:x.z.literal(",
+     "],g.CMS_COMPETITION_FEED_ALL_FILTER_VALUE=",
+     "],g.CMS_COMPETITION_FEED_FORMATS=[",
+     "auction-logo.svg",
+     "auction-purse-background.svg",
+     "http://json-schema.org/draft-04/schema#",
+     "http://json-schema.org/draft-07/schema#",
+     "https://json-schema.org/draft/2020-12/schema",
+     "},auctionPage:{pageAuction:"
+    ]
+   },
+   {
+    "url": "https://www.iplt20.com/36b6092ecd3fd1ac/script.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 4518
+   },
+   {
+    "url": "https://www.iplt20.com/117ed51fb53bf02d/script.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 20277
+   },
+   {
+    "url": "https://www.googletagmanager.com/gtag/js?id=G-VHLTEJRMR0&cx=c&gtm=4e6c21",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=UTF-8",
+    "len": 498280,
+    "hits": [
+     "aw_feed_country",
+     "aw_feed_language",
+     "merchant_feed_label",
+     "merchant_feed_language"
+    ]
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/2m5onbr9pc3uo.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 6884
+   },
+   {
+    "url": "https://analytics.google.com/g/collect?v=2&tid=G-VHLTEJRMR0&gtm=45je6c21v872525483za20ozb9245030390zd9245030390xf1&_p=1796576832634&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAGQ&are=1&cid=469664689.1796576826&frm=0&pscdl=noapi&rcb=10&sr=1280x720&uaa=x64&uab=64&uafvl=Chromium%3B130.0.6723.31%7CHeadlessChrome%3B130.0.6723.31%7CNot%253FA_Brand%3B99.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&gaf=2&_s=1&tag_exp=115938465~115938469~119793972~120213116~120385422~121049589~124324574~124324582&sid=1796576826&sct=1&seg=1&dl=https%3A%2F%2Fwww.iplt20.com%2Fauction%2F2026%2Funsold&dt=Unsold%20%7C%20TATA%20IPL%20Auction&en=page_view&_c=1&ep.client_ga_id=469664689.1796576826&ep.environment=staging&ep.content_type=auction%202026&ep.platform_type=web&tfd=1120",
+    "type": "fetch",
+    "status": 204,
+    "ct": "text/plain",
+    "err": "ImplToApiMapping.wrapper_func: Protocol error (Network.getResponseBody): No data found for resource with given identifier"
+   },
+   {
+    "url": "https://www.iplt20.com/api/bff/auction/2026/unsold",
+    "type": "fetch",
+    "status": 200,
+    "ct": "application/json; charset=utf-8",
+    "len": 62035,
+    "saved": "_probe/p1-r22.txt"
+   },
+   {
+    "url": "https://www.iplt20.com/auction/2026?_rsc=7Thw8uC2kE-QWqyp",
+    "type": "fetch",
+    "status": 200,
+    "ct": "text/x-component",
+    "len": 132421,
+    "saved": "_probe/p1-r23.txt"
+   },
+   {
+    "url": "https://www.iplt20.com/api/bff/auction/2026/details",
+    "type": "fetch",
+    "status": 200,
+    "ct": "application/json; charset=utf-8",
+    "len": 8956,
+    "saved": "_probe/p1-r24.txt"
+   }
+  ]
+ },
+ {
+  "page": "https://www.iplt20.com/auction/2026/teams?team=KKR",
+  "requests": [
+   {
+    "url": "https://www.iplt20.com/auction/2026/teams?team=KKR",
+    "type": "document",
+    "status": 200,
+    "ct": "text/html; charset=utf-8",
+    "len": 294200,
+    "saved": "_probe/p2-r0.txt"
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/0xlt7vv7bbm9r.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 8626
+   },
+   {
+    "url": "https://www.googletagmanager.com/gtm.js?id=GTM-TM4CGWDH",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=UTF-8",
+    "len": 391498,
+    "hits": [
+     "aw_feed_country",
+     "aw_feed_language",
+     "merchant_feed_label",
+     "merchant_feed_language"
+    ]
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/1ex-nr8hr9x2a.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 32131
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/turbopack-1gdiunb5sovrg.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 10986
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/2lccr4ufuxxg_.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 31441
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/3dbty63ark15-.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 27575
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/212-d-igy7xyx.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 31182
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/32ie_in6doe9n.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 32580,
+    "hits": [
+     "to-be-auctioned"
+    ]
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/1t2yjlvffto1t.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 8755
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/11ifxgajhlrkn.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 283100,
+    "hits": [
+     "/api/team-assets"
+    ]
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/3qeqk2e2w9fiu.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 69875,
+    "hits": [
+     "/api/team-assets"
+    ]
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/36uz3d2w-8waq.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 233334
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/07mdsg1j91sdz.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 155982
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/1dbuipn0d_i_7.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 969598,
+    "hits": [
+     "${s.auctionDate}T${s.auctionTime}",
+     "/api/bff",
+     "/api/team-assets?brand=${s}&pathname=${l}",
+     "/auction/${String(t)}/videos",
+     "/auction/${a}/sold",
+     "/auction/${o}/sold",
+     "/auction/${o}/squad",
+     "/auction/${t}/details",
+     "/auction/${t}/sold",
+     "/auction/${t}/teams",
+     "/auction/${t}/to-be-auctioned",
+     "/auction/${t}/unsold",
+     "Auction",
+     "AuctionOverviewClient",
+     "auction",
+     "auction-logo.svg",
+     "auction-overview-dialog-title",
+     "auction-purse-background.svg",
+     "auction-teams",
+     "auction-videos-title",
+     "to-be-auctioned",
+     "})(oy.auctionTime)},{Icon:Y.LocationPinIcon,id:",
+     "}).format(l)})(oy.auctionDate)},{Icon:Y.ClockIcon,id:"
+    ]
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/2s23jgd1xwwav.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 1050965,
+    "hits": [
+     "https://stream.${l}/${e}/metadata.json"
+    ]
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/1nr72whmxm72z.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 5459781,
+    "hits": [
+     "${g.FEED_MATCHES_BASE_PATH}/${A.trim()}/recent-matches",
+     "${g.FEED_MATCHES_BASE_PATH}/${A.trim()}/scorecard",
+     "),g.FeedMatchStatusDtoSchema=x.z.enum([",
+     "),name:x.z.string().min(1),slug:x.z.string().min(1),configuration:g.CmsFixturesAndResultsRibbonConfigurationDtoSchema,teams:x.z.array(L.CmsCompetitionFeedTeamDtoSchema).optional(),sections:x.z.array(g.CmsFixturesAndResultsRibbonSectionDtoSchema)})},201406,(A,O,g)=>{",
+     "),points:x.z.array(g.FeedScorecardPointsRowDtoSchema).optional(),innings:x.z.array(g.FeedScorecardInningsDtoSchema).optional(),reviews:g.FeedScorecardReviewsDtoSchema.optional(),bonusPoints:g.FeedScorecardBonusPointsDtoSchema.optional(),videos:g.FeedScorecardVideosDtoSchema.optional()})},30563,(A,O,g)=>{",
+     ");return{years:Array.from({length:g.CMS_COMPETITION_FEED_FILTER_YEAR_START-g.CMS_COMPETITION_FEED_FILTER_YEAR_END+1},(A,O)=>k(String(g.CMS_COMPETITION_FEED_FILTER_YEAR_START-O))),levels:[S,...g.CMS_COMPETITION_FEED_LEVELS.map(A=>k(A))],formats:[S,...g.CMS_COMPETITION_FEED_FORMATS.map(A=>k(A))],tags:N}}},92592,(A,O,g)=>{",
+     ",blockAuctionTab:",
+     ",g.FEED_MATCHES_BASE_PATH=",
+     ",g.FEED_MATCHES_LIST_PATH=",
+     ",g.FEED_MATCHES_LIVE_PATH=",
+     ",g.FEED_MATCHES_RIBBON_PATH=",
+     ",slug:q.CMS_COMPETITION_FEED_ALL_FILTER_VALUE},...null!=(O=A.competitionGender)?O:[]]},eG={1:",
+     ",{timeZone:A}).resolvedOptions().timeZone}catch{return!1}},g.FeedTimeZoneDtoSchema=x.z.string().refine(g.isIanaTimeZone,",
+     "/api/bff",
+     "/api/bff/cms/players/${encodeURIComponent(q)}/stats${Z?",
+     "/api/team-assets",
+     "/api/team-assets?pathname=${encodeURIComponent(j)}&brand=${L}&fallback=${S}",
+     "]),g.FeedInningsScoreDtoSchema=x.z.object({inningsNumber:x.z.number().int().optional(),isBatting:x.z.boolean().optional(),score:x.z.string().trim().min(1),overs:x.z.string().trim().min(1).optional()}),g.FeedMatchTeamDtoSchema=x.z.object({id:x.z.string().trim().min(1).optional(),name:x.z.string().trim().min(1),shortName:x.z.string().trim().min(1).optional(),abbreviation:x.z.string().trim().min(1).optional(),primaryColor:x.z.string().trim().min(1).optional(),secondaryColor:x.z.string().trim().min(1).optional(),logoUrl:x.z.string().trim().min(1).optional(),isPlaceholder:x.z.boolean().optional(),score:x.z.string().trim().min(1).optional(),scores:x.z.array(g.FeedInningsScoreDtoSchema).optional()}),g.FeedMatchDtoSchema=x.z.object({id:x.z.string().trim().min(1),gid:x.z.string().trim().min(1).optional(),competitionId:x.z.string().trim().min(1).optional(),competitionGid:x.z.string().trim().min(1).optional(),competitionName:x.z.string().trim().min(1).optional(),groundId:x.z.string().trim().min(1).optional(),name:x.z.string().trim().min(1),title:x.z.string().trim().min(1).optional(),status:g.FeedMatchStatusDtoSchema,statusLabel:x.z.string().trim().min(1),liveStatusId:x.z.number().int().optional(),showLiveIndicator:x.z.boolean(),subStatusLabel:x.z.string().trim().min(1).optional(),resultString:x.z.string().trim().min(1).optional(),startDateTimeUtc:g.FeedUtcInstantDtoSchema.optional(),venueTimeZone:g.FeedTimeZoneDtoSchema.optional(),endDate:g.FeedCalendarDateDtoSchema.optional(),dateString:x.z.string().trim().min(1).optional(),groundName:x.z.string().trim().min(1).optional(),groundShortName:x.z.string().trim().min(1).optional(),groundLocation:x.z.string().trim().min(1).optional(),formatLabel:x.z.string().trim().min(1).optional(),seasonLabel:x.z.string().trim().min(1).optional(),tournamentMatchNumber:x.z.string().trim().min(1).optional(),winnerTeamId:x.z.string().trim().min(1).optional(),hasMatchCentre:x.z.boolean().optional(),highlightsUrl:x.z.string().trim().min(1).optional(),matchStatsUrl:x.z.string().trim().min(1).optional(),reportUrl:x.z.string().trim().min(1).optional(),buyTicketsUrl:x.z.string().trim().min(1).optional(),teams:x.z.array(g.FeedMatchTeamDtoSchema)}),g.FeedMatchesListMetaDtoSchema=x.z.object({page:x.z.number().int().positive(),pageSize:x.z.number().int().positive(),hasMore:x.z.boolean(),totalPages:x.z.number().int().positive().optional(),totalMatches:x.z.number().int().nonnegative().optional()}),g.FeedMatchesListResponseDtoSchema=x.z.object({generatedAt:x.z.string().trim().min(1),matches:x.z.array(g.FeedMatchDtoSchema),meta:g.FeedMatchesListMetaDtoSchema}),g.FeedLiveScoresResponseDtoSchema=x.z.object({generatedAt:x.z.string().trim().min(1),refreshIntervalSeconds:x.z.number().int().positive(),matches:x.z.array(g.FeedMatchDtoSchema)}),g.FeedRecentMatchesTeamDtoSchema=x.z.object({teamId:x.z.string().trim().min(1),matches:x.z.array(g.FeedMatchDtoSchema)}),g.FeedRecentMatchesResponseDtoSchema=x.z.object({generatedAt:x.z.string().trim().min(1),teams:x.z.array(g.FeedRecentMatchesTeamDtoSchema)}),g.FeedRibbonMatchesResponseDtoSchema=x.z.object({generatedAt:x.z.string().trim().min(1),matches:x.z.array(g.FeedMatchDtoSchema)})},503652,(A,O,g)=>{",
+     "]),g.FeedScorecardTeamDtoSchema=x.z.object({id:x.z.string().trim().min(1),name:x.z.string().trim().min(1),shortName:x.z.string().trim().min(1).optional(),abbreviation:x.z.string().trim().min(1).optional(),logoUrl:x.z.string().trim().min(1).optional(),primaryColor:x.z.string().trim().min(1).optional(),secondaryColor:x.z.string().trim().min(1).optional(),isPlaceholder:x.z.boolean(),score:x.z.string().trim().min(1).optional(),scores:x.z.array(v.FeedInningsScoreDtoSchema)}),g.FeedScorecardClassRowDtoSchema=x.z.object({id:x.z.string().trim().min(1).optional(),name:x.z.string().trim().min(1).optional(),number:x.z.string().trim().min(1).optional(),type:x.z.string().trim().min(1).optional(),valid:x.z.string().trim().min(1).optional()}),g.FeedScorecardOfficialRowDtoSchema=x.z.object({label:x.z.string().trim().min(1),names:x.z.array(x.z.string().trim().min(1))}),g.FeedScorecardPlayerAwardDtoSchema=x.z.object({backgroundImageUrl:x.z.string(),firstName:x.z.string(),lastName:x.z.string(),matchTitle:x.z.string(),playerId:x.z.string().trim().min(1),playerImageUrl:x.z.string(),playerTeamLogoUrl:x.z.string().optional(),playerTeamId:x.z.string().optional(),runs:x.z.object({balls:x.z.string(),isOut:x.z.boolean(),score:x.z.string()}),teamLogoUrl:x.z.string(),versusString:x.z.string().optional(),wickets:x.z.object({runsConceded:x.z.string(),wicketsDown:x.z.string()})}),g.FeedScorecardPointsRowDtoSchema=x.z.object({points:x.z.number(),teamId:x.z.string().trim().min(1),teamLabel:x.z.string().trim().min(1)}),g.FeedScorecardDetailsDtoSchema=x.z.object({competitionId:x.z.string().trim().min(1).optional(),competitionLabel:x.z.string().trim().min(1).optional(),competitionSeason:x.z.string().trim().min(1).optional(),competitionType:x.z.string().trim().min(1).optional(),countryId:x.z.string().trim().min(1).optional(),dateString:x.z.string().trim().min(1).optional(),endDate:v.FeedCalendarDateDtoSchema.optional(),officials:x.z.array(g.FeedScorecardOfficialRowDtoSchema),playerOfTheMatch:g.FeedScorecardPlayerAwardDtoSchema.optional(),playerOfTheSeries:g.FeedScorecardPlayerAwardDtoSchema.optional(),primaryEventId:x.z.string().trim().min(1).optional(),startDateTimeUtc:v.FeedUtcInstantDtoSchema.optional(),venueTimeZone:v.FeedTimeZoneDtoSchema.optional(),tossLabel:x.z.string().trim().min(1).optional(),venueLabel:x.z.string().trim().min(1).optional()}),g.FeedScorecardMatchDtoSchema=x.z.object({id:x.z.string().trim().min(1),gid:x.z.string().trim().min(1).optional(),shortTitle:x.z.string().trim().min(1).optional(),title:x.z.string().trim().min(1),status:g.FeedScorecardMatchStatusDtoSchema,statusLabel:x.z.string().trim().min(1),liveStatusId:x.z.number().int().optional(),liveStatusName:x.z.string().trim().min(1).optional(),resultString:x.z.string().trim().min(1).optional(),startDateTimeUtc:v.FeedUtcInstantDtoSchema.optional(),venueTimeZone:v.FeedTimeZoneDtoSchema.optional(),endDate:v.FeedCalendarDateDtoSchema.optional(),endDateTimeUtc:v.FeedUtcInstantDtoSchema.optional(),dateString:x.z.string().trim().min(1).optional(),venueLabel:x.z.string().trim().min(1).optional(),formatLabel:x.z.string().trim().min(1).optional(),competitionLabel:x.z.string().trim().min(1).optional(),matchNumberLabel:x.z.string().trim().min(1).optional(),dayLabel:x.z.string().trim().min(1).optional(),teams:x.z.array(g.FeedScorecardTeamDtoSchema),classes:x.z.array(g.FeedScorecardClassRowDtoSchema)}),g.FeedScorecardBattingRowDtoSchema=x.z.object({playerId:x.z.string().trim().min(1),playerName:x.z.string().trim().min(1).optional(),playingRole:x.z.string().trim().min(1).optional(),isCaptain:x.z.boolean().optional(),isViceCaptain:x.z.boolean().optional(),isWicketKeeper:x.z.boolean().optional(),battingStyle:x.z.string().trim().min(1).optional(),battingStyleLabel:x.z.string().trim().min(1).optional(),dismissalString:x.z.string().trim().min(1).optional(),dismissalId:x.z.string().trim().min(1).optional(),isRetired:x.z.boolean().optional(),isStriker:x.z.boolean().optional(),isNonStriker:x.z.boolean().optional(),runs:x.z.number().optional(),balls:x.z.number().optional(),dotBalls:x.z.number().optional(),fours:x.z.number().optional(),sixes:x.z.number().optional(),strikeRate:x.z.string().trim().min(1).optional(),substitution:x.z.object({type:x.z.string().trim().min(1)}).optional(),isDebut:x.z.boolean().optional()}),g.FeedScorecardDidNotBatRowDtoSchema=x.z.object({playerId:x.z.string().trim().min(1),playerName:x.z.string().trim().min(1).optional(),battingStyle:x.z.string().trim().min(1).optional(),battingStyleLabel:x.z.string().trim().min(1).optional()}),g.FeedScorecardBowlingRowDtoSchema=x.z.object({playerId:x.z.string().trim().min(1),playerName:x.z.string().trim().min(1).optional(),bowlingStyle:x.z.string().trim().min(1).optional(),bowlingStyleLabel:x.z.string().trim().min(1).optional(),overs:x.z.string().trim().min(1).optional(),maidens:x.z.number().optional(),runsConceded:x.z.number().optional(),wickets:x.z.number().optional(),economyRate:x.z.string().trim().min(1).optional(),noBalls:x.z.number().optional(),wides:x.z.number().optional(),isCurrentBowler:x.z.boolean().optional()}),g.FeedScorecardExtrasDtoSchema=x.z.object({byes:x.z.number().optional(),legByes:x.z.number().optional(),wides:x.z.number().optional(),noBalls:x.z.number().optional(),penalties:x.z.number().optional(),total:x.z.number().optional()}),g.FeedScorecardFallOfWicketDtoSchema=x.z.object({wicketNumber:x.z.number().optional(),scoreAtFall:x.z.string().trim().min(1).optional(),over:x.z.string().trim().min(1).optional(),playerId:x.z.string().trim().min(1).optional(),playerName:x.z.string().trim().min(1).optional(),partnership:x.z.object({runs:x.z.number().optional(),balls:x.z.number().optional(),batter1:x.z.object({playerId:x.z.string().trim().min(1).optional(),playerName:x.z.string().trim().min(1).optional()}).optional(),batter2:x.z.object({playerId:x.z.string().trim().min(1).optional(),playerName:x.z.string().trim().min(1).optional()}).optional()}).optional()}),g.FeedScorecardInningsDtoSchema=x.z.object({label:x.z.string().trim().min(1),teamId:x.z.string().trim().min(1).optional(),inningsNumber:x.z.number().int().optional(),isSuperOver:x.z.boolean(),isDeclared:x.z.boolean(),isFollowOn:x.z.boolean(),score:x.z.string().trim().min(1).optional(),overs:x.z.string().trim().min(1).optional(),battingRows:x.z.array(g.FeedScorecardBattingRowDtoSchema),didNotBat:x.z.array(g.FeedScorecardDidNotBatRowDtoSchema),bowlingRows:x.z.array(g.FeedScorecardBowlingRowDtoSchema),extras:g.FeedScorecardExtrasDtoSchema.optional(),fallOfWickets:x.z.array(g.FeedScorecardFallOfWicketDtoSchema),target:x.z.string().trim().min(1).optional(),requiredRunRate:x.z.string().trim().min(1).optional(),isAdjustedTarget:x.z.boolean().optional()}),g.FeedScorecardTeamReviewsDtoSchema=x.z.object({teamId:x.z.string().trim().min(1).optional(),teamLabel:x.z.string().trim().min(1).optional(),used:x.z.number().optional(),remaining:x.z.number().optional(),successful:x.z.number().optional(),unsuccessful:x.z.number().optional()}),g.FeedScorecardReviewsDtoSchema=x.z.array(g.FeedScorecardTeamReviewsDtoSchema).min(1),g.FeedScorecardBonusPointsRowDtoSchema=x.z.object({teamId:x.z.string().trim().min(1).optional(),battingBonus:x.z.number().optional(),bowlingBonus:x.z.number().optional()}),g.FeedScorecardBonusPointsDtoSchema=x.z.array(g.FeedScorecardBonusPointsRowDtoSchema).min(1),g.FeedScorecardVideoRefDtoSchema=y.CmsVideoComponentDtoSchema.omit({type:!0,iframeUrl:!0,analytics:!0}).extend({slug:x.z.string().min(1)}),g.FeedScorecardPlayerVideosDtoSchema=x.z.object({playerId:x.z.string().trim().min(1),highlights:x.z.array(g.FeedScorecardVideoRefDtoSchema),wickets:x.z.array(g.FeedScorecardVideoRefDtoSchema)}),g.FeedScorecardVideosDtoSchema=x.z.object({players:x.z.array(g.FeedScorecardPlayerVideosDtoSchema),playAllWickets:x.z.array(g.FeedScorecardVideoRefDtoSchema)}),g.FeedScorecardMatchHeaderDtoSchema=x.z.object({teamNames:x.z.array(x.z.string().trim().min(1)),competitionName:x.z.string().trim().min(1).optional(),matchNumberLabel:x.z.string().trim().min(1).optional(),venueName:x.z.string().trim().min(1).optional(),startDateTimeUtc:v.FeedUtcInstantDtoSchema.optional(),venueTimeZone:v.FeedTimeZoneDtoSchema.optional(),status:v.FeedMatchStatusDtoSchema,statusLabel:x.z.string().trim().min(1),resultString:x.z.string().trim().min(1).optional()}),g.FeedMatchScorecardResponseDtoSchema=x.z.object({generatedAt:x.z.string().trim().min(1),matchHeader:g.FeedScorecardMatchHeaderDtoSchema,details:g.FeedScorecardDetailsDtoSchema,match:g.FeedScorecardMatchDtoSchema,source:x.z.literal(",
+     "],g.CMS_COMPETITION_FEED_ALL_FILTER_VALUE=",
+     "],g.CMS_COMPETITION_FEED_FORMATS=[",
+     "auction-logo.svg",
+     "auction-purse-background.svg",
+     "http://json-schema.org/draft-04/schema#",
+     "http://json-schema.org/draft-07/schema#",
+     "https://json-schema.org/draft/2020-12/schema",
+     "},auctionPage:{pageAuction:"
+    ]
+   },
+   {
+    "url": "https://www.iplt20.com/36b6092ecd3fd1ac/script.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 4518
+   },
+   {
+    "url": "https://www.iplt20.com/117ed51fb53bf02d/script.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 20277
+   },
+   {
+    "url": "https://www.googletagmanager.com/gtag/js?id=G-VHLTEJRMR0&cx=c&gtm=4e6c21",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=UTF-8",
+    "len": 498280,
+    "hits": [
+     "aw_feed_country",
+     "aw_feed_language",
+     "merchant_feed_label",
+     "merchant_feed_language"
+    ]
+   },
+   {
+    "url": "https://www.iplt20.com/auction/2026?_rsc=mMhW4z-s-I_e3gQU",
+    "type": "fetch",
+    "status": 200,
+    "ct": "text/x-component",
+    "len": 132421,
+    "saved": "_probe/p2-r20.txt"
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/2m5onbr9pc3uo.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 6884
+   },
+   {
+    "url": "https://analytics.google.com/g/collect?v=2&tid=G-VHLTEJRMR0&gtm=45je6c21v872525483za20ozb9245030390zd9245030390xf1&_p=1796576840076&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAGQ&are=1&cid=469664689.1796576826&frm=0&pscdl=noapi&rcb=6&sr=1280x720&uaa=x64&uab=64&uafvl=Chromium%3B130.0.6723.31%7CHeadlessChrome%3B130.0.6723.31%7CNot%253FA_Brand%3B99.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&gaf=2&_s=1&tag_exp=115616985~115938465~115938469~120213116~120385422~121049589~123785234~124324574~124324582&sid=1796576826&sct=1&seg=1&dl=https%3A%2F%2Fwww.iplt20.com%2Fauction%2F2026%2Fteams%3Fteam%3DKKR&dt=Teams%20%7C%20TATA%20IPL%20Auction&en=page_view&_c=1&ep.client_ga_id=469664689.1796576826&ep.environment=staging&ep.content_type=auction%202026&ep.platform_type=web&tfd=1401",
+    "type": "fetch",
+    "status": 204,
+    "ct": "text/plain",
+    "err": "ImplToApiMapping.wrapper_func: Protocol error (Network.getResponseBody): No data found for resource with given identifier"
+   },
+   {
+    "url": "https://www.iplt20.com/api/bff/auction/2026/teams",
+    "type": "fetch",
+    "status": 200,
+    "ct": "application/json; charset=utf-8",
+    "len": 3321,
+    "saved": "_probe/p2-r23.txt"
+   },
+   {
+    "url": "https://www.iplt20.com/api/bff/auction/2026/sold?teams=KKR",
+    "type": "fetch",
+    "status": 200,
+    "ct": "application/json; charset=utf-8",
+    "len": 5876,
+    "saved": "_probe/p2-r24.txt"
+   },
+   {
+    "url": "https://www.iplt20.com/api/bff/auction/2026/details",
+    "type": "fetch",
+    "status": 200,
+    "ct": "application/json; charset=utf-8",
+    "len": 8956,
+    "saved": "_probe/p2-r25.txt"
+   },
+   {
+    "url": "https://www.iplt20.com/api/bff/auction/2026/squad?team=KKR",
+    "type": "fetch",
+    "status": 200,
+    "ct": "application/json; charset=utf-8",
+    "len": 8161,
+    "saved": "_probe/p2-r26.txt"
+   }
+  ]
+ },
+ {
+  "page": "https://www.iplt20.com/auction/2027",
+  "requests": [
+   {
+    "url": "https://www.iplt20.com/auction/2027",
+    "type": "document",
+    "status": 200,
+    "ct": "text/html; charset=utf-8",
+    "len": 187525,
+    "saved": "_probe/p3-r0.txt"
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/0xlt7vv7bbm9r.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 8626
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/1ex-nr8hr9x2a.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 32131
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/3dbty63ark15-.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 27575
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/turbopack-1gdiunb5sovrg.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 10986
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/2lccr4ufuxxg_.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 31441
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/07mdsg1j91sdz.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 155982
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/32ie_in6doe9n.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 32580,
+    "hits": [
+     "to-be-auctioned"
+    ]
+   },
+   {
+    "url": "https://www.googletagmanager.com/gtm.js?id=GTM-TM4CGWDH",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=UTF-8",
+    "len": 391498,
+    "hits": [
+     "aw_feed_country",
+     "aw_feed_language",
+     "merchant_feed_label",
+     "merchant_feed_language"
+    ]
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/36uz3d2w-8waq.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 233334
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/11ifxgajhlrkn.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 283100,
+    "hits": [
+     "/api/team-assets"
+    ]
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/212-d-igy7xyx.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 31182
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/3qeqk2e2w9fiu.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 69875,
+    "hits": [
+     "/api/team-assets"
+    ]
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/1t2yjlvffto1t.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 8755
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/1dbuipn0d_i_7.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 969598,
+    "hits": [
+     "${s.auctionDate}T${s.auctionTime}",
+     "/api/bff",
+     "/api/team-assets?brand=${s}&pathname=${l}",
+     "/auction/${String(t)}/videos",
+     "/auction/${a}/sold",
+     "/auction/${o}/sold",
+     "/auction/${o}/squad",
+     "/auction/${t}/details",
+     "/auction/${t}/sold",
+     "/auction/${t}/teams",
+     "/auction/${t}/to-be-auctioned",
+     "/auction/${t}/unsold",
+     "Auction",
+     "AuctionOverviewClient",
+     "auction",
+     "auction-logo.svg",
+     "auction-overview-dialog-title",
+     "auction-purse-background.svg",
+     "auction-teams",
+     "auction-videos-title",
+     "to-be-auctioned",
+     "})(oy.auctionTime)},{Icon:Y.LocationPinIcon,id:",
+     "}).format(l)})(oy.auctionDate)},{Icon:Y.ClockIcon,id:"
+    ]
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/2s23jgd1xwwav.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 1050965,
+    "hits": [
+     "https://stream.${l}/${e}/metadata.json"
+    ]
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/1nr72whmxm72z.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 5459781,
+    "hits": [
+     "${g.FEED_MATCHES_BASE_PATH}/${A.trim()}/recent-matches",
+     "${g.FEED_MATCHES_BASE_PATH}/${A.trim()}/scorecard",
+     "),g.FeedMatchStatusDtoSchema=x.z.enum([",
+     "),name:x.z.string().min(1),slug:x.z.string().min(1),configuration:g.CmsFixturesAndResultsRibbonConfigurationDtoSchema,teams:x.z.array(L.CmsCompetitionFeedTeamDtoSchema).optional(),sections:x.z.array(g.CmsFixturesAndResultsRibbonSectionDtoSchema)})},201406,(A,O,g)=>{",
+     "),points:x.z.array(g.FeedScorecardPointsRowDtoSchema).optional(),innings:x.z.array(g.FeedScorecardInningsDtoSchema).optional(),reviews:g.FeedScorecardReviewsDtoSchema.optional(),bonusPoints:g.FeedScorecardBonusPointsDtoSchema.optional(),videos:g.FeedScorecardVideosDtoSchema.optional()})},30563,(A,O,g)=>{",
+     ");return{years:Array.from({length:g.CMS_COMPETITION_FEED_FILTER_YEAR_START-g.CMS_COMPETITION_FEED_FILTER_YEAR_END+1},(A,O)=>k(String(g.CMS_COMPETITION_FEED_FILTER_YEAR_START-O))),levels:[S,...g.CMS_COMPETITION_FEED_LEVELS.map(A=>k(A))],formats:[S,...g.CMS_COMPETITION_FEED_FORMATS.map(A=>k(A))],tags:N}}},92592,(A,O,g)=>{",
+     ",blockAuctionTab:",
+     ",g.FEED_MATCHES_BASE_PATH=",
+     ",g.FEED_MATCHES_LIST_PATH=",
+     ",g.FEED_MATCHES_LIVE_PATH=",
+     ",g.FEED_MATCHES_RIBBON_PATH=",
+     ",slug:q.CMS_COMPETITION_FEED_ALL_FILTER_VALUE},...null!=(O=A.competitionGender)?O:[]]},eG={1:",
+     ",{timeZone:A}).resolvedOptions().timeZone}catch{return!1}},g.FeedTimeZoneDtoSchema=x.z.string().refine(g.isIanaTimeZone,",
+     "/api/bff",
+     "/api/bff/cms/players/${encodeURIComponent(q)}/stats${Z?",
+     "/api/team-assets",
+     "/api/team-assets?pathname=${encodeURIComponent(j)}&brand=${L}&fallback=${S}",
+     "]),g.FeedInningsScoreDtoSchema=x.z.object({inningsNumber:x.z.number().int().optional(),isBatting:x.z.boolean().optional(),score:x.z.string().trim().min(1),overs:x.z.string().trim().min(1).optional()}),g.FeedMatchTeamDtoSchema=x.z.object({id:x.z.string().trim().min(1).optional(),name:x.z.string().trim().min(1),shortName:x.z.string().trim().min(1).optional(),abbreviation:x.z.string().trim().min(1).optional(),primaryColor:x.z.string().trim().min(1).optional(),secondaryColor:x.z.string().trim().min(1).optional(),logoUrl:x.z.string().trim().min(1).optional(),isPlaceholder:x.z.boolean().optional(),score:x.z.string().trim().min(1).optional(),scores:x.z.array(g.FeedInningsScoreDtoSchema).optional()}),g.FeedMatchDtoSchema=x.z.object({id:x.z.string().trim().min(1),gid:x.z.string().trim().min(1).optional(),competitionId:x.z.string().trim().min(1).optional(),competitionGid:x.z.string().trim().min(1).optional(),competitionName:x.z.string().trim().min(1).optional(),groundId:x.z.string().trim().min(1).optional(),name:x.z.string().trim().min(1),title:x.z.string().trim().min(1).optional(),status:g.FeedMatchStatusDtoSchema,statusLabel:x.z.string().trim().min(1),liveStatusId:x.z.number().int().optional(),showLiveIndicator:x.z.boolean(),subStatusLabel:x.z.string().trim().min(1).optional(),resultString:x.z.string().trim().min(1).optional(),startDateTimeUtc:g.FeedUtcInstantDtoSchema.optional(),venueTimeZone:g.FeedTimeZoneDtoSchema.optional(),endDate:g.FeedCalendarDateDtoSchema.optional(),dateString:x.z.string().trim().min(1).optional(),groundName:x.z.string().trim().min(1).optional(),groundShortName:x.z.string().trim().min(1).optional(),groundLocation:x.z.string().trim().min(1).optional(),formatLabel:x.z.string().trim().min(1).optional(),seasonLabel:x.z.string().trim().min(1).optional(),tournamentMatchNumber:x.z.string().trim().min(1).optional(),winnerTeamId:x.z.string().trim().min(1).optional(),hasMatchCentre:x.z.boolean().optional(),highlightsUrl:x.z.string().trim().min(1).optional(),matchStatsUrl:x.z.string().trim().min(1).optional(),reportUrl:x.z.string().trim().min(1).optional(),buyTicketsUrl:x.z.string().trim().min(1).optional(),teams:x.z.array(g.FeedMatchTeamDtoSchema)}),g.FeedMatchesListMetaDtoSchema=x.z.object({page:x.z.number().int().positive(),pageSize:x.z.number().int().positive(),hasMore:x.z.boolean(),totalPages:x.z.number().int().positive().optional(),totalMatches:x.z.number().int().nonnegative().optional()}),g.FeedMatchesListResponseDtoSchema=x.z.object({generatedAt:x.z.string().trim().min(1),matches:x.z.array(g.FeedMatchDtoSchema),meta:g.FeedMatchesListMetaDtoSchema}),g.FeedLiveScoresResponseDtoSchema=x.z.object({generatedAt:x.z.string().trim().min(1),refreshIntervalSeconds:x.z.number().int().positive(),matches:x.z.array(g.FeedMatchDtoSchema)}),g.FeedRecentMatchesTeamDtoSchema=x.z.object({teamId:x.z.string().trim().min(1),matches:x.z.array(g.FeedMatchDtoSchema)}),g.FeedRecentMatchesResponseDtoSchema=x.z.object({generatedAt:x.z.string().trim().min(1),teams:x.z.array(g.FeedRecentMatchesTeamDtoSchema)}),g.FeedRibbonMatchesResponseDtoSchema=x.z.object({generatedAt:x.z.string().trim().min(1),matches:x.z.array(g.FeedMatchDtoSchema)})},503652,(A,O,g)=>{",
+     "]),g.FeedScorecardTeamDtoSchema=x.z.object({id:x.z.string().trim().min(1),name:x.z.string().trim().min(1),shortName:x.z.string().trim().min(1).optional(),abbreviation:x.z.string().trim().min(1).optional(),logoUrl:x.z.string().trim().min(1).optional(),primaryColor:x.z.string().trim().min(1).optional(),secondaryColor:x.z.string().trim().min(1).optional(),isPlaceholder:x.z.boolean(),score:x.z.string().trim().min(1).optional(),scores:x.z.array(v.FeedInningsScoreDtoSchema)}),g.FeedScorecardClassRowDtoSchema=x.z.object({id:x.z.string().trim().min(1).optional(),name:x.z.string().trim().min(1).optional(),number:x.z.string().trim().min(1).optional(),type:x.z.string().trim().min(1).optional(),valid:x.z.string().trim().min(1).optional()}),g.FeedScorecardOfficialRowDtoSchema=x.z.object({label:x.z.string().trim().min(1),names:x.z.array(x.z.string().trim().min(1))}),g.FeedScorecardPlayerAwardDtoSchema=x.z.object({backgroundImageUrl:x.z.string(),firstName:x.z.string(),lastName:x.z.string(),matchTitle:x.z.string(),playerId:x.z.string().trim().min(1),playerImageUrl:x.z.string(),playerTeamLogoUrl:x.z.string().optional(),playerTeamId:x.z.string().optional(),runs:x.z.object({balls:x.z.string(),isOut:x.z.boolean(),score:x.z.string()}),teamLogoUrl:x.z.string(),versusString:x.z.string().optional(),wickets:x.z.object({runsConceded:x.z.string(),wicketsDown:x.z.string()})}),g.FeedScorecardPointsRowDtoSchema=x.z.object({points:x.z.number(),teamId:x.z.string().trim().min(1),teamLabel:x.z.string().trim().min(1)}),g.FeedScorecardDetailsDtoSchema=x.z.object({competitionId:x.z.string().trim().min(1).optional(),competitionLabel:x.z.string().trim().min(1).optional(),competitionSeason:x.z.string().trim().min(1).optional(),competitionType:x.z.string().trim().min(1).optional(),countryId:x.z.string().trim().min(1).optional(),dateString:x.z.string().trim().min(1).optional(),endDate:v.FeedCalendarDateDtoSchema.optional(),officials:x.z.array(g.FeedScorecardOfficialRowDtoSchema),playerOfTheMatch:g.FeedScorecardPlayerAwardDtoSchema.optional(),playerOfTheSeries:g.FeedScorecardPlayerAwardDtoSchema.optional(),primaryEventId:x.z.string().trim().min(1).optional(),startDateTimeUtc:v.FeedUtcInstantDtoSchema.optional(),venueTimeZone:v.FeedTimeZoneDtoSchema.optional(),tossLabel:x.z.string().trim().min(1).optional(),venueLabel:x.z.string().trim().min(1).optional()}),g.FeedScorecardMatchDtoSchema=x.z.object({id:x.z.string().trim().min(1),gid:x.z.string().trim().min(1).optional(),shortTitle:x.z.string().trim().min(1).optional(),title:x.z.string().trim().min(1),status:g.FeedScorecardMatchStatusDtoSchema,statusLabel:x.z.string().trim().min(1),liveStatusId:x.z.number().int().optional(),liveStatusName:x.z.string().trim().min(1).optional(),resultString:x.z.string().trim().min(1).optional(),startDateTimeUtc:v.FeedUtcInstantDtoSchema.optional(),venueTimeZone:v.FeedTimeZoneDtoSchema.optional(),endDate:v.FeedCalendarDateDtoSchema.optional(),endDateTimeUtc:v.FeedUtcInstantDtoSchema.optional(),dateString:x.z.string().trim().min(1).optional(),venueLabel:x.z.string().trim().min(1).optional(),formatLabel:x.z.string().trim().min(1).optional(),competitionLabel:x.z.string().trim().min(1).optional(),matchNumberLabel:x.z.string().trim().min(1).optional(),dayLabel:x.z.string().trim().min(1).optional(),teams:x.z.array(g.FeedScorecardTeamDtoSchema),classes:x.z.array(g.FeedScorecardClassRowDtoSchema)}),g.FeedScorecardBattingRowDtoSchema=x.z.object({playerId:x.z.string().trim().min(1),playerName:x.z.string().trim().min(1).optional(),playingRole:x.z.string().trim().min(1).optional(),isCaptain:x.z.boolean().optional(),isViceCaptain:x.z.boolean().optional(),isWicketKeeper:x.z.boolean().optional(),battingStyle:x.z.string().trim().min(1).optional(),battingStyleLabel:x.z.string().trim().min(1).optional(),dismissalString:x.z.string().trim().min(1).optional(),dismissalId:x.z.string().trim().min(1).optional(),isRetired:x.z.boolean().optional(),isStriker:x.z.boolean().optional(),isNonStriker:x.z.boolean().optional(),runs:x.z.number().optional(),balls:x.z.number().optional(),dotBalls:x.z.number().optional(),fours:x.z.number().optional(),sixes:x.z.number().optional(),strikeRate:x.z.string().trim().min(1).optional(),substitution:x.z.object({type:x.z.string().trim().min(1)}).optional(),isDebut:x.z.boolean().optional()}),g.FeedScorecardDidNotBatRowDtoSchema=x.z.object({playerId:x.z.string().trim().min(1),playerName:x.z.string().trim().min(1).optional(),battingStyle:x.z.string().trim().min(1).optional(),battingStyleLabel:x.z.string().trim().min(1).optional()}),g.FeedScorecardBowlingRowDtoSchema=x.z.object({playerId:x.z.string().trim().min(1),playerName:x.z.string().trim().min(1).optional(),bowlingStyle:x.z.string().trim().min(1).optional(),bowlingStyleLabel:x.z.string().trim().min(1).optional(),overs:x.z.string().trim().min(1).optional(),maidens:x.z.number().optional(),runsConceded:x.z.number().optional(),wickets:x.z.number().optional(),economyRate:x.z.string().trim().min(1).optional(),noBalls:x.z.number().optional(),wides:x.z.number().optional(),isCurrentBowler:x.z.boolean().optional()}),g.FeedScorecardExtrasDtoSchema=x.z.object({byes:x.z.number().optional(),legByes:x.z.number().optional(),wides:x.z.number().optional(),noBalls:x.z.number().optional(),penalties:x.z.number().optional(),total:x.z.number().optional()}),g.FeedScorecardFallOfWicketDtoSchema=x.z.object({wicketNumber:x.z.number().optional(),scoreAtFall:x.z.string().trim().min(1).optional(),over:x.z.string().trim().min(1).optional(),playerId:x.z.string().trim().min(1).optional(),playerName:x.z.string().trim().min(1).optional(),partnership:x.z.object({runs:x.z.number().optional(),balls:x.z.number().optional(),batter1:x.z.object({playerId:x.z.string().trim().min(1).optional(),playerName:x.z.string().trim().min(1).optional()}).optional(),batter2:x.z.object({playerId:x.z.string().trim().min(1).optional(),playerName:x.z.string().trim().min(1).optional()}).optional()}).optional()}),g.FeedScorecardInningsDtoSchema=x.z.object({label:x.z.string().trim().min(1),teamId:x.z.string().trim().min(1).optional(),inningsNumber:x.z.number().int().optional(),isSuperOver:x.z.boolean(),isDeclared:x.z.boolean(),isFollowOn:x.z.boolean(),score:x.z.string().trim().min(1).optional(),overs:x.z.string().trim().min(1).optional(),battingRows:x.z.array(g.FeedScorecardBattingRowDtoSchema),didNotBat:x.z.array(g.FeedScorecardDidNotBatRowDtoSchema),bowlingRows:x.z.array(g.FeedScorecardBowlingRowDtoSchema),extras:g.FeedScorecardExtrasDtoSchema.optional(),fallOfWickets:x.z.array(g.FeedScorecardFallOfWicketDtoSchema),target:x.z.string().trim().min(1).optional(),requiredRunRate:x.z.string().trim().min(1).optional(),isAdjustedTarget:x.z.boolean().optional()}),g.FeedScorecardTeamReviewsDtoSchema=x.z.object({teamId:x.z.string().trim().min(1).optional(),teamLabel:x.z.string().trim().min(1).optional(),used:x.z.number().optional(),remaining:x.z.number().optional(),successful:x.z.number().optional(),unsuccessful:x.z.number().optional()}),g.FeedScorecardReviewsDtoSchema=x.z.array(g.FeedScorecardTeamReviewsDtoSchema).min(1),g.FeedScorecardBonusPointsRowDtoSchema=x.z.object({teamId:x.z.string().trim().min(1).optional(),battingBonus:x.z.number().optional(),bowlingBonus:x.z.number().optional()}),g.FeedScorecardBonusPointsDtoSchema=x.z.array(g.FeedScorecardBonusPointsRowDtoSchema).min(1),g.FeedScorecardVideoRefDtoSchema=y.CmsVideoComponentDtoSchema.omit({type:!0,iframeUrl:!0,analytics:!0}).extend({slug:x.z.string().min(1)}),g.FeedScorecardPlayerVideosDtoSchema=x.z.object({playerId:x.z.string().trim().min(1),highlights:x.z.array(g.FeedScorecardVideoRefDtoSchema),wickets:x.z.array(g.FeedScorecardVideoRefDtoSchema)}),g.FeedScorecardVideosDtoSchema=x.z.object({players:x.z.array(g.FeedScorecardPlayerVideosDtoSchema),playAllWickets:x.z.array(g.FeedScorecardVideoRefDtoSchema)}),g.FeedScorecardMatchHeaderDtoSchema=x.z.object({teamNames:x.z.array(x.z.string().trim().min(1)),competitionName:x.z.string().trim().min(1).optional(),matchNumberLabel:x.z.string().trim().min(1).optional(),venueName:x.z.string().trim().min(1).optional(),startDateTimeUtc:v.FeedUtcInstantDtoSchema.optional(),venueTimeZone:v.FeedTimeZoneDtoSchema.optional(),status:v.FeedMatchStatusDtoSchema,statusLabel:x.z.string().trim().min(1),resultString:x.z.string().trim().min(1).optional()}),g.FeedMatchScorecardResponseDtoSchema=x.z.object({generatedAt:x.z.string().trim().min(1),matchHeader:g.FeedScorecardMatchHeaderDtoSchema,details:g.FeedScorecardDetailsDtoSchema,match:g.FeedScorecardMatchDtoSchema,source:x.z.literal(",
+     "],g.CMS_COMPETITION_FEED_ALL_FILTER_VALUE=",
+     "],g.CMS_COMPETITION_FEED_FORMATS=[",
+     "auction-logo.svg",
+     "auction-purse-background.svg",
+     "http://json-schema.org/draft-04/schema#",
+     "http://json-schema.org/draft-07/schema#",
+     "https://json-schema.org/draft/2020-12/schema",
+     "},auctionPage:{pageAuction:"
+    ]
+   },
+   {
+    "url": "https://www.iplt20.com/36b6092ecd3fd1ac/script.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 4518
+   },
+   {
+    "url": "https://www.iplt20.com/117ed51fb53bf02d/script.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 20277
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/2m5onbr9pc3uo.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 6884
+   },
+   {
+    "url": "https://www.googletagmanager.com/gtag/js?id=G-VHLTEJRMR0&cx=c&gtm=4e6c21",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=UTF-8",
+    "len": 498280,
+    "hits": [
+     "aw_feed_country",
+     "aw_feed_language",
+     "merchant_feed_label",
+     "merchant_feed_language"
+    ]
+   },
+   {
+    "url": "https://analytics.google.com/g/collect?v=2&tid=G-VHLTEJRMR0&gtm=45je6c21v872525483za20ozb9245030390zd9245030390xf1&_p=1796576848898&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAGQ&are=1&cid=469664689.1796576826&frm=0&pscdl=noapi&rcb=1&sr=1280x720&uaa=x64&uab=64&uafvl=Chromium%3B130.0.6723.31%7CHeadlessChrome%3B130.0.6723.31%7CNot%253FA_Brand%3B99.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&gaf=2&_s=1&tag_exp=115616985~115938465~115938468~119793974~120213116~120385423~121049589~123785232~124324574~124324582&sid=1796576826&sct=1&seg=1&dl=https%3A%2F%2Fwww.iplt20.com%2Fauction%2F2027&dt=TATA%20IPL%20Auction&en=page_view&_c=1&ep.client_ga_id=469664689.1796576826&ep.environment=staging&ep.content_type=auction%202027&ep.platform_type=web&tfd=1155",
+    "type": "fetch",
+    "status": 204,
+    "ct": "text/plain",
+    "err": "ImplToApiMapping.wrapper_func: Protocol error (Network.getResponseBody): No data found for resource with given identifier"
+   },
+   {
+    "url": "https://www.iplt20.com/api/bff/auction/2027/details",
+    "type": "fetch",
+    "status": 200,
+    "ct": "application/json; charset=utf-8",
+    "len": 4152,
+    "saved": "_probe/p3-r22.txt"
+   },
+   {
+    "url": "https://www.iplt20.com/api/bff/auction/2027/teams",
+    "type": "fetch",
+    "status": 200,
+    "ct": "application/json; charset=utf-8",
+    "len": 3249,
+    "saved": "_probe/p3-r23.txt"
+   },
+   {
+    "url": "https://www.iplt20.com/auction/2027/to-be-auctioned?_rsc=cGTVuhaxnnC4BVlB",
+    "type": "fetch",
+    "status": 200,
+    "ct": "text/x-component",
+    "len": 42895,
+    "saved": "_probe/p3-r24.txt"
+   },
+   {
+    "url": "https://www.iplt20.com/auction/2027/videos?_rsc=cGTVuhaxnnC4BVlB",
+    "type": "fetch",
+    "status": 200,
+    "ct": "text/x-component",
+    "len": 42796,
+    "saved": "_probe/p3-r25.txt"
+   },
+   {
+    "url": "https://www.iplt20.com/auction/2027/teams?_rsc=cGTVuhaxnnC4BVlB",
+    "type": "fetch",
+    "status": 200,
+    "ct": "text/x-component",
+    "len": 42785,
+    "saved": "_probe/p3-r26.txt"
+   }
+  ]
+ },
+ {
+  "page": "https://www.iplt20.com/auction/2027/to-be-auctioned",
+  "requests": [
+   {
+    "url": "https://www.iplt20.com/auction/2027/to-be-auctioned",
+    "type": "document",
+    "status": 200,
+    "ct": "text/html; charset=utf-8",
+    "len": 188269,
+    "saved": "_probe/p4-r0.txt"
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/0xlt7vv7bbm9r.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 8626
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/1ex-nr8hr9x2a.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 32131
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/3dbty63ark15-.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 27575
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/turbopack-1gdiunb5sovrg.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 10986
+   },
+   {
+    "url": "https://www.googletagmanager.com/gtm.js?id=GTM-TM4CGWDH",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=UTF-8",
+    "len": 391498,
+    "hits": [
+     "aw_feed_country",
+     "aw_feed_language",
+     "merchant_feed_label",
+     "merchant_feed_language"
+    ]
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/2lccr4ufuxxg_.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 31441
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/36uz3d2w-8waq.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 233334
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/07mdsg1j91sdz.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 155982
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/32ie_in6doe9n.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 32580,
+    "hits": [
+     "to-be-auctioned"
+    ]
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/11ifxgajhlrkn.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 283100,
+    "hits": [
+     "/api/team-assets"
+    ]
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/212-d-igy7xyx.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 31182
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/3qeqk2e2w9fiu.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 69875,
+    "hits": [
+     "/api/team-assets"
+    ]
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/1dbuipn0d_i_7.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 969598,
+    "hits": [
+     "${s.auctionDate}T${s.auctionTime}",
+     "/api/bff",
+     "/api/team-assets?brand=${s}&pathname=${l}",
+     "/auction/${String(t)}/videos",
+     "/auction/${a}/sold",
+     "/auction/${o}/sold",
+     "/auction/${o}/squad",
+     "/auction/${t}/details",
+     "/auction/${t}/sold",
+     "/auction/${t}/teams",
+     "/auction/${t}/to-be-auctioned",
+     "/auction/${t}/unsold",
+     "Auction",
+     "AuctionOverviewClient",
+     "auction",
+     "auction-logo.svg",
+     "auction-overview-dialog-title",
+     "auction-purse-background.svg",
+     "auction-teams",
+     "auction-videos-title",
+     "to-be-auctioned",
+     "})(oy.auctionTime)},{Icon:Y.LocationPinIcon,id:",
+     "}).format(l)})(oy.auctionDate)},{Icon:Y.ClockIcon,id:"
+    ]
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/1t2yjlvffto1t.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 8755
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/2s23jgd1xwwav.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 1050965,
+    "hits": [
+     "https://stream.${l}/${e}/metadata.json"
+    ]
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/1nr72whmxm72z.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 5459781,
+    "hits": [
+     "${g.FEED_MATCHES_BASE_PATH}/${A.trim()}/recent-matches",
+     "${g.FEED_MATCHES_BASE_PATH}/${A.trim()}/scorecard",
+     "),g.FeedMatchStatusDtoSchema=x.z.enum([",
+     "),name:x.z.string().min(1),slug:x.z.string().min(1),configuration:g.CmsFixturesAndResultsRibbonConfigurationDtoSchema,teams:x.z.array(L.CmsCompetitionFeedTeamDtoSchema).optional(),sections:x.z.array(g.CmsFixturesAndResultsRibbonSectionDtoSchema)})},201406,(A,O,g)=>{",
+     "),points:x.z.array(g.FeedScorecardPointsRowDtoSchema).optional(),innings:x.z.array(g.FeedScorecardInningsDtoSchema).optional(),reviews:g.FeedScorecardReviewsDtoSchema.optional(),bonusPoints:g.FeedScorecardBonusPointsDtoSchema.optional(),videos:g.FeedScorecardVideosDtoSchema.optional()})},30563,(A,O,g)=>{",
+     ");return{years:Array.from({length:g.CMS_COMPETITION_FEED_FILTER_YEAR_START-g.CMS_COMPETITION_FEED_FILTER_YEAR_END+1},(A,O)=>k(String(g.CMS_COMPETITION_FEED_FILTER_YEAR_START-O))),levels:[S,...g.CMS_COMPETITION_FEED_LEVELS.map(A=>k(A))],formats:[S,...g.CMS_COMPETITION_FEED_FORMATS.map(A=>k(A))],tags:N}}},92592,(A,O,g)=>{",
+     ",blockAuctionTab:",
+     ",g.FEED_MATCHES_BASE_PATH=",
+     ",g.FEED_MATCHES_LIST_PATH=",
+     ",g.FEED_MATCHES_LIVE_PATH=",
+     ",g.FEED_MATCHES_RIBBON_PATH=",
+     ",slug:q.CMS_COMPETITION_FEED_ALL_FILTER_VALUE},...null!=(O=A.competitionGender)?O:[]]},eG={1:",
+     ",{timeZone:A}).resolvedOptions().timeZone}catch{return!1}},g.FeedTimeZoneDtoSchema=x.z.string().refine(g.isIanaTimeZone,",
+     "/api/bff",
+     "/api/bff/cms/players/${encodeURIComponent(q)}/stats${Z?",
+     "/api/team-assets",
+     "/api/team-assets?pathname=${encodeURIComponent(j)}&brand=${L}&fallback=${S}",
+     "]),g.FeedInningsScoreDtoSchema=x.z.object({inningsNumber:x.z.number().int().optional(),isBatting:x.z.boolean().optional(),score:x.z.string().trim().min(1),overs:x.z.string().trim().min(1).optional()}),g.FeedMatchTeamDtoSchema=x.z.object({id:x.z.string().trim().min(1).optional(),name:x.z.string().trim().min(1),shortName:x.z.string().trim().min(1).optional(),abbreviation:x.z.string().trim().min(1).optional(),primaryColor:x.z.string().trim().min(1).optional(),secondaryColor:x.z.string().trim().min(1).optional(),logoUrl:x.z.string().trim().min(1).optional(),isPlaceholder:x.z.boolean().optional(),score:x.z.string().trim().min(1).optional(),scores:x.z.array(g.FeedInningsScoreDtoSchema).optional()}),g.FeedMatchDtoSchema=x.z.object({id:x.z.string().trim().min(1),gid:x.z.string().trim().min(1).optional(),competitionId:x.z.string().trim().min(1).optional(),competitionGid:x.z.string().trim().min(1).optional(),competitionName:x.z.string().trim().min(1).optional(),groundId:x.z.string().trim().min(1).optional(),name:x.z.string().trim().min(1),title:x.z.string().trim().min(1).optional(),status:g.FeedMatchStatusDtoSchema,statusLabel:x.z.string().trim().min(1),liveStatusId:x.z.number().int().optional(),showLiveIndicator:x.z.boolean(),subStatusLabel:x.z.string().trim().min(1).optional(),resultString:x.z.string().trim().min(1).optional(),startDateTimeUtc:g.FeedUtcInstantDtoSchema.optional(),venueTimeZone:g.FeedTimeZoneDtoSchema.optional(),endDate:g.FeedCalendarDateDtoSchema.optional(),dateString:x.z.string().trim().min(1).optional(),groundName:x.z.string().trim().min(1).optional(),groundShortName:x.z.string().trim().min(1).optional(),groundLocation:x.z.string().trim().min(1).optional(),formatLabel:x.z.string().trim().min(1).optional(),seasonLabel:x.z.string().trim().min(1).optional(),tournamentMatchNumber:x.z.string().trim().min(1).optional(),winnerTeamId:x.z.string().trim().min(1).optional(),hasMatchCentre:x.z.boolean().optional(),highlightsUrl:x.z.string().trim().min(1).optional(),matchStatsUrl:x.z.string().trim().min(1).optional(),reportUrl:x.z.string().trim().min(1).optional(),buyTicketsUrl:x.z.string().trim().min(1).optional(),teams:x.z.array(g.FeedMatchTeamDtoSchema)}),g.FeedMatchesListMetaDtoSchema=x.z.object({page:x.z.number().int().positive(),pageSize:x.z.number().int().positive(),hasMore:x.z.boolean(),totalPages:x.z.number().int().positive().optional(),totalMatches:x.z.number().int().nonnegative().optional()}),g.FeedMatchesListResponseDtoSchema=x.z.object({generatedAt:x.z.string().trim().min(1),matches:x.z.array(g.FeedMatchDtoSchema),meta:g.FeedMatchesListMetaDtoSchema}),g.FeedLiveScoresResponseDtoSchema=x.z.object({generatedAt:x.z.string().trim().min(1),refreshIntervalSeconds:x.z.number().int().positive(),matches:x.z.array(g.FeedMatchDtoSchema)}),g.FeedRecentMatchesTeamDtoSchema=x.z.object({teamId:x.z.string().trim().min(1),matches:x.z.array(g.FeedMatchDtoSchema)}),g.FeedRecentMatchesResponseDtoSchema=x.z.object({generatedAt:x.z.string().trim().min(1),teams:x.z.array(g.FeedRecentMatchesTeamDtoSchema)}),g.FeedRibbonMatchesResponseDtoSchema=x.z.object({generatedAt:x.z.string().trim().min(1),matches:x.z.array(g.FeedMatchDtoSchema)})},503652,(A,O,g)=>{",
+     "]),g.FeedScorecardTeamDtoSchema=x.z.object({id:x.z.string().trim().min(1),name:x.z.string().trim().min(1),shortName:x.z.string().trim().min(1).optional(),abbreviation:x.z.string().trim().min(1).optional(),logoUrl:x.z.string().trim().min(1).optional(),primaryColor:x.z.string().trim().min(1).optional(),secondaryColor:x.z.string().trim().min(1).optional(),isPlaceholder:x.z.boolean(),score:x.z.string().trim().min(1).optional(),scores:x.z.array(v.FeedInningsScoreDtoSchema)}),g.FeedScorecardClassRowDtoSchema=x.z.object({id:x.z.string().trim().min(1).optional(),name:x.z.string().trim().min(1).optional(),number:x.z.string().trim().min(1).optional(),type:x.z.string().trim().min(1).optional(),valid:x.z.string().trim().min(1).optional()}),g.FeedScorecardOfficialRowDtoSchema=x.z.object({label:x.z.string().trim().min(1),names:x.z.array(x.z.string().trim().min(1))}),g.FeedScorecardPlayerAwardDtoSchema=x.z.object({backgroundImageUrl:x.z.string(),firstName:x.z.string(),lastName:x.z.string(),matchTitle:x.z.string(),playerId:x.z.string().trim().min(1),playerImageUrl:x.z.string(),playerTeamLogoUrl:x.z.string().optional(),playerTeamId:x.z.string().optional(),runs:x.z.object({balls:x.z.string(),isOut:x.z.boolean(),score:x.z.string()}),teamLogoUrl:x.z.string(),versusString:x.z.string().optional(),wickets:x.z.object({runsConceded:x.z.string(),wicketsDown:x.z.string()})}),g.FeedScorecardPointsRowDtoSchema=x.z.object({points:x.z.number(),teamId:x.z.string().trim().min(1),teamLabel:x.z.string().trim().min(1)}),g.FeedScorecardDetailsDtoSchema=x.z.object({competitionId:x.z.string().trim().min(1).optional(),competitionLabel:x.z.string().trim().min(1).optional(),competitionSeason:x.z.string().trim().min(1).optional(),competitionType:x.z.string().trim().min(1).optional(),countryId:x.z.string().trim().min(1).optional(),dateString:x.z.string().trim().min(1).optional(),endDate:v.FeedCalendarDateDtoSchema.optional(),officials:x.z.array(g.FeedScorecardOfficialRowDtoSchema),playerOfTheMatch:g.FeedScorecardPlayerAwardDtoSchema.optional(),playerOfTheSeries:g.FeedScorecardPlayerAwardDtoSchema.optional(),primaryEventId:x.z.string().trim().min(1).optional(),startDateTimeUtc:v.FeedUtcInstantDtoSchema.optional(),venueTimeZone:v.FeedTimeZoneDtoSchema.optional(),tossLabel:x.z.string().trim().min(1).optional(),venueLabel:x.z.string().trim().min(1).optional()}),g.FeedScorecardMatchDtoSchema=x.z.object({id:x.z.string().trim().min(1),gid:x.z.string().trim().min(1).optional(),shortTitle:x.z.string().trim().min(1).optional(),title:x.z.string().trim().min(1),status:g.FeedScorecardMatchStatusDtoSchema,statusLabel:x.z.string().trim().min(1),liveStatusId:x.z.number().int().optional(),liveStatusName:x.z.string().trim().min(1).optional(),resultString:x.z.string().trim().min(1).optional(),startDateTimeUtc:v.FeedUtcInstantDtoSchema.optional(),venueTimeZone:v.FeedTimeZoneDtoSchema.optional(),endDate:v.FeedCalendarDateDtoSchema.optional(),endDateTimeUtc:v.FeedUtcInstantDtoSchema.optional(),dateString:x.z.string().trim().min(1).optional(),venueLabel:x.z.string().trim().min(1).optional(),formatLabel:x.z.string().trim().min(1).optional(),competitionLabel:x.z.string().trim().min(1).optional(),matchNumberLabel:x.z.string().trim().min(1).optional(),dayLabel:x.z.string().trim().min(1).optional(),teams:x.z.array(g.FeedScorecardTeamDtoSchema),classes:x.z.array(g.FeedScorecardClassRowDtoSchema)}),g.FeedScorecardBattingRowDtoSchema=x.z.object({playerId:x.z.string().trim().min(1),playerName:x.z.string().trim().min(1).optional(),playingRole:x.z.string().trim().min(1).optional(),isCaptain:x.z.boolean().optional(),isViceCaptain:x.z.boolean().optional(),isWicketKeeper:x.z.boolean().optional(),battingStyle:x.z.string().trim().min(1).optional(),battingStyleLabel:x.z.string().trim().min(1).optional(),dismissalString:x.z.string().trim().min(1).optional(),dismissalId:x.z.string().trim().min(1).optional(),isRetired:x.z.boolean().optional(),isStriker:x.z.boolean().optional(),isNonStriker:x.z.boolean().optional(),runs:x.z.number().optional(),balls:x.z.number().optional(),dotBalls:x.z.number().optional(),fours:x.z.number().optional(),sixes:x.z.number().optional(),strikeRate:x.z.string().trim().min(1).optional(),substitution:x.z.object({type:x.z.string().trim().min(1)}).optional(),isDebut:x.z.boolean().optional()}),g.FeedScorecardDidNotBatRowDtoSchema=x.z.object({playerId:x.z.string().trim().min(1),playerName:x.z.string().trim().min(1).optional(),battingStyle:x.z.string().trim().min(1).optional(),battingStyleLabel:x.z.string().trim().min(1).optional()}),g.FeedScorecardBowlingRowDtoSchema=x.z.object({playerId:x.z.string().trim().min(1),playerName:x.z.string().trim().min(1).optional(),bowlingStyle:x.z.string().trim().min(1).optional(),bowlingStyleLabel:x.z.string().trim().min(1).optional(),overs:x.z.string().trim().min(1).optional(),maidens:x.z.number().optional(),runsConceded:x.z.number().optional(),wickets:x.z.number().optional(),economyRate:x.z.string().trim().min(1).optional(),noBalls:x.z.number().optional(),wides:x.z.number().optional(),isCurrentBowler:x.z.boolean().optional()}),g.FeedScorecardExtrasDtoSchema=x.z.object({byes:x.z.number().optional(),legByes:x.z.number().optional(),wides:x.z.number().optional(),noBalls:x.z.number().optional(),penalties:x.z.number().optional(),total:x.z.number().optional()}),g.FeedScorecardFallOfWicketDtoSchema=x.z.object({wicketNumber:x.z.number().optional(),scoreAtFall:x.z.string().trim().min(1).optional(),over:x.z.string().trim().min(1).optional(),playerId:x.z.string().trim().min(1).optional(),playerName:x.z.string().trim().min(1).optional(),partnership:x.z.object({runs:x.z.number().optional(),balls:x.z.number().optional(),batter1:x.z.object({playerId:x.z.string().trim().min(1).optional(),playerName:x.z.string().trim().min(1).optional()}).optional(),batter2:x.z.object({playerId:x.z.string().trim().min(1).optional(),playerName:x.z.string().trim().min(1).optional()}).optional()}).optional()}),g.FeedScorecardInningsDtoSchema=x.z.object({label:x.z.string().trim().min(1),teamId:x.z.string().trim().min(1).optional(),inningsNumber:x.z.number().int().optional(),isSuperOver:x.z.boolean(),isDeclared:x.z.boolean(),isFollowOn:x.z.boolean(),score:x.z.string().trim().min(1).optional(),overs:x.z.string().trim().min(1).optional(),battingRows:x.z.array(g.FeedScorecardBattingRowDtoSchema),didNotBat:x.z.array(g.FeedScorecardDidNotBatRowDtoSchema),bowlingRows:x.z.array(g.FeedScorecardBowlingRowDtoSchema),extras:g.FeedScorecardExtrasDtoSchema.optional(),fallOfWickets:x.z.array(g.FeedScorecardFallOfWicketDtoSchema),target:x.z.string().trim().min(1).optional(),requiredRunRate:x.z.string().trim().min(1).optional(),isAdjustedTarget:x.z.boolean().optional()}),g.FeedScorecardTeamReviewsDtoSchema=x.z.object({teamId:x.z.string().trim().min(1).optional(),teamLabel:x.z.string().trim().min(1).optional(),used:x.z.number().optional(),remaining:x.z.number().optional(),successful:x.z.number().optional(),unsuccessful:x.z.number().optional()}),g.FeedScorecardReviewsDtoSchema=x.z.array(g.FeedScorecardTeamReviewsDtoSchema).min(1),g.FeedScorecardBonusPointsRowDtoSchema=x.z.object({teamId:x.z.string().trim().min(1).optional(),battingBonus:x.z.number().optional(),bowlingBonus:x.z.number().optional()}),g.FeedScorecardBonusPointsDtoSchema=x.z.array(g.FeedScorecardBonusPointsRowDtoSchema).min(1),g.FeedScorecardVideoRefDtoSchema=y.CmsVideoComponentDtoSchema.omit({type:!0,iframeUrl:!0,analytics:!0}).extend({slug:x.z.string().min(1)}),g.FeedScorecardPlayerVideosDtoSchema=x.z.object({playerId:x.z.string().trim().min(1),highlights:x.z.array(g.FeedScorecardVideoRefDtoSchema),wickets:x.z.array(g.FeedScorecardVideoRefDtoSchema)}),g.FeedScorecardVideosDtoSchema=x.z.object({players:x.z.array(g.FeedScorecardPlayerVideosDtoSchema),playAllWickets:x.z.array(g.FeedScorecardVideoRefDtoSchema)}),g.FeedScorecardMatchHeaderDtoSchema=x.z.object({teamNames:x.z.array(x.z.string().trim().min(1)),competitionName:x.z.string().trim().min(1).optional(),matchNumberLabel:x.z.string().trim().min(1).optional(),venueName:x.z.string().trim().min(1).optional(),startDateTimeUtc:v.FeedUtcInstantDtoSchema.optional(),venueTimeZone:v.FeedTimeZoneDtoSchema.optional(),status:v.FeedMatchStatusDtoSchema,statusLabel:x.z.string().trim().min(1),resultString:x.z.string().trim().min(1).optional()}),g.FeedMatchScorecardResponseDtoSchema=x.z.object({generatedAt:x.z.string().trim().min(1),matchHeader:g.FeedScorecardMatchHeaderDtoSchema,details:g.FeedScorecardDetailsDtoSchema,match:g.FeedScorecardMatchDtoSchema,source:x.z.literal(",
+     "],g.CMS_COMPETITION_FEED_ALL_FILTER_VALUE=",
+     "],g.CMS_COMPETITION_FEED_FORMATS=[",
+     "auction-logo.svg",
+     "auction-purse-background.svg",
+     "http://json-schema.org/draft-04/schema#",
+     "http://json-schema.org/draft-07/schema#",
+     "https://json-schema.org/draft/2020-12/schema",
+     "},auctionPage:{pageAuction:"
+    ]
+   },
+   {
+    "url": "https://www.iplt20.com/36b6092ecd3fd1ac/script.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 4518
+   },
+   {
+    "url": "https://www.iplt20.com/117ed51fb53bf02d/script.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 20277
+   },
+   {
+    "url": "https://www.googletagmanager.com/gtag/js?id=G-VHLTEJRMR0&cx=c&gtm=4e6c21",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=UTF-8",
+    "len": 498280,
+    "hits": [
+     "aw_feed_country",
+     "aw_feed_language",
+     "merchant_feed_label",
+     "merchant_feed_language"
+    ]
+   },
+   {
+    "url": "https://www.iplt20.com/_next/static/immutable/chunks/2m5onbr9pc3uo.js",
+    "type": "script",
+    "status": 200,
+    "ct": "application/javascript; charset=utf-8",
+    "len": 6884
+   },
+   {
+    "url": "https://analytics.google.com/g/collect?v=2&tid=G-VHLTEJRMR0&gtm=45je6c21v872525483za20ozb9245030390zd9245030390xf1&_p=1796576856102&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAGQ&are=1&cid=469664689.1796576826&frm=0&pscdl=noapi&rcb=11&sr=1280x720&uaa=x64&uab=64&uafvl=Chromium%3B130.0.6723.31%7CHeadlessChrome%3B130.0.6723.31%7CNot%253FA_Brand%3B99.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&gaf=2&_s=1&tag_exp=115938465~115938469~120213116~120385423~121049589~124324574~124324582&sid=1796576826&sct=1&seg=1&dl=https%3A%2F%2Fwww.iplt20.com%2Fauction%2F2027%2Fto-be-auctioned&dt=To%20Be%20Auctioned%20%7C%20TATA%20IPL%20Auction&en=page_view&_c=1&ep.client_ga_id=469664689.1796576826&ep.environment=staging&ep.content_type=auction%202027&ep.platform_type=web&tfd=1139",
+    "type": "fetch",
+    "status": 204,
+    "ct": "text/plain",
+    "err": "ImplToApiMapping.wrapper_func: Protocol error (Network.getResponseBody): No data found for resource with given identifier"
+   },
+   {
+    "url": "https://www.iplt20.com/api/bff/auction/2027/details",
+    "type": "fetch",
+    "status": 200,
+    "ct": "application/json; charset=utf-8",
+    "len": 4152,
+    "saved": "_probe/p4-r22.txt"
+   },
+   {
+    "url": "https://www.iplt20.com/auction/2027?_rsc=mE0QBkFwtNxsLB8w",
+    "type": "fetch",
+    "status": 200,
+    "ct": "text/x-component",
+    "len": 42280,
+    "saved": "_probe/p4-r23.txt"
+   },
+   {
+    "url": "https://www.iplt20.com/api/bff/auction/2027/to-be-auctioned",
+    "type": "fetch",
+    "status": 200,
+    "ct": "application/json; charset=utf-8",
+    "len": 82553,
+    "saved": "_probe/p4-r24.txt"
+   }
+  ]
+ }
+]
