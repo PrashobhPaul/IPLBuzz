@@ -71,6 +71,46 @@
    "ok": true
   },
   {
+   "name": "phone tracker pre: countdown + 10 teams + what to watch",
+   "ok": true
+  },
+  {
+   "name": "phone tracker pre: updated stamp",
+   "ok": true
+  },
+  {
+   "name": "phone tracker live: header + 10 latest sales",
+   "ok": true
+  },
+  {
+   "name": "phone tracker live: newest sale first",
+   "ok": true
+  },
+  {
+   "name": "phone tracker live: verdicts (bargain, fair, overpaid)",
+   "ok": true
+  },
+  {
+   "name": "phone tracker live: unsold list",
+   "ok": true
+  },
+  {
+   "name": "phone tracker live: cache-busted fetch",
+   "ok": true
+  },
+  {
+   "name": "phone tracker live: show all sales",
+   "ok": true
+  },
+  {
+   "name": "phone tracker live: DC buys incl. hand-entered + official purse flag",
+   "ok": true
+  },
+  {
+   "name": "phone tracker: feed-error banner keeps last good data",
+   "ok": false
+  },
+  {
    "name": "phone history seasons=19",
    "ok": true
   },
@@ -159,6 +199,50 @@
   {
    "name": "desktop back to live auction tab",
    "ok": true
+  },
+  {
+   "name": "desktop tracker pre: countdown + 10 teams + what to watch",
+   "ok": true
+  },
+  {
+   "name": "desktop tracker pre: updated stamp",
+   "ok": true
+  },
+  {
+   "name": "desktop tracker live: header + 10 latest sales",
+   "ok": true
+  },
+  {
+   "name": "desktop tracker live: newest sale first",
+   "ok": true
+  },
+  {
+   "name": "desktop tracker live: verdicts (bargain, fair, overpaid)",
+   "ok": true
+  },
+  {
+   "name": "desktop tracker live: unsold list",
+   "ok": true
+  },
+  {
+   "name": "desktop tracker live: cache-busted fetch",
+   "ok": true
+  },
+  {
+   "name": "desktop tracker live: show all sales",
+   "ok": true
+  },
+  {
+   "name": "desktop tracker live: DC buys incl. hand-entered + official purse flag",
+   "ok": true
+  },
+  {
+   "name": "desktop tracker live: auto-refresh after 60 s",
+   "ok": true
+  },
+  {
+   "name": "desktop tracker: feed-error banner keeps last good data",
+   "ok": false
   },
   {
    "name": "desktop history seasons=19",
