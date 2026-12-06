@@ -3,8 +3,9 @@ name: Build season data
 # Rebuilds data/auction/<season>.json (2025 onward, reconciled to official totals)
 # and data/seasons/<season>/ from Cricsheet: scorecards, points table, squads and
 # the Runs Added impact model, then data/auction/report-<season>.json (auction
-# report cards) from both. Any failed reconciliation fails the run and nothing
-# is committed.
+# report cards) from both, the official IPL 2027 final auction list (into
+# data/auction/2027.json) and data/auction/fair-2027.json (fair prices for the
+# 2027 pool). Any failed reconciliation fails the run and nothing is committed.
 on:
   workflow_dispatch:
   schedule:
@@ -15,6 +16,8 @@ on:
       - "scripts/build_seasons.py"
       - "scripts/build_auctions.py"
       - "scripts/build_report_cards.py"
+      - "scripts/build_final_list.py"
+      - "scripts/build_fair_prices.py"
       - "data/names.json"
       - "data/seasons/*/abandoned.json"
       - "data/seasons/*/excluded.json"
@@ -37,7 +40,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pandas==2.2.3 lxml==5.3.0
+      - run: pip install pandas==2.2.3 lxml==5.3.0 pdfplumber==0.11.4
       - name: Auctions (reconciled to official totals)
         shell: bash
         run: python scripts/build_auctions.py
@@ -47,6 +50,12 @@ jobs:
       - name: Auction report cards (grades from the season's Runs Added)
         shell: bash
         run: python scripts/build_report_cards.py
+      - name: IPL 2027 final auction list (official PDF, reconciled to the advisory)
+        shell: bash
+        run: python scripts/build_final_list.py
+      - name: IPL 2027 fair prices
+        shell: bash
+        run: python scripts/build_fair_prices.py
       - name: Commit data if it changed
         shell: bash
         run: |

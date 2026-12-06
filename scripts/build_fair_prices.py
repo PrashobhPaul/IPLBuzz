@@ -1,0 +1,294 @@
+#!/usr/bin/env python3
+"""Fair prices for the IPL 2027 auction pool -> data/auction/fair-2027.json
+
+Inputs (all generated or hand-checked elsewhere):
+  data/auction/2027.json             retained/released lists, purses, slots, and the
+                                     official final list ("finalList") when published
+  data/auction/2025.json, 2026.json  completed auctions (prices)
+  data/auction/report-2025/2026.json graded buys: price and the season's Runs Added
+  data/seasons/2025|2026/impact.json Runs Added per player
+  data/seasons/2026/Squads.csv       roles (wicketkeepers)
+
+METHOD
+  1. Projected impact.  Per-match Runs Added, weighted 0.6 x 2026 + 0.4 x 2025 (weights
+     renormalised when a player has one season).  Runs Added is measured against the
+     average player (0), but a team's real alternative is a fringe player: those who played
+     1-4 matches in a season average about -5 per match (the replacement rate, computed
+     here).  Rates from few matches are pulled toward that replacement rate by M / (M + 4),
+     M = matches over both seasons.  Projected impact = rate x expected matches (the same
+     weighted mean of matches played, capped at 14); value = projected impact over what a
+     replacement player would add in those matches.  No 2025-26 IPL matches -> no fair price.
+  2. Price curve.  Realised Runs Added explains under 1% of auction price (r about 0.07 over
+     117 graded 2025-26 buys), so inverting a fitted price-vs-impact line would put nearly
+     every player at the same price.  Instead the curve is matched by rank: a value at the
+     p-th percentile of the same value for every player with 2025-26 IPL matches is priced
+     at the p-th percentile of prices paid in the 2026 mini auction (the 2027 auction is
+     also a mini auction; mega-auction prices run higher and are not used).
+  3. Range.  The projection's standard error comes from match-to-match noise, estimated
+     from players with 5+ matches in both seasons; the range is the price curve at
+     value -/+ 1 SE.  Fewer matches -> wider range.
+  4. Fair price and range are never below the player's official reserve price.
+"""
+import bisect, csv, datetime, json, math, os, sys
+
+sys.path.insert(0, os.path.dirname(__file__))
+from build_seasons import norm
+
+ROOT = os.path.join(os.path.dirname(__file__), "..")
+W = {2026: 0.6, 2025: 0.4}
+SHRINK_K = 4
+MAX_M = 14
+MIN_BOTH = 5
+FLOOR = 0.3  # lowest reserve price; an unfilled slot costs at least this
+
+
+def load(p):
+    return json.load(open(os.path.join(ROOT, p)))
+
+
+def aliases():
+    n = load("data/names.json")
+    out = {}
+    for k in ("cricsheet", "curatedFixes", "auction"):
+        out.update({a.replace("\xa0", " "): b for a, b in n.get(k, {}).items()})
+    return out
+
+
+def quantile(sorted_vals, q):
+    """Linear-interpolated quantile, q in [0, 1]."""
+    n = len(sorted_vals)
+    x = q * (n - 1)
+    i = int(math.floor(x))
+    if i >= n - 1:
+        return sorted_vals[-1]
+    return sorted_vals[i] + (x - i) * (sorted_vals[i + 1] - sorted_vals[i])
+
+
+def pct(sorted_vals, v):
+    """Mid-rank percentile of v within sorted_vals, interpolated, in [0, 1]."""
+    n = len(sorted_vals)
+    if v <= sorted_vals[0]:
+        return 0.0
+    if v >= sorted_vals[-1]:
+        return 1.0
+    j = bisect.bisect_right(sorted_vals, v) - 1
+    lo, hi = sorted_vals[j], sorted_vals[j + 1]
+    frac = 0 if hi == lo else (v - lo) / (hi - lo)
+    return (j + frac) / (n - 1)
+
+
+def main():
+    A = load("data/auction/2027.json")
+    I = {y: load(f"data/seasons/{y}/impact.json")["players"] for y in W}
+    AL = aliases()
+    CS = {k: v for k, v in (A.get("cricsheetNames") or {}).items()}
+
+    # ── price curve inputs
+    graded = [b for y in W for t in load(f"data/auction/report-{y}.json")["teams"].values()
+              for b in t["buys"] if b["status"] == "graded"]
+    mini = load("data/auction/2026.json")
+    mini_prices = sorted(b["price"] for t in mini["teams"].values() for b in t["bought"])
+    lp = [math.log(b["price"]) for b in graded]
+    im = [b["impact"]["total"] for b in graded]
+    mlp, mim = sum(lp) / len(lp), sum(im) / len(im)
+    r = sum((a - mlp) * (b - mim) for a, b in zip(lp, im)) / math.sqrt(
+        sum((a - mlp) ** 2 for a in lp) * sum((b - mim) ** 2 for b in im))
+
+    def curve(v):
+        return quantile([math.log(p) for p in mini_prices], pct(imp_ref, v))
+
+    # ── match-to-match noise: players with MIN_BOTH+ matches in both seasons
+    both = [(I[2025][n], I[2026][n]) for n in I[2025] if n in I[2026]
+            and I[2025][n]["m"] >= MIN_BOTH and I[2026][n]["m"] >= MIN_BOTH]
+    d = [b["impact"]["perMatch"] - a["impact"]["perMatch"] for a, b in both]
+    md = sum(d) / len(d)
+    var_d = sum((x - md) ** 2 for x in d) / (len(d) - 1)
+    inv_m = sum(1 / a["m"] + 1 / b["m"] for a, b in both) / len(both)
+    sigma = math.sqrt(var_d / inv_m)  # SD of one match's Runs Added (treats all change as noise)
+    pm5 = [a["impact"]["perMatch"] for a, _ in both]
+    pm6 = [b["impact"]["perMatch"] for _, b in both]
+    m5, m6 = sum(pm5) / len(pm5), sum(pm6) / len(pm6)
+    yoy = sum((a - m5) * (b - m6) for a, b in zip(pm5, pm6)) / math.sqrt(
+        sum((a - m5) ** 2 for a in pm5) * sum((b - m6) ** 2 for b in pm6))
+
+    # replacement level: what fringe players (1-4 matches in a season) average per match
+    fringe = [p for y in W for p in I[y].values() if 1 <= p["m"] <= 4]
+    repl = sum(p["impact"]["total"] for p in fringe) / sum(p["m"] for p in fringe)
+
+    def project(seasons):
+        """(projected Runs Added, value over replacement, its SE, expected matches, rate, matches)."""
+        ws = sum(W[y] for y in seasons)
+        rate = sum(W[y] * s["impact"]["perMatch"] for y, s in seasons.items()) / ws
+        M = sum(s["m"] for s in seasons.values())
+        k = M / (M + SHRINK_K)
+        rate = repl + k * (rate - repl)  # few matches -> pulled toward a fringe player's rate
+        exp_m = min(MAX_M, sum(W[y] * s["m"] for y, s in seasons.items()) / ws)
+        se = k * sigma * math.sqrt(sum((W[y] / ws) ** 2 / s["m"] for y, s in seasons.items()))
+        return rate * exp_m, (rate - repl) * exp_m, se * exp_m, exp_m, rate, M
+
+    # reference: value over replacement for every player with 2025-26 IPL matches
+    everyone = {}
+    for y in W:
+        for n, rec in I[y].items():
+            if rec["m"] > 0:
+                everyone.setdefault(n, {})[y] = rec
+    imp_ref = sorted(project(v)[1] for v in everyone.values())
+
+    keepers = set()
+    with open(os.path.join(ROOT, "data/seasons/2026/Squads.csv")) as f:
+        for row in csv.DictReader(f):
+            if "keeper" in (row.get("role") or "").lower():
+                keepers.add(row["player"])
+
+    # ── who is in the pool
+    final = (A.get("finalList") or {}).get("players") or []
+    released = {p["name"]: (c, p) for c, t in A["teams"].items() for p in t["released"]}
+    pool = []
+    seen = set()
+    for p in final:
+        pool.append({"name": p["name"], "overseas": p["overseas"], "base": p["base"], "role": p["role"],
+                     "set": p.get("setCode"), "sr": p["sr"], "country": p.get("country"),
+                     "team26": p.get("ipl2026"), "status": p.get("status"), "inFinal": True})
+        seen.add(norm(p["name"]))
+    for n, (c, p) in released.items():
+        if norm(n) in seen:
+            for q in pool:
+                if norm(q["name"]) == norm(n):
+                    q["releasedBy"] = c
+            continue
+        pool.append({"name": n, "overseas": bool(p.get("overseas")), "base": None, "role": None,
+                     "team26": c, "releasedBy": c, "inFinal": False if final else None})
+
+    retained = {norm(p["name"]) for t in A["teams"].values() for p in t["retained"]}
+
+    def resolve(name, y, team=None):
+        """Display name in impact[y]: exact, alias, normalised; a team narrows a clash."""
+        P = I[y]
+        cands = [name, CS.get(name), AL.get(name), AL.get(CS.get(name) or "")]
+        for c in cands:
+            if c and c in P and (team is None or y != 2026 or P[c]["team"] == team):
+                return c
+        hits = [n for n in P if norm(n) == norm(name)]
+        if team and y == 2026:
+            hits = [n for n in hits if P[n]["team"] == team] or hits
+        return hits[0] if len(hits) == 1 else None
+
+    claimed = {y: {} for y in W}
+    out = []
+    for q in pool:
+        e = dict(q)
+        seasons = {}
+        for y in W:
+            d_ = resolve(q["name"], y, q.get("team26") if y == 2026 else None)
+            if d_ and d_ in claimed[y] and claimed[y][d_] != q["name"]:
+                raise SystemExit(f"{q['name']}: {y} record {d_} already matched to {claimed[y][d_]}")
+            if d_:
+                claimed[y][d_] = q["name"]
+                rec = I[y][d_]
+                if rec["m"] > 0:
+                    seasons[y] = rec
+        if q.get("team26") and 2026 in seasons and seasons[2026]["team"] != q["team26"]:
+            raise SystemExit(f"{q['name']}: listed with {q['team26']} in 2026 but matched a {seasons[2026]['team']} record")
+        e["seasons"] = {str(y): {"team": s["team"], "m": s["m"], "impact": s["impact"]["total"],
+                                 "perMatch": s["impact"]["perMatch"]} for y, s in sorted(seasons.items())}
+        if not e["role"]:
+            # role from the data: balls bowled vs faced per match (keepers from the 2026 squads)
+            bb = sum((s.get("bowl") or {}).get("balls", 0) for s in seasons.values())
+            bf = sum((s.get("bat") or {}).get("balls", 0) for s in seasons.values())
+            mm = sum(s["m"] for s in seasons.values()) or 1
+            if not seasons:
+                e["role"] = None
+            elif any(n in keepers for n in (q["name"], resolve(q["name"], 2026) or "")):
+                e["role"] = "wk"
+            elif bb / mm >= 12 and bf / mm >= 8:
+                e["role"] = "ar"
+            elif bb / mm >= 12:
+                e["role"] = "bowl"
+            else:
+                e["role"] = "bat"
+            e["roleFrom"] = "data"
+        if not seasons:
+            e["fair"] = None
+            e["why"] = "no IPL data 2025–26"
+            out.append(e)
+            continue
+        proj, var, se, exp_m, rate, M = project(seasons)
+        base = q["base"] or 0
+        fair, lo, hi = (max(base, math.exp(curve(v))) for v in (var, var - se, var + se))
+        e.update({"proj": round(proj, 1), "rate": round(rate, 2), "expM": round(exp_m, 1), "matches": M,
+                  "fair": round(fair, 2), "lo": round(lo, 2), "hi": round(hi, 2),
+                  "var": round(var, 1), "pct": round(100 * pct(imp_ref, var)), "small": M < 7,
+                  "atBase": bool(base) and math.exp(curve(var)) <= base})
+        out.append(e)
+
+    out.sort(key=lambda e: (e["fair"] is None, -(e["fair"] or 0), -(e.get("proj") or 0)))
+
+    # ── best value targets per team: most value over replacement for the purse, within slots
+    #    and overseas slots, priced at fair value; any slot left over costs at least FLOOR.
+    avail = [e for e in out if e["fair"] is not None and e.get("var", 0) > 0 and e["inFinal"] is not False
+             and norm(e["name"]) not in retained]
+
+    def plan(t):
+        n, os_, purse = t["slots"], t["overseasSlots"], t["purseLeft"]
+
+        def pick(lam):
+            ch, spend, nos = [], 0.0, 0
+            for e in sorted(avail, key=lambda e: -(e["var"] - lam * e["fair"])):
+                if e["var"] - lam * e["fair"] <= 0 or len(ch) == n:
+                    break
+                if e["overseas"] and nos >= os_:
+                    continue
+                if spend + e["fair"] + FLOOR * (n - len(ch) - 1) > purse:
+                    continue
+                ch.append(e); spend += e["fair"]; nos += e["overseas"]
+            return ch, spend
+        best = None
+        for lam in [x / 4 for x in range(0, 201)]:  # impact given up per crore spent
+            ch, spend = pick(lam)
+            tot = sum(e["var"] for e in ch)
+            if best is None or tot > best[0] + 1e-9:
+                best = (tot, ch, spend, lam)
+        tot, ch, spend, lam = best
+        return {"targets": [{"name": e["name"], "fair": e["fair"], "lo": e["lo"], "hi": e["hi"], "proj": e["proj"],
+                             "var": e["var"], "role": e["role"], "overseas": e["overseas"], "base": e["base"]}
+                            for e in sorted(ch, key=lambda e: -e["var"])],
+                "spend": round(spend, 2), "var": round(tot, 1),
+                "fill": n - len(ch), "left": round(t["purseLeft"] - spend, 2)}
+
+    teams = {c: plan(t) for c, t in A["teams"].items()}
+
+    now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    F = A.get("finalList")
+    R = {
+        "season": 2027, "auction": A["type"], "generatedAt": now,
+        "impactBuiltAt": max(load(f"data/seasons/{y}/impact.json")["meta"].get("generatedAt", "") for y in W),
+        "pool": "official final list" if F else "released players (final list not yet published or not reachable)",
+        "finalList": {k: F[k] for k in ("date", "url", "pdf", "count")} if F else None,
+        "model": {
+            "projection": "0.6 x 2026 + 0.4 x 2025 Runs Added per match (renormalised for one season), pulled toward the replacement rate by M/(M+4), x expected matches (weighted mean, max 14)",
+            "replacementPerMatch": round(repl, 2), "replacement": "matches-weighted Runs Added per match of players with 1-4 matches in a season, 2025-26",
+            "curve": "rank-matched: percentile of value over replacement among all players with 2025-26 IPL matches -> same percentile of 2026 mini-auction prices",
+            "curvePlayers": len(imp_ref), "priceImpactBuys": len(graded), "miniPrices": len(mini_prices),
+            "miniMedian": round(quantile(mini_prices, 0.5), 2), "miniMax": mini_prices[-1],
+            "priceImpactR": round(r, 3), "yearToYearR": round(yoy, 3), "yearToYearPlayers": len(both),
+            "matchSd": round(sigma, 1), "shrinkK": SHRINK_K, "maxMatches": MAX_M,
+            "range": "price curve at projection -/+ 1 standard error", "floor": "never below the official reserve price",
+            "targets": "most value over replacement for the purse, within slots and overseas slots, at fair price; leftover slots costed at 0.30 cr",
+        },
+        "counts": {"pool": len(out), "priced": sum(e["fair"] is not None for e in out),
+                   "noData": sum(e["fair"] is None for e in out), "atBase": sum(bool(e.get("atBase")) for e in out)},
+        "players": out,
+        "teams": teams,
+    }
+    json.dump(R, open(os.path.join(ROOT, "data/auction/fair-2027.json"), "w"), ensure_ascii=False, separators=(",", ":"))
+    m = R["model"]
+    print(f"fair 2027: pool {len(out)} ({R['pool']}); priced {R['counts']['priced']}, no data {R['counts']['noData']}")
+    print(f"  price~impact r={m['priceImpactR']}  year-to-year r={m['yearToYearR']} (n={m['yearToYearPlayers']})  match SD={m['matchSd']}")
+    for e in out[:8]:
+        print(f"  {e['name']:<24} fair {e['fair']:>6} ({e['lo']}-{e['hi']})  value {e['var']:>6}  proj {e['proj']:>6}  base {e['base']}")
+    for c in A["teams"]:
+        print(" ", c, [(t["name"], t["fair"]) for t in teams[c]["targets"]][:5])
+
+
+if __name__ == "__main__":
+    main()
