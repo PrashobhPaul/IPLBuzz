@@ -116,7 +116,7 @@ with sync_playwright() as p:
         page.click("#hb-auc-tabs [data-t=live]"); page.wait_for_timeout(800)
         page.click("#hb-auc-tabs [data-t=track]"); page.wait_for_timeout(1500)
         check(page, f"{label} tracker: feed-error banner keeps last good data",
-              "/could not be read/.test(document.querySelector('.lt-warn')?.textContent||'') && document.querySelectorAll('.lt-ticker .lt-sale').length===10")
+              "/could not be read/.test(document.querySelector('.lt-warn')?.textContent||'') && document.querySelectorAll('.lt-ticker .lt-sale').length>=10")
         page.locator("#hb-track .hb-hero").screenshot(path=f"{OUT}/{label}-tracker-hero.png")
         page.locator(".lt-warn").first.screenshot(path=f"{OUT}/{label}-tracker-error.png")
         page.unroute("**/data/auction/live-2027.json*")

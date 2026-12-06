@@ -408,7 +408,7 @@
       return '<div class="hb-rrow lt-row" data-team="' + c + '">' + logo(c) +
         '<div><div class="hb-rname">' + esc(team(c).name) + '</div>' +
         '<div class="hb-bar"><i style="width:' + Math.max(0, 100 * left / maxP).toFixed(1) + '%;background:linear-gradient(90deg,' + col + ',var(--gold))"></i></div>' +
-        '<div class="hb-chips"><span class="hb-chip">' + e.bought + ' bought' + (e.spent ? ' · ' + crs(e.spent) + ' cr' : '') + '</span>' +
+        '<div class="hb-chips">' + (e.bought ? '<span class="hb-chip">' + e.bought + ' bought · ' + crs(e.spent) + ' cr</span>' : '') +
         '<span class="hb-chip">' + e.slotsLeft + ' slots left</span><span class="hb-chip">' + e.overseasLeft + ' overseas left</span>' +
         (must ? '<span class="hb-chip warn">Must buy ' + must + '</span>' : '') +
         (e.check === 'diff' ? '<span class="hb-chip warn">Official purse ' + crs(e.official.left) + ' cr</span>' : '') + '</div></div>' +
