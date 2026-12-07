@@ -1,4 +1,4 @@
-const VERSION = 'iplbuzz-v11';
+const VERSION = 'overlytix-v12';
 const STATIC_CACHE = `${VERSION}-static`;
 const DATA_CACHE = `${VERSION}-data`;
 
@@ -8,6 +8,9 @@ const APP_SHELL = [
   './manifest.json',
   './logo.png',
   './logo-192.png',
+  './logo-maskable.png',
+  './apple-touch-icon.png',
+  './favicon-32.png',
   './bg.jpg',
   './stats-engine.js',
   './badges.js',

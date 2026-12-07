@@ -1,7 +1,7 @@
 {
-  "name": "IPLBuzz \u2014 The World of T20 Cricket",
-  "short_name": "IPLBuzz",
-  "description": "IPL analytics dashboard \u2014 scores, scorecards, stats, teams and match analytics.",
+  "name": "Overlytix: Cricket Analytics",
+  "short_name": "Overlytix",
+  "description": "Beyond the Game. Into Intelligence. Independent IPL stats, auction and match analytics for T20 fans.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -22,10 +22,13 @@
       "purpose": "any"
     },
     {
-      "src": "logo.png",
+      "src": "logo-maskable.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "categories": [
+    "sports"
   ]
 }

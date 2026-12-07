@@ -1,8 +1,10 @@
 <div align="center">
 
-<img src="logo.png" alt="IPLBuzz" width="140" />
+<img src="logo.png" alt="Overlytix" width="140" />
 
-# IPLBuzz — The World of T20 Cricket
+# Overlytix: Cricket Analytics
+
+*Beyond the Game. Into Intelligence.*
 
 **A complete, offline-first IPL analytics dashboard.** Scores, full scorecards, ball-by-ball charts, stats leaderboards, team profiles and an in-app analyst — in a single static web app with zero dependencies.
 
@@ -55,7 +57,7 @@ python3 -m http.server 8000
 - **Match Analytics** — Scorecard · animated **Worm Chart** · **Over Analysis** · Partnerships · Player Analysis · Key Moments, all derived from ball-by-ball data
 - **Tournament Stats** — 16 full-season leaderboards (Orange Cap, Purple Cap, and more)
 - **Teams** — for each side: crest, intro, key performers, where they finished, and the full 2026 squad (coach & captain first)
-- **🏏 IPLBuzz Bot** — an in-app analyst that answers from the season data (works offline; upgrades to a hosted LLM when configured)
+- **🏏 Overlytix Bot** — an in-app analyst that answers from the season data (works offline; upgrades to a hosted LLM when configured)
 
 Premium, animated UI that adapts to mobile, tablet and desktop.
 
@@ -86,7 +88,7 @@ The app is a **platform**, not a one-off. Everything season-specific is in one `
 - `CONFIG.live` re-enables live scores: `worker.js` (a Cloudflare Worker) polls CricAPI into Firebase and the app reads `iplbuzz/live`. `admin.html` ingests fresh CSVs.
 - `CONFIG.chat.apiKey` switches the analyst from the built-in offline engine to a hosted LLM.
 
-So next year: drop in new data (or flip on live mode), and IPLBuzz is ready for the new IPL season.
+So next year: drop in new data (or flip on live mode), and Overlytix is ready for the new IPL season.
 
 ## Tech
 
