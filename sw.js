@@ -1,4 +1,4 @@
-const VERSION = 'overlytix-v12';
+const VERSION = 'overlytix-v13';
 const STATIC_CACHE = `${VERSION}-static`;
 const DATA_CACHE = `${VERSION}-data`;
 
@@ -11,6 +11,16 @@ const APP_SHELL = [
   './logo-maskable.png',
   './apple-touch-icon.png',
   './favicon-32.png',
+  './crests/csk.png',
+  './crests/mi.png',
+  './crests/rcb.png',
+  './crests/kkr.png',
+  './crests/srh.png',
+  './crests/dc.png',
+  './crests/pbks.png',
+  './crests/rr.png',
+  './crests/gt.png',
+  './crests/lsg.png',
   './bg.jpg',
   './stats-engine.js',
   './badges.js',

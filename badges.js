@@ -1,8 +1,9 @@
-/* IPLBuzz badges — our own team roundels and player avatars, drawn in code.
- * No franchise logos and no player photos are used anywhere in the app: every
- * team gets the same roundel (team abbreviation in its colours) and every player
- * the same avatar (initials on a team-coloured circle). Both are SVG data URIs,
- * so any <img src> in the app can use them and they work offline. */
+/* Overlytix badges — our own team crests and player avatars.
+ * No franchise logos and no player photos are used anywhere in the app.
+ * The ten current teams use our own crests (crests/<code>.png, drawn by
+ * scripts/brand/tiers.py: a city landmark, team colours and the abbreviation).
+ * Former teams get a roundel (abbreviation in team colours) and every player
+ * an avatar (initials on a team-coloured circle), both as SVG data URIs. */
 (function () {
   'use strict';
 
@@ -45,9 +46,13 @@
     return color ? [color, shade(color, 0.55)] : FALLBACK;
   }
 
-  // Team roundel: two-tone ring, team abbreviation in the centre.
+  var CRESTS = { CSK: 1, MI: 1, RCB: 1, KKR: 1, SRH: 1, DC: 1, PBKS: 1, RR: 1, GT: 1, LSG: 1 };
+  var CREST_VER = '1';
+
+  // Team badge: our crest for current teams, else a two-tone roundel.
   function team(code, color) {
     code = String(code || '').toUpperCase().slice(0, 4);
+    if (CRESTS[code]) return 'crests/' + code.toLowerCase() + '.png?v=' + CREST_VER;
     var key = 't:' + code + ':' + (color || '');
     if (memo[key]) return memo[key];
     var c = colours(code, color), main = c[0], accent = c[1], txt = ink(main);

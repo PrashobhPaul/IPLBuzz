@@ -786,6 +786,10 @@ nav button.on::after{width:60%}
 .site-foot a{color:var(--dim2)}
 </style>
 <link rel="stylesheet" href="hub.css">
+<style>/* Our team crests are full artworks: show them whole, without the round frames used for roundels. */
+img[src^="crests/"]{object-fit:contain!important;border-radius:0!important;background:none!important;box-shadow:none!important;padding:0!important;filter:drop-shadow(0 2px 5px rgba(0,0,0,.55))}
+.st-badge:has(img[src^="crests/"]){background:none!important;box-shadow:none!important;border:0!important;overflow:visible!important}
+.st-badge img[src^="crests/"]{padding:0}</style>
 <style>.season-select{background:rgba(0,0,0,.35);color:var(--gold);border:1px solid rgba(245,179,1,.35);border-radius:8px;padding:5px 8px;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:1px;font-size:12px;text-transform:uppercase;margin-left:8px}</style>
 </head>
 <body>
