@@ -3,15 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IPLBuzz · IPL 2026</title>
-<link rel="icon" type="image/png" href="logo.png">
-<link rel="apple-touch-icon" href="logo.png">
+<title>Overlytix · IPL 2026</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="logo-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#070d1a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="IPLBuzz">
+<meta name="apple-mobile-web-app-title" content="Overlytix">
+<meta name="application-name" content="Overlytix">
+<meta name="description" content="Overlytix: Cricket Analytics. Beyond the Game. Into Intelligence. Independent IPL stats, auction and match analytics for T20 fans.">
 <link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&family=DM+Sans:wght@400;500&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -19,7 +22,7 @@
 /* Global stadium backdrop — one fixed layer, identical on every device */
 body{background:var(--bg);color:var(--txt);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden}
 body::before{content:'';position:fixed;inset:0;z-index:-1;
-  background:linear-gradient(180deg,rgba(6,11,24,.84) 0%,rgba(6,11,24,.9) 55%,rgba(6,11,24,.95) 100%),
+  background:linear-gradient(180deg,rgba(6,11,24,.70) 0%,rgba(6,11,24,.80) 55%,rgba(6,11,24,.90) 100%),
              url('bg.jpg') center top/cover no-repeat;
   background-attachment:scroll}
 nav{display:flex;align-items:center;height:54px;padding:0 16px;background:rgba(8,14,28,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:100;gap:2px}
@@ -788,7 +791,7 @@ nav button.on::after{width:60%}
 <body>
 
 <nav>
-  <div class="brand" onclick="showView('home')"><img class="brand-logo" src="logo.png" alt="IPLBuzz"><span>IPL<b>Buzz</b></span></div>
+  <div class="brand" onclick="showView('home')"><img class="brand-logo" src="logo.png" alt="Overlytix"><span>Overly<b>tix</b></span></div>
   <div class="nav-btns">
     <button id="nav-home" onclick="showView('home')">Home</button>
     <button id="nav-auction" onclick="showView('auction')">Auction</button>
@@ -841,7 +844,7 @@ function seasonPaths(y){
 }
 function setSeason(y){
   CONFIG.season = String(y); CONFIG.seasonLabel = 'IPL '+y; CONFIG.data = seasonPaths(y);
-  document.title = 'IPLBuzz · IPL '+y;
+  document.title = 'Overlytix · IPL '+y;
   document.querySelectorAll('[data-season-label]').forEach(function(el){ el.textContent = 'IPL '+y; });
   try{ localStorage.setItem('iplbuzz-season', String(y)); }catch(e){}
 }
@@ -2735,7 +2738,7 @@ async function getChatReply(message){
         headers:{ 'Content-Type':'application/json', 'x-api-key':CONFIG.chat.apiKey,
                   'anthropic-version':'2023-06-01', 'anthropic-dangerous-direct-browser-access':'true' },
         body: JSON.stringify({ model: CONFIG.chat.model, max_tokens: 1000, messages:[{ role:'user',
-          content: 'You are IPLBuzz Bot, an analyst for '+CONFIG.seasonLabel+'. Data:\n'+JSON.stringify(context)+'\n\nQ: '+message+'\nAnswer concisely with exact numbers.' }] })
+          content: 'You are Overlytix Bot, an analyst for '+CONFIG.seasonLabel+'. Data:\n'+JSON.stringify(context)+'\n\nQ: '+message+'\nAnswer concisely with exact numbers.' }] })
       });
       if(res.ok){ var d = await res.json(); if(d.content && d.content[0]) return d.content[0].text; }
     } catch(e){ /* fall through to offline analyst */ }
@@ -2830,7 +2833,7 @@ function toggleChat(){
       // Send welcome
       chatHistory.push({
         role:'assistant',
-        content: '🏏 Hey! I\'m IPLBuzz Bot — your IPL season analyst.\n\nPick a season at the top, then ask me anything:\n• "Who won IPL 2026?"\n• "Who won the Orange Cap?"\n• "Who won the Purple Cap?"\n• "Show me the final points table"\n• "How did RCB\'s season go?"'
+        content: '🏏 Hey! I\'m Overlytix Bot — your IPL season analyst.\n\nPick a season at the top, then ask me anything:\n• "Who won IPL 2026?"\n• "Who won the Orange Cap?"\n• "Who won the Purple Cap?"\n• "Show me the final points table"\n• "How did RCB\'s season go?"'
       });
       renderChatMessages();
     }
@@ -2947,19 +2950,20 @@ document.addEventListener('DOMContentLoaded', async function(){
 </div>
 
 <footer class="site-foot">
-  <p><b>IPLBuzz</b> is independent fan analytics. It is not affiliated with, endorsed by or sponsored by the BCCI, the Indian Premier League or any franchise. Team badges and player avatars are our own designs; team names are used only to identify the teams.</p>
+  <p><b>Overlytix</b> · Beyond the Game. Into Intelligence.</p>
+  <p>Overlytix is independent fan analytics. It is not affiliated with, endorsed by or sponsored by the BCCI, the Indian Premier League or any franchise. Team badges and player avatars are our own designs; team names are used only to identify the teams.</p>
   <p>Data: ball-by-ball records from <a href="https://cricsheet.org/" target="_blank" rel="noopener">Cricsheet</a> (ODbL) and official IPL releases.</p>
 </footer>
 
 <!-- SCHEDULE VIEW -->
 <!-- ═══ CHATBOT ═══ -->
-<button id="chat-fab" onclick="toggleChat()" title="Ask IPLBuzz Bot">🏏</button>
+<button id="chat-fab" onclick="toggleChat()" title="Ask Overlytix Bot">🏏</button>
 
 <div id="chat-panel">
   <div id="chat-header">
     <div id="chat-header-logo">🏏</div>
     <div id="chat-header-info">
-      <div id="chat-header-title">IPLBuzz Bot</div>
+      <div id="chat-header-title">Overlytix Bot</div>
       <div id="chat-header-sub"><div class="live-dot"></div>AI Cricket Analyst</div>
     </div>
     <button onclick="toggleChat()" style="background:none;border:none;color:var(--dim2);font-size:18px;cursor:pointer;padding:4px">✕</button>

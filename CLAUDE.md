@@ -1,5 +1,7 @@
 # IPLBuzz — working agreement
 
+Display brand: **Overlytix** ("Overlytix: Cricket Analytics", tagline "Beyond the Game. Into Intelligence."), renamed from IPLBuzz on 7 Dec 2026 because "IPL" is BCCI's registered mark. The repo, Pages URL, Firebase paths and localStorage keys keep their `iplbuzz` names on purpose. Icons and background are drawn in code by `scripts/brand/` (no franchise or league marks).
+
 Project: single-file IPL analytics dashboard (`index.html`) driven by CSV datasets, deployed on GitHub Pages. No backend; the app reads the CSVs directly and computes stats in-browser.
 
 ## Standing rules (apply to all of this owner's work)
