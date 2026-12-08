@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="logo.png" alt="Overlytix" width="140" />
+<img src="logo-full.webp" alt="Overlytix" width="260" />
 
 # Overlytix: Cricket Analytics
 
@@ -96,4 +96,4 @@ Single-file app (`index.html`) + CSV data + a Service Worker (`sw.js`) for insta
 
 ---
 
-<div align="center"><sub>Match data © <a href="https://cricsheet.org">Cricsheet</a> (ODbL) and official IPL releases. Independent fan analytics, not affiliated with the BCCI, the IPL or any franchise. Team badges and player avatars are original designs drawn in code (badges.js).</sub></div>
+<div align="center"><sub>Match data © <a href="https://cricsheet.org">Cricsheet</a> (ODbL) and official IPL releases. Independent fan analytics, not affiliated with the BCCI, the IPL or any franchise. Team emblems (logos/) and player avatars are original artwork, not the official logos of any team.</sub></div>

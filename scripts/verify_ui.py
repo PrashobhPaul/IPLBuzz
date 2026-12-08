@@ -10,7 +10,7 @@ os.makedirs(OUT, exist_ok=True)
 report = {"errors": [], "checks": [], "missing": [], "optionalMissing": []}
 
 # Any HTTP error (data JSON, CSV, script, style, image) fails the check.
-# Nothing is optional: team badges and player avatars are drawn in code.
+# Nothing is optional: team emblems are our own files in logos/; roundels and avatars are drawn in code.
 OPTIONAL = re.compile(r"^$")
 
 def on_response(r, label):
@@ -39,7 +39,7 @@ with sync_playwright() as p:
         STAMP = "/^Data refreshed .+ IST$/.test(document.getElementById('data-stamp')?.textContent||'') && !document.getElementById('data-stamp').hidden"
         check(page, f"{label} home: data refreshed stamp", STAMP)
         check(page, f"{label} footer disclaimer", "/not affiliated with.*BCCI/.test(document.querySelector('.site-foot')?.textContent||'')")
-        NO_IMG = "Array.from(document.images).every(i=>i.src.startsWith('data:image/svg+xml')||/\\/logo(-192)?\\.png$/.test(i.src))"
+        NO_IMG = "Array.from(document.images).every(i=>i.src.startsWith('data:image/svg+xml')||/\\/logo(-192)?\\.png$/.test(i.src)||/\\/logos\\/[a-z]{2,4}\\.webp$/.test(i.src))"
         check(page, f"{label} home: only our own images", NO_IMG)
         page.evaluate("Hub.auctionTab('live'); showView('auction')"); page.wait_for_timeout(1500)
         check(page, f"{label} auction rows=10", "document.querySelectorAll('.hb-rrow').length===10")

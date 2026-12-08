@@ -791,7 +791,7 @@ nav button.on::after{width:60%}
 <body>
 
 <nav>
-  <div class="brand" onclick="showView('home')"><img class="brand-logo" src="logo.png" alt="Overlytix"><span>Overly<b>tix</b></span></div>
+  <div class="brand" onclick="showView('home')"><img class="brand-logo" src="logo-192.png" alt="Overlytix"><span>Overly<b>tix</b></span></div>
   <div class="nav-btns">
     <button id="nav-home" onclick="showView('home')">Home</button>
     <button id="nav-auction" onclick="showView('auction')">Auction</button>
@@ -873,6 +873,7 @@ async function initSeasons(){
   }
 }
 
+// Official franchise names, shown in full across the app and in the data files.
 const TEAMS = {
   CSK: { name: "Chennai Super Kings", color: "#FFFF01", logo: Badges.team("CSK") },
   MI:  { name: "Mumbai Indians", color: "#004BA0", logo: Badges.team("MI") },
@@ -1486,7 +1487,7 @@ var Premium = (function(){
 })();
 
 // ═══ TEAM BADGE HELPER ═══
-// Renders our own team roundel (badges.js, drawn in code) from a TEAMS object; falls back to a colour dot.
+// Renders our own team emblem or roundel (badges.js) from a TEAMS object; falls back to a colour dot.
 function teamLogoObj(t, size){
   size = size || 20;
   if(t && t.logo) return '<img class="tlogo" src="'+t.logo+'" alt="" style="width:'+size+'px;height:'+size+'px">';
@@ -2951,7 +2952,7 @@ document.addEventListener('DOMContentLoaded', async function(){
 
 <footer class="site-foot">
   <p><b>Overlytix</b> · Beyond the Game. Into Intelligence.</p>
-  <p>Overlytix is independent fan analytics. It is not affiliated with, endorsed by or sponsored by the BCCI, the Indian Premier League or any franchise. Team badges and player avatars are our own designs; team names are used only to identify the teams.</p>
+  <p>Overlytix is independent fan analytics. It is not affiliated with, endorsed by or sponsored by the BCCI, the Indian Premier League or any franchise. Team emblems and player avatars are original artwork created for identification; they are not the official logos of any team. Team names are used only to identify the teams.</p>
   <p>Data: ball-by-ball records from <a href="https://cricsheet.org/" target="_blank" rel="noopener">Cricsheet</a> (ODbL) and official IPL releases.</p>
 </footer>
 
