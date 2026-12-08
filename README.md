@@ -8,7 +8,7 @@
 
 The scorecard tells you what happened. Overlytix shows you why:<br>
 ball-by-ball analytics for the 2025 and 2026 Indian Premier League (IPL) seasons, auction value grades,<br>
-and the champions and records of every season since 2008, in one free app that keeps working offline.
+and the record book of every season since 2008, in one free app that keeps working offline.
 
 ### [Open the app](https://prashobhpaul.github.io/OverlytiX/) &nbsp;·&nbsp; [Install it](#install) &nbsp;·&nbsp; [See what's inside](#whats-inside)
 
@@ -28,9 +28,9 @@ and the champions and records of every season since 2008, in one free app that k
 
 ## Why Overlytix
 
-- **It judges the auction, it doesn't only report it.** Every buy from the last two auctions is graded on what the player went on to deliver that season: steal, fair or overpaid, team by team.
+- **It judges the auction, it doesn't only report it.** Every buy from the 2025 and 2026 auctions is graded on what the player went on to deliver that season: steal, fair or overpaid, team by team. The 2027 auction is the first we cover live.
 - **Every match, down to the ball.** Worm charts, over-by-over analysis, partnerships, player analysis and key moments for every match of IPL 2025 and IPL 2026.
-- **Nineteen seasons of history.** Champions, Orange and Purple Caps, all-time records and head-to-heads from 2008 to 2026, drawn from 1,243 matches.
+- **Nineteen seasons of records in your pocket.** Champions, Orange and Purple Caps, all-time records and head-to-heads from 2008 to 2026, drawn from 1,243 matches.
 - **Numbers that add up.** Everything is computed from ball-by-ball records and cross-checked against official results, so each leaderboard reconciles with the scorecards.
 - **No network, no problem.** Install it once and it opens like a native app on phone, tablet or desktop. Free, with no sign-up.
 
