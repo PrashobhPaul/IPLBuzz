@@ -1,11 +1,11 @@
 {
- "generatedAt": "2026-12-08T11:10:29Z",
+ "generatedAt": "2026-12-08T11:15:07Z",
  "windowDays": 5,
  "counts": {
-  "reported": 35,
-  "widely-reported": 3,
-  "unconfirmed": 10,
-  "analysis": 24
+  "reported": 36,
+  "widely-reported": 4,
+  "unconfirmed": 9,
+  "analysis": 25
  },
  "feeds": [
   {
@@ -293,6 +293,69 @@
    ]
   },
   {
+   "id": "18e044e78c",
+   "title": "KKR let him go after just 2 games, but Tejasvi Dahiya's Syed Mushtaq Ali blitz could spark IPL bidding war | Cricket",
+   "by": "Hindustan Times",
+   "status": "analysis",
+   "teams": [
+    "KKR"
+   ],
+   "firstSeen": "2026-12-07T04:28:05Z",
+   "lastUpdate": "2026-12-08T09:51:21Z",
+   "publishers": 7,
+   "sources": [
+    {
+     "name": "Sportstar",
+     "site": "sportstar.thehindu.com",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOcTV2MXE5Qmsya3NvQkRxN1N1Vkc5UWxXeFRTNGRpMkhuY3ducEtkaUVNeXBCc2lqTWdOLXpoWVAzdlBaVW5WekVrZ0Y3aGREQWl2V09NZWh4Y29FeVdZUUpCb1RjSV8xR0tHUUU5aWtHcTNvdzhXb09OeHJYTC1hTFlXMzhOdWxaQ19zU2RjTG5CYXoyTzlPZlZJOEdnXzhmY3N4N3B3MWJaU2ZSY2J6VFFHekJxNlnSAb4BQVVfeXFMUFBMQWVGV2taVjZQVDJadVVDc2xBaUxQTEU2MWxKV08ybE5YVHd3RWxmdEJvQ3pGM2s1LTZMVVl0YUZXcWgwR2hmYlR1M3dxZHQ2cHJjV25Ebm5zSkNqdVBkT2FiTWlhY3JaSzBGZGxON2Z5T29MVlo2YkRwY0dqUU52WkdUWFpRZnF4MEp4S3FhTlZfSEV0MGlJc19PRlctREpBSTJoTjNMcWg3R09EZWZtemxQSWV2a2pCVlJfdw?oc=5",
+     "title": "IPL 2027 Auction: Seven SMAT performers who could attract franchise interest",
+     "time": "2026-12-07T04:28:05Z"
+    },
+    {
+     "name": "The Times of India",
+     "site": "timesofindia.indiatimes.com",
+     "url": "https://news.google.com/rss/articles/CBMiogJBVV95cUxNM1VWTDVZWmV6V3Z1LUJMblY2MFJUYU9ZVTM2cHdweUtwZ1Zvd0t3amluR0x2ckhSUjdMOE1tVXNWNVQ2bWNDYjRHelFvSjhyTGxxc09lX0xoeV81dHk4aXllSkpQckhuNW1IbmJxelgwYkRFUXZKRWlvSmxJOEZyY0s3blljTnpLX2tVNEg3al9PclVfQk1aYlc4MkFiY0R3bkZISGE4QUkzZkdRRUZpRHdENHZmODZXQWdIbHV4RzAxR0gyZ1NRRlFtNXlNSXp5bWxhSkpQeVh0bXh6Z3JHVk85US1Lc0pYR3kyczFROVNJZmtxMF9FcU9QRE5ybzNRZVlsa1NRd2lKUGxmdjFJY3M1bVFOalFqZE1xSmxPX2JwZ9IBpwJBVV95cUxNNVpjbVBQNjJHR0Q2WThLV0VMeXNNU0dvcUVoWXJwdlBsbTRrcW5HU0RBbF91TkxKU1BXTTl6VDZqT01IX3czM0NnR3R2NDBPUnRoSXFnbHdQZ0N2bjhNWVVKS0kxdDVHVTEwZW1hTjZDTkdiUUxpRHNsVmZFYmJscFJVM1lSSlluOVZQLVFKNlY2VUJTbEw0dGdWSF9pbjBJRFdveWxpWFhLRmM4NFl6NmF0SHY3ZjlWZFBKR0tveUN6Rzl4MGZXRk84N2NQdFowenVzM050N1lqejhUQU84ei1zQW5rVG9IX2pGT0ROLXZsejAyZTN4SDUyc05ORTNLd2ZobkNpLUxaZkR5WFliaE8xNmYwdFFKYjg5VTJITEtiRmRxQU5n?oc=5",
+     "title": "From Raj Limbani to Azharuddeen, five Syed Mushtaq Ali Trophy performers who could be on IPL teams' radar",
+     "time": "2026-12-07T06:56:00Z"
+    },
+    {
+     "name": "ETV Bharat",
+     "site": "etvbharat.com",
+     "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOa0REWVhTREt6T2lFYzRxbVV3NkE1bGloLWo3VGRlZ2I3WHZRc2tHcjJTWUZCX2llNFVtcWZVNi15SzdMQjNwX1NNaHVPc0o1VXkwblI3THR0cC1odDl4aURVUERsN2JId1oweWFTQW5xdUoyYWRfYjIwbGJDbGQ4Yk5DNVNMcWxJT2l3ZUVQNl94aldHaXdyU1BadVdScms5MXVITVowUlRBZjRWYWhpZUl2eWYyRlEzX2k5SjNDNFNWUEpXUjk0OUFsMmJWaTJEQXJqZllIenBGMGRpMjk2ckNjZ9IB6AFBVV95cUxNS3NsdXkzY0lkaTFJdGhoZGVLQmpMTl8zQmdtVl9seF9jZ0xjVWNrZkJEYm52bGJaUU5DQjZ5Zkc5Nm9OeGVMZXM1aTV3MzNOeExLLXM3dkdSM3pkd29BX2MyaDNTUGhaM0RWN1BRNWNFMHdfVnpveU0zeHpEUmtqaEpXVmc2aWo1QXp5QlRkdUxMamZLWHQ2X1FYY1VZNW1Ed3gxVnNjbTh0MS13STBJeGFOM0RjbmdNTWJDXzVacFFZODZJX2xmN1dUem52Ni1vZUZfTVFKTTJ0ZkdHakdvYjhMNVhGcGQw?oc=5",
+     "title": "IPL 2027 Mini Auction: Five Syed Mushtaq Ali Trophy Performers Who Can Get Big Bucks At Bidding Table",
+     "time": "2026-12-07T10:49:54Z"
+    },
+    {
+     "name": "myKhel",
+     "site": "mykhel.com",
+     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQUXpkNzdoUjVHUUhwUkFUeEJtZzJmRFYwYVBYWFBvYUI2dkRIckpWV0VkZWlhTXpKNEZPalJKZ0FOOWt4UkRoX2otSzZqWjFWNnBSZEdmeUZzZHI1MUQwbkgwNkpGbXg4dGpnTEd6NFdsZmt6OTM3MTJqbzR5WUdiMWF0SlYtSjJ4d204ZGNBeXZiRUR6cHZTdEFCWEgtVkoxem4xcEMzbmNUUVJaclpHTk42a2s1VjF0MkpHZDlCNTRsRHlRUTZF?oc=5",
+     "title": "IPL 2027: Top Three New Zealand Players Who Could Attract Big Bids During Mini Auction",
+     "time": "2026-12-07T17:53:50Z"
+    },
+    {
+     "name": "Revsportz",
+     "site": "revsportz.in",
+     "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNbEdwN0c1dmdQZUhsc29YbE5MelIybHBFZ0o3SENjN3E2SXE1dUlqblJlbjNabUo3ZkVUZGVZR2VqSC1lYTRCWDdlWHk1SWRRZ0l1UkEzdTBhTzZwY1RoWVdLUEIwLXkwRUExb2JWT0dsdkV2RmUwRk81ajVmMzhILWpkVHdOUHJOa2fSAZIBQVVfeXFMTVNfWWJTcGtldG9rNlJLYVZhQ2QyQ2RvbVZkUXQzZlktbGJOUVVvTExubUs1cjhQdVRYOG1MbC0ybC0xeG5Nb1pyTXRUdlNXTS1zNUdnYm9YbmZPSHVTSHg0YkVxUXlmcEQyZHZKQ3NnRU1XZktaby1ZNGdQOHJnLWxGa1ozRTU4WV9HR2dJeXh6cWc?oc=5",
+     "title": "IPL 2027 Auction: Uncapped Batters Who Could Attract Big Bids",
+     "time": "2026-12-08T03:26:14Z"
+    },
+    {
+     "name": "Sports Tiger",
+     "site": "sportstiger.com",
+     "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOTkVnbUdOdWJHOWVNbWZ1WHE2QWlLWHdrTUc4b0g0MnhfLUQ2RVpZODd5NU1qaG9SS3lIVU4xMUFiUmhVanhzUEtFMUJfaGVodVl3YWNqbVpFV2c5QjdDdW05bWdmOHVoY2p2OFRGdF9CRHFGRG9BbDItZ0Uxck1aOGh4bDg0dUtqWmdtdWMtdk9Wd3E5UG9XM0ZnMjRMdHJraXczVHhMM3RfWURjODVfa2l6aENBaGZDS21yU3hObWRTb2YwRlBEbUVsZXV5cElmenlpaA?oc=5",
+     "title": "IPL 2027 auction: 7 uncapped Indian players franchises should target after the Syed Mushtaq Ali Trophy",
+     "time": "2026-12-08T07:27:03Z"
+    },
+    {
+     "name": "Hindustan Times",
+     "site": "hindustantimes.com",
+     "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNTE80eUowRkZyYmtKSFFINXBUQTZEQlRqUGdYbW1tcEh2cTZQUHZUcGlIOUJ4M1pvNWUxd2w2Zy1GSkNSb2psbU5CZGlUV25nYlNaZERGUU51V2F1WVNVUTZubjhsb2JzWUtYOC1oaktTakQzUTNMdDdyVlJiUmZkTjFpTmNXVFNrT2pDVDU2R1M5b0FMUWd3Zmp1V0txM0hzcFgxYlhZdng5Uzh6SHJBWnlINHJvWExNU3JwUzVWR1NnajhMQ3JyUm93WUp1UmE4ZEtBWmFibEhpdzd1OHFVZU9CdFlIQW5XclRKY0dwSW9OOE1vVFAw0gH8AUFVX3lxTE8zNlEzVHpSVkVKdUx0ODlhQzFSWEl3dkxUMHc0ZjNmbkNTUHZDaDQ5STBGOEVkRXN0ZGUya3Uyb2lxekc1T19kWDNXYldwYVpZb19nX1pXdjBjclRHV0w5UXdaS0hjdFdmbElEYXpYMzVNRG96U19mR0Y1dFl2YUlLa0xmcF9fOFZYMjdRXzFoNTZ0WDJnVlFaLWtMNnNSdEg2NXBYSW92TWctMUdTWjc1dDM1QmlVRmhRc05ZNXV1d1lNT2EwM2NDOURoSTNWcUpSZlc5QmVBTklBeXlUNjltRGtFZ2lJcFpXNXFXV0pWTHBCTW5vakl5M1dVag?oc=5",
+     "title": "KKR let him go after just 2 games, but Tejasvi Dahiya's Syed Mushtaq Ali blitz could spark IPL bidding war | Cricket",
+     "time": "2026-12-08T09:51:21Z"
+    }
+   ]
+  },
+  {
    "id": "f37a833b0f",
    "title": "BCCI clears PBKS-GT trade involving Suryansh Shedge and Gurnoor Brar",
    "by": "Cricbuzz",
@@ -304,7 +367,7 @@
    ],
    "firstSeen": "2026-12-05T11:22:11Z",
    "lastUpdate": "2026-12-08T09:50:11Z",
-   "publishers": 16,
+   "publishers": 22,
    "sources": [
     {
      "name": "ESPNcricinfo",
@@ -321,6 +384,13 @@
      "time": "2026-12-05T11:25:00Z"
     },
     {
+     "name": "Outlook India",
+     "site": "outlookindia.com",
+     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQNndVM085ZzNfNUY2NVVCVGJUVlZ6dFU3ZXhJTWwwekZydTh3ME1PYlNZMkRwZ0NWOVFuYl81NlBvNXJSakpSNVFkRVNLQVZoaEVWX2JiT1hXdGNacVdVNTNYTHFJWEhUMnBoLTlMamZBRUU2OW8yc0MxMTJRWVRhLWJGejIwVmNYWjBCV0pBWC1lZFZFZm5vY2p4em5iMmN0R2pWak1lOElYS0lIMjhuT2Q2QmlhM05uTG9GYkFOb1U1MUdSQmUxbTJR0gHKAUFVX3lxTFA2d1UzTzlnM181RjY1VUJUYlRWVnp0VTdleElNbDB6RnJ1OHcwTU9iU1kyRHBnQ1Y5UW5iXzU2UG81clJqSlI1UWRFU0tBVmhoRVZfYmJPWFd0Y1pxV1U1M1hMcUlYSFQycGgtOUxqZkFFRTY5bzJzQzExMlFZVGEtYkZ6MjBWY1haMEJXSkFYLWVkVkVmbm9janh6bmIyY3RHalZqTWU4SVhLSUgyOG5PZDZCaWEzTm5Mb0ZiQU5vVTUxR1JCZTFtMlE?oc=5",
+     "title": "IPL 2027 Auction: Punjab Kings Set To Swap Suryansh Shedge For Gujarat Titans Pacer Gurnoor Brar",
+     "time": "2026-12-05T11:32:01Z"
+    },
+    {
      "name": "شبكة تواصل الإخبارية",
      "site": "twaslnews1.twaslnews.com",
      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9NTUpyMktlcGZCZXo0LTZCYVQzdXV2Q2tONHNmTGtQd0NVWGVhU2ZnbjEwWm9KeUo4YnBFYmhNUkhUZnZibEVvWFRqUGw2RDlQMHp3?oc=5",
@@ -335,11 +405,25 @@
      "time": "2026-12-05T12:35:00Z"
     },
     {
+     "name": "NewsBytes",
+     "site": "newsbytesapp.com",
+     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQbU9uV0M1SFg2Rl9KMzZVa3RqNUhsd1VqaWtEN2NMeTZVRzc4SmFCd2ZkMHQtenBCX2J0eG9ZUGY5MlNfMmVyZllYTVdDaG5vbjBVdTd1c2ttNXBBc21MbG1SZW9DMVJKNTlRRVptU0RxNnB3LXVZM09nMXZTWGpGbTRuOGxPY2VOUUtiU1pUa0FBQQ?oc=5",
+     "title": "IPL 2027: PBKS to trade Suryansh Shedge for Gurnoor Brar",
+     "time": "2026-12-05T12:47:08Z"
+    },
+    {
      "name": "SportsAdda",
      "site": "sportsadda.asia",
      "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxNOGlVMDhTWmNaUE5NQUtvUldQeTZEUzFyUjBQajFaVkVVSGZ5MTZJNmpxRjRYd190dXBLaUVhVDF5UUZJWU9SczZjbjBQQW5nNWxPeGFQOVBvY2p6T2lpckxUMFhwTkNuLVdSdEoxUmpBVzJ4WTlZX0RwZkRIUWZSR1RkYnFkVWt6eDhYNXllNUhiNFdkaW96eVg3aWwxUmlRc3EtMlA1QmhGd2FSOW9VS2trYWRmel84Sng5LTVRR1k3Vnc3U0xwejVuZ3dDVUVCOHBaR2VqYmNmeEw2dkx5M1kwOUkzYVB1MUZ2UlY0cFBlU0FL?oc=5",
      "title": "Punjab Kings gave Gurnoor Brar his first IPL game, and they are set to trade Suryansh Shedge to get him back from Gujarat",
      "time": "2026-12-05T12:48:45Z"
+    },
+    {
+     "name": "WION",
+     "site": "wionews.com",
+     "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQVjVDNTFBeVFTUTdFXzI3U1QzS2tMeE1fLU5BUUE5XzhPZkI0aGxoek02dG5KMTZNTVk4ZnVNdGNtZkJITkNUM1ZVb3lVRl81Q3g2Sng5VHQwSklCT3hMTEZlM2N0T1Y0TnQwVFBHVGN4eXlWS3dkbXl6ckxUNk1OYUxTd1pIMm9QWWp6cS1mY1JVVHdQU19UbElZR2xOdFZ5ZjdSY3FrbThFWGtuY1NyTlV2Zk55X08za0hvWHYzZTN0Z0txMHd2ZndhOVZ2NmfSAc8BQVVfeXFMUFY1QzUxQXlRU1E3RV8yN1NUM0trTHhNXy1OQVFBOV84T2ZCNGhsaHpNNnRuSjE2TU1ZOGZ1TXRjbWZCSE5DVDNWVW95VUZfNUN4Nkp4OVR0MEpJQk94TExGZTNjdE9WNE50MFRQR1RjeHl5Vkt3ZG15enJMVDZNTmFMU3daSDJvUFlqenEtZmNSVVR3UFNfVGxJWUdsTnRWeWY3UmNxa204RVhrbmNTck5VdmZOeV9PM2tIb1h2M2UzdGdLcTB3dmZ3YTlWdjZn?oc=5",
+     "title": "IPL 2027: Punjab Kings set to trade Suryansh Shedge to Gujarat Titans for Gurnoor Brar",
+     "time": "2026-12-05T14:46:00Z"
     },
     {
      "name": "Sportstar",
@@ -368,27 +452,6 @@
      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPcU5Ed3VvLTk0Ujg5RnlSTTFmc3dPVlUtVGFtX1BUeHdrVFpxRk50cnNucWIyWXlia0dUSHZnemtRbHNXMXB3bnNGZlVlWFdxbXNCQVRvNjFGWnpFX1FTbXJyM0llaDlHTXVyam9IRnE5dFNaYUxmc21SeklhNzJQRk1TUVN2czdXQmkyUGtXQ2dESklYMVpzM1NQT0ROV0Vvc2dOS09vMU1OYXZO?oc=5",
      "title": "IPL 2027 transfers: List of confirmed swaps, trade rumours as Hardik Pandya completes PBKS move",
      "time": "2026-12-06T04:55:00Z"
-    },
-    {
-     "name": "Yahoo Sports",
-     "site": "sports.yahoo.com",
-     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNUVRhd2JYay1ZTlJWZUtnV2FzbGI1Y2hVM2FTV2FqZU5mcVVZWDRvbHFLYU9FMUFLWnNKNkJ4X2RIY2ZmaU9hUTVMU1JRMjVYUjYzTE9QbTFjT0RSQ1JfUGZmU0pGa2NKUm1PTms4a1pib2VjWnhUeVd1SVZRdm1HcE8ycUFmNGdHU2VINjdDZi0zS2Foc1E?oc=5",
-     "title": "Gurnoor Brar - Suryansh Shedge trade: Which IPL team benefits the most? PBKS or GT",
-     "time": "2026-12-06T05:37:00Z"
-    },
-    {
-     "name": "Telecom Asia Sport",
-     "site": "telecomasia.net",
-     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQb1dTTldubGZzcW5YazZKMUNfajRBbTdWWEtGVVNENGpBUEtRVzNydTFyVlUxN2VyMmdmaUJRMVhmd2FzY1J3MnBQVF93SkdNWW96aGg5c2FwTGx2ZDZxdmdrbFhWX3p1S1RkYnNsWnRRQ3BzUy0ybWJzX29YQUF6ZU5uSV9VNXh6Z3poN1lpSERJYVNRdl9Ea09yVVhOdWNrdjNFTmJocFNOTHBCS2c?oc=5",
-     "title": "Punjab Kings Bring Back Gurnoor As IPL Trade Window Enters Final Stretch",
-     "time": "2026-12-06T07:05:21Z"
-    },
-    {
-     "name": "The Hindu",
-     "site": "thehindu.com",
-     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPVERzZWthcTQxR0JraHM2dF9mNEZQN0pmMWVUNVF1THZyc0VDYjY4TDhEUWlyU0k2REZDYTRMblJtOTR5dy14a1hrRmhwbWtORi1DQ2hVYVM2NEF4bnlOTDI1YW5GYVZSSm9aTXZLS0pNZC1CdVJCSGIxREl5YXlEdUR4ekhiSUdSOFByTTZYV0hhdEl4UzJpa3FsUHNVbEFOSFZrRDA2ZEIySVlXblh2Q2R1RnBiMjZmdnlrQ2N3ZFFzUdIByAFBVV95cUxPbi1kc1lhUTVycnhvbEFwaWNFNmxhOEk5aXZMWEdUYkpBVjhXdTlSSzVscG83bDN2Nk5SOXZDZVRFcFY2OHJzUXEwSThiaXlWdFVYSVZGbVByQ0drSmhKc18zUW83NENyZUV6QURKTXIwM1RyOENOQlBKb3NIQzAxc214aG92bWstSU1ZZm95R011VndIM1k0RWJsUzkwZGprakhPd19icjBoTkVsbGcydjIyLUo5Yml1SUNYUEhnUWZXQV9BUHBIOQ?oc=5",
-     "title": "IPL 2027: Punjab Kings set to exchange Suryansh Shedge to Gujarat Titans in place of Gurnoor Brar",
-     "time": "2026-12-06T09:05:50Z"
     }
    ]
   },
@@ -461,12 +524,31 @@
    ]
   },
   {
+   "id": "33386993e0",
+   "title": "R Ashwin shares piece of advice with Ashwin Hebbar ahead of IPL 2027 auction",
+   "by": "Sports Tiger",
+   "status": "reported",
+   "teams": [],
+   "firstSeen": "2026-12-08T09:03:04Z",
+   "lastUpdate": "2026-12-08T09:03:04Z",
+   "publishers": 1,
+   "sources": [
+    {
+     "name": "Sports Tiger",
+     "site": "sportstiger.com",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNRnVQbnVkQnI0Y2VTQk9yVmdWbHJxUGxieW1PRHlZUUR1Zm1LLWJ6cFh6MWJtdjBqQnF5dGpZVFRkNFdGZmhmYTBmWXpzdFl3SWR4NWxDSjJxRW5PTk10WVJXLXFranVVMWtnQS1uSHBqbjJXWWtheVg3WUtZaWF2X3BDZ1oxNENmZ2Z4SHV2UzdVRmFSS3R5Ym9vd2l1XzU5dHc?oc=5",
+     "title": "R Ashwin shares piece of advice with Ashwin Hebbar ahead of IPL 2027 auction",
+     "time": "2026-12-08T09:03:04Z"
+    }
+   ]
+  },
+  {
    "id": "d39d4eba59",
    "title": "5 death-over specialists from SMAT 2026-27 every franchise will target at IPL 2027 auction",
    "by": "Sportskeeda",
    "status": "reported",
    "teams": [],
-   "firstSeen": "2026-12-08T07:45:18Z",
+   "firstSeen": "2026-12-08T08:25:58Z",
    "lastUpdate": "2026-12-08T08:25:58Z",
    "publishers": 1,
    "sources": [
@@ -525,7 +607,7 @@
    "teams": [],
    "firstSeen": "2026-12-07T15:38:01Z",
    "lastUpdate": "2026-12-08T08:02:44Z",
-   "publishers": 14,
+   "publishers": 16,
    "sources": [
     {
      "name": "The Indian Express",
@@ -577,6 +659,13 @@
      "time": "2026-12-08T04:40:50Z"
     },
     {
+     "name": "DT Next",
+     "site": "dtnext.in",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPNWNzZldNZ2JseFJuV29OMmlGb2ZhSUpkMHBCY0lIMDNuT3BvZzVtSlBzcE41dlhLTkpTUWlsb3I4d1M5OVZEc0Q1UlVGcVZMczROSjN1VUNYZzVFeTVpa0tMX3VTUE9sRG1FOG9oeDlaeVFrN0s2Rm96TEZGMm9VQ2hhaDI3d3J5MVRWVkMzZVpnUnVoUTJBRHRGWlVCSUJtbllFTjJQTHBPM1FHSDJQOFBaai0wMGvSAbcBQVVfeXFMTzVjc2ZXTWdibHhSbldvTjJpRm9mYUlKZDBwQmNJSDAzbk9wb2c1bUpQc3BONXZYS05KU1FpbG9yOHdTOTlWRHNENVJVRnFWTHM0TkozdVVDWGc1RXk1aWtLTF91U1BPbERtRThvaHg5WnlRazdLNkZvekxGRjJvVUNoYWgyN3dyeTFUVlZDM2VaZ1J1aFEyQUR0RlpVQklCbW5ZRU4yUExwTzNRR0gyUDhQWmotMDBr?oc=5",
+     "title": "BCCI to felicitate Jay Shah at IPL stakeholders' meeting in Goa on Dec 15",
+     "time": "2026-12-08T04:49:00Z"
+    },
+    {
      "name": "Telegraph India",
      "site": "telegraphindia.com",
      "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOOHJFbE9nZVRRWUlTUVVIaW1ObHJSQzNFQVBJTE9UNmNJXzJNZmpzdnotS29oUEFzRmdhVXhlNEc5OHFBcjNmYWEzOUhRVGNUTXZLdGVnNm03OElxVDNKQ1lObllBMTZRT2Fla0prYkdnZTJxclFGVl9INHZCUVVJcHNyY255QnRQRzJzdmZVTlhxN1UtcFFfMHNIUGV0OXdlQWJacDJHRjBLcjJxY0NNUkIwRjM5dm5qRWYtRkV4N1lmbXcxOXRyMHU2bndjVVhBYlhHVE1nNWVmVmNtenlhMNIB5gFBVV95cUxQUms1OUk0aF9icHl2cjJaS3AzTU1uYjZiRThxVk1kdTM1ZWtFQ25EbTZ5WGJFdjZxejNGV2ZlQzRDZWVuMVpaa3JOQUNDRkFWaWZQclp5bjd2M05BeWJYaFc1M21CVXlLU21wNWVHakgzcG9lYmo3bGZWd1dmVWlDM1RvNFZiTUFzVmxDN2FucjFhUE04ZU0wb19MUFJrQ0d4WFVEcFRKSkl3VVIwRDBGTFB5bExGMm1DODlWdGhQVVVzcXQtei1TNEowZlRUNnRoSzhGak5nZi1zSzV4bTNGdDdselRJQQ?oc=5",
@@ -598,18 +687,11 @@
      "time": "2026-12-08T05:04:51Z"
     },
     {
-     "name": "The Economic Times",
-     "site": "economictimes.indiatimes.com",
-     "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOWUN3UEhuQWR6R05VTW5EaVJJWFVsLTd2YzZ1N3FRb0tadGo0TFVHNkZRamdCb1pxc25oam5BN2FfTVhsX053S1V4R1Vtd2ZsN0hLc25TalJNVDZhQlNtS0hSZndKZ0pyX3pMMi1GREdTQmkxamZhNWM4Sm92OHoyUkR2UWRYUXpFN2RTVDM0RGZFSzdXMC05QWZjYkRjazY5YTdsMjhvdXlQNUVfLW5MWTZsMi1sUmhKZzhYUFh0d0VxWDRkRThlaHNtX1NnUTA5UGxXSFZZMnU4SFJZczJ6MjV2bzR2UHAwd0Nn0gHkAUFVX3lxTE1pc3d6RVI2WFJmRUxKY3lmOU1xcGRadXJuZ1ZvSnJBY21ETGtmLXoxQ2RlRzFkb0hHLW81cGxpbzh2VFU3NGtMSUJwdjYtZnZiWV9Hajk1VVFzNGxRa2N4amxQZ1IxTFJUbzdjZXNfNTlKT0IwckFLVUJMTFpsUS1GMGVDUnlCV1lpMjRuT19qc2QzSjNLYVBlakxKajJsamtXZWJGUUZjSjFXWTJXaVAxRnNFOXdXd3pxRU5vY1RUUEwwbmxCUnJwbElPajc5dzBWazVPQ0JtaUVYNkxZZTZPTTktOA?oc=5",
-     "title": "BCCI to felicitate Jay Shah at IPL stakeholders' meeting in Goa on December 15",
-     "time": "2026-12-08T06:39:57Z"
-    },
-    {
-     "name": "NewsX",
-     "site": "newsx.com",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQMkxTQVhfaEw1a2cyYk5Uc21oWG02SkZPLTREby1KVmFwMENnbG1WbHJLbTl0VURDR19DMDhPdEFDRURGUC15MjNiV09YRzB0LTkzNnBBTjJHSnhzQlJwZW9hQ3V3UmpFa0VSOFV0cFZUT3JMTE1pVWpxRVFGQ3JZZTNVcUdBcUpCX0tPQ0pRTUkyYVJkTnBYMjhMQnNISmhOZ2RMelUxU0VEUXNpMUxqOWdmVEZJZ9IBuwFBVV95cUxNNFR1TEtiNEc5MC1GZkxuMzNxRzVtLTVUUTJULVlyV0lRUmxFNy1FZTZTYVdBZUdFQmlSUzl1Y0dVUnJaX0tJRUVPVjdOcVdGMnNaMml2WldxLWJWWERybDNNUjF4eU1LZTdvTzBYVGpvM21LRE1vRjBtWWtQTVlOUlNtOXVQZ3R6ckh1ZkRGX0xxbmtGQUZjWGJsNV8weHRMX1ZIcVVJRWNzZVdiMWVkVW01b2JzLWZ3MzMw?oc=5",
-     "title": "BCCI To Honour Jay Shah In Goa Ahead Of IPL 2027 Auction, Big Meeting Scheduled",
-     "time": "2026-12-08T06:49:52Z"
+     "name": "News18",
+     "site": "news18.com",
+     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNb1dWaW0xWUdydHphb2Vha0xvYm12T1dZMHhXaWxmSjdjTnBlQ2lfdEtBbzRxcmo2ek5GNUQxcnVFNVVua3gxYVA2ckRtWXJEMlhFTlpEZGVtb19ac0UtaDBQaEpIZkVUcm56VFhYYVNTcWw3OU1NU211ekFnUGJNZWQ0R21XQS10RVBxT05mTGhNYkRWUlI5NWdNTkNhTnU3Y2ZkVi1ZVTd0YW5ZR29MTV84ZVV0bHp2RnhtYlV3d9IBvwFBVV95cUxNb1dWaW0xWUdydHphb2Vha0xvYm12T1dZMHhXaWxmSjdjTnBlQ2lfdEtBbzRxcmo2ek5GNUQxcnVFNVVua3gxYVA2ckRtWXJEMlhFTlpEZGVtb19ac0UtaDBQaEpIZkVUcm56VFhYYVNTcWw3OU1NU211ekFnUGJNZWQ0R21XQS10RVBxT05mTGhNYkRWUlI5NWdNTkNhTnU3Y2ZkVi1ZVTd0YW5ZR29MTV84ZVV0bHp2RnhtYlV3dw?oc=5",
+     "title": "At IPL Stakeholders Meeting, BCCI To Felicitate ICC Chairman Jay Shah",
+     "time": "2026-12-08T05:20:41Z"
     }
    ]
   },
@@ -633,21 +715,35 @@
    ]
   },
   {
-   "id": "7f2b502f32",
-   "title": "Perth Scorchers to meet one IPL franchise during Chennai trip for BBL opener, exploring investment opportunities",
-   "by": "ANI News",
-   "status": "reported",
+   "id": "7dc9bec48b",
+   "title": "Perth Scorchers to meet IPL franchise in Chennai amid investment talks",
+   "by": "The News Mill",
+   "status": "widely-reported",
    "teams": [],
-   "firstSeen": "2026-12-08T02:51:58Z",
-   "lastUpdate": "2026-12-08T07:31:00Z",
-   "publishers": 2,
+   "firstSeen": "2026-12-08T05:00:00Z",
+   "lastUpdate": "2026-12-08T07:37:28Z",
+   "publishers": 5,
    "sources": [
     {
-     "name": "cricket.com.au",
-     "site": "cricket.com.au",
-     "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxQcjlZRjZPWm5EUmZ5VFdFaHVqNjAxLTJIYTd1alNCNmdQQ0RRRkEzc1k0UjZzY3NodlRIWVBTT3p1TzVRTS0wWGNiOVNaVWlndWtVY2ZnbnloU05tU25neUFrR2pMZ1NKVzNSS29Rc1VVNDdoeU9ydk1lOWd5UXZwOFEyMDVLZ3hJYWoxQ0lwQktJeGFyTXk2M3E1VHEyLTRzSWJkUFdjWGZHWGQxd1g5N2pFWDRseFFmSFMtR2J5MEg2Z01vcW05cGhwSFpyay1wSjQtZmlSOFVwMDVpYl85alNON2ZtaXlzZ1VaQ2s1UVRkNi05SDQwVjE2dzZKZEJFbktpSlJSYmJoUQ?oc=5",
-     "title": "The BBL quirks that set Chennai opener apart from IPL experience",
-     "time": "2026-12-08T02:51:58Z"
+     "name": "ESPN India",
+     "site": "espn.in",
+     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNMXA1cDYteDlydGdsSXBpd2lVakJraU9EWkttcEhYVDdMUkFoVzJMZldURUoyS2hCVHFwWjMyZVZ4UGZmc1BDV2hsaXpaSTVUSXI5VU1hVXA3c05FYVpTZ0I1dHBiem1KZ2xCdGFyZjBSR0czLUd6M010Q19WQWRmekJRODFhNXNtelJPOTRKU0ZENTFCemRjWkRGYlotQTRXbEdwZjBxVkwyQWRFQ0xNWXEyR0RQQ0JFd3lUMXN3QldEMTB3N0Q2bHNwQQ?oc=5",
+     "title": "Perth Scorchers start sales process, to meet an IPL club in Chennai",
+     "time": "2026-12-08T05:00:00Z"
+    },
+    {
+     "name": "ESPNcricinfo",
+     "site": "espncricinfo.com",
+     "url": "https://www.cricinfo.com/ci/content/story/1566018.html?ex_cid=OTC-RSS",
+     "title": "Perth Scorchers start sales process, to meet an IPL club in Chennai",
+     "time": "2026-12-08T05:16:43Z"
+    },
+    {
+     "name": "CricTracker",
+     "site": "crictracker.com",
+     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNYllXTjQtM2dVczV2Y3V2T0otWTJVdnU2N1lGcUdORzRMbkpZcGFWNW1OaHRHcVFoTlVJSHVLRzI5NGNmdGVaWnFMYkItREw3cGtXTzdvem5EZ2N1cFBSVGVHTTgxbXNjRFRpOWpULURNMlVZVVV2WWVtelRlQXFEaUYyWXowanVBNFpJQjRUamhjMDd3VkxrTk9qNzczU2NNY1FZMXNOYUdLeThfbEdzTW12MUFwbFhBWHYxX010N2c5SWtRR1HSAc4BQVVfeXFMTTVKc3J1b0xUV1JxRVdMbTdvX1RMc2dYRl80dF9LSi1CbUt0cXBTT1pEN24wVTJjMklMdGFvYXhUZGthS0hJMUVHLTVTVGVSenk5eWhIOU41cDZseEFzTjRyNjJJYUhQZ2JRYTN2QWcyOGJzWVV3aHY5WmlWcmdKcG5nbm1NUEZMc2FqRko5WG40MkNjTTJRWDFsazdXcGtiTWo0aUFyODdfNW02YU0wTUY4bGFNdTRUYzVrdk1qRWhCTXF3X2l0Y2tUVUN2S0E?oc=5",
+     "title": "Perth Scorchers begin private investment process, set to meet IPL club in Chennai",
+     "time": "2026-12-08T05:43:00Z"
     },
     {
      "name": "ANI News",
@@ -655,60 +751,13 @@
      "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxPUjRsX19EaGs4STVzWklaTEppSWNnUzJMZUVQaFVUTFFDcXh4Y2FjbmNaWjlERDlPejRLekxFSGJFLXFOdV9ZZ3VCQURxQjZGLWltd3VUeGwtSFJKNzlZWS13d3RmQUtKQ2pmelNiTGNQcDFzUzZxNWtlVFNjVjU5TkZLSXVLakhCVlRwendnMFBVTTF5Rm42ejFfSmRyUzZndlJmY2lOcFlqMllCQkZJM2tsVnNLV2tRYU9UN0VoUDFCT1VoVWVKM1RGOHZZWnhQNnMxaDNMOEdhUFVzaC1wWGRZMHVRbUxMaHdWcEQwTUFCUUsyMHBOSHNub0Q?oc=5",
      "title": "Perth Scorchers to meet one IPL franchise during Chennai trip for BBL opener, exploring investment opportunities",
      "time": "2026-12-08T07:31:00Z"
-    }
-   ]
-  },
-  {
-   "id": "18e044e78c",
-   "title": "IPL 2027 auction: 7 uncapped Indian players franchises should target after the Syed Mushtaq Ali Trophy",
-   "by": "Sports Tiger",
-   "status": "analysis",
-   "teams": [],
-   "firstSeen": "2026-12-07T04:28:05Z",
-   "lastUpdate": "2026-12-08T07:27:03Z",
-   "publishers": 6,
-   "sources": [
-    {
-     "name": "Sportstar",
-     "site": "sportstar.thehindu.com",
-     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOcTV2MXE5Qmsya3NvQkRxN1N1Vkc5UWxXeFRTNGRpMkhuY3ducEtkaUVNeXBCc2lqTWdOLXpoWVAzdlBaVW5WekVrZ0Y3aGREQWl2V09NZWh4Y29FeVdZUUpCb1RjSV8xR0tHUUU5aWtHcTNvdzhXb09OeHJYTC1hTFlXMzhOdWxaQ19zU2RjTG5CYXoyTzlPZlZJOEdnXzhmY3N4N3B3MWJaU2ZSY2J6VFFHekJxNlnSAb4BQVVfeXFMUFBMQWVGV2taVjZQVDJadVVDc2xBaUxQTEU2MWxKV08ybE5YVHd3RWxmdEJvQ3pGM2s1LTZMVVl0YUZXcWgwR2hmYlR1M3dxZHQ2cHJjV25Ebm5zSkNqdVBkT2FiTWlhY3JaSzBGZGxON2Z5T29MVlo2YkRwY0dqUU52WkdUWFpRZnF4MEp4S3FhTlZfSEV0MGlJc19PRlctREpBSTJoTjNMcWg3R09EZWZtemxQSWV2a2pCVlJfdw?oc=5",
-     "title": "IPL 2027 Auction: Seven SMAT performers who could attract franchise interest",
-     "time": "2026-12-07T04:28:05Z"
     },
     {
-     "name": "The Times of India",
-     "site": "timesofindia.indiatimes.com",
-     "url": "https://news.google.com/rss/articles/CBMiogJBVV95cUxNM1VWTDVZWmV6V3Z1LUJMblY2MFJUYU9ZVTM2cHdweUtwZ1Zvd0t3amluR0x2ckhSUjdMOE1tVXNWNVQ2bWNDYjRHelFvSjhyTGxxc09lX0xoeV81dHk4aXllSkpQckhuNW1IbmJxelgwYkRFUXZKRWlvSmxJOEZyY0s3blljTnpLX2tVNEg3al9PclVfQk1aYlc4MkFiY0R3bkZISGE4QUkzZkdRRUZpRHdENHZmODZXQWdIbHV4RzAxR0gyZ1NRRlFtNXlNSXp5bWxhSkpQeVh0bXh6Z3JHVk85US1Lc0pYR3kyczFROVNJZmtxMF9FcU9QRE5ybzNRZVlsa1NRd2lKUGxmdjFJY3M1bVFOalFqZE1xSmxPX2JwZ9IBpwJBVV95cUxNNVpjbVBQNjJHR0Q2WThLV0VMeXNNU0dvcUVoWXJwdlBsbTRrcW5HU0RBbF91TkxKU1BXTTl6VDZqT01IX3czM0NnR3R2NDBPUnRoSXFnbHdQZ0N2bjhNWVVKS0kxdDVHVTEwZW1hTjZDTkdiUUxpRHNsVmZFYmJscFJVM1lSSlluOVZQLVFKNlY2VUJTbEw0dGdWSF9pbjBJRFdveWxpWFhLRmM4NFl6NmF0SHY3ZjlWZFBKR0tveUN6Rzl4MGZXRk84N2NQdFowenVzM050N1lqejhUQU84ei1zQW5rVG9IX2pGT0ROLXZsejAyZTN4SDUyc05ORTNLd2ZobkNpLUxaZkR5WFliaE8xNmYwdFFKYjg5VTJITEtiRmRxQU5n?oc=5",
-     "title": "From Raj Limbani to Azharuddeen, five Syed Mushtaq Ali Trophy performers who could be on IPL teams' radar",
-     "time": "2026-12-07T06:56:00Z"
-    },
-    {
-     "name": "ETV Bharat",
-     "site": "etvbharat.com",
-     "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOa0REWVhTREt6T2lFYzRxbVV3NkE1bGloLWo3VGRlZ2I3WHZRc2tHcjJTWUZCX2llNFVtcWZVNi15SzdMQjNwX1NNaHVPc0o1VXkwblI3THR0cC1odDl4aURVUERsN2JId1oweWFTQW5xdUoyYWRfYjIwbGJDbGQ4Yk5DNVNMcWxJT2l3ZUVQNl94aldHaXdyU1BadVdScms5MXVITVowUlRBZjRWYWhpZUl2eWYyRlEzX2k5SjNDNFNWUEpXUjk0OUFsMmJWaTJEQXJqZllIenBGMGRpMjk2ckNjZ9IB6AFBVV95cUxNS3NsdXkzY0lkaTFJdGhoZGVLQmpMTl8zQmdtVl9seF9jZ0xjVWNrZkJEYm52bGJaUU5DQjZ5Zkc5Nm9OeGVMZXM1aTV3MzNOeExLLXM3dkdSM3pkd29BX2MyaDNTUGhaM0RWN1BRNWNFMHdfVnpveU0zeHpEUmtqaEpXVmc2aWo1QXp5QlRkdUxMamZLWHQ2X1FYY1VZNW1Ed3gxVnNjbTh0MS13STBJeGFOM0RjbmdNTWJDXzVacFFZODZJX2xmN1dUem52Ni1vZUZfTVFKTTJ0ZkdHakdvYjhMNVhGcGQw?oc=5",
-     "title": "IPL 2027 Mini Auction: Five Syed Mushtaq Ali Trophy Performers Who Can Get Big Bucks At Bidding Table",
-     "time": "2026-12-07T10:49:54Z"
-    },
-    {
-     "name": "myKhel",
-     "site": "mykhel.com",
-     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQUXpkNzdoUjVHUUhwUkFUeEJtZzJmRFYwYVBYWFBvYUI2dkRIckpWV0VkZWlhTXpKNEZPalJKZ0FOOWt4UkRoX2otSzZqWjFWNnBSZEdmeUZzZHI1MUQwbkgwNkpGbXg4dGpnTEd6NFdsZmt6OTM3MTJqbzR5WUdiMWF0SlYtSjJ4d204ZGNBeXZiRUR6cHZTdEFCWEgtVkoxem4xcEMzbmNUUVJaclpHTk42a2s1VjF0MkpHZDlCNTRsRHlRUTZF?oc=5",
-     "title": "IPL 2027: Top Three New Zealand Players Who Could Attract Big Bids During Mini Auction",
-     "time": "2026-12-07T17:53:50Z"
-    },
-    {
-     "name": "Revsportz",
-     "site": "revsportz.in",
-     "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNbEdwN0c1dmdQZUhsc29YbE5MelIybHBFZ0o3SENjN3E2SXE1dUlqblJlbjNabUo3ZkVUZGVZR2VqSC1lYTRCWDdlWHk1SWRRZ0l1UkEzdTBhTzZwY1RoWVdLUEIwLXkwRUExb2JWT0dsdkV2RmUwRk81ajVmMzhILWpkVHdOUHJOa2fSAZIBQVVfeXFMTVNfWWJTcGtldG9rNlJLYVZhQ2QyQ2RvbVZkUXQzZlktbGJOUVVvTExubUs1cjhQdVRYOG1MbC0ybC0xeG5Nb1pyTXRUdlNXTS1zNUdnYm9YbmZPSHVTSHg0YkVxUXlmcEQyZHZKQ3NnRU1XZktaby1ZNGdQOHJnLWxGa1ozRTU4WV9HR2dJeXh6cWc?oc=5",
-     "title": "IPL 2027 Auction: Uncapped Batters Who Could Attract Big Bids",
-     "time": "2026-12-08T03:26:14Z"
-    },
-    {
-     "name": "Sports Tiger",
-     "site": "sportstiger.com",
-     "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOTkVnbUdOdWJHOWVNbWZ1WHE2QWlLWHdrTUc4b0g0MnhfLUQ2RVpZODd5NU1qaG9SS3lIVU4xMUFiUmhVanhzUEtFMUJfaGVodVl3YWNqbVpFV2c5QjdDdW05bWdmOHVoY2p2OFRGdF9CRHFGRG9BbDItZ0Uxck1aOGh4bDg0dUtqWmdtdWMtdk9Wd3E5UG9XM0ZnMjRMdHJraXczVHhMM3RfWURjODVfa2l6aENBaGZDS21yU3hObWRTb2YwRlBEbUVsZXV5cElmenlpaA?oc=5",
-     "title": "IPL 2027 auction: 7 uncapped Indian players franchises should target after the Syed Mushtaq Ali Trophy",
-     "time": "2026-12-08T07:27:03Z"
+     "name": "The News Mill",
+     "site": "thenewsmill.com",
+     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPY1lXYmNNUFlnbi15Skt3Y1hGSzNPbkhpc0gweGNvYlJ2TDhPTlRjS3lhM0s0dVFpS3ZOWGlEX3hYUzg0MzdKTFhqam8tVTRSMG9zODRfVjN2TkdZZmFKaDlKelJ4YjF4bXdIYXlPLXJjYk1UcUp6cHlnMV83ZDJwODN1dzFnZDdGb0o3djVFRS00Z0NGeUYzaXNHdFVpUi1Ha1BhQ0ZB?oc=5",
+     "title": "Perth Scorchers to meet IPL franchise in Chennai amid investment talks",
+     "time": "2026-12-08T07:37:28Z"
     }
    ]
   },
@@ -814,60 +863,6 @@
    ]
   },
   {
-   "id": "f73036cf51",
-   "title": "IPL 2027 Auction: 3 Pacers Punjab Kings Can Sign to Strengthen Their Bowling Attack",
-   "by": "Jagran Josh",
-   "status": "unconfirmed",
-   "teams": [
-    "PBKS"
-   ],
-   "firstSeen": "2026-12-06T11:40:53Z",
-   "lastUpdate": "2026-12-08T05:49:38Z",
-   "publishers": 2,
-   "sources": [
-    {
-     "name": "Jagran Josh",
-     "site": "jagranjosh.com",
-     "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQUkdDMTZVa0hSS0RBNFJVMkgtZ3V0SlpBbkE0azV5cU1CMW95Y0lxQTlrb3c2bDEybERxeXRGY3Y2cDdzSExJREFUbXpWUFdVXzBDeEg5YzBuSXVYZDFWWm0yS3VHVXFDeGJkWHUwdGlhdG5PRy1mdm1IY1VmSExKMjUwQkd0Z2FFVlJtTjZfeExVT3FKUGM4aW9RdzVtZ0lZNTFWLTdRUjhsQnVweXBWRElfQUFFcC13b29hRUg4dWhnYmZrR3NTRjFCTGRTS0XSAdYBQVVfeXFMTzdZRHhKS2VmVWhhWDlwLUh3OUY2TW56SnZLelVMdlM3UDhHeDJQUkpUNDZpSzh2ajBJWVN2c0s2cXdFNTE3VnhqYzhFZzdGZXJmZGt3NUUySGJob1Y1YjVxYVp1UE5wYW9FS3BCRmI3WU9Nd3JrM1liOHZWd0MxRFZMZFZYMC1sVUxDUXNUVWgtMzZDNnduMlVFaHRfQlhOX0FwLV9ROGViYVE5am1Cb3QxUVR0ZEZtNk9iX2FQbUVlX3U1RVZzT1ZYYURuU0g1bzhoY1ItQQ?oc=5",
-     "title": "IPL 2027 Auction: 3 Pacers Punjab Kings Can Sign to Strengthen Their Bowling Attack",
-     "time": "2026-12-06T11:40:53Z"
-    },
-    {
-     "name": "ABP Live English",
-     "site": "news.abplive.com",
-     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNc0ZJMm5GSjRwbFdJdEE2MFFFczg1dTdqN1M1cjNXT3ZTSDQtbUIyb3B6dm5JMDlEZF8zM2diRUI4dUNzQXlQTVlxTjl4ZVZFWXlMaHBrMnZHcW9odmdhck9GLUFrY0lSdDN3cmI5VHU2MDdiNDhCWWsxTnZxbnVXNVZjeEtid1g5MjB5N3V2MVJMcUdTQllfSks5VnprQjRYbWlCX1V4MmbSAa4BQVVfeXFMTWJSSXZlTzN0ODI0VE44RUxqQW9PTlRtT0F2azJ2OWhyNDlzZVlwODdGM00tNlFYNnh5LW5XWDItcFZQU2VpV280NDNVbW1nWWY1ZzR4UUFnRWVNaE4ydVBKSnNCaDBZSVZlRGctZk9JUjloZkdLRzFuSDc2VUdUQnNGc0FISVhkZ05KYkdFa3JmdmI2RWIxYTFqTHd4UEdyQ3hkS0tybFQxMm1adXZB?oc=5",
-     "title": "IPL 2027 Auction: 3 Teams Could Sign Players And A New Captain",
-     "time": "2026-12-08T05:49:38Z"
-    }
-   ]
-  },
-  {
-   "id": "7dc9bec48b",
-   "title": "Perth Scorchers start sales process, to meet an IPL club in Chennai",
-   "by": "ESPNcricinfo",
-   "status": "reported",
-   "teams": [],
-   "firstSeen": "2026-12-08T05:00:00Z",
-   "lastUpdate": "2026-12-08T05:16:43Z",
-   "publishers": 2,
-   "sources": [
-    {
-     "name": "ESPN India",
-     "site": "espn.in",
-     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNMXA1cDYteDlydGdsSXBpd2lVakJraU9EWkttcEhYVDdMUkFoVzJMZldURUoyS2hCVHFwWjMyZVZ4UGZmc1BDV2hsaXpaSTVUSXI5VU1hVXA3c05FYVpTZ0I1dHBiem1KZ2xCdGFyZjBSR0czLUd6M010Q19WQWRmekJRODFhNXNtelJPOTRKU0ZENTFCemRjWkRGYlotQTRXbEdwZjBxVkwyQWRFQ0xNWXEyR0RQQ0JFd3lUMXN3QldEMTB3N0Q2bHNwQQ?oc=5",
-     "title": "Perth Scorchers start sales process, to meet an IPL club in Chennai",
-     "time": "2026-12-08T05:00:00Z"
-    },
-    {
-     "name": "ESPNcricinfo",
-     "site": "espncricinfo.com",
-     "url": "https://www.cricinfo.com/ci/content/story/1566018.html?ex_cid=OTC-RSS",
-     "title": "Perth Scorchers start sales process, to meet an IPL club in Chennai",
-     "time": "2026-12-08T05:16:43Z"
-    }
-   ]
-  },
-  {
    "id": "d073dcb12b",
    "title": "No Shakib, Mustafizur as 12 Bangladeshis register for IPL 2027 auction",
    "by": "The Daily Star",
@@ -964,6 +959,25 @@
      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNRi0xTEFRdGJYZkJyU0F6MnFFQ0tVeDFhcDZSSVdPMGxDMmthN1ljd0xZLW9QWkhTTEhzVkJ4bnRYa016V0Q3U0tQX2dmTEN1UEdReVdQU004dGc4TEpzUnhjNEtNdW94ODIyd3VyMEpoNXdPTVhsOXZ5NkduejRieUZuZ2NjNFJyQ0g3cDRqTXI0V21nallVTDhsd1M3NUFubWp4eGcxVkdYSE9mamVuaHhIZGRDc2NvQzRPdUJKS1ZabnJsdXhhdktvTm9pWE8ybHfSAdcBQVVfeXFMT2kyelliMGlmNUhiWUg4cl92QTU3dmNPLWMwZERiMkJ4ejJzazFWRHU1ZkZsQTkwdHc1d2c3UE5KWHFMYllxUy0teUR4dDFGdzBiQWgwQ3RUYmZoUnVMS1EzOXpfbUt4UzhSWGEyeU1SRWZMdnNWQkljTlAwaGhPbkcwR3oxblZTVE04YlBoYm1sZmhQUjJSZDR4dTR4YlM0cGFKVWY2UDhURmhnaVhnT0E1QWFXZlB1NzZhVXRHdUE1QlBhTS0wWkxIV2hCd0laZWtNVFJfSkE?oc=5",
      "title": "IPL Auction: Will SMAT stars hit jackpot in Goa?",
      "time": "2026-12-08T03:27:00Z"
+    }
+   ]
+  },
+  {
+   "id": "7f2b502f32",
+   "title": "The BBL quirks that set Chennai opener apart from IPL experience",
+   "by": "cricket.com.au",
+   "status": "reported",
+   "teams": [],
+   "firstSeen": "2026-12-08T02:51:58Z",
+   "lastUpdate": "2026-12-08T02:51:58Z",
+   "publishers": 1,
+   "sources": [
+    {
+     "name": "cricket.com.au",
+     "site": "cricket.com.au",
+     "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxQcjlZRjZPWm5EUmZ5VFdFaHVqNjAxLTJIYTd1alNCNmdQQ0RRRkEzc1k0UjZzY3NodlRIWVBTT3p1TzVRTS0wWGNiOVNaVWlndWtVY2ZnbnloU05tU25neUFrR2pMZ1NKVzNSS29Rc1VVNDdoeU9ydk1lOWd5UXZwOFEyMDVLZ3hJYWoxQ0lwQktJeGFyTXk2M3E1VHEyLTRzSWJkUFdjWGZHWGQxd1g5N2pFWDRseFFmSFMtR2J5MEg2Z01vcW05cGhwSFpyay1wSjQtZmlSOFVwMDVpYl85alNON2ZtaXlzZ1VaQ2s1UVRkNi05SDQwVjE2dzZKZEJFbktpSlJSYmJoUQ?oc=5",
+     "title": "The BBL quirks that set Chennai opener apart from IPL experience",
+     "time": "2026-12-08T02:51:58Z"
     }
    ]
   },
@@ -1083,6 +1097,25 @@
      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOM1B4WjFSMjk0STJ5NkRjR1I0bDF1Z1AzRWxMVVRFaUhMUmxxYURIbWhhbGhkSllMNWt4THNiZ1hsOUcyLUF4eTFqa1huSXBYZ2ZJWmpfVVlnVTJZR2R5c2hESVRWeVlWU3VvbW9pLXhlR1BTbGN4RUdrdWJoeFNEcFlxYUc3OV9aRFRSNWhZVVZpa3gzTng2NWdiUmFHaG9mSkQ4UWFaMnF5YzdqNjUtWHFLSVRaS3o50gG8AUFVX3lxTE9OeFRra2tic3VPczVuSmZHQmV6WlZoYVY5R2NEb01nRGM2SWdJcFNRQXRMV1pmVEV6TFI1RHI5aEcyaGVoMTEtRXRJNGZjWi04NUF0RHJ1U2xZbjU2RVVpSnB6OFcwaWNYanBoclByLXNqSHRBUDdRTFZxRnlzeWk0TXBaWmRtRDVzNHdIQ205VmdSQ0xWZzVXYlpWZWNNa2ZqUFByeGlFc0tLanppc0xaUExubVJtSThQUDZH?oc=5",
      "title": "IPL 2027: BCCI to meet franchise officials as Auction preparations gather pace",
      "time": "2026-12-07T18:05:12Z"
+    }
+   ]
+  },
+  {
+   "id": "dc4cac0eb6",
+   "title": "From IPL MVP To 52-Ball Double Ton: Vaibhav Sooryavanshi Is NDTV's Young Indian Of The Year",
+   "by": "NDTV Profit",
+   "status": "reported",
+   "teams": [],
+   "firstSeen": "2026-12-07T16:44:53Z",
+   "lastUpdate": "2026-12-07T16:44:53Z",
+   "publishers": 1,
+   "sources": [
+    {
+     "name": "NDTV Profit",
+     "site": "ndtvprofit.com",
+     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPNUtqaUhPT3R1OXdSQkpWY1BTcV9GclFEUmh2NzFpekxyS1RvblU4NHpTZGsxQVJCOTlJQkRKWHRabUIxVkg2MDduMWRxeVFTc29aclVuSTh1WkVKVGtDaTE4VFItdGloTmJDaTduOEplX1U5WjRoY3QwOXIyQzNabnlYZ05TZl9NeWVmdUQxak9Na1FwWVF5Q2hodjR3eE94LV9PZUVuYnFJTkdHYlh1VXltTjRQekVfLUhqY3BMUEJBZ0V6ZkF6WWpudDc?oc=5",
+     "title": "From IPL MVP To 52-Ball Double Ton: Vaibhav Sooryavanshi Is NDTV's Young Indian Of The Year",
+     "time": "2026-12-07T16:44:53Z"
     }
    ]
   },
@@ -1554,6 +1587,32 @@
    ]
   },
   {
+   "id": "e924d983fe",
+   "title": "IPL 2027 - 'Duration of the IPL is one of the factors' - Faf du Plessis on Jansen's retirement",
+   "by": "ESPNcricinfo",
+   "status": "reported",
+   "teams": [],
+   "firstSeen": "2026-12-06T08:00:00Z",
+   "lastUpdate": "2026-12-06T10:28:50Z",
+   "publishers": 2,
+   "sources": [
+    {
+     "name": "ESPNcricinfo",
+     "site": "cricinfo.com",
+     "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNcFB4Z2gwVXpRMWFlRUNNSEZPMll5czFCc3BnMUlYeDJHUnVjMkZqamNWQWtKb2hORXVKb2hTbDRnTFZTWWkwRk53cV9vc1lmRS1HQThtR1RPbmpuOU9Eekpwb2p0Mm9wNVYtQURWR204aDUxOXcxMnFGaXRuSWxRNnZwNXVPeUR4aHZ0YTIzampmWklFWlhjNTl0NXFsUHFJU1VxZkJUZUhQUGFlaGZJSnNHZ3JpblEyQWtOc2stVTBxSVEta1RhaFBRbzBBOXI5eEE?oc=5",
+     "title": "IPL 2027 - 'Duration of the IPL is one of the factors' - Faf du Plessis on Jansen's retirement",
+     "time": "2026-12-06T08:00:00Z"
+    },
+    {
+     "name": "The Hans India",
+     "site": "thehansindia.com",
+     "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOdUdJcXI4cUxSZ1VQRUVXTXBxakFoWDdsMTd6dGJmbHYyN0x3VHJqTnZLMXZFTDcwNVQ1NzNDZDBsUzZkTElkOXBrLVBfTWlHNGhWOVdZT25nUlotZVU2M3N0Nm1lTmdjMEkzODEtNXdwdGZRR3AzWkVwZkszRGxOZWt3Z3dCNWxmVUJDVWNteWxZY1RPWmxwcVNwM2RPRm5YX20xZHlBQmgtQTV2UktGbXMtTTRsOFhKZ3hiSmFNSUpuWUJ4eS00eVJKQm1fanZ2RjRwVlhMSWbSAdgBQVVfeXFMTnVHSXFyOHFMUmdVUEVFV01wcWpBaFg3bDE3enRiZmx2MjdMd1Ryak52SzF2RUw3MDVUNTczQ2QwbFM2ZExJZDlway1QX01pRzRoVjlXWU9uZ1JaLWVVNjNzdDZtZU5nYzBJMzgxLTV3cHRmUUdwM1pFcGZLM0RsTmVrd2d3QjVsZlVCQ1VjbXlsWWNUT1pscHFTcDNkT0ZuWF9tMWR5QUJoLUE1dlJLRm1zLU00bDhYSmd4YkphTUlKbllCeHktNHlSSkJtX2p2dkY0cFZYTElm?oc=5",
+     "title": "‘The IPL is very long’: Faf du Plessis explains possible reasons behind Marco Jansen’s retirement",
+     "time": "2026-12-06T10:28:50Z"
+    }
+   ]
+  },
+  {
    "id": "a00cb92040",
    "title": "Not Cameron Green Or Sunil Narine, Wasim Jaffer Picks This India Star As KKR's New Captain",
    "by": "NDTV Sports",
@@ -1617,36 +1676,43 @@
    ]
   },
   {
-   "id": "e924d983fe",
-   "title": "IPL 2027 - 'I'd expect Marco Jansen to be back in the IPL,' says Faf du Plessis",
-   "by": "ESPNcricinfo",
-   "status": "reported",
+   "id": "ef159a3b5a",
+   "title": "IPL 2027 auction: These teams can target Akash Deep",
+   "by": "NewsBytes",
+   "status": "analysis",
    "teams": [],
-   "firstSeen": "2026-12-06T08:00:00Z",
-   "lastUpdate": "2026-12-06T08:00:00Z",
+   "firstSeen": "2026-12-06T07:53:38Z",
+   "lastUpdate": "2026-12-06T07:53:38Z",
    "publishers": 1,
    "sources": [
     {
-     "name": "ESPNcricinfo",
-     "site": "cricinfo.com",
-     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOQkpmMllqVWVxWFV3VFY1c1ZHbmVjby1yejZDOExjcE1JOVc3dUlxY0pzUWgxdWtHZFgxVERmU1hxVU9qWXhCZXRUdGlkWVRCNllad3lIOXI3MDIxTHBGaXVKLVpZanBITGJNUmpkMmNJLWdGT1JucmZUdllGZ2xoZWsxRFVMdDItN29DbGJ3Wmc4THQ4YUtUSEFCQzBhUDZaMEtNa2ZUY0g2cHZwNGdPYUZhODgtdWJKclZwSVl0Zw?oc=5",
-     "title": "IPL 2027 - 'I'd expect Marco Jansen to be back in the IPL,' says Faf du Plessis",
-     "time": "2026-12-06T08:00:00Z"
+     "name": "NewsBytes",
+     "site": "newsbytesapp.com",
+     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOZ1pzQy1ITmtOV0hVMno2N3I2UG5GYm1VR0VpNW5ZazRXaGpONWZ0YTJtRTlyMXhGY1R3NVhxZi1YMFhNbXZuQXdvQlVLQXdPUTdXTmdoVXB6ZU53S0hZY1FaVHloYmQtMGF2Rk12VV9NQVVWd3A2cGtrVVFrMzUxeDZkbVZfT0tRNE9OcTdKNmxUbkxxbTRGb3FLQWg?oc=5",
+     "title": "IPL 2027 auction: These teams can target Akash Deep",
+     "time": "2026-12-06T07:53:38Z"
     }
    ]
   },
   {
    "id": "81a01c7a0a",
-   "title": "Axar Patel set to step down as Delhi Capitals captain ahead of IPL 2027 auction",
-   "by": "懂球帝",
+   "title": "Delhi Capitals In A Captaincy Fix: Axar Patel Hesitant, KL Rahul Not Sold On Leadership Role",
+   "by": "Outlook India",
    "status": "unconfirmed",
    "teams": [
     "DC"
    ],
-   "firstSeen": "2026-12-06T07:50:00Z",
+   "firstSeen": "2026-12-06T05:36:45Z",
    "lastUpdate": "2026-12-06T07:50:00Z",
-   "publishers": 1,
+   "publishers": 2,
    "sources": [
+    {
+     "name": "Outlook India",
+     "site": "outlookindia.com",
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPT1FzSWVYc0JPX0FLMHVEbHQtMl8tdG5xYUgyWG5MN0tldHRiWWJybF9KNU8yRHVyQmRjYjV1WGU3dnR0X3hOd3BNU0E3RDRYQW80enM2aVZmdDVFLUEtOG9GLTN1VTI3T0VqZnZUMXdnVFNGeFkzRVN1WXJlNE5RM1c0dUNGeUpiU3ZUWWNBT21UWjU4WWdyMC1Da25RaDI5SUZTVTN2c9IBtAFBVV95cUxPbW56N19ONHByV3RvZWtOVW53TFlBRGhSOWd3S3FrbTFVY0RncDQwM2JCQV9fQ2x4eHllcndyOVVldk9ZNGIwN1RKMTFvX05ZRjlEallQMzhLSTlGUnJkZjlDem9iMnRPTGVKOS1RZGkxVVRVWWJiREIwdC1hdkRFcUVhTkg3R1NEX1JUVjlfY1Y2ODFVYjQ2ZlJ5RDVCVTI4ZDRWbzhDWHNFeFVUaFBrbkVhZ2U?oc=5",
+     "title": "Delhi Capitals In A Captaincy Fix: Axar Patel Hesitant, KL Rahul Not Sold On Leadership Role",
+     "time": "2026-12-06T05:36:45Z"
+    },
     {
      "name": "懂球帝",
      "site": "m.dongqiudi.com",
