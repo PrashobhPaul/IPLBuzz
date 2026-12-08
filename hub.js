@@ -9,7 +9,7 @@
   var H = 'data/history/';
   var AUCTION_START = new Date('2026-12-16T11:00:00+05:30');
   var EXTRA = {
-    DCG: { name: 'Deccan Chargers', color: '#8a96a8' }, KTK: { name: 'Kochi Tuskers Kerala', color: '#e86a1d' },
+    DCG: { name: 'Deccan Chargers', color: '#8a96a8', note: 'Hyderabad franchise, 2008-2012. Separate from Sunrisers.' }, KTK: { name: 'Kochi Tuskers Kerala', color: '#e86a1d' },
     PWI: { name: 'Pune Warriors', color: '#2f9be3' }, RPS: { name: 'Rising Pune Supergiant', color: '#c2187e' },
     GL: { name: 'Gujarat Lions', color: '#e04f16' }
   };
@@ -763,7 +763,8 @@
 
         '<div class="hb-sec"><h3>Title count</h3><div class="hb-titles">' + titles.map(function (c) {
           var t = TM[c];
-          return '<div class="hb-title">' + logo(c) + '<div><b>' + t.titles.length + '</b><div class="hb-sub" style="margin:0">' + esc(team(c).name) + '</div><div class="hb-sub" style="margin:0;font-size:11.5px">' + t.titles.join(', ') + '</div></div></div>';
+          return '<div class="hb-title">' + logo(c) + '<div><b>' + t.titles.length + '</b><div class="hb-sub" style="margin:0">' + esc(team(c).name) + '</div><div class="hb-sub" style="margin:0;font-size:11.5px">' + t.titles.join(', ') + '</div>' +
+            (team(c).note ? '<div class="hb-sub" style="margin:2px 0 0;font-size:11px;opacity:.8">' + esc(team(c).note) + '</div>' : '') + '</div></div>';
         }).join('') + '</div></div>' +
 
         '<div class="hb-sec"><h3>Champions, season by season</h3><div class="hb-seasons">' + S.slice().reverse().map(function (s) {

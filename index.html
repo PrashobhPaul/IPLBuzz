@@ -873,19 +873,18 @@ async function initSeasons(){
   }
 }
 
-// `name` is the short display name used across the app (no place name); `full` is the
-// official franchise name, kept for search and the assistant. Data files keep full names.
+// Official franchise names, shown in full across the app and in the data files.
 const TEAMS = {
-  CSK: { name: "Super Kings", full: "Chennai Super Kings", color: "#FFFF01", logo: Badges.team("CSK") },
-  MI:  { name: "MI", full: "Mumbai Indians", color: "#004BA0", logo: Badges.team("MI") },
-  RCB: { name: "Royal Challengers", full: "Royal Challengers Bengaluru", color: "#EC1C24", logo: Badges.team("RCB") },
-  KKR: { name: "Knight Riders", full: "Kolkata Knight Riders", color: "#3A225D", logo: Badges.team("KKR") },
-  SRH: { name: "Sunrisers", full: "Sunrisers Hyderabad", color: "#FF822A", logo: Badges.team("SRH") },
-  DC:  { name: "Capitals", full: "Delhi Capitals", color: "#17479E", logo: Badges.team("DC") },
-  PBKS:{ name: "Kings-11", full: "Punjab Kings", color: "#ED1B24", logo: Badges.team("PBKS") },
-  RR:  { name: "Royals", full: "Rajasthan Royals", color: "#004C93", logo: Badges.team("RR") },
-  GT:  { name: "Titans", full: "Gujarat Titans", color: "#1B2951", logo: Badges.team("GT") },
-  LSG: { name: "Super Giants", full: "Lucknow Super Giants", color: "#00A8CC", logo: Badges.team("LSG") }
+  CSK: { name: "Chennai Super Kings", color: "#FFFF01", logo: Badges.team("CSK") },
+  MI:  { name: "Mumbai Indians", color: "#004BA0", logo: Badges.team("MI") },
+  RCB: { name: "Royal Challengers Bengaluru", color: "#EC1C24", logo: Badges.team("RCB") },
+  KKR: { name: "Kolkata Knight Riders", color: "#3A225D", logo: Badges.team("KKR") },
+  SRH: { name: "Sunrisers Hyderabad", color: "#FF822A", logo: Badges.team("SRH") },
+  DC:  { name: "Delhi Capitals", color: "#17479E", logo: Badges.team("DC") },
+  PBKS:{ name: "Punjab Kings", color: "#ED1B24", logo: Badges.team("PBKS") },
+  RR:  { name: "Rajasthan Royals", color: "#004C93", logo: Badges.team("RR") },
+  GT:  { name: "Gujarat Titans", color: "#1B2951", logo: Badges.team("GT") },
+  LSG: { name: "Lucknow Super Giants", color: "#00A8CC", logo: Badges.team("LSG") }
 };
 
 var SQUADS = {}; // 2026 squads loaded from Squads.csv at runtime
@@ -1294,7 +1293,7 @@ function teamKeyPlayers(teamCode, bat, bowl){
 }
 
 var TEAM_INTROS = {
-  RCB:'The pride of Bengaluru went back-to-back. Rajat Patidar’s side topped the league table and then conquered the Titans in the final, with Virat Kohli the hero once again.',
+  RCB:'The pride of Bengaluru went back-to-back. Rajat Patidar’s side topped the league table and then conquered Gujarat Titans in the final, with Virat Kohli the hero once again.',
   GT:'Shubman Gill’s Titans were the season’s model of consistency — finishing second in the league and fighting all the way to the final before falling to RCB.',
   SRH:'Sunrisers’ fearless top order fired them into the playoffs in third, but a loss in the Eliminator ended a season of big totals a little short.',
   RR:'Rajasthan rode the record-breaking teenage sensation Vaibhav Sooryavanshi to a Qualifier 2 finish, bowing out one win from the final.',
@@ -2761,7 +2760,7 @@ function answerLocally(msg){
   var teamAb = null;
   Object.keys(TEAMS).forEach(function(ab){
     var t = TEAMS[ab];
-    if(q.indexOf(ab.toLowerCase())>=0 || (t && ((t.name && q.indexOf(t.name.toLowerCase())>=0) || (t.full && q.indexOf(t.full.toLowerCase())>=0) || (t.city && q.indexOf(t.city.toLowerCase())>=0)))) teamAb = ab;
+    if(q.indexOf(ab.toLowerCase())>=0 || (t && t.name && q.indexOf(t.name.toLowerCase())>=0)) teamAb = ab;
   });
 
   var has = function(){ for(var i=0;i<arguments.length;i++){ if(q.indexOf(arguments[i])>=0) return true; } return false; };
