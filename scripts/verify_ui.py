@@ -39,8 +39,33 @@ with sync_playwright() as p:
         STAMP = "/^Data refreshed .+ IST$/.test(document.getElementById('data-stamp')?.textContent||'') && !document.getElementById('data-stamp').hidden"
         check(page, f"{label} home: data refreshed stamp", STAMP)
         check(page, f"{label} footer disclaimer", "/not affiliated with.*BCCI/.test(document.querySelector('.site-foot')?.textContent||'')")
-        NO_IMG = "Array.from(document.images).every(i=>i.src.startsWith('data:image/svg+xml')||/\\/logo(-192)?\\.png$/.test(i.src)||/\\/logos\\/[a-z]{2,4}\\.webp$/.test(i.src))"
+        NO_IMG = "Array.from(document.images).every(i=>i.src.startsWith('data:image/svg+xml')||/\\/logo(-192)?\\.png$/.test(i.src)||/\\/logo-splash\\.webp$/.test(i.src)||/\\/logos\\/[a-z]{2,4}\\.webp$/.test(i.src))"
+        check(page, f"{label} loading screen: gone once the app is ready", "!document.getElementById('splash') && !document.body.classList.contains('booting')")
+        check(page, f"{label} loading: no placeholder left on home", "!document.querySelector('#home-content .ld')")
         check(page, f"{label} home: only our own images", NO_IMG)
+        # News: strip on home, then the full view with its tabs, team filter and publisher links
+        check(page, f"{label} home: news strip shows stories", "document.querySelectorAll('.nw-home .nw-item').length>0 && document.querySelectorAll('.nw-home .nw-item').length<=4")
+        page.locator(".nw-home").screenshot(path=f"{OUT}/{label}-news-home.png")
+        page.evaluate("showView('news')"); page.wait_for_timeout(900)
+        page.screenshot(path=f"{OUT}/{label}-news.png", full_page=False)
+        check(page, f"{label} news: stories listed", "document.querySelectorAll('#news-content .nw-item, #news-content .nw-lead').length>5")
+        check(page, f"{label} news: every headline links out to a publisher", "Array.from(document.querySelectorAll('#news-content .nw-h a')).every(a=>/^https?:/.test(a.href) && a.target==='_blank' && /noopener/.test(a.rel))")
+        check(page, f"{label} news: every story carries a label", "Array.from(document.querySelectorAll('#news-content .nw-item, #news-content .nw-lead')).every(a=>a.querySelector('.nw-st').textContent.trim().length>0)")
+        check(page, f"{label} news: latest tab leaves analysis out", "!document.querySelector('#nw-body .nw-analysis')")
+        check(page, f"{label} news: stamp says when news was checked", "/News checked/.test(document.getElementById('data-stamp').textContent)")
+        more = page.locator("#news-content .nw-more").first
+        if more.count():
+            more.click(); page.wait_for_timeout(200)
+            check(page, f"{label} news: other publishers open on tap", "document.querySelector('#news-content .nw-src:not([hidden]) li a')!==null")
+        page.click("#news-content .nw-tab[data-tab=unconfirmed]"); page.wait_for_timeout(300)
+        check(page, f"{label} news: unconfirmed tab shows only unconfirmed", "Array.from(document.querySelectorAll('#nw-body .nw-item, #nw-body .nw-lead')).every(a=>a.classList.contains('nw-unconfirmed'))")
+        page.screenshot(path=f"{OUT}/{label}-news-unconfirmed.png", full_page=False)
+        page.click("#news-content .nw-tab[data-tab=latest]"); page.wait_for_timeout(200)
+        page.click("#news-content .nw-team[data-team=PBKS]"); page.wait_for_timeout(300)
+        check(page, f"{label} news: team filter keeps only that team", "document.querySelectorAll('#nw-body .nw-item, #nw-body .nw-lead').length>0 && Array.from(document.querySelectorAll('#nw-body .nw-item, #nw-body .nw-lead')).every(a=>a.querySelector('.nw-tm img[alt=\"Punjab Kings\"]'))")
+        page.click("#news-content .nw-team[data-team='']"); page.wait_for_timeout(200)
+        check(page, f"{label} news: only our own images", NO_IMG)
+        page.evaluate("showView('home')"); page.wait_for_timeout(500)
         page.evaluate("Hub.auctionTab('live'); showView('auction')"); page.wait_for_timeout(1500)
         check(page, f"{label} auction rows=10", "document.querySelectorAll('.hb-rrow').length===10")
         check(page, f"{label} pool rows=15", "document.querySelectorAll('#hb-pool-body tbody tr').length===15")
@@ -160,6 +185,26 @@ with sync_playwright() as p:
         page.evaluate("showView('stats')"); page.wait_for_timeout(700)
         page.locator("#stats-content").screenshot(path=f"{OUT}/{label}-avatars-stats.png")
         ctx.close()
+
+    # Slow connection: season files held back, so the loading screen and then the placeholders are on screen.
+    ctx = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, service_workers="block")
+    page = ctx.new_page()
+    page.on("pageerror", lambda e: report["errors"].append(f"slow: pageerror {e}"))
+    held, released = [], [False]
+    page.route("**/*.csv", lambda route: route.continue_() if released[0] else held.append(route))
+    page.goto(BASE, wait_until="commit")
+    page.wait_for_selector("#splash .sp-logo", timeout=5000); page.wait_for_timeout(500)
+    check(page, "slow: loading screen shows the logo", "(function(){var i=document.querySelector('#splash .sp-logo');return !!i && i.complete && i.naturalWidth>0 && !document.getElementById('splash').classList.contains('out')})()")
+    page.screenshot(path=f"{OUT}/slow-1-loading-screen.png")
+    page.wait_for_timeout(1500)
+    check(page, "slow: placeholders take over from the loading screen", "!!document.querySelector('#home-content .ld .sk') && (!document.getElementById('splash') || document.getElementById('splash').classList.contains('out'))")
+    page.screenshot(path=f"{OUT}/slow-2-placeholders.png")
+    report["checks"].append({"name": "slow: season files were held back", "ok": len(held) > 0, "value": len(held)})
+    released[0] = True
+    for r in held: r.continue_()
+    page.wait_for_selector("#home-content .hb-home", timeout=30000); page.wait_for_timeout(600)
+    check(page, "slow: app takes over from the placeholders", "!document.querySelector('#home-content .ld') && !document.body.classList.contains('booting')")
+    ctx.close()
     b.close()
 
 report["optionalMissing"] = sorted(set(report["optionalMissing"]))

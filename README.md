@@ -39,6 +39,7 @@ and the record book of every season since 2008, in one free app that keeps worki
 | Section | What you get |
 |---|---|
 | **Home** | The season at a glance: champions, the final, final standings with the playoff cut-off, and season awards. |
+| **News** | IPL headlines from across the press, grouped by story and refreshed every 30 minutes. Each story carries a label (Official, Widely reported, Reported, Unconfirmed or Analysis) so a rumour never reads like an announcement, and every headline opens on the publisher's own site. Filter by team. |
 | **Auction hub** | The IPL 2027 auction in one place: purse race for all ten teams, retained and released squads with each player's IPL career, the player pool with a fair price for each name, and the best-value targets for every team. |
 | **Live auction tracker** | On auction day, each sale appears with a Bargain / Fair / Overpaid verdict against our fair range, next to the money and slots every team has left. |
 | **Auction report cards** | The 2025 mega auction and the 2026 mini auction, graded a season later. See which teams bought well, their best and worst buys, and the biggest steals and busts. |
@@ -90,6 +91,7 @@ Overlytix is a progressive web app (PWA): it installs from the browser, launches
 - **Full match analytics cover 2025 and 2026 only.** Seasons from 2008 to 2024 appear in History as champions, cap winners and records, without match-by-match scorecards.
 - **Live ball-by-ball scores are off between seasons.** The app covers completed seasons in full; live scoring is planned to return with IPL 2027.
 - **Live auction updates can lag by a few minutes.** They depend on the official feed and on scheduled jobs that can start late.
+- **News labels are set by rule, not by a reporter.** A story is marked Unconfirmed from the wording of its headlines, and Widely reported from the number of publishers carrying it. Neither means it is true. We show headlines and links only, and take a story down when it proves wrong.
 - **Fair prices are estimates.** They show what a player's recent impact is worth, not what a team will bid, and one season's impact only weakly predicts the next.
 - **Runs Added covers batting and bowling only.** Fielding, wicketkeeping and captaincy are not counted.
 - **No official logos or player photos.** Team emblems and player avatars are our own artwork, used only to tell teams and players apart.
@@ -130,6 +132,8 @@ Each season (2025 onward) lives in `data/seasons/<season>/` and is chosen with t
 | `FOW.csv` · `Partnerships.csv` | Fall of wickets and partnerships per innings |
 | `Overs.csv` | Over-by-over runs and wickets (worm chart and over analysis) |
 | `Teams.csv` · `Squads.csv` | Team metadata and full squads |
+
+News lives in `data/news.json`. The **News feed** GitHub Action rebuilds it every 30 minutes from public news feeds (headline, publisher and link only). To take a story down, add a few words of its headline to `data/news-removed.json`.
 
 All-time history lives in `data/history/*.json`. The **Build history data** GitHub Action rebuilds it from Cricsheet every Monday, or on demand. Auction data lives in `data/auction/`.
 

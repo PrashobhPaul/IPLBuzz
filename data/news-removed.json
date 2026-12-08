@@ -1,0 +1,5 @@
+{
+ "_how": "To remove a story (for example a rumour that proved false), add a few words from its headline to \"contains\", or its id to \"ids\", then commit. The news feed rebuilds within a few minutes and the story stays out.",
+ "contains": [],
+ "ids": []
+}

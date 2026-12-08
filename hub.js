@@ -19,6 +19,9 @@
     var T = (typeof TEAMS !== 'undefined' && TEAMS[c]) || EXTRA[c];
     return T || { name: c, color: '#4a5878' };
   }
+  function loading(text, kind) {
+    return window.Loader ? Loader.block(text, kind) : '<div class="hb-loading">' + text + '</div>';
+  }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
@@ -273,7 +276,7 @@
   }
 
   function renderLive(root) {
-    root.innerHTML = '<div class="hb-loading">Loading the auction hub…</div>';
+    root.innerHTML = loading('Loading the auction hub…', 'hub');
     Promise.all([getJSON(AUCTION_URL), getJSON(H + 'players.json').catch(function () { return null; }),
       getJSON('data/auction/fair-2027.json').catch(function () { return null; })]).then(function (res) {
       var A = res[0], F = res[2];
@@ -443,7 +446,7 @@
       'Verdicts compare the price with our fair range (see How fair prices work in the IPL 2027 auction tab).</div>';
   }
   function renderTrack(root, quiet) {
-    if (!quiet) root.innerHTML = '<div class="hb-loading">Loading the live tracker…</div>';
+    if (!quiet) root.innerHTML = loading('Loading the live tracker…', 'list');
     Promise.all([fetch(LIVE_URL + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
       if (!r.ok) throw new Error(LIVE_URL + ' ' + r.status);
       return r.json();
@@ -596,7 +599,7 @@
       }).join('') + '</div>';
   }
   function renderReport(root) {
-    root.innerHTML = '<div class="hb-loading">Loading report cards…</div>';
+    root.innerHTML = loading('Loading report cards…', 'hub');
     var year = rcState.year;
     getJSON('data/auction/report-' + year + '.json').then(function (R) {
       if (rcState.year !== year) return;
@@ -746,7 +749,7 @@
   function renderHistory() {
     var root = document.getElementById('history-content');
     if (!root) return;
-    root.innerHTML = '<div class="hb-loading">Loading IPL history…</div>';
+    root.innerHTML = loading('Loading IPL history…', 'hub');
     Promise.all(['seasons', 'records', 'teams', 'h2h', 'meta'].map(function (n) { return getJSON(H + n + '.json'); })).then(function (res) {
       var S = res[0], R = res[1], TM = res[2], HH = res[3], M = res[4];
       var newest = S[S.length - 1], oldest = S[0];

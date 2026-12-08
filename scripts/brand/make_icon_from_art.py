@@ -4,7 +4,8 @@ The artwork is the full logo: the mark (blue ring, orange arrow, cricket ball,
 rising bars) above the OVERLYTIX wordmark, on a floodlit-stadium background.
 App icons need the mark alone, so this script crops a square around the mark,
 fades out the top of the wordmark that falls inside the crop, and writes every
-icon size the app uses. Run from the repo root:
+icon size the app uses. It also writes logo-splash.webp, the full logo at the
+size the loading screen shows it. Run from the repo root:
 
     python scripts/brand/make_icon_from_art.py
 """
@@ -19,6 +20,7 @@ ART = os.path.join(ROOT, "logo-full.webp")
 CX, CY, SIDE = 665, 507, 824
 WORDMARK_TOP = 852          # first row of the wordmark, in artwork pixels
 BG = (1, 12, 44)            # artwork's own dark navy, used for fades and padding
+SPLASH = 640                # loading-screen logo, shown at up to 320 CSS px
 
 
 def mark_square(art):
@@ -64,6 +66,10 @@ def main():
     for name, im in out.items():
         im.save(os.path.join(ROOT, name), "PNG", optimize=True)
         print(name, im.size)
+    # Loading screen: the whole logo (mark and wordmark), small enough to arrive first on a slow connection.
+    splash = art.resize((SPLASH, SPLASH), Image.LANCZOS)
+    splash.save(os.path.join(ROOT, "logo-splash.webp"), "WEBP", quality=80, method=6)
+    print("logo-splash.webp", splash.size)
 
 
 if __name__ == "__main__":

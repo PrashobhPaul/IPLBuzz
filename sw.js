@@ -1,4 +1,4 @@
-const VERSION = 'overlytix-v13';
+const VERSION = 'overlytix-v14';
 const STATIC_CACHE = `${VERSION}-static`;
 const DATA_CACHE = `${VERSION}-data`;
 
@@ -26,6 +26,9 @@ const APP_SHELL = [
   './logos/lsg.webp',
   './hub.js',
   './hub.css',
+  './news.js',
+  './news.css',
+  './logo-splash.webp',
   './data/auction/2027.json',
   './data/auction/report-2025.json',
   './data/auction/report-2026.json',
@@ -56,6 +59,11 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   // Live auction file: always from the network (the page polls it with a cache-busting query).
   if (/\/data\/auction\/live-\d+\.json$/.test(url.pathname)) return;
+  // News: newest first. The last copy is kept only for reading offline.
+  if (/\/data\/news\.json$/.test(url.pathname)) {
+    event.respondWith(networkFirstData(request, DATA_CACHE));
+    return;
+  }
   const isData = /\.(csv|json)$/i.test(url.pathname);
 
   if (isData) {
@@ -89,5 +97,16 @@ async function networkFirstShell(request) {
     return response;
   } catch (e) {
     return (await cache.match(request)) || (await cache.match('./index.html'));
+  }
+}
+
+async function networkFirstData(request, cacheName) {
+  const cache = await caches.open(cacheName);
+  try {
+    const response = await fetch(request);
+    if (response && response.ok) cache.put(request, response.clone());
+    return response;
+  } catch (e) {
+    return (await cache.match(request)) || new Response('Offline', { status: 503 });
   }
 }
