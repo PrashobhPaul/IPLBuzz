@@ -1,43 +1,119 @@
 <div align="center">
 
-<img src="logo-full.webp" alt="Overlytix" width="260" />
+<img src="logo-full.webp" alt="Overlytix" width="280" />
 
 # Overlytix: Cricket Analytics
 
-*Beyond the Game. Into Intelligence.*
+**Beyond the Game. Into Intelligence.**
 
-**A complete, offline-first IPL analytics dashboard.** Scores, full scorecards, ball-by-ball charts, stats leaderboards, team profiles and an in-app analyst — in a single static web app with zero dependencies.
+The scorecard tells you what happened. Overlytix shows you why:<br>
+ball-by-ball match analytics, auction value grades and every Indian Premier League (IPL) season since 2008,<br>
+in one free app that keeps working offline.
 
-[**🌐 Open the live app**](https://prashobhpaul.github.io/OverlytiX/) · [**⬇️ Download**](#-download--install)
+### [Open the app](https://prashobhpaul.github.io/OverlytiX/) &nbsp;·&nbsp; [Install it](#install) &nbsp;·&nbsp; [See what's inside](#whats-inside)
+
+<sub>Independent fan analytics. Not affiliated with the BCCI, the IPL or any franchise.</sub>
 
 </div>
 
+<p align="center">
+  <img src="docs/screens/home.webp" width="19%" alt="Home: auction countdown, champions and the final" />
+  <img src="docs/screens/auction.webp" width="19%" alt="Auction hub: purse race for all ten teams" />
+  <img src="docs/screens/report-cards.webp" width="19%" alt="Auction report cards: every buy graded" />
+  <img src="docs/screens/match.webp" width="19%" alt="Match view: result, player of the match and worm chart" />
+  <img src="docs/screens/history.webp" width="19%" alt="History: every season and title count" />
+</p>
+
 ---
 
-## 🏆 IPL 2026 at a glance
+## Why Overlytix
+
+- **It judges the auction, it doesn't only report it.** Every buy from the last two auctions is graded on what the player went on to deliver that season: steal, fair or overpaid, team by team.
+- **Every match, down to the ball.** Worm charts, over-by-over analysis, partnerships, player analysis and key moments for every match of IPL 2025 and IPL 2026.
+- **Nineteen seasons in your pocket.** Champions, Orange and Purple Caps, all-time records and head-to-heads from 2008 to 2026: 1,243 matches.
+- **Numbers that add up.** Everything is computed from ball-by-ball records and cross-checked against official results, so each leaderboard reconciles with the scorecards.
+- **No network, no problem.** Install it once and it opens like a native app on phone, tablet or desktop. Free, with no sign-up.
+
+<a id="whats-inside"></a>
+
+## What's inside
+
+| Section | What you get |
+|---|---|
+| **Home** | The season at a glance: champions, the final, final standings with the playoff cut-off, and season awards. |
+| **Auction hub** | The IPL 2027 auction in one place: purse race for all ten teams, retained and released squads with each player's IPL career, the player pool with a fair price for each name, and the best-value targets for every team. |
+| **Live auction tracker** | On auction day, each sale appears with a Bargain / Fair / Overpaid verdict against our fair range, next to the money and slots every team has left. |
+| **Auction report cards** | The 2025 mega auction and the 2026 mini auction, graded a season later. See which teams bought well, their best and worst buys, and the biggest steals and busts. |
+| **Matches** | Every match with a full scorecard and six analytics views: Scorecard, Worm Chart, Over Analysis, Partnerships, Player Analysis and Key Moments. |
+| **Stats** | Season leaderboards for runs, strike rate, average, wickets, economy, dot balls, Player of the Match awards and more. |
+| **Teams** | Each side's story of the season, key performers, where they finished, and the full squad with captain and coach. |
+| **History** | Every season since 2008: champions, cap winners, title count, all-time records, and head-to-head and all-time team records. |
+| **Overlytix Bot** | An in-app analyst that answers questions from the season data, and works offline. |
+
+A season picker at the top switches the whole app between IPL 2025 and IPL 2026.
+
+<p align="center">
+  <img src="docs/screens/teams-desktop.webp" width="88%" alt="Teams view on desktop" />
+</p>
+
+## Auction day: 16 December 2026
+
+The IPL 2027 player auction starts in Goa at 11:00 Indian Standard Time (IST). Until then, the Auction hub shows a countdown and what to watch for each team. Once bidding starts, the Live tracker refreshes every minute with:
+
+- each sale and its verdict against our fair range,
+- the purse, slots and overseas slots each team has left,
+- the running list of unsold players.
+
+## IPL 2026 at a glance
 
 | | |
 |---|---|
-| **Champions** | Royal Challengers Bengaluru (beat Gujarat Titans in the Final) |
+| **Champions** | Royal Challengers Bengaluru |
 | **Runners-up** | Gujarat Titans |
-| **Orange Cap** | Vaibhav Sooryavanshi — 776 runs |
-| **Purple Cap** | Kagiso Rabada — 29 wickets |
+| **Orange Cap** | Vaibhav Sooryavanshi, 776 runs |
+| **Purple Cap** | Kagiso Rabada, 29 wickets |
+
+<a id="install"></a>
+
+## Install
+
+Overlytix is a progressive web app (PWA): it installs from the browser, launches like a native app and keeps working with no network.
+
+- **Android or iPhone:** open the [live app](https://prashobhpaul.github.io/OverlytiX/), then choose **Add to Home Screen**.
+- **Desktop (Chrome or Edge):** open the [live app](https://prashobhpaul.github.io/OverlytiX/) and click the **Install** icon in the address bar.
+
+## How the numbers are made
+
+- **Match data** comes from [Cricsheet](https://cricsheet.org) ball-by-ball records, under the Open Database License (ODbL). Leaderboards, the points table and every chart are computed from those records in your browser.
+- **Auction data** comes from the official IPL advisories and auction lists, and is accepted only when totals, counts and top buys reconcile with the official figures.
+- **Player value** uses our Runs Added model. Every ball moves a side's expected total; a batter is credited for the runs and the balls used, a bowler for the runs and wickets that follow. Zero is an average IPL player that season. Fair prices and auction grades are built on it.
+- **Checks run automatically.** The history build fails loudly if a champion or cap winner disagrees with the official record.
+
+## Honest limits
+
+- **Live ball-by-ball scores are off between seasons.** The app covers completed seasons in full; live scoring is planned to return with IPL 2027.
+- **Live auction updates can lag by a few minutes.** They depend on the official feed and on scheduled jobs that can start late.
+- **Fair prices are estimates.** They show what a player's recent impact is worth, not what a team will bid, and one season's impact only weakly predicts the next.
+- **Runs Added covers batting and bowling only.** Fielding, wicketkeeping and captaincy are not counted.
+- **No official logos or player photos.** Team emblems and player avatars are our own artwork, used only to tell teams and players apart.
+
+## What's next
+
+- IPL 2027: the new season, with live scores switched back on.
+- An Android app.
+- Video breakdowns of the analytics, on YouTube and inside the app.
 
 ---
 
-## ⬇️ Download & Install
+<details>
+<summary><b>For developers</b>: run it, data model, and how it stays current</summary>
 
-**Install as an app (recommended — works fully offline):**
-- **Mobile (Android/iOS):** open the [live app](https://prashobhpaul.github.io/OverlytiX/), then **Add to Home Screen**.
-- **Desktop (Chrome/Edge):** open the [live app](https://prashobhpaul.github.io/OverlytiX/) and click the **Install** icon in the address bar.
+### Run it yourself
 
-It's a full **PWA** — once installed it launches like a native app and keeps working with no network.
+It is a static site with no build step: `index.html`, comma-separated values (CSV) and JSON data, and a service worker (`sw.js`) for offline loads. Any static host works (GitHub Pages, Cloudflare Pages, Netlify).
 
-**Download the source / self-host:**
-- **[⬇️ Download ZIP](https://github.com/PrashobhPaul/OverlytiX/archive/refs/heads/main.zip)**
-- or clone: `git clone https://github.com/PrashobhPaul/OverlytiX.git`
-
-Then serve the folder over any static server (the app fetches CSV data, so it needs `http://`, not `file://`):
+- [Download ZIP](https://github.com/PrashobhPaul/OverlytiX/archive/refs/heads/main.zip), or clone `https://github.com/PrashobhPaul/OverlytiX.git`
+- Serve the folder over `http://` (the app fetches its data, so `file://` will not work):
 
 ```bash
 cd OverlytiX
@@ -45,55 +121,37 @@ python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
----
+### Data model
 
-## Features
-
-- **Auction 2027** — countdown to the 16 Dec mini auction in Goa, the purse race for all ten teams, retained and released squads with each player's IPL career, the released-player pool, the 1,220-player register and the rules. Figures come from the official IPL media advisories (18 and 25 Nov 2026).
-- **Live auction tracker** — on auction day (16 Dec 2026, 11:00 IST) the Auction view's Live tracker tab shows each sale with a Bargain / Fair / Overpaid verdict against our fair range, the purse race (purse, slots and overseas slots left), the unsold list, and refreshes every 60 s. Before the auction it shows a countdown and what to watch for each team.
-- **History** — every IPL season from 2008: champions, Orange and Purple Caps, title count, all-time records, head to head and all-time team records, built from Cricsheet and checked against the official winners.
-- **Home** — champions banner, final standings (with playoff cut-off) and season awards
-- **Matches** — every match with detailed scorecards and analytics
-- **Match Analytics** — Scorecard · animated **Worm Chart** · **Over Analysis** · Partnerships · Player Analysis · Key Moments, all derived from ball-by-ball data
-- **Tournament Stats** — 16 full-season leaderboards (Orange Cap, Purple Cap, and more)
-- **Teams** — for each side: crest, intro, key performers, where they finished, and the full 2026 squad (coach & captain first)
-- **🏏 Overlytix Bot** — an in-app analyst that answers from the season data (works offline; upgrades to a hosted LLM when configured)
-
-Premium, animated UI that adapts to mobile, tablet and desktop.
-
-## Data model
-
-Each season (2025 onward) lives in `data/seasons/<season>/` and is picked with the season selector at the top of the app. All data is loaded at startup (no backend required):
+Each season (2025 onward) lives in `data/seasons/<season>/` and is chosen with the season picker. All data loads at startup; there is no backend.
 
 | File | What |
 |---|---|
-| `data/seasons/<season>/Schedule.csv` | All matches — teams, venue, result, scores, POM, toss, playoff stage |
-| `Points.csv` | Final league points table (P/W/L/NR/Pts/NRR) |
-| `Batting.csv` · `Bowling.csv` | Per-innings batting & bowling scorecards |
+| `Schedule.csv` | All matches: teams, venue, result, scores, Player of the Match, toss, playoff stage |
+| `Points.csv` | Final league table |
+| `Batting.csv` · `Bowling.csv` | Per-innings batting and bowling scorecards |
 | `FOW.csv` · `Partnerships.csv` | Fall of wickets and partnerships per innings |
-| `Overs.csv` | Over-by-over runs/wickets (worm chart & over analysis) |
-| `Teams.csv` · `Squads.csv` | Team metadata (captain/coach) and full squads |
+| `Overs.csv` | Over-by-over runs and wickets (worm chart and over analysis) |
+| `Teams.csv` · `Squads.csv` | Team metadata and full squads |
 
-All-time history lives in `data/history/*.json`. The **Build history data** GitHub Action (`.github/workflows/build-data.yml`) rebuilds it from Cricsheet every Monday, or on demand, and fails loudly in `meta.json` if a champion or cap winner disagrees with the official record. Auction data lives in `data/auction/2027.json`.
+All-time history lives in `data/history/*.json`. The **Build history data** GitHub Action rebuilds it from Cricsheet every Monday, or on demand. Auction data lives in `data/auction/`.
 
-**Live auction data.** The **Live auction tracker** Action (`.github/workflows/live-auction.yml`, `scripts/poll_auction.py`) reads the official sold, unsold and teams feeds behind iplt20.com/auction/2027 every 5 minutes on 16–17 Dec and commits `data/auction/live-2027.json` when something changes; GitHub can start scheduled runs late, so updates may lag. If the official feed is down or wrong, it keeps the last good data and records the error. As a fallback you can open `data/auction/live-2027-manual.json` in the GitHub web UI, add one row per sale to `sold` (`{"player": "Name as on the official list", "team": "CSK", "price": 2.5}`, price in crore) and unsold names to `unsold`, then commit: the Action merges it within a couple of minutes. Official rows always win over hand-entered ones, and names not on the official list are skipped.
+### Live auction data
 
-Match data is sourced from **[Cricsheet](https://cricsheet.org)** ball-by-ball records (ODbL). All leaderboards, the points table and analytics are computed in-browser, so every number reconciles with the scorecards.
+The **Live auction tracker** Action (`.github/workflows/live-auction.yml`, `scripts/poll_auction.py`) reads the official sold, unsold and teams feeds every 5 minutes on 16 and 17 December and commits `data/auction/live-2027.json` when something changes. If the official feed is down or wrong, it keeps the last good data and records the error.
 
-## 🔁 Built to be reused every season
+As a fallback, open `data/auction/live-2027-manual.json` in the GitHub web editor, add one row per sale to `sold` (`{"player": "Name as on the official list", "team": "CSK", "price": 2.5}`, price in crore) and unsold names to `unsold`, then commit. The Action merges it within a couple of minutes. Official rows always win over hand-entered ones, and names not on the official list are skipped.
 
-The app is a **platform**, not a one-off. Everything season-specific is in one `CONFIG` block at the top of `index.html`:
+### Built to be reused every season
 
-- Point `CONFIG.data.*` at next season's CSVs and bump `CONFIG.season` — the whole app adapts with **zero code changes**.
-- `CONFIG.live` re-enables live scores: `worker.js` (a Cloudflare Worker) polls CricAPI into Firebase and the app reads `iplbuzz/live`. `admin.html` ingests fresh CSVs.
-- `CONFIG.chat.apiKey` switches the analyst from the built-in offline engine to a hosted LLM.
+Everything season-specific sits in one `CONFIG` block at the top of `index.html`:
 
-So next year: drop in new data (or flip on live mode), and Overlytix is ready for the new IPL season.
+- Point `CONFIG.data.*` at the next season's files and change `CONFIG.season`; the app adapts with no other code changes.
+- `CONFIG.live` switches live scores back on: `worker.js` (a Cloudflare Worker) polls CricAPI into Firebase and the app reads from there. `admin.html` ingests fresh CSV files.
+- `CONFIG.chat.apiKey` switches the in-app analyst from the built-in offline engine to a hosted language model.
 
-## Tech
-
-Single-file app (`index.html`) + CSV data + a Service Worker (`sw.js`) for instant, offline-first loads. Static-host friendly (GitHub Pages / Cloudflare Pages / Netlify). No build step.
+</details>
 
 ---
 
-<div align="center"><sub>Match data © <a href="https://cricsheet.org">Cricsheet</a> (ODbL) and official IPL releases. Independent fan analytics, not affiliated with the BCCI, the IPL or any franchise. Team emblems (logos/) and player avatars are original artwork, not the official logos of any team.</sub></div>
+<div align="center"><sub>Match data © <a href="https://cricsheet.org">Cricsheet</a> (ODbL) and official IPL releases. Overlytix is independent fan analytics, not affiliated with, endorsed by or sponsored by the BCCI, the IPL or any franchise. Team names are used only to identify the teams. Team emblems and player avatars are original artwork, not the official logos of any team.</sub></div>
