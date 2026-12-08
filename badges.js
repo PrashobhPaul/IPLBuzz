@@ -1,8 +1,11 @@
-/* IPLBuzz badges — our own team roundels and player avatars, drawn in code.
- * No franchise logos and no player photos are used anywhere in the app: every
- * team gets the same roundel (team abbreviation in its colours) and every player
- * the same avatar (initials on a team-coloured circle). Both are SVG data URIs,
- * so any <img src> in the app can use them and they work offline. */
+/* IPLBuzz badges — our own team emblems, roundels and player avatars.
+ * No franchise logos and no player photos are used anywhere in the app. The ten
+ * current teams get an original emblem (logos/<code>.webp: our own artwork, none
+ * taken from or modelled on an official logo). Every other team — defunct
+ * franchises, unknown codes — gets a roundel drawn in code (team abbreviation in
+ * its colours), and every player gets an avatar (initials on a team-coloured
+ * circle). Roundels and avatars are SVG data URIs; the roundel is also the
+ * fallback if an emblem file fails to load. */
 (function () {
   'use strict';
 
@@ -16,6 +19,9 @@
     RPS: ['#C2187E', '#1B2951'], GL: ['#E04F16', '#1C2C5B']
   };
   var FALLBACK = ['#4A5878', '#AAB6D0'];
+  // Teams with an original emblem in logos/. Files are 256px circular WebP.
+  var EMBLEM_DIR = 'logos/';
+  var EMBLEMS = { CSK: 1, MI: 1, RCB: 1, KKR: 1, SRH: 1, DC: 1, PBKS: 1, RR: 1, GT: 1, LSG: 1 };
   var FONT = "'Arial Black','Arial Bold',Arial,Helvetica,sans-serif";
   var memo = {};
 
@@ -45,8 +51,14 @@
     return color ? [color, shade(color, 0.55)] : FALLBACK;
   }
 
-  // Team roundel: two-tone ring, team abbreviation in the centre.
+  // Team badge for any <img src>: the team's emblem when it has one, else the roundel.
   function team(code, color) {
+    var c = String(code || '').toUpperCase().slice(0, 4);
+    return EMBLEMS[c] === 1 ? EMBLEM_DIR + c.toLowerCase() + '.webp' : roundel(c, color);
+  }
+
+  // Team roundel: two-tone ring, team abbreviation in the centre.
+  function roundel(code, color) {
     code = String(code || '').toUpperCase().slice(0, 4);
     var key = 't:' + code + ':' + (color || '');
     if (memo[key]) return memo[key];
@@ -84,5 +96,17 @@
     return (memo[key] = uri(svg));
   }
 
-  window.Badges = { team: team, avatar: avatar, initials: initials, palette: PALETTE };
+  // If an emblem file cannot be loaded, show that team's roundel instead (once per image).
+  if (typeof document !== 'undefined') {
+    document.addEventListener('error', function (e) {
+      var el = e.target;
+      if (!el || el.tagName !== 'IMG' || el.getAttribute('data-emblem-fallback')) return;
+      var m = /(?:^|\/)logos\/([a-z]{2,4})\.webp(?:$|\?)/.exec(el.getAttribute('src') || '');
+      if (!m) return;
+      el.setAttribute('data-emblem-fallback', '1');
+      el.src = roundel(m[1]);
+    }, true);
+  }
+
+  window.Badges = { team: team, roundel: roundel, avatar: avatar, initials: initials, palette: PALETTE, emblems: EMBLEMS };
 })();

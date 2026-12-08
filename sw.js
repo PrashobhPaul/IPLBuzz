@@ -1,4 +1,4 @@
-const VERSION = 'overlytix-v12';
+const VERSION = 'overlytix-v13';
 const STATIC_CACHE = `${VERSION}-static`;
 const DATA_CACHE = `${VERSION}-data`;
 
@@ -14,6 +14,16 @@ const APP_SHELL = [
   './bg.jpg',
   './stats-engine.js',
   './badges.js',
+  './logos/csk.webp',
+  './logos/mi.webp',
+  './logos/rcb.webp',
+  './logos/kkr.webp',
+  './logos/srh.webp',
+  './logos/dc.webp',
+  './logos/pbks.webp',
+  './logos/rr.webp',
+  './logos/gt.webp',
+  './logos/lsg.webp',
   './hub.js',
   './hub.css',
   './data/auction/2027.json',

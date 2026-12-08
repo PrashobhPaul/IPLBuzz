@@ -2,6 +2,10 @@
 
 Display brand: **Overlytix** ("Overlytix: Cricket Analytics", tagline "Beyond the Game. Into Intelligence."), renamed from IPLBuzz on 7 Dec 2026 because "IPL" is BCCI's registered mark. The repo, Pages URL, Firebase paths and localStorage keys keep their `iplbuzz` names on purpose. Icons and background are drawn in code by `scripts/brand/` (no franchise or league marks).
 
+Team identity in the app (8 Dec 2026):
+- **Emblems.** The ten current teams use original emblems in `logos/<code>.webp` (256px circular WebP, cut from the owner's own artwork): MI shark, CSK bull, RCB horse, KKR anchor, DC paw, SRH sun, RR camel, PBKS dragon, GT blackbuck, LSG peacock. Each motif was chosen to avoid the central motif of that team's official logo (and of the other teams' logos). Never add official franchise or league logos, and check a new or changed emblem against the current official marks first. `badges.js` serves the emblem, and falls back to the code-drawn roundel for defunct teams or a failed load. The source art is only about 290px per emblem: fine up to roughly 128px on screen; larger uses need higher-resolution masters from the owner.
+- **Names.** The app shows short team names without the place name (`TEAMS[code].name`: Super Kings, MI, Royal Challengers, Knight Riders, Sunrisers, Capitals, Kings-11, Royals, Titans, Super Giants). `TEAMS[code].full` keeps the official name for the assistant's matching. Data files keep official full names; do not shorten them there.
+
 Project: single-file IPL analytics dashboard (`index.html`) driven by CSV datasets, deployed on GitHub Pages. No backend; the app reads the CSVs directly and computes stats in-browser.
 
 ## Standing rules (apply to all of this owner's work)
