@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="logo.png" alt="Overlytix" width="140" />
+<img src="logo-full.webp" alt="Overlytix" width="260" />
 
 # Overlytix: Cricket Analytics
 
