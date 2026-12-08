@@ -8,7 +8,7 @@
 
 **A complete, offline-first IPL analytics dashboard.** Scores, full scorecards, ball-by-ball charts, stats leaderboards, team profiles and an in-app analyst — in a single static web app with zero dependencies.
 
-[**🌐 Open the live app**](https://prashobhpaul.github.io/IPLBuzz/) · [**⬇️ Download**](#-download--install)
+[**🌐 Open the live app**](https://prashobhpaul.github.io/OverlytiX/) · [**⬇️ Download**](#-download--install)
 
 </div>
 
@@ -28,19 +28,19 @@
 ## ⬇️ Download & Install
 
 **Install as an app (recommended — works fully offline):**
-- **Mobile (Android/iOS):** open the [live app](https://prashobhpaul.github.io/IPLBuzz/), then **Add to Home Screen**.
-- **Desktop (Chrome/Edge):** open the [live app](https://prashobhpaul.github.io/IPLBuzz/) and click the **Install** icon in the address bar.
+- **Mobile (Android/iOS):** open the [live app](https://prashobhpaul.github.io/OverlytiX/), then **Add to Home Screen**.
+- **Desktop (Chrome/Edge):** open the [live app](https://prashobhpaul.github.io/OverlytiX/) and click the **Install** icon in the address bar.
 
 It's a full **PWA** — once installed it launches like a native app and keeps working with no network.
 
 **Download the source / self-host:**
-- **[⬇️ Download ZIP](https://github.com/PrashobhPaul/IPLBuzz/archive/refs/heads/main.zip)**
-- or clone: `git clone https://github.com/PrashobhPaul/IPLBuzz.git`
+- **[⬇️ Download ZIP](https://github.com/PrashobhPaul/OverlytiX/archive/refs/heads/main.zip)**
+- or clone: `git clone https://github.com/PrashobhPaul/OverlytiX.git`
 
 Then serve the folder over any static server (the app fetches CSV data, so it needs `http://`, not `file://`):
 
 ```bash
-cd IPLBuzz
+cd OverlytiX
 python3 -m http.server 8000
 # open http://localhost:8000
 ```
