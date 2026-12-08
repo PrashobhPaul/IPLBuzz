@@ -34,8 +34,6 @@ in one free app that keeps working offline.
 - **Numbers that add up.** Everything is computed from ball-by-ball records and cross-checked against official results, so each leaderboard reconciles with the scorecards.
 - **No network, no problem.** Install it once and it opens like a native app on phone, tablet or desktop. Free, with no sign-up.
 
-<a id="whats-inside"></a>
-
 ## What's inside
 
 | Section | What you get |
@@ -72,8 +70,6 @@ The IPL 2027 player auction starts in Goa at 11:00 Indian Standard Time (IST). U
 | **Runners-up** | Gujarat Titans |
 | **Orange Cap** | Vaibhav Sooryavanshi, 776 runs |
 | **Purple Cap** | Kagiso Rabada, 29 wickets |
-
-<a id="install"></a>
 
 ## Install
 
