@@ -1,0 +1,64 @@
+name: News feed
+
+# Builds data/news.json: IPL headlines grouped into stories with a confidence label.
+# See scripts/build_news.py for the rules.
+#
+# - Runs every 30 minutes. GitHub can start scheduled runs late or skip them when busy.
+# - Editing data/news-removed.json or data/news-manual.json on main rebuilds straight away,
+#   so a story removed by the owner disappears within a few minutes.
+# - Run it by hand from the Actions tab (Run workflow).
+# - On working branches it only runs the tests.
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+  push:
+    branches: ["main", "claude/**"]
+    paths:
+      - "data/news-removed.json"
+      - "data/news-manual.json"
+      - "scripts/build_news.py"
+      - "scripts/test_build_news.py"
+      - "tests/fixtures/news/**"
+      - ".github/workflows/news.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: news-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Builder tests (real feed samples)
+        run: python scripts/test_build_news.py
+
+  build:
+    if: always() && github.ref == 'refs/heads/main' && (github.event_name != 'push' || needs.test.result == 'success')
+    needs: [test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Read the feeds and build the stories
+        run: python scripts/build_news.py
+      - name: Commit if the news changed
+        run: |
+          git config user.name "iplbuzz-news-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/news.json
+          if git diff --cached --quiet; then echo "No change."; exit 0; fi
+          git commit -q -m "data: news update"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 5; done
+          exit 1

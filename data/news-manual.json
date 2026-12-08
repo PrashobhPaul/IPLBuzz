@@ -1,0 +1,4 @@
+{
+ "_how": "To add a story by hand, add an object to \"items\": {\"title\": \"...\", \"url\": \"https://...\", \"source\": \"Publisher\", \"status\": \"official | widely-reported | reported | unconfirmed | analysis\", \"date\": \"2026-12-08T10:00:00Z\", \"teams\": [\"CSK\"]}. Only title and url are required.",
+ "items": []
+}
