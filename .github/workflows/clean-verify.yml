@@ -1,0 +1,30 @@
+name: Clean render screenshots from main
+
+# The Verify UI render check commits screenshots to _verify/ on working
+# branches. They must not ship: if a merge brings _verify/ into main, this
+# removes it. Does nothing when the folder is absent.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: clean-verify
+  cancel-in-progress: false
+
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Remove _verify if present
+        run: |
+          if [ ! -d _verify ]; then echo "No _verify folder. Nothing to do."; exit 0; fi
+          git config user.name "iplbuzz-verify-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -r -q _verify
+          git commit -m "Remove render-check screenshots from main"
+          git pull --rebase -q || true
+          git push
