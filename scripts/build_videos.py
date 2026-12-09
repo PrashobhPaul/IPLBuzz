@@ -5,7 +5,8 @@ No API key and no quota: YouTube publishes a public feed of a channel's latest u
 video is a Short exactly when https://www.youtube.com/shorts/<id> answers without redirecting.
 The feed only lists the latest 15 uploads, so earlier entries are kept from the previous build.
 
-  data/videos-config.json   {"channelId": "UC..."}   the channel to read (empty: manual list only)
+  data/videos-config.json   {"channelId": "UC...", "only": "overlytix"}   the channel to read (empty: manual list only) and,
+                            because the channel also carries other subjects, the word an upload must carry to be listed
   data/videos-manual.json   {"items": [...]}         add or correct a video by hand; same fields as the output
   videos/posters/<id>.webp                           our own poster for a video, used when present
 
@@ -17,7 +18,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "videos.json")
-NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
+NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015", "media": "http://search.yahoo.com/mrss/"}
 UA = "Mozilla/5.0 (compatible; OverlytixVideos/1.0; +https://github.com/PrashobhPaul/OverlytiX)"
 ID = re.compile(r"^[A-Za-z0-9_-]{6,20}$")
 
@@ -34,9 +35,16 @@ def parse_feed(xml_text):
     for e in ET.fromstring(xml_text).findall("a:entry", NS):
         vid = (e.findtext("yt:videoId", "", NS) or "").strip()
         if ID.match(vid):
-            items.append({"id": vid, "title": " ".join((e.findtext("a:title", "", NS) or "").split()),
-                          "published": (e.findtext("a:published", "", NS) or "").strip()})
+            title = " ".join((e.findtext("a:title", "", NS) or "").split())
+            items.append({"id": vid, "title": title, "published": (e.findtext("a:published", "", NS) or "").strip(),
+                          "text": title + " " + (e.findtext("media:group/media:description", "", NS) or "")})
     return items
+
+
+def wanted(items, only):
+    """The channel can carry other subjects. With `only` set, keep the uploads whose title or description names it."""
+    key = (only or "").strip().lower()
+    return [v for v in items if not key or key in v.get("text", v.get("title", "")).lower()]
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -91,7 +99,9 @@ def main():
         try:
             raw = urllib.request.urlopen(urllib.request.Request(
                 f"https://www.youtube.com/feeds/videos.xml?channel_id={channel}", headers={"User-Agent": UA}), timeout=30).read()
-            feed, feed_ok = parse_feed(raw), True
+            seen = parse_feed(raw)
+            feed, feed_ok = wanted(seen, cfg.get("only")), True
+            print(f"channel uploads in the feed: {len(seen)}, listed in the app: {len(feed)}")
         except Exception as e:
             feed_ok = False
             print("feed failed, keeping the previous list:", e)

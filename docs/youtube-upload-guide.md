@@ -8,7 +8,7 @@ linked at the end before the first upload you want to earn from. This is a worki
 | Field | Choose | Why |
 |---|---|---|
 | Title, description, tags | The text in `videos/upload-kit.md` for that video | Written from the same data as the video, so nothing is claimed that the video does not show |
-| Description, last lines | "Data: Cricsheet (ODbL). Independent analysis by Overlytix. Not affiliated with the BCCI or the IPL." and the app link | Says where the numbers come from and that we are not official |
+| Description, last lines | "Data: Cricsheet (ODbL). Independent analysis by Overlytix. Not affiliated with the BCCI or the IPL." and the app link | Says where the numbers come from and that we are not official. The word **Overlytix** in the title or description is also what makes the app list the video: the channel carries other subjects, and uploads without that word stay out of the app |
 | Thumbnail (longer videos) | Our own graphic: our logo, our emblems, numbers | No player photographs, no team or league logos |
 | Audience | **No, it's not made for kids** | Cartoon-style videos can be taken for children's content. "Made for kids" switches off comments and personalised ads |
 | Age restriction | No | |
@@ -19,6 +19,14 @@ linked at the end before the first upload you want to earn from. This is a worki
 | Licence | Standard YouTube Licence | |
 | Comments | On, with "Hold potentially inappropriate comments" | |
 | Music | None, or a track from the YouTube Audio Library | Never broadcast audio, commentary, stadium music or film songs |
+
+## Whose name goes on it
+
+- **Channel:** stays "DataScience with Prashobh" (@PrashobhsWorld). It already names the person behind the work, which is what YouTube's reviewers look for when they judge whether a channel is original.
+- **On the video:** the Overlytix logo and name, as rendered. The viewer should meet the same brand in the video and in the app.
+- **Credit:** "by DataScience with Prashobh" in the description and on the end card. No separate personal-name credit is needed; the channel name carries it.
+- Keep "IPL" out of the channel name, the logo and any branding. Using it in a title to say what the video is about ("IPL 2027 auction: who has the most money?") is ordinary description.
+- Put the cricket videos in one playlist ("Overlytix: Cricket Analytics") so they sit together on a channel that also teaches data science.
 
 ## Characters: what we draw
 
