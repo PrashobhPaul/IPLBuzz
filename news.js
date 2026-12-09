@@ -81,7 +81,7 @@
       var what = tab === 'official' ? 'No official announcements in the last ' + (data.windowDays || 5) + ' days'
         : tab === 'unconfirmed' ? 'No unconfirmed reports right now'
         : tab === 'analysis' ? 'No analysis pieces right now' : 'No stories right now';
-      return '<div class="nw-empty"><img src="logo-192.png" alt="">' + what + (team ? ' for ' + esc(teamName(team)) : '') + '.' +
+      return '<div class="nw-empty"><img src="logo-nav.webp" alt="">' + what + (team ? ' for ' + esc(teamName(team)) : '') + '.' +
         (team ? ' Choose All teams to see everything.' : '') + '</div>';
     }
     // Lead: the freshest story that several publishers are carrying. Shown only on the unfiltered Latest tab.
@@ -151,7 +151,7 @@
       paint(root);
       if (window.updateDataStamp && document.getElementById('view-news').classList.contains('on')) updateDataStamp('news');
     }).catch(function () {
-      root.innerHTML = '<div class="hb"><h2>News</h2><div class="nw-empty"><img src="logo-192.png" alt="">The news feed could not be loaded. Check your connection and open News again.</div></div>';
+      root.innerHTML = '<div class="hb"><h2>News</h2><div class="nw-empty"><img src="logo-nav.webp" alt="">The news feed could not be loaded. Check your connection and open News again.</div></div>';
     });
   }
 
@@ -177,8 +177,19 @@
     }).catch(function () { box.remove(); });
   }
 
+  // A newer news file has arrived in the background: show it, without disturbing a list someone has opened.
+  function refresh() {
+    load(true).then(function () {
+      var root = document.getElementById('news-content');
+      if (root && root.querySelector('.nw') && !root.querySelector('.nw-more[aria-expanded=true]')) paint(root);
+      var strip = document.querySelector('#home-content .nw-home');
+      if (strip && !strip.querySelector('.nw-more[aria-expanded=true]')) { strip.remove(); homeStrip(); }
+      if (window.updateDataStamp && document.getElementById('view-news').classList.contains('on')) updateDataStamp('news');
+    }).catch(function () {});
+  }
+
   window.News = {
-    render: render, homeStrip: homeStrip,
+    render: render, homeStrip: homeStrip, refresh: refresh,
     builtAt: function () { return data ? data.generatedAt : null; }
   };
 })();

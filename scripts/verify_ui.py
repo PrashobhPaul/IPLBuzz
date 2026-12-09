@@ -39,7 +39,7 @@ with sync_playwright() as p:
         STAMP = "/^Data refreshed .+ IST$/.test(document.getElementById('data-stamp')?.textContent||'') && !document.getElementById('data-stamp').hidden"
         check(page, f"{label} home: data refreshed stamp", STAMP)
         check(page, f"{label} footer disclaimer", "/not affiliated with.*BCCI/.test(document.querySelector('.site-foot')?.textContent||'')")
-        NO_IMG = "Array.from(document.images).every(i=>i.src.startsWith('data:image/svg+xml')||/\\/logo(-192)?\\.png$/.test(i.src)||/\\/logo-splash\\.webp$/.test(i.src)||/\\/logos\\/[a-z]{2,4}\\.webp$/.test(i.src))"
+        NO_IMG = "Array.from(document.images).every(i=>i.src.startsWith('data:image/svg+xml')||/\\/logo(-192)?\\.png$/.test(i.src)||/\\/logo-nav\\.webp$/.test(i.src)||/\\/videos\\/posters\\/[\\w-]+\\.webp$/.test(i.src)||/\\/logo-splash\\.webp$/.test(i.src)||/\\/logos\\/[a-z]{2,4}\\.webp$/.test(i.src))"
         check(page, f"{label} loading screen: gone once the app is ready", "!document.getElementById('splash') && !document.body.classList.contains('booting')")
         check(page, f"{label} loading: no placeholder left on home", "!document.querySelector('#home-content .ld')")
         check(page, f"{label} home: only our own images", NO_IMG)
@@ -83,6 +83,23 @@ with sync_playwright() as p:
         check(page, f"{label} back: the in-page Back button steps back, not forward", "document.getElementById('view-matches').classList.contains('on') && history.state.d===1")
         page.evaluate("showView('home')"); page.wait_for_timeout(500)
         check(page, f"{label} back: Home button unwinds to the first entry", "document.getElementById('view-home').classList.contains('on') && history.state.d===0")
+        # Phone layout: bottom tab bar and the More sheet; desktop keeps the top navigation
+        if label == "phone":
+            check(page, "phone tabs: bar shown, top buttons hidden", "getComputedStyle(document.getElementById('tabbar')).display==='grid' && getComputedStyle(document.querySelector('nav .nav-btns')).display==='none'")
+            page.click("#tab-news"); page.wait_for_timeout(400)
+            check(page, "phone tabs: News tab opens News and lights up", "document.getElementById('view-news').classList.contains('on') && document.getElementById('tab-news').classList.contains('on')")
+            page.click("#tab-more"); page.wait_for_timeout(300)
+            check(page, "phone tabs: More opens the sheet", "document.body.classList.contains('more-open') && getComputedStyle(document.getElementById('more-sheet')).display==='block'")
+            page.screenshot(path=f"{OUT}/phone-more-sheet.png")
+            page.click("#more-sheet button:nth-of-type(1)"); page.wait_for_timeout(400)
+            check(page, "phone tabs: Stats opens from the sheet, sheet closes, More stays lit", "document.getElementById('view-stats').classList.contains('on') && !document.body.classList.contains('more-open') && document.getElementById('tab-more').classList.contains('on')")
+            check(page, "phone tabs: Videos entry hidden while there are no videos", "getComputedStyle(document.querySelector('#more-sheet .vd-more')).display==='none'")
+            page.click("#tab-home"); page.wait_for_timeout(500)
+            check(page, "phone tabs: chat button sits above the bar", "document.getElementById('chat-fab').getBoundingClientRect().bottom <= document.getElementById('tabbar').getBoundingClientRect().top")
+            page.screenshot(path=f"{OUT}/phone-home-tabs.png")
+        else:
+            check(page, "desktop: no tab bar, top navigation shown", "getComputedStyle(document.getElementById('tabbar')).display==='none' && getComputedStyle(document.querySelector('nav .nav-btns')).display!=='none'")
+        check(page, f"{label} fonts: served by the app itself", "Array.from(document.fonts).length>0 && performance.getEntriesByType('resource').every(r=>!/fonts\\.(googleapis|gstatic)\\.com/.test(r.name))")
         check(page, f"{label} footer: Android download offered on the web", "(function(){var a=document.querySelector('.foot-app a');return !!a && /downloads\\/Overlytix\\.apk$/.test(a.getAttribute('href')) && getComputedStyle(a.parentNode).display!=='none'})()")
         page.evaluate("Hub.auctionTab('live'); showView('auction')"); page.wait_for_timeout(1500)
         check(page, f"{label} auction rows=10", "document.querySelectorAll('.hb-rrow').length===10")
@@ -210,10 +227,16 @@ with sync_playwright() as p:
     page.on("pageerror", lambda e: report["errors"].append(f"slow: pageerror {e}"))
     held, released = [], [False]
     page.route("**/*.csv", lambda route: route.continue_() if released[0] else held.append(route))
+    script, script_out = [], [False]      # one script held back keeps the loading screen up long enough to look at
+    page.route("**/hub.js", lambda route: route.continue_() if script_out[0] else script.append(route))
     page.goto(BASE, wait_until="commit")
-    page.wait_for_selector("#splash .sp-logo", timeout=5000); page.wait_for_timeout(500)
+    page.wait_for_selector("#splash .sp-logo", timeout=5000)
+    check(page, "slow: brand mark is drawn before the logo artwork arrives", "!!document.querySelector('#splash .sp-pre .ld-spin svg') && /OVERLY/.test(document.querySelector('#splash .sp-word').textContent)")
+    page.wait_for_function("(function(){var i=document.querySelector('#splash .sp-logo');return i && i.complete && i.naturalWidth>0})()", timeout=8000); page.wait_for_timeout(500)
     check(page, "slow: loading screen shows the logo", "(function(){var i=document.querySelector('#splash .sp-logo');return !!i && i.complete && i.naturalWidth>0 && !document.getElementById('splash').classList.contains('out')})()")
     page.screenshot(path=f"{OUT}/slow-1-loading-screen.png")
+    script_out[0] = True
+    for r in script: r.continue_()
     page.wait_for_timeout(1500)
     check(page, "slow: placeholders take over from the loading screen", "!!document.querySelector('#home-content .ld .sk') && (!document.getElementById('splash') || document.getElementById('splash').classList.contains('out'))")
     page.screenshot(path=f"{OUT}/slow-2-placeholders.png")

@@ -3,8 +3,11 @@ plugins {
 }
 
 // Overlytix for Android: a thin shell around the live web app.
-// Everything the reader sees comes from https://prashobhpaul.github.io/OverlytiX/, so the
-// app updates whenever the site does. Rebuild only when something in this folder changes.
+// The app shows https://prashobhpaul.github.io/OverlytiX/ and updates whenever the site does.
+// A copy of the site's own files (page, scripts, styles, fonts, emblems and the latest finished
+// season) is packed into the APK at build time, so the very first launch paints at once and
+// works with no connection. From then on the site's service worker keeps the phone up to date.
+// Rebuild when something in this folder changes, or to refresh the packed copy.
 //
 // Signing: the release key is NOT in this repository. Pass it in through the environment:
 //   OVERLYTIX_KEYSTORE (path), OVERLYTIX_KEYSTORE_PASSWORD, OVERLYTIX_KEY_ALIAS, OVERLYTIX_KEY_PASSWORD
@@ -13,14 +16,14 @@ def keystorePath = System.getenv("OVERLYTIX_KEYSTORE")
 
 android {
     namespace "com.prashobhpaul.overlytix"
-    compileSdk 35
+    compileSdk 36
 
     defaultConfig {
         applicationId "com.prashobhpaul.overlytix"
         minSdk 26
-        targetSdk 35
-        versionCode 1
-        versionName "1.0.0"
+        targetSdk 36
+        versionCode 2
+        versionName "1.1.0"
     }
 
     signingConfigs {
@@ -56,3 +59,22 @@ android {
         abortOnError false
     }
 }
+
+// ── Pack the web app into the APK (assets/www), straight from the repository root ──
+def webRoot = rootProject.projectDir.parentFile
+def seasons = new groovy.json.JsonSlurper().parse(new File(webRoot, "data/seasons/index.json"))
+def latestSeason = (seasons instanceof Map ? (seasons.seasons ?: seasons.list ?: []) : seasons).collect { it instanceof Map ? (it.season ?: it.year ?: it.id) : it }.collect { it.toString() }.max()
+def packedWeb = layout.buildDirectory.dir("generated/web")
+
+tasks.register("packWeb", Sync) {
+    from(webRoot) {
+        include "index.html", "privacy.html", "manifest.json", "badges.js", "hub.js", "news.js", "videos.js", "stats-engine.js", "hub.css", "news.css"
+        include "logo-nav.webp", "logo-splash.webp", "logo-192.png", "favicon-32.png"
+        include "fonts/*.woff2", "logos/*.webp"
+        include "data/seasons/index.json", "data/seasons/curated.json", "data/names.json"
+        include "data/seasons/${latestSeason}/*.csv", "data/seasons/${latestSeason}/*.json"
+    }
+    into(packedWeb.map { it.dir("www") })
+}
+android.sourceSets.main.assets.srcDir(packedWeb)
+tasks.named("preBuild").configure { dependsOn("packWeb") }

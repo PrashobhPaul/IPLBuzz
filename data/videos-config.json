@@ -1,0 +1,4 @@
+{
+ "_how": "Paste the channel id (starts with UC) of the Overlytix YouTube channel. Leave empty to list videos only by hand in videos-manual.json.",
+ "channelId": ""
+}

@@ -70,6 +70,10 @@ def main():
     splash = art.resize((SPLASH, SPLASH), Image.LANCZOS)
     splash.save(os.path.join(ROOT, "logo-splash.webp"), "WEBP", quality=80, method=6)
     print("logo-splash.webp", splash.size)
+    # Header and footer logo: the mark at the size it is drawn, so the header never waits on a large file.
+    nav = out["logo.png"].resize((96, 96), Image.LANCZOS)
+    nav.save(os.path.join(ROOT, "logo-nav.webp"), "WEBP", quality=86, method=6)
+    print("logo-nav.webp", nav.size)
 
 
 if __name__ == "__main__":

@@ -23,9 +23,15 @@ html{background:#010c2c}
   background:radial-gradient(120% 78% at 50% 44%,#021038 0%,#010b2b 55%,#00071f 100%);transition:opacity .34s ease,visibility .34s}
 #splash.out{opacity:0;visibility:hidden;pointer-events:none}
 .sp-in{display:flex;flex-direction:column;align-items:center;transform:translateY(-3vh)}
-.sp-logo{width:min(66vw,300px);height:auto;aspect-ratio:1;display:block;border-radius:30px;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 90%,transparent);
-  -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 90%,transparent);mask-composite:intersect}
+.sp-art{position:relative;width:min(66vw,300px);aspect-ratio:1}
+.sp-pre{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .3s}
+.sp-pre .ld-spin{width:42%;height:auto;aspect-ratio:1}
+.sp-word{font:800 clamp(24px,7.4vw,32px)/1 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;letter-spacing:.16em;margin-right:-.16em;color:#fff}
+.sp-word b{color:#ffb21f;font-weight:800}
+.sp-logo{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:30px;opacity:0;transition:opacity .4s ease;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 90%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 90%,transparent);mask-composite:intersect}
+.sp-art.in .sp-logo{opacity:1}
+.sp-art.in .sp-pre{opacity:0}
 .sp-bar{width:128px;height:3px;border-radius:3px;background:rgba(255,255,255,.10);overflow:hidden;margin-top:10px}
 .sp-bar i,#busy i{display:block;width:42%;height:100%;border-radius:3px;background:linear-gradient(90deg,#1e8fff,#ffc21f 60%,#ff7a1a);animation:ldSlide 1.15s cubic-bezier(.45,0,.25,1) infinite}
 .sp-tag{margin-top:18px;font:500 12.5px/1.3 'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;letter-spacing:.3px;color:#8fa3cc;text-align:center}
@@ -61,19 +67,72 @@ body.booting nav button,body.booting .season-select{pointer-events:none;opacity:
 @media(max-width:560px){.sk-kpis{grid-template-columns:repeat(2,1fr)}.sk-hero{height:132px}}
 @media(prefers-reduced-motion:reduce){.sk,.sp-bar i,#busy i,.ld-spin g{animation:none}.sp-bar i,#busy i{width:100%}}
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&family=DM+Sans:wght@400;500&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&family=DM+Sans:wght@400;500&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet"></noscript>
+</head>
+<body class="booting">
+
+<div id="splash" role="status" aria-label="Overlytix is loading">
+  <div class="sp-in">
+    <div class="sp-art">
+      <div class="sp-pre"><span class="ld-spin" aria-hidden="true"><svg viewBox="0 0 44 44"><circle class="t" cx="22" cy="22" r="18"/><g><circle class="b" cx="22" cy="22" r="18"/><circle class="o" cx="22" cy="22" r="18"/></g><circle class="ball" cx="22" cy="22" r="6.5"/><path class="seam" d="M17.2 18.4c2.6 2.2 2.6 5 0 7.2"/></svg></span><div class="sp-word">OVERLY<b>TIX</b></div></div>
+      <img class="sp-logo" src="logo-splash.webp" alt="Overlytix" width="300" height="300" decoding="async" fetchpriority="high" onload="this.parentNode.classList.add('in')">
+    </div>
+    <div class="sp-bar"><i></i></div>
+    <div class="sp-tag">Beyond the Game. Into Intelligence.</div>
+  </div>
+</div>
+<div id="busy" aria-hidden="true"><i></i></div>
+<script>
+// Inside the Android app (its browser signature carries "OverlytixApp") there is no point offering the download.
+if(/OverlytixApp\//.test(navigator.userAgent)) document.documentElement.classList.add('in-app');
+// Loader: one loading language for the whole app.
+//   Loader.done()            fade the loading screen out (safe to call more than once)
+//   Loader.busy(true|false)  thin bar under the header, for a season switch
+//   Loader.block(label,kind) placeholder shown inside a view while its data loads ('hub' or 'list')
+var Loader = (function(){
+  var SPIN = '<span class="ld-spin" aria-hidden="true"><svg viewBox="0 0 44 44"><circle class="t" cx="22" cy="22" r="18"/>' +
+    '<g><circle class="b" cx="22" cy="22" r="18"/><circle class="o" cx="22" cy="22" r="18"/></g>' +
+    '<circle class="ball" cx="22" cy="22" r="6.5"/><path class="seam" d="M17.2 18.4c2.6 2.2 2.6 5 0 7.2"/></svg></span>';
+  function rows(n){
+    var w = [[72,44],[58,36],[80,50],[64,40],[70,46],[54,34]], h = '';
+    for(var i=0;i<n;i++) h += '<div class="sk-item"><i class="sk sk-c"></i><span><i class="sk sk-l" style="width:'+w[i%6][0]+'%"></i><i class="sk sk-l" style="width:'+w[i%6][1]+'%"></i></span></div>';
+    return '<div class="sk-rows">'+h+'</div>';
+  }
+  function block(label, kind){
+    var esc = String(label||'Loading…').replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; });
+    return '<div class="ld" role="status" aria-live="polite"><div class="ld-head">'+SPIN+'<span>'+esc+'</span></div>' +
+      (kind==='list' ? rows(6) : '<div class="sk sk-hero"></div><div class="sk-kpis"><i class="sk"></i><i class="sk"></i><i class="sk"></i><i class="sk"></i></div>'+rows(4)) + '</div>';
+  }
+  function done(){
+    var el = document.getElementById('splash'); if(!el || el.classList.contains('out')) return;
+    el.classList.add('out');
+    setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); }, 420);
+  }
+  function busy(on){ document.body.classList.toggle('busy', !!on); }
+  setTimeout(done, 15000);          // never leave the loading screen up if something upstream hangs
+  return { block: block, done: done, busy: busy, spinner: SPIN };
+})();
+</script>
+
 <style>
+/* Typefaces, served from fonts/ (scripts/brand/fetch_fonts.py writes this list) */
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/barlow-condensed-400-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/barlow-condensed-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-600-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-600-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-700-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:400 500;font-display:swap;src:url(fonts/dm-sans-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:400 500;font-display:swap;src:url(fonts/dm-sans-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Teko';font-style:normal;font-weight:500 700;font-display:swap;src:url(fonts/teko-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Teko';font-style:normal;font-weight:500 700;font-display:swap;src:url(fonts/teko-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--bg:#070d1a;--s1:rgba(12,21,42,.86);--s2:rgba(21,34,64,.9);--bd:#243350;--bd2:#37527f;--gold:#f5b301;--amber:#f2872a;--maroon:#12325f;--silver:#cdd6e6;--red:#e0473a;--green:#3fb96e;--txt:#e9eefb;--dim:#7e8aa6;--dim2:#aab6d0}
 /* Global stadium backdrop — one fixed layer, identical on every device */
 body{background:var(--bg);color:var(--txt);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden}
 body::before{content:'';position:fixed;inset:0;z-index:-1;
-  background:linear-gradient(180deg,rgba(6,11,24,.70) 0%,rgba(6,11,24,.80) 55%,rgba(6,11,24,.90) 100%),
-             url('bg.jpg') center top/cover no-repeat;
-  background-attachment:scroll}
+  background:linear-gradient(180deg,#0a1226 0%,#070d1a 60%,#050a14 100%)}
+body.bg-on::before{background:linear-gradient(180deg,rgba(6,11,24,.70) 0%,rgba(6,11,24,.80) 55%,rgba(6,11,24,.90) 100%),
+             url('bg.jpg') center top/cover no-repeat}
 nav{display:flex;align-items:center;height:54px;padding:0 16px;background:rgba(8,14,28,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:100;gap:2px}
 .brand{display:flex;align-items:center;gap:8px;font-family:'Teko',sans-serif;font-size:24px;font-weight:700;color:var(--txt);cursor:pointer;margin-right:12px;letter-spacing:-.5px;flex-shrink:0}
 .brand-logo{height:34px;width:34px;object-fit:contain;border-radius:6px;filter:drop-shadow(0 0 6px rgba(240,165,0,.25))}
@@ -840,54 +899,60 @@ nav button.on::after{width:60%}
 <link rel="stylesheet" href="hub.css">
 <link rel="stylesheet" href="news.css">
 <style>.season-select{background:rgba(0,0,0,.35);color:var(--gold);border:1px solid rgba(245,179,1,.35);border-radius:8px;padding:5px 8px;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:1px;font-size:12px;text-transform:uppercase;margin-left:8px}</style>
-</head>
-<body class="booting">
-
-<div id="splash" role="status" aria-label="Overlytix is loading">
-  <div class="sp-in">
-    <img class="sp-logo" src="logo-splash.webp" alt="Overlytix" width="300" height="300" decoding="async">
-    <div class="sp-bar"><i></i></div>
-    <div class="sp-tag">Beyond the Game. Into Intelligence.</div>
-  </div>
-</div>
-<div id="busy" aria-hidden="true"><i></i></div>
-<script>
-// Inside the Android app (its browser signature carries "OverlytixApp") there is no point offering the download.
-if(/OverlytixApp\//.test(navigator.userAgent)) document.documentElement.classList.add('in-app');
-// Loader: one loading language for the whole app.
-//   Loader.done()            fade the loading screen out (safe to call more than once)
-//   Loader.busy(true|false)  thin bar under the header, for a season switch
-//   Loader.block(label,kind) placeholder shown inside a view while its data loads ('hub' or 'list')
-var Loader = (function(){
-  var SPIN = '<span class="ld-spin" aria-hidden="true"><svg viewBox="0 0 44 44"><circle class="t" cx="22" cy="22" r="18"/>' +
-    '<g><circle class="b" cx="22" cy="22" r="18"/><circle class="o" cx="22" cy="22" r="18"/></g>' +
-    '<circle class="ball" cx="22" cy="22" r="6.5"/><path class="seam" d="M17.2 18.4c2.6 2.2 2.6 5 0 7.2"/></svg></span>';
-  function rows(n){
-    var w = [[72,44],[58,36],[80,50],[64,40],[70,46],[54,34]], h = '';
-    for(var i=0;i<n;i++) h += '<div class="sk-item"><i class="sk sk-c"></i><span><i class="sk sk-l" style="width:'+w[i%6][0]+'%"></i><i class="sk sk-l" style="width:'+w[i%6][1]+'%"></i></span></div>';
-    return '<div class="sk-rows">'+h+'</div>';
-  }
-  function block(label, kind){
-    var esc = String(label||'Loading…').replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; });
-    return '<div class="ld" role="status" aria-live="polite"><div class="ld-head">'+SPIN+'<span>'+esc+'</span></div>' +
-      (kind==='list' ? rows(6) : '<div class="sk sk-hero"></div><div class="sk-kpis"><i class="sk"></i><i class="sk"></i><i class="sk"></i><i class="sk"></i></div>'+rows(4)) + '</div>';
-  }
-  function done(){
-    var el = document.getElementById('splash'); if(!el || el.classList.contains('out')) return;
-    el.classList.add('out');
-    setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); }, 420);
-  }
-  function busy(on){ document.body.classList.toggle('busy', !!on); }
-  setTimeout(done, 15000);          // never leave the loading screen up if something upstream hangs
-  return { block: block, done: done, busy: busy, spinner: SPIN };
-})();
-</script>
+<style id="app-chrome">
+/* ── Phone layout: slim header on top, the five main sections in a bar under the thumb ── */
+.tabbar,.more-sheet,.more-scrim{display:none}
+#app-update{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:160;display:flex;align-items:center;gap:12px;white-space:nowrap;
+  padding:9px 10px 9px 16px;border-radius:26px;background:#13284d;border:1px solid rgba(245,179,1,.4);box-shadow:var(--sh-3);font-size:13px;color:var(--txt)}
+#app-update[hidden]{display:none}
+#app-update button{font:600 13px 'DM Sans',sans-serif;color:#010c2c;background:var(--gold);border:0;border-radius:18px;padding:7px 14px;cursor:pointer}
+@media (max-width:720px){
+  nav{height:50px;padding:0 14px}
+  nav .nav-btns{display:none}
+  .brand{margin-right:auto;font-size:23px}
+  .brand span{display:inline}
+  body{padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))}
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:150;
+    height:calc(58px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);
+    background:rgba(5,10,22,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.08)}
+  .tabbar button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;
+    background:none;border:0;cursor:pointer;color:var(--dim);font:500 10.5px/1 'DM Sans',sans-serif;letter-spacing:.1px;
+    -webkit-tap-highlight-color:transparent;transition:color .15s}
+  .tabbar svg,.more-sheet svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+  .tabbar svg .f{fill:currentColor;stroke:none}
+  .tabbar button::before{content:'';position:absolute;top:0;left:50%;width:26px;height:3px;margin-left:-13px;border-radius:0 0 3px 3px;background:var(--gold);transform:scaleX(0);transition:transform .2s var(--spring)}
+  .tabbar button.on{color:var(--gold)}
+  .tabbar button.on::before{transform:scaleX(1)}
+  .tabbar button:active svg{transform:scale(.9)}
+  .tabbar button:focus-visible,.more-sheet button:focus-visible{outline:2px solid var(--gold);outline-offset:-3px;border-radius:10px}
+  .more-open .more-scrim{display:block;position:fixed;inset:0;z-index:140;background:rgba(2,6,16,.6);animation:fadeIn .18s}
+  .more-open .more-sheet{display:block;position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom,0px));z-index:145;
+    padding:10px 10px 12px;border-radius:22px 22px 0 0;background:#0c1730;border:1px solid rgba(255,255,255,.09);border-bottom:0;box-shadow:0 -18px 44px rgba(0,0,0,.5);animation:sheetUp .22s cubic-bezier(.2,.8,.2,1)}
+  .ms-grab{width:38px;height:4px;border-radius:4px;background:rgba(255,255,255,.18);margin:0 auto 8px}
+  .more-sheet button,.more-sheet a{display:flex;align-items:center;gap:14px;width:100%;padding:13px 12px;border:0;border-radius:14px;background:none;color:var(--txt);text-align:left;text-decoration:none;cursor:pointer;font-family:'DM Sans',sans-serif}
+  .more-sheet button:active,.more-sheet a:active{background:rgba(255,255,255,.06)}
+  .more-sheet svg{flex-shrink:0;color:var(--gold)}
+  .more-sheet b{display:block;font-weight:500;font-size:15.5px}
+  .more-sheet small{display:block;margin-top:2px;font-size:12.5px;color:var(--dim2)}
+  .more-sheet .ms-app{border-top:var(--hair);border-radius:0;margin-top:4px;padding-top:15px}
+  .in-app .more-sheet .ms-app{display:none}
+  #chat-fab{bottom:calc(72px + env(safe-area-inset-bottom,0px));right:14px}
+  #chat-panel{bottom:calc(134px + env(safe-area-inset-bottom,0px))}
+  #app-update{bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+  .more-open #chat-fab{display:none}
+  .site-foot{padding-bottom:84px}
+}
+@keyframes sheetUp{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.more-open .more-sheet,.more-open .more-scrim{animation:none}.tabbar button::before{transition:none}}
+</style>
 
 <nav>
-  <div class="brand" onclick="showView('home')"><img class="brand-logo" src="logo-192.png" alt="Overlytix"><span>Overly<b>tix</b></span></div>
+  <div class="brand" onclick="showView('home')"><img class="brand-logo" src="logo-nav.webp" alt="Overlytix" width="34" height="34"><span>Overly<b>tix</b></span></div>
   <div class="nav-btns">
     <button id="nav-home" onclick="showView('home')">Home</button>
     <button id="nav-news" onclick="showView('news')">News</button>
+    <button id="nav-videos" class="vd-nav" onclick="showView('videos')">Videos</button>
     <button id="nav-auction" onclick="showView('auction')">Auction</button>
     <button id="nav-matches" onclick="showView('matches')">Matches</button>
     <button id="nav-stats" onclick="showView('stats')">Stats</button>
@@ -898,10 +963,28 @@ var Loader = (function(){
     <select id="season-select" class="season-select" aria-label="Season"><option>IPL 2026</option></select>
   </div>
 </nav>
+<div class="tabbar" id="tabbar" role="navigation" aria-label="Main sections">
+  <button type="button" id="tab-home" data-v="home" class="on" onclick="showView('home')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg><span>Home</span></button>
+  <button type="button" id="tab-matches" data-v="matches" onclick="showView('matches')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 21V9M11.5 21V9M16.5 21V9M5.5 9h5M12.5 9h5"/><circle cx="19" cy="4.6" r="1.9"/></svg><span>Matches</span></button>
+  <button type="button" id="tab-news" data-v="news" onclick="showView('news')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2.6"/><path d="M8 9h8M8 13h8M8 17h4.5"/></svg><span>News</span></button>
+  <button type="button" id="tab-auction" data-v="auction" onclick="showView('auction')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12.6 4.4 5 5-2.6 2.6-5-5zM11.4 9.6 4.5 16.5M13 20h7.5"/></svg><span>Auction</span></button>
+  <button type="button" id="tab-more" data-v="more" aria-expanded="false" aria-controls="more-sheet" onclick="toggleMore()"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="f" cx="5" cy="12" r="1.7"/><circle class="f" cx="12" cy="12" r="1.7"/><circle class="f" cx="19" cy="12" r="1.7"/></svg><span>More</span></button>
+</div>
+<div class="more-scrim" onclick="toggleMore(false)"></div>
+<div class="more-sheet" id="more-sheet" role="dialog" aria-label="More sections">
+  <div class="ms-grab"></div>
+  <button type="button" onclick="showView('stats')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg><span><b>Stats</b><small>Run-scorers, wicket-takers and player impact</small></span></button>
+  <button type="button" onclick="showView('teams')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 19 6v5.6c0 4.4-2.9 7.9-7 9.2-4.1-1.3-7-4.8-7-9.2V6z"/></svg><span><b>Teams</b><small>Squads and how each season went</small></span></button>
+  <button type="button" onclick="showView('history')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3.1 2"/></svg><span><b>History</b><small>Champions and records, every season since 2008</small></span></button>
+  <button type="button" class="vd-more" onclick="showView('videos')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.6"/><path d="m10.4 9.4 4.4 2.6-4.4 2.6z"/></svg><span><b>Videos</b><small>Shorts and featured analysis, newest first</small></span></button>
+  <a class="ms-app" href="downloads/Overlytix.apk" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 11 12 15.5 16.5 11M5 20h14"/></svg><span><b>Get the Android app</b><small>Opens at once, even on a slow connection</small></span></a>
+</div>
+<div id="app-update" hidden role="status"><span>A newer version is ready</span><button type="button" onclick="location.reload()">Refresh</button></div>
 
 <script src="badges.js"></script>
 <script src="hub.js"></script>
 <script src="news.js"></script>
+<script src="videos.js"></script>
 <script>
 // ═══════════════════════════════════════════════════════════════════
 // CONFIG — the single place to update for a new IPL season.
@@ -1495,8 +1578,10 @@ function showView(viewId){
   if(targetView) targetView.classList.add('on');
   if(navBtn) navBtn.classList.add('on');
 
-  if(viewId==='home'){ renderHome(); if(window.Hub) Hub.homeBanner(); if(window.News) News.homeStrip(); }
+  if(window.Videos) Videos.close();
+  if(viewId==='home'){ renderHome(); if(window.Hub) Hub.homeBanner(); if(window.News) News.homeStrip(); if(window.Videos) Videos.homeRail(); }
   else if(viewId==='news'){ if(window.News) News.render(); }
+  else if(viewId==='videos'){ if(window.Videos) Videos.render(); }
   else if(viewId==='auction'){ if(window.Hub) Hub.renderAuction(); }
   else if(viewId==='history'){ if(window.Hub) Hub.renderHistory(); }
   else if(viewId==='matches') renderMatches();
@@ -1506,7 +1591,15 @@ function showView(viewId){
   // renderSchedule() is kept below for reuse in future seasons with upcoming fixtures.
   updateDataStamp(viewId);
   if(targetView){ window.scrollTo({top:0,behavior:'auto'}); Premium.enhance(targetView); }
+  var tabOf = {home:'home', matches:'matches', 'match-detail':'matches', news:'news', auction:'auction', stats:'more', teams:'more', history:'more', videos:'more'}[viewId];
+  document.querySelectorAll('#tabbar button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-v')===tabOf); });
+  toggleMore(false);
   recordView(viewId);
+}
+function toggleMore(open){
+  var on = open==null ? !document.body.classList.contains('more-open') : !!open;
+  document.body.classList.toggle('more-open', on);
+  var t = document.getElementById('tab-more'); if(t) t.setAttribute('aria-expanded', String(on));
 }
 
 // ── Back button (browser, installed app, Android) ──
@@ -2985,9 +3078,24 @@ function quickChat(msg){
 
 function enableZeroCostCaching(){
   if(!('serviceWorker' in navigator)) return;
-  navigator.serviceWorker.register('./sw.js').catch(function(err){
-    console.warn('SW registration failed:', err);
+  var sw = navigator.serviceWorker;
+  sw.addEventListener('message', function(e){
+    var m = e.data || {};
+    if(m.type==='app-updated'){ var el = document.getElementById('app-update'); if(el) el.hidden = false; }
+    else if(m.type==='data-updated' && /\/data\/news\.json$/.test(m.url||'') && window.News) News.refresh();
   });
+  sw.register('./sw.js').catch(function(err){ console.warn('SW registration failed:', err); });
+  // Hand the worker the list of what this visit loaded, so the next launch needs no network at all.
+  sw.ready.then(function(reg){
+    var urls = performance.getEntriesByType('resource').map(function(r){ return r.name; })
+      .filter(function(u){ return u.indexOf(location.origin)===0; });
+    urls.push(location.origin + location.pathname);
+    if(reg.active) reg.active.postMessage({ type:'warm', urls:urls });
+  }).catch(function(){});
+}
+function slowConnection(){
+  var c = navigator.connection || {};
+  return !!c.saveData || /(^|-)2g$/.test(c.effectiveType||'');
 }
 
 function preloadHeavyAssets(){
@@ -3000,12 +3108,11 @@ function preloadHeavyAssets(){
 }
 
 document.addEventListener('DOMContentLoaded', async function(){
-  enableZeroCostCaching();
   // Fast connection: the loading screen fades straight into the app.
   // Slow connection: after a moment it gives way to the header and placeholders, so the app is visibly there while data arrives.
   var home = document.getElementById('home-content');
   if(home && !home.firstChild) home.innerHTML = Loader.block('Loading the season…', 'hub');
-  var slow = setTimeout(Loader.done, 1100);
+  var slow = setTimeout(Loader.done, 350);
   try{
     await initSeasons();
     await loadSeasonDataFromCSVs();
@@ -3013,11 +3120,13 @@ document.addEventListener('DOMContentLoaded', async function(){
     clearTimeout(slow);
     document.body.classList.remove('booting');
   }
-  setTimeout(preloadHeavyAssets, 4000);
+  setTimeout(enableZeroCostCaching, 1200);
+  if(!slowConnection()) setTimeout(preloadHeavyAssets, 6000);
   var startView=(location.hash||'').slice(1);
   if(startView==='report-cards'){ if(window.Hub) Hub.auctionTab('report'); startView='auction'; }
-  showView(['news','auction','history','matches','stats','teams'].indexOf(startView)>=0?startView:'home');
+  showView(['news','videos','auction','history','matches','stats','teams'].indexOf(startView)>=0?startView:'home');
   Loader.done();
+  setTimeout(function(){ document.body.classList.add('bg-on'); }, 600);
   var backBtn = document.getElementById('match-back-btn');
   if(backBtn) backBtn.onclick = function(){ showView('matches'); };
 });
@@ -3033,6 +3142,11 @@ document.addEventListener('DOMContentLoaded', async function(){
 <!-- NEWS -->
 <div class="view" id="view-news">
   <div id="news-content"></div>
+</div>
+
+<!-- VIDEOS -->
+<div class="view" id="view-videos">
+  <div id="videos-content"></div>
 </div>
 
 <!-- MATCH CENTRE -->
@@ -3093,10 +3207,11 @@ document.addEventListener('DOMContentLoaded', async function(){
 </div>
 
 <footer class="site-foot">
-  <p class="foot-brand"><img src="logo-192.png" alt="" width="26" height="26" loading="lazy"><span><b>Overlytix</b> · Beyond the Game. Into Intelligence.</span></p>
+  <p class="foot-brand"><img src="logo-nav.webp" alt="" width="26" height="26" loading="lazy"><span><b>Overlytix</b> · Beyond the Game. Into Intelligence.</span></p>
   <p>Overlytix is independent fan analytics. It is not affiliated with, endorsed by or sponsored by the BCCI, the Indian Premier League or any franchise. Team emblems and player avatars are original artwork created for identification; they are not the official logos of any team. Team names are used only to identify the teams.</p>
   <p>Data: ball-by-ball records from <a href="https://cricsheet.org/" target="_blank" rel="noopener">Cricsheet</a> (ODbL) and official IPL releases.</p>
   <p class="foot-app"><a href="downloads/Overlytix.apk" download>Get the Android app</a> (.apk, Android 8 or later)</p>
+  <p><a href="privacy.html">Privacy</a> · <a href="https://github.com/PrashobhPaul/OverlytiX" target="_blank" rel="noopener">Source code</a></p>
 </footer>
 
 <!-- SCHEDULE VIEW -->

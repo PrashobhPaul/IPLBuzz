@@ -7,3 +7,5 @@ android/app/build/
 android/local.properties
 *.keystore
 *.jks
+_perf/
+videos/out/
