@@ -70,3 +70,71 @@ Full analysis: https://prashobhpaul.github.io/OverlytiX/
 ```
 
 **Tags:** IPL 2026, Purple Cap, most wickets, cricket analytics
+
+## auction-targets-csk-2027.mp4 (14 seconds)
+
+**Title:** IPL 2027 auction: the best-value buys for Chennai Super Kings #Shorts
+
+**Description:**
+
+```
+Chennai Super Kings go into the IPL 2027 auction with Rs 28.05 crore for 6 places (2 overseas) and are short of 1 batter, 2 bowlers. These are the best-value targets in our fair-price model, led by Shahrukh Khan at Rs 10.03 crore. Fair price is our estimate from past performance, not a prediction of what anyone will bid.
+
+Overlytix is independent fan analytics, not affiliated with the BCCI, the IPL or any team. Team emblems are original artwork. Data: Cricsheet (ODbL) and official league releases.
+Full analysis: https://prashobhpaul.github.io/OverlytiX/
+
+#Shorts #IPL #Cricket #CricketAnalytics
+```
+
+**Tags:** IPL auction, IPL 2027, Chennai Super Kings, auction targets, cricket analytics
+
+## auction-targets-mi-2027.mp4 (14 seconds)
+
+**Title:** IPL 2027 auction: the best-value buys for Mumbai Indians #Shorts
+
+**Description:**
+
+```
+Mumbai Indians go into the IPL 2027 auction with Rs 30.25 crore for 9 places (2 overseas) and are short of 2 batters, 4 bowlers. These are the best-value targets in our fair-price model, led by Shahrukh Khan at Rs 10.03 crore. Fair price is our estimate from past performance, not a prediction of what anyone will bid.
+
+Overlytix is independent fan analytics, not affiliated with the BCCI, the IPL or any team. Team emblems are original artwork. Data: Cricsheet (ODbL) and official league releases.
+Full analysis: https://prashobhpaul.github.io/OverlytiX/
+
+#Shorts #IPL #Cricket #CricketAnalytics
+```
+
+**Tags:** IPL auction, IPL 2027, Mumbai Indians, auction targets, cricket analytics
+
+## auction-targets-rcb-2027.mp4 (10 seconds)
+
+**Title:** IPL 2027 auction: the best-value buys for Royal Challengers Bengaluru #Shorts
+
+**Description:**
+
+```
+Royal Challengers Bengaluru go into the IPL 2027 auction with Rs 14.15 crore for 5 places (1 overseas) and are short of 1 batter, 2 all-rounders. These are the best-value targets in our fair-price model, led by Shahrukh Khan at Rs 10.03 crore. Fair price is our estimate from past performance, not a prediction of what anyone will bid.
+
+Overlytix is independent fan analytics, not affiliated with the BCCI, the IPL or any team. Team emblems are original artwork. Data: Cricsheet (ODbL) and official league releases.
+Full analysis: https://prashobhpaul.github.io/OverlytiX/
+
+#Shorts #IPL #Cricket #CricketAnalytics
+```
+
+**Tags:** IPL auction, IPL 2027, Royal Challengers Bengaluru, auction targets, cricket analytics
+
+## auction-targets-srh-2027.mp4 (15 seconds)
+
+**Title:** IPL 2027 auction: the best-value buys for Sunrisers Hyderabad #Shorts
+
+**Description:**
+
+```
+Sunrisers Hyderabad go into the IPL 2027 auction with Rs 40.15 crore for 7 places (3 overseas) and are short of 4 batters, 1 bowler. These are the best-value targets in our fair-price model, led by Shahrukh Khan at Rs 10.03 crore. Fair price is our estimate from past performance, not a prediction of what anyone will bid.
+
+Overlytix is independent fan analytics, not affiliated with the BCCI, the IPL or any team. Team emblems are original artwork. Data: Cricsheet (ODbL) and official league releases.
+Full analysis: https://prashobhpaul.github.io/OverlytiX/
+
+#Shorts #IPL #Cricket #CricketAnalytics
+```
+
+**Tags:** IPL auction, IPL 2027, Sunrisers Hyderabad, auction targets, cricket analytics

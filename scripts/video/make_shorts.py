@@ -109,7 +109,33 @@ def spec_wickets():
                    "tags": [f"IPL {SEASON}", "Purple Cap", "most wickets", "cricket analytics"]}}
 
 
-SPECS = [spec_purse, spec_steals, spec_runs, spec_wickets]
+ROLE = {"bat": "batter", "bowl": "bowler", "ar": "all-rounder", "wk": "wicketkeeper"}
+TARGET_TEAMS = ["CSK", "MI", "RCB", "SRH"]
+
+
+def spec_targets(code):
+    """One team's best-value auction targets, from our own fair-price model. The player rows carry no team emblem:
+    nobody has bought him yet."""
+    T, a, f = teams(), J(f"data/auction/{AUCTION}.json"), J(f"data/auction/fair-{AUCTION}.json")
+    t, ft, name = a["teams"][code], f["teams"][code], T[code]["name"]
+    top = ft["targets"][:5]
+    kicker = f"IPL {AUCTION} auction · {name}"
+    money = lambda v: f"₹{v * 100:.0f} lakh" if v < 1 else f"₹{v:g} cr"      # short, so it fits under a short bar
+    needs = ", ".join(f"{n} {ROLE.get(r, r)}{'s' if n > 1 else ''}" for r, n in ft["needs"].items()) or "nothing in particular"
+    return {"slug": f"auction-targets-{code.lower()}-{AUCTION}", "kicker": kicker if len(kicker) <= 40 else name, "title": ["Best-value buys", f"for {code}"], "format": "cr",
+            "note": f"₹{t['purseLeft']:.2f} crore for {t['slots']} places ({t['overseasSlots']} overseas). Short of: {needs}. "
+                    "Bars show our fair price, an estimate from past performance and not a forecast of the bid. " + NOTE,
+            "cta": "Fair prices for every player in the auction are in the app",
+            "rows": [{"name": p["name"], "initials": initials(p["name"]), "color": T[code]["color"],
+                      "sub": ("overseas " if p.get("overseas") else "") + f"{ROLE.get(p['role'], p['role'])} · base {money(p['base'])}", "value": p["fair"]} for p in top],
+            "yt": {"title": f"IPL {AUCTION} auction: the best-value buys for {name} #Shorts",
+                   "description": f"{name} go into the IPL {AUCTION} auction with Rs {t['purseLeft']:.2f} crore for {t['slots']} places ({t['overseasSlots']} overseas) and are short of {needs}. "
+                                  f"These are the best-value targets in our fair-price model, led by {top[0]['name']} at Rs {top[0]['fair']:.2f} crore. "
+                                  "Fair price is our estimate from past performance, not a prediction of what anyone will bid.",
+                   "tags": ["IPL auction", f"IPL {AUCTION}", name, "auction targets", "cricket analytics"]}}
+
+
+SPECS = [spec_purse, spec_steals, spec_runs, spec_wickets] + [(lambda c=c: spec_targets(c)) for c in TARGET_TEAMS]
 FOOT = ("\n\nOverlytix is independent fan analytics, not affiliated with the BCCI, the IPL or any team. "
         "Team emblems are original artwork. Data: Cricsheet (ODbL) and official league releases.\n"
         "Full analysis: https://prashobhpaul.github.io/OverlytiX/\n\n#Shorts #IPL #Cricket #CricketAnalytics")
