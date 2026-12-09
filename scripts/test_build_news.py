@@ -150,6 +150,50 @@ class Grouping(unittest.TestCase):
                     item("R Ashwin issues clear message to Sanju Samson after India snub, backs IPL redemption route", "Other")])
         self.assertEqual(len(st), 2)
 
+    def test_same_team_is_not_the_same_story(self):
+        # Real headlines, 6 to 9 Dec 2026: three different pieces that only share a team's name or the auction.
+        st = build([item("₹47.45 crore and a wounded squad: How Lucknow Super Giants can engineer a turnaround in IPL 2027 auction"),
+                    item("IPL 2027 Auction: Salary of players retained by Lucknow Super Giants (LSG)", "Other"),
+                    item("IPL 2026: Big money, bigger questions for Lucknow Super Giants", "Third")])
+        self.assertEqual(len(st), 3)
+        # One story told two ways still groups on the player's name.
+        st = build([item("Rishabh Pant retained by Lucknow Super Giants as captain"),
+                    item("Lucknow Super Giants retain Rishabh Pant, confirm him as captain", "Other")])
+        self.assertEqual(len(st), 1)
+
+    def test_only_trusted_publishers_when_a_list_is_given(self):
+        # Owner's rule: BCCI, IPL, ESPNcricinfo, Cricbuzz and the teams' own sites. Everything else is left out,
+        # including stories already stored from other publishers.
+        old = build(real_items())
+        self.assertTrue(any(not N.trusted({"site": x["site"]}, N.TRUSTED_SITES) for s in old for x in s["sources"]))
+        st = N.build(real_items(), old, {}, {}, NOW, N.TRUSTED_SITES)
+        self.assertGreater(len(st), 3)
+        for s in st:
+            for x in s["sources"]:
+                self.assertTrue(x["site"].endswith(N.TRUSTED_SITES), x["site"])
+        self.assertTrue(N.trusted({"site": "www.cricbuzz.com"}, N.TRUSTED_SITES))
+        self.assertFalse(N.trusted({"site": "notcricbuzz.com"}, N.TRUSTED_SITES))
+
+    def test_the_publisher_of_the_shown_headline_is_always_listed(self):
+        # 14 publishers carry it; the official one is the newest. Its link must survive the cap on stored links.
+        its = [item("BCCI clears PBKS-GT trade involving Shedge and Brar", "Paper %d" % i, "paper%d.com" % i, hours_ago=20 - i) for i in range(14)]
+        its.append(item("PBKS-GT complete player trade involving Suryansh Shedge and Gurnoor Brar", "IPL", "iplt20.com", hours_ago=1))
+        st = build(its)
+        self.assertEqual(len(st), 1)
+        self.assertEqual(st[0]["by"], "IPL")
+        self.assertIn("IPL", [x["name"] for x in st[0]["sources"]])
+        self.assertLessEqual(len(st[0]["sources"]), N.MAX_SOURCES_PER_STORY)
+
+    def test_match_squads_page_is_not_news(self):
+        self.assertFalse(N.relevant(item("Cricket match squads | RCB vs GT, Final, IPL 2026")))
+        self.assertFalse(N.relevant(item("- IPL", "IPL", "iplt20.com")))
+
+    def test_espn_addresses_are_one_publisher(self):
+        st = build([item("Perth Scorchers start sales process, to meet an IPL club in Chennai", "ESPN", "espn.com"),
+                    item("Perth Scorchers start sales process, to meet an IPL club in Chennai", "ESPN India", "espn.in", 2),
+                    item("Perth Scorchers start sales process, to meet an IPL club in Chennai", "ESPNcricinfo", "cricinfo.com", 3)])
+        self.assertEqual((len(st), st[0]["status"]), (1, "reported"))
+
     def test_real_feed_has_no_spam(self):
         for s in build(real_items()):
             for x in s["sources"]:

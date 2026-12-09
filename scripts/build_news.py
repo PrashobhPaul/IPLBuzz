@@ -56,12 +56,28 @@ FEEDS = [
     ("google-auction", GOOGLE + urllib.parse.quote('"IPL 2027" auction when:3d'), None),
     ("google-moves", GOOGLE + urllib.parse.quote("IPL trade OR retained OR released OR captain OR injury when:3d"), None),
     ("cricinfo", "https://www.espncricinfo.com/rss/content/story/feeds/0.xml", "cricinfo.xml"),
+    # The same search, asked of each trusted publisher, so the feed is not thin once the others are left out.
+    ("google-cricbuzz", GOOGLE + urllib.parse.quote("IPL site:cricbuzz.com when:3d"), None),
+    ("google-cricinfo", GOOGLE + urllib.parse.quote("IPL site:espncricinfo.com when:3d"), None),
+    ("google-official", GOOGLE + urllib.parse.quote("IPL site:iplt20.com OR site:bcci.tv when:5d"), None),
 ]
 
 # An item from one of these sites makes a story "official".
 OFFICIAL_SITES = ("iplt20.com", "bcci.tv", "chennaisuperkings.com", "mumbaiindians.com", "royalchallengers.com",
                   "kkr.in", "sunrisershyderabad.in", "delhicapitals.in", "punjabkingsipl.in", "rajasthanroyals.com",
                   "gujarattitansipl.com", "lucknowsupergiants.in")
+
+# Owner's rule (9 Dec 2026): news comes only from reliable sources: the BCCI, the IPL, ESPNcricinfo and Cricbuzz,
+# plus the teams' own sites (official announcements). data/news-sources.json can change the list without touching code.
+TRUSTED_SITES = ("bcci.tv", "iplt20.com", "espncricinfo.com", "cricinfo.com", "espn.com", "espn.in", "cricbuzz.com") + OFFICIAL_SITES[2:]
+SOURCES = os.path.join(ROOT, "data", "news-sources.json")
+
+
+def trusted(item, sites):
+    """True when the headline's publisher is on the list (an empty list means no restriction)."""
+    site = (item.get("site") or "").lower()
+    return not sites or any(site == s or site.endswith("." + s) for s in sites)
+
 
 # Never shown: betting, fantasy tips, stream links, galleries, video index pages,
 # and private-life gossip (the feed is about cricket, not players' personal lives).
@@ -71,7 +87,7 @@ JUNK = re.compile(r"\b(dream11|fantasy (?:tips|team|xi|prediction)|betting|bet36
                   r"net worth|birthday|girlfriend|boyfriend|wife|husband|wedding|dating|divorce|"
                   r"fashion|lifestyle|pocket money|luxury (?:car|house|home)s?|"
                   r"auction price (?:&|and) team|auction tracker|live scores?|scorecard|points table|"
-                  r"player profile|squad list)\b|videos? - ipl$|(?:stats|profile|squad|schedule) - ipl(?: 20\d\d)?$", re.I)
+                  r"player profile|squad list|match squads)\b|videos? - ipl$|(?:stats|profile|squad|schedule) - ipl(?: 20\d\d)?$", re.I)
 
 IPL_HINT = re.compile(r"\b(ipl|indian premier league|auction|franchise)\b", re.I)
 
@@ -126,6 +142,11 @@ def domain(url):
     return h[4:] if h.startswith("www.") else h
 
 
+def publisher(source, site):
+    """One name per publisher, whichever of its addresses carried the headline."""
+    return "ESPNcricinfo" if source == "Cricinfo" or (site or "").endswith(("espn.com", "espn.in", "cricinfo.com")) else source
+
+
 def parse_feed(name, raw):
     """RSS bytes -> list of {title, source, site, url, time}. Titles are cleaned of the publisher suffix."""
     items = []
@@ -147,8 +168,7 @@ def parse_feed(name, raw):
                 title = title[: -len(" - " + source)].strip()
         else:
             source, site = ("ESPNcricinfo", "espncricinfo.com") if name == "cricinfo" else (domain(link), domain(link))
-        if source == "Cricinfo":
-            source = "ESPNcricinfo"
+        source = publisher(source, site)
         items.append({"title": title, "source": source, "site": site, "url": link, "time": iso(when)})
     return items
 
@@ -194,7 +214,7 @@ def stale(item):
 
 def relevant(item):
     t = item["title"]
-    if JUNK.search(t) or stale(item):
+    if JUNK.search(t) or stale(item) or len(re.findall(r"[A-Za-z0-9]+", t)) < 3:    # "- IPL" is a page, not a headline
         return False
     return bool(IPL_HINT.search(t) or teams_in(t))
 
@@ -207,9 +227,16 @@ GENERIC = set("ipl 2025 2026 2027 2028 auction mini mega team player india india
               "spotlight goal third consecutive ambition leadership".split())
 
 
+# The words of the team names. Two headlines about the same team are not, for that alone, the same story:
+# counting them made unrelated pieces look like one story carried by many publishers.
+TEAM_WORDS = set("chennai mumbai bengaluru bangalore kolkata hyderabad delhi punjab rajasthan gujarat lucknow".split())
+for _names, _abbr in TEAMS.values():
+    TEAM_WORDS |= tokens(_names.replace("|", " ")) | {_abbr.lower()}
+
+
 def same_story(a, b):
-    """Two headlines are one story when they share enough distinctive words."""
-    a, b = a - GENERIC, b - GENERIC
+    """Two headlines are one story when they share enough distinctive words (team names do not count)."""
+    a, b = a - GENERIC - TEAM_WORDS, b - GENERIC - TEAM_WORDS
     shared = a & b
     if len(shared) < 2 or not a or not b:
         return 0.0
@@ -258,20 +285,20 @@ def story_id(title):
     return hashlib.sha1(key.encode("utf-8")).hexdigest()[:10]
 
 
-def build(items, previous, removed, manual, now):
+def build(items, previous, removed, manual, now, sites=()):
     cutoff = now - dt.timedelta(days=WINDOW_DAYS)
     # previous stories come back as their source items, so they regroup with today's items
     seen, pool, first_id = set(), [], {}
     for st in previous:
         for s in st.get("sources", []):
-            it = {"title": s["title"], "source": s["name"], "site": s.get("site", ""), "url": s["url"], "time": s["time"]}
+            it = {"title": s["title"], "source": publisher(s["name"], s.get("site", "")), "site": s.get("site", ""), "url": s["url"], "time": s["time"]}
             first_id[(it["source"], it["title"])] = st["id"]
             pool.append(it)
-    pool += items
+    pool += [dict(it, source=publisher(it["source"], it.get("site", ""))) for it in items]
     fresh = []
     for it in pool:
         key = (it["source"], it["title"].lower())
-        if key in seen or parse_iso(it["time"]) < cutoff or not relevant(it):
+        if key in seen or parse_iso(it["time"]) < cutoff or not relevant(it) or not trusted(it, sites):
             continue
         seen.add(key)
         fresh.append(it)
@@ -289,7 +316,10 @@ def build(items, previous, removed, manual, now):
         by_pub = {}
         for m in g:                                   # one link per publisher: its newest headline
             by_pub[m["source"]] = m
-        srcs = sorted(by_pub.values(), key=lambda m: m["time"])[:MAX_SOURCES_PER_STORY]
+        srcs = sorted(by_pub.values(), key=lambda m: m["time"])
+        if len(srcs) > MAX_SOURCES_PER_STORY:         # keep the newest links, and always the publisher whose headline is shown
+            shown = [m for m in srcs if m["source"] == lead["source"]][:1]
+            srcs = sorted(shown + [m for m in srcs if m not in shown][-(MAX_SOURCES_PER_STORY - len(shown)):], key=lambda m: m["time"])
         teams = []
         for m in g:
             for c in teams_in(m["title"]):
@@ -353,7 +383,8 @@ def main():
         print("All feeds failed and there is no earlier file.")
         return 1
 
-    stories = build(items, prev.get("stories", []), load(REMOVED, {}), load(MANUAL, {}), now)
+    sites = tuple(x.lower() for x in load(SOURCES, {}).get("sites", [])) or TRUSTED_SITES
+    stories = build(items, prev.get("stories", []), load(REMOVED, {}), load(MANUAL, {}), now, sites)
     counts = {}
     for s in stories:
         counts[s["status"]] = counts.get(s["status"], 0) + 1

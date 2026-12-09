@@ -47,7 +47,7 @@ and the record book of every season since 2008, in one free app that keeps worki
 | **Stats** | Season leaderboards for runs, strike rate, average, wickets, economy, dot balls, Player of the Match awards and more. |
 | **Teams** | Each side's story of the season, key performers, where they finished, and the full squad with captain and coach. |
 | **History** | Every season since 2008: champions, cap winners, title count, all-time records, and head-to-head and all-time team records. |
-| **Overlytix Bot** | An in-app analyst that answers questions from the season data, and works offline. |
+| **Overlytix Analyst** | Answers questions from everything the app holds (players, teams, matches, records since 2008, the auction, the news). It computes and searches on the device: no language model, no server, nothing typed is sent anywhere. |
 
 A season picker at the top switches the whole app between IPL 2025 and IPL 2026.
 

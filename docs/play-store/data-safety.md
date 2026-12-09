@@ -11,7 +11,7 @@ Answers for Play Console > App content > Data safety. They describe the app in t
 ## Things that look like data collection but are not
 
 - **Chosen season and offline copy.** Stored on the device only (localStorage and the browser cache). Never transmitted. Play's form covers data that leaves the device.
-- **In-app assistant.** Answers are computed on the device from the season data. No text is sent anywhere. (`CONFIG.chat.apiKey` is empty; if a hosted model is ever enabled, the typed text becomes collected data and this form must change first.)
+- **In-app assistant.** Answers are computed on the device from the season data. No text is sent anywhere. The analyst (`analyst.js`) is rules, statistics and a ranked search that run in the app; there is no language model and no hosted service behind it, and the code path that could have called one was removed on 9 Dec 2026.
 - **Server logs.** GitHub Pages, which hosts the files, sees the IP address of each request like any web host. The project has no access to those logs.
 - **YouTube.** A video is requested from YouTube only after the user taps it, through the privacy-enhanced player. Google's own disclosure covers the player.
 - **Live scores.** The Firebase read path in the code is switched off (`CONFIG.live.enabled` is false).

@@ -18,7 +18,7 @@ const KEEP = [SHELL, DATA, ASSETS];
 
 // Fetched at install so the very next launch works offline. Everything else is stored as it is used.
 const CORE = [
-  './', './manifest.json', './badges.js', './hub.js', './hub.css', './news.js', './news.css', './videos.js',
+  './', './manifest.json', './badges.js', './hub.js', './hub.css', './news.js', './news.css', './videos.js', './analyst.js',
   './logo-nav.webp', './logo-splash.webp',
   './fonts/teko-var-latin.woff2', './fonts/dm-sans-var-latin.woff2',
   './fonts/barlow-condensed-400-latin.woff2', './fonts/barlow-condensed-600-latin.woff2', './fonts/barlow-condensed-700-latin.woff2',
@@ -69,6 +69,7 @@ self.addEventListener('fetch', (event) => {
 // The page lists what it loaded before this worker took control, so those files are stored too.
 self.addEventListener('message', (event) => {
   const msg = event.data || {};
+  if (msg.type === 'sync') { event.waitUntil(syncAll(event.source)); return; }
   if (msg.type !== 'warm' || !Array.isArray(msg.urls)) return;
   event.waitUntil(Promise.all(msg.urls.slice(0, 120).map(async (u) => {
     try {
@@ -80,6 +81,29 @@ self.addEventListener('message', (event) => {
     } catch (e) { /* skip this one */ }
   })));
 });
+
+/** The Refresh button: ask the central copy whether each stored page and data file has changed, a few at a time.
+    An unchanged file answers in a few hundred bytes, so a refresh stays cheap for the server however many people tap it. */
+async function syncAll(client) {
+  let checked = 0, changed = 0, failed = 0;
+  for (const name of [SHELL, DATA]) {
+    const cache = await caches.open(name);
+    const keys = await cache.keys();
+    for (let i = 0; i < keys.length; i += 6) {
+      await Promise.all(keys.slice(i, i + 6).map(async (req) => {
+        try {
+          const hit = await cache.match(req);
+          const fresh = await fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' });
+          if (!fresh || !fresh.ok) { failed++; return; }
+          checked++;
+          if (hit && differs(hit, fresh)) changed++;
+          await cache.put(req, fresh.clone());
+        } catch (e) { failed++; }
+      }));
+    }
+  }
+  if (client) client.postMessage({ type: 'synced', checked, changed, failed });
+}
 
 /** Fetch from the network and keep the copy. Uses the browser's own cache, so a file just loaded costs nothing. */
 async function store(request) {

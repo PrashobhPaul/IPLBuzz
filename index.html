@@ -942,6 +942,29 @@ nav button.on::after{width:60%}
   .more-open #chat-fab{display:none}
   .site-foot{padding-bottom:84px}
 }
+/* ── Chat: a solid window (the page must not show through), readable type, answers with lists and buttons ── */
+#chat-panel{background:#0c1730;border-color:rgba(255,255,255,.12);box-shadow:0 24px 70px rgba(0,0,0,.65);border-radius:18px}
+#chat-messages{background:#0c1730}
+.cb-row{display:flex;margin-bottom:10px}
+.cb-user{justify-content:flex-end}
+.cb-b{max-width:88%;padding:10px 13px;border-radius:16px 16px 16px 4px;background:#16264a;color:var(--txt);font:400 14.5px/1.5 'DM Sans',sans-serif;overflow-wrap:anywhere}
+.cb-user .cb-b{border-radius:16px 16px 4px 16px;background:var(--gold);color:#04102c;white-space:pre-wrap}
+.cb-b b{font-weight:500;color:#fff}
+.cb-list{margin:6px 0 6px 20px;padding:0}
+.cb-list li{margin:5px 0;padding-left:2px}
+.cb-dim{color:var(--dim2);font-size:12.5px}#sync-btn{width:38px;height:38px;flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#e9eefb;font-size:19px;line-height:1;cursor:pointer}#sync-btn:focus-visible{outline:2px solid #ff8a1f;outline-offset:2px}#sync-btn.busy .sync-ic{display:inline-block;animation:syncspin .9s linear infinite}@keyframes syncspin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){#sync-btn.busy .sync-ic{animation:none}}#sync-note{position:fixed;left:50%;top:64px;transform:translateX(-50%);z-index:60;padding:8px 14px;border-radius:999px;background:#0c1730;border:1px solid rgba(255,255,255,.16);color:#e9eefb;font:500 12.5px/1.2 "DM Sans",system-ui,sans-serif;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.4)}#sync-note:empty{display:none}.cb-hr{border:0;border-top:1px solid rgba(255,255,255,.14);margin:9px 0}
+.cb-st{font:700 11px/1 'Barlow Condensed',sans-serif;letter-spacing:.8px;text-transform:uppercase;color:var(--silver)}
+.cb-st.cb-official{color:var(--green)}.cb-st.cb-widely-reported{color:var(--gold)}.cb-st.cb-unconfirmed{color:var(--amber)}
+.cb-ask,.cb-go{display:inline-block;margin:3px 2px 0 0;padding:5px 11px;border-radius:14px;cursor:pointer;font:500 13px/1.2 'DM Sans',sans-serif;border:1px solid rgba(245,179,1,.45);background:rgba(245,179,1,.08);color:var(--gold)}
+.cb-go{background:var(--gold);color:#04102c;border-color:var(--gold)}
+.cb-list .cb-ask{padding:2px 9px;margin:0 4px 0 0}
+#chat-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+#chat-chips::-webkit-scrollbar{display:none}
+#chat-chips .chat-chip{flex:0 0 auto;white-space:nowrap}
+@media (max-width:720px){
+  #chat-panel{left:8px;right:8px;width:auto;height:min(74vh,640px);bottom:calc(66px + env(safe-area-inset-bottom,0px))}
+  .chat-open #chat-fab{display:none}
+}
 @keyframes sheetUp{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.more-open .more-sheet,.more-open .more-scrim{animation:none}.tabbar button::before{transition:none}}
@@ -960,6 +983,7 @@ nav button.on::after{width:60%}
     <button id="nav-history" onclick="showView('history')">History</button>
   </div>
   <div class="nav-right">
+    <button type="button" id="sync-btn" onclick="syncNow(this)" aria-label="Refresh: check for newer data" title="Refresh"><span class="sync-ic" aria-hidden="true">↻</span></button>
     <select id="season-select" class="season-select" aria-label="Season"><option>IPL 2026</option></select>
   </div>
 </nav>
@@ -979,6 +1003,7 @@ nav button.on::after{width:60%}
   <button type="button" class="vd-more" onclick="showView('videos')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.6"/><path d="m10.4 9.4 4.4 2.6-4.4 2.6z"/></svg><span><b>Videos</b><small>Shorts and featured analysis, newest first</small></span></button>
   <a class="ms-app" href="downloads/Overlytix.apk" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 11 12 15.5 16.5 11M5 20h14"/></svg><span><b>Get the Android app</b><small>Opens at once, even on a slow connection</small></span></a>
 </div>
+<div id="sync-note" role="status"></div>
 <div id="app-update" hidden role="status"><span>A newer version is ready</span><button type="button" onclick="location.reload()">Refresh</button></div>
 
 <script src="badges.js"></script>
@@ -1003,13 +1028,6 @@ const CONFIG = {
     enabled: false,
     firebaseUrl: 'https://iplbuzz-2de05-default-rtdb.asia-southeast1.firebasedatabase.app',
     cricApiKey: (document.getElementById('api-key') || {}).value || ''
-  },
-  // AI analyst — set chat.apiKey (or wire a proxy) to enable the live LLM;
-  // otherwise the built-in offline analyst answers from the season data.
-  chat: {
-    apiKey: '',                               // set to enable the hosted LLM
-    endpoint: 'https://api.anthropic.com/v1/messages',
-    model: 'claude-sonnet-4-20250514'
   }
 };
 
@@ -2942,120 +2960,76 @@ async function sendChatMessage(){
   renderChatMessages();
 }
 
-// Uses the hosted LLM when CONFIG.chat.apiKey is set (kept wired for future
-// seasons); otherwise answers instantly from the offline season analyst.
-async function getChatReply(message){
-  if(CONFIG.chat && CONFIG.chat.apiKey){
-    try {
-      var context = {
-        season: CONFIG.seasonLabel,
-        matches: MATCHES.filter(function(m){ return m.status==='completed'; }).map(function(m){
-          return { no:m.no, stage:m.stage, teams:[m.t1,m.t2], result:m.result, pom:m.playerOfMatch }; }),
-        points: POINTS, stats: buildPlayerStats(), pom: getPlayerOfMatchStats()
-      };
-      var res = await fetch(CONFIG.chat.endpoint, {
-        method:'POST',
-        headers:{ 'Content-Type':'application/json', 'x-api-key':CONFIG.chat.apiKey,
-                  'anthropic-version':'2023-06-01', 'anthropic-dangerous-direct-browser-access':'true' },
-        body: JSON.stringify({ model: CONFIG.chat.model, max_tokens: 1000, messages:[{ role:'user',
-          content: 'You are Overlytix Bot, an analyst for '+CONFIG.seasonLabel+'. Data:\n'+JSON.stringify(context)+'\n\nQ: '+message+'\nAnswer concisely with exact numbers.' }] })
-      });
-      if(res.ok){ var d = await res.json(); if(d.content && d.content[0]) return d.content[0].text; }
-    } catch(e){ /* fall through to offline analyst */ }
-  }
-  return new Promise(function(resolve){ setTimeout(function(){ resolve(answerLocally(message)); }, 300); });
+// Answers come from analyst.js: looked up and computed on this device from the app's own data.
+// There is no language model and no server behind it, so a question costs nothing and goes nowhere.
+// The analyst is 85 KB that most visits never need, so it is fetched the first time the window is opened, not at start-up.
+var _analyst = null;
+function loadAnalyst(){
+  return _analyst || (_analyst = new Promise(function(done, fail){
+    if(window.Analyst) return done();
+    var s = document.createElement('script'); s.src = 'analyst.js';
+    s.onload = function(){ done(); try{ var y = CONFIG.auctionSeason || 2027, d = './data/', sw = navigator.serviceWorker;   // keep the analyst's data for offline use
+      if(sw && sw.controller) sw.controller.postMessage({type:'warm', urls:[d+'auction/'+y+'.json', d+'auction/fair-'+y+'.json', d+'auction/'+CONFIG.season+'.json', d+'auction/report-'+CONFIG.season+'.json', d+'history/seasons.json', d+'history/records.json', d+'history/teams.json', d+'history/h2h.json', d+'history/players.json', d+'names.json', d+'news.json', d+'seasons/'+CONFIG.season+'/impact.json'].map(function(u){ return new URL(u, location.href).href; })}); }catch(e){} }; s.onerror = function(){ _analyst = null; fail(new Error('analyst.js did not load')); };
+    document.head.appendChild(s);
+  }));
+}
+function chatEsc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function getChatReply(message){
+  return loadAnalyst().then(function(){ return Analyst.answer(message); })
+    .catch(function(){ return 'The analyst could not be loaded. Check your connection and try again.'; });
 }
 
-function answerLocally(msg){
-  var q = (msg||'').toLowerCase();
-  var stats = buildPlayerStats();
-  var bat = stats.bat.slice().sort(function(a,b){return b.runs-a.runs;});
-  var bowl = stats.bowl.slice().sort(function(a,b){return b.wkts-a.wkts || a.runs-b.runs;});
-  var pom = getPlayerOfMatchStats() || [];
-  var finalM = MATCHES.find(function(m){ return m.stage === 'Final'; });
-  var teamName = function(ab){ return TEAMS[ab] ? TEAMS[ab].name : ab; };
-
-  // Team mentioned?
-  var teamAb = null;
-  Object.keys(TEAMS).forEach(function(ab){
-    var t = TEAMS[ab];
-    if(q.indexOf(ab.toLowerCase())>=0 || (t && t.name && q.indexOf(t.name.toLowerCase())>=0)) teamAb = ab;
-  });
-
-  var has = function(){ for(var i=0;i<arguments.length;i++){ if(q.indexOf(arguments[i])>=0) return true; } return false; };
-
-  if(has('champion','won ipl','win ipl','winner of ipl','who won','trophy','title') && !teamAb
-     && !has('cap','wicket','run','point','table','standing','score','fifty','fifties','hundred','six')){
-    if(finalM){
-      var champ = finalM.result.split(' ')[0];
-      var runner = finalM.t1===champ?finalM.t2:finalM.t1;
-      return '🏆 '+teamName(champ)+' are the '+CONFIG.seasonLabel+' champions!\n\nThey beat '+teamName(runner)+' in the Final — '+finalM.result+'. Player of the Match: '+finalM.playerOfMatch+'.';
-    }
+// Refresh: bring this device level with the central copy. The service worker asks whether each stored file has changed
+// (cheap when it has not) and the page reloads only if something did. Taps closer than 20 s apart are not sent.
+var _lastSync = 0;
+function syncNow(btn){
+  var note = document.getElementById('sync-note'), say = function(t){ btn.classList.remove('busy'); btn.disabled = false; if(note){ note.textContent = t; clearTimeout(note._t); note._t = setTimeout(function(){ note.textContent = ''; }, 4000); } };
+  var hhmm = function(){ return new Date().toLocaleTimeString('en-IN', {hour:'2-digit', minute:'2-digit'}); };
+  if(Date.now() - _lastSync < 20000){ say('Checked a moment ago'); return; }
+  _lastSync = Date.now();
+  var sw = navigator.serviceWorker;
+  if(!(sw && sw.controller)){ location.reload(); return; }
+  btn.classList.add('busy'); btn.disabled = true; if(note) note.textContent = 'Checking…';
+  var timer = setTimeout(function(){ sw.removeEventListener('message', heard); say('No connection. Showing your saved copy.'); }, 15000);
+  function heard(e){
+    var m = e.data || {}; if(m.type !== 'synced') return;
+    clearTimeout(timer); sw.removeEventListener('message', heard);
+    if(m.changed > 0){ if(note) note.textContent = 'Updated. Reloading…'; location.reload(); }
+    else say(m.checked ? 'Up to date · checked ' + hhmm() : 'No connection. Showing your saved copy.');
   }
-  if(has('orange cap','most run','top run','highest run','leading run')){
-    var o = bat[0];
-    return o ? '🟠 Orange Cap: '+o.name+' ('+teamName(o.team)+') with '+o.runs+' runs at a strike rate of '+o.sr+' — '+o.fifties+' fifties, '+o.hundreds+' hundreds, HS '+o.hs+(o.hsNo?'*':'')+'.' : 'No batting data available.';
-  }
-  if(has('purple cap','most wicket','top wicket','leading wicket','best bowler')){
-    var w = bowl[0];
-    return w ? '🟣 Purple Cap: '+w.name+' ('+teamName(w.team)+') with '+w.wkts+' wickets, economy '+w.econ+', best figures '+w.best+'.' : 'No bowling data available.';
-  }
-  if(has('most six','biggest hitter')){
-    var s = stats.bat.slice().sort(function(a,b){return b.sixes-a.sixes;})[0];
-    return s ? '6️⃣ Most sixes: '+s.name+' ('+teamName(s.team)+') smashed '+s.sixes+' sixes this season.' : 'No data.';
-  }
-  if(has('player of the match','most awards','mvp','most valuable','most pom')){
-    var p = pom[0];
-    return p ? '⭐ Most Player-of-the-Match awards: '+p.name+' ('+teamName(p.team)+') with '+p.awards+' award'+(p.awards>1?'s':'')+'.' : 'No POM data.';
-  }
-  if(has('points','table','standing','final table','league')){
-    var lines = POINTS.slice(0,6).map(function(p,i){ return (i+1)+'. '+p.team+' — '+p.pts+' pts ('+p.w+'W '+p.l+'L, NRR '+p.nrr+')'; });
-    return '📊 Final '+CONFIG.seasonLabel+' standings:\n'+lines.join('\n')+'\n\nTop 4 qualified for the playoffs.';
-  }
-  if(teamAb){
-    var pt = POINTS.find(function(p){ return p.team===teamAb; });
-    var pos = POINTS.findIndex(function(p){ return p.team===teamAb; })+1;
-    var isChamp = finalM && finalM.result.split(' ')[0]===teamAb;
-    var isRunner = finalM && (finalM.t1===teamAb||finalM.t2===teamAb) && !isChamp;
-    var extra = isChamp ? ' They went on to win the title! 🏆' : isRunner ? ' They finished runners-up in the Final.' : (pos<=4 ? ' They reached the playoffs.' : '');
-    return pt ? teamName(teamAb)+' finished '+pos+(pos===1?'st':pos===2?'nd':pos===3?'rd':'th')+' in the league with '+pt.pts+' points ('+pt.w+' wins, '+pt.l+' losses, NRR '+pt.nrr+').'+extra
-              : 'I have data on all 10 teams — try asking about their record or the points table.';
-  }
-  // Default
-  var champTxt = finalM ? teamName(finalM.result.split(' ')[0])+' won '+CONFIG.seasonLabel+'. ' : '';
-  return '🏏 '+CONFIG.seasonLabel+' is complete! '+champTxt+'Ask me about the champions, the Orange Cap, the Purple Cap, the final points table, or any team\'s season.';
+  sw.addEventListener('message', heard);
+  sw.controller.postMessage({type:'sync'});
 }
 
 function renderChatMessages(){
   var box = document.getElementById('chat-messages');
   if(!box) return;
+  // What the reader typed is shown as text, never as markup. Replies are built and escaped by analyst.js.
   box.innerHTML = chatHistory.map(function(m){
     var isUser = m.role==='user';
-    return '<div style="display:flex;justify-content:'+(isUser?'flex-end':'flex-start')+';margin-bottom:10px">'+
-      '<div style="max-width:82%;padding:10px 13px;border-radius:'+(isUser?'14px 14px 3px 14px':'14px 14px 14px 3px')+';'+
-        'background:'+(isUser?'var(--gold)':'var(--s2)')+';'+
-        'color:'+(isUser?'#000':'var(--txt)')+';'+
-        'font-family:Barlow Condensed,sans-serif;font-size:14px;line-height:1.6;white-space:pre-wrap">'+
-        m.content+
-      '</div>'+
-    '</div>';
+    return '<div class="cb-row '+(isUser?'cb-user':'cb-bot')+'"><div class="cb-b">'+(isUser ? chatEsc(m.content) : m.content)+'</div></div>';
   }).join('');
   box.scrollTop = box.scrollHeight;
+  if(!box._wired){
+    box._wired = true;
+    box.addEventListener('click', function(e){
+      var b = e.target.closest('button'); if(!b) return;
+      if(b.hasAttribute('data-ask')) quickChat(b.getAttribute('data-ask'));
+      else if(b.hasAttribute('data-go')){ toggleChat(); showView(b.getAttribute('data-go')); }
+      else if(b.hasAttribute('data-match')){ toggleChat(); viewMatch(b.getAttribute('data-match')); }
+    });
+  }
 }
 
 function toggleChat(){
   chatOpen = !chatOpen;
   var panel = document.getElementById('chat-panel');
   var btn   = document.getElementById('chat-fab');
+  document.body.classList.toggle('chat-open', chatOpen);
   if(panel){
     panel.style.display = chatOpen ? 'flex' : 'none';
     if(chatOpen && chatHistory.length===0){
-      // Send welcome
-      chatHistory.push({
-        role:'assistant',
-        content: '🏏 Hey! I\'m Overlytix Bot — your IPL season analyst.\n\nPick a season at the top, then ask me anything:\n• "Who won IPL 2026?"\n• "Who won the Orange Cap?"\n• "Who won the Purple Cap?"\n• "Show me the final points table"\n• "How did RCB\'s season go?"'
-      });
-      renderChatMessages();
+      getChatReply('hello').then(function(html){ chatHistory.push({role:'assistant', content: html}); renderChatMessages(); });
     }
   }
   if(btn) btn.innerHTML = chatOpen ? '✕' : '🏏';
@@ -3222,8 +3196,8 @@ document.addEventListener('DOMContentLoaded', async function(){
   <div id="chat-header">
     <div id="chat-header-logo">🏏</div>
     <div id="chat-header-info">
-      <div id="chat-header-title">Overlytix Bot</div>
-      <div id="chat-header-sub"><div class="live-dot"></div>AI Cricket Analyst</div>
+      <div id="chat-header-title">Overlytix Analyst</div>
+      <div id="chat-header-sub"><div class="live-dot"></div>Answers from our data, on your device</div>
     </div>
     <button onclick="toggleChat()" style="background:none;border:none;color:var(--dim2);font-size:18px;cursor:pointer;padding:4px">✕</button>
   </div>
@@ -3236,15 +3210,16 @@ document.addEventListener('DOMContentLoaded', async function(){
   </div>
 
   <div id="chat-chips">
-    <button class="chat-chip" onclick="quickChat('Who won the title?')">🏆 Champions</button>
-    <button class="chat-chip" onclick="quickChat('Who won the Orange Cap?')">🟠 Orange Cap</button>
-    <button class="chat-chip" onclick="quickChat('Who won the Purple Cap?')">🟣 Purple Cap</button>
-    <button class="chat-chip" onclick="quickChat('Show me the final points table')">📊 Points table</button>
-    <button class="chat-chip" onclick="quickChat('Who won the most Player of the Match awards?')">⭐ Most POM</button>
+    <button class="chat-chip" onclick="quickChat('Trades this week')">Trades this week</button>
+    <button class="chat-chip" onclick="quickChat('Latest news')">Latest news</button>
+    <button class="chat-chip" onclick="quickChat('Purse left')">Purse left</button>
+    <button class="chat-chip" onclick="quickChat('Biggest bargains')">Biggest bargains</button>
+    <button class="chat-chip" onclick="quickChat('Orange Cap')">Orange Cap</button>
+    <button class="chat-chip" onclick="quickChat('Points table')">Points table</button>
   </div>
 
   <div id="chat-input-row">
-    <textarea id="chat-input" rows="1" placeholder="Ask about scores, stats, predictions…" onkeydown="chatKeyDown(event)"></textarea>
+    <textarea id="chat-input" rows="1" placeholder="Ask about a player, team, match, auction or news" onkeydown="chatKeyDown(event)"></textarea>
     <button id="chat-send" onclick="sendChatMessage()">➤</button>
   </div>
 </div>

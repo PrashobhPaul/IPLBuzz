@@ -1,0 +1,22 @@
+{
+ "_note": "Publishers whose headlines the app shows. Owner's rule: reliable sources only. A site matches with its subdomains. Remove this file to fall back to the list in scripts/build_news.py.",
+ "sites": [
+  "bcci.tv",
+  "iplt20.com",
+  "espncricinfo.com",
+  "cricinfo.com",
+  "espn.com",
+  "espn.in",
+  "cricbuzz.com",
+  "chennaisuperkings.com",
+  "mumbaiindians.com",
+  "royalchallengers.com",
+  "kkr.in",
+  "sunrisershyderabad.in",
+  "delhicapitals.in",
+  "punjabkingsipl.in",
+  "rajasthanroyals.com",
+  "gujarattitansipl.com",
+  "lucknowsupergiants.in"
+ ]
+}
