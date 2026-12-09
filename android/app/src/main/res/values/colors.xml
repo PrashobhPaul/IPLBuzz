@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The logo artwork's own navy, also used by the web app's loading screen -->
+    <color name="navy">#010C2C</color>
+</resources>

@@ -1,0 +1,58 @@
+plugins {
+    id "com.android.application"
+}
+
+// Overlytix for Android: a thin shell around the live web app.
+// Everything the reader sees comes from https://prashobhpaul.github.io/OverlytiX/, so the
+// app updates whenever the site does. Rebuild only when something in this folder changes.
+//
+// Signing: the release key is NOT in this repository. Pass it in through the environment:
+//   OVERLYTIX_KEYSTORE (path), OVERLYTIX_KEYSTORE_PASSWORD, OVERLYTIX_KEY_ALIAS, OVERLYTIX_KEY_PASSWORD
+// Without them, `gradle assembleRelease` still builds, but the APK is unsigned and cannot be installed.
+def keystorePath = System.getenv("OVERLYTIX_KEYSTORE")
+
+android {
+    namespace "com.prashobhpaul.overlytix"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.prashobhpaul.overlytix"
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName "1.0.0"
+    }
+
+    signingConfigs {
+        release {
+            if (keystorePath) {
+                storeFile file(keystorePath)
+                storePassword System.getenv("OVERLYTIX_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("OVERLYTIX_KEY_ALIAS")
+                keyPassword System.getenv("OVERLYTIX_KEY_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt")
+            if (keystorePath) signingConfig signingConfigs.release
+        }
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+    }
+}

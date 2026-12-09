@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Overlytix</title>
+<style>
+  html,body{height:100%;margin:0}
+  body{display:grid;place-items:center;background:radial-gradient(120% 78% at 50% 44%,#021038 0%,#010b2b 55%,#00071f 100%);
+    color:#e9eefb;font:400 16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+  img{width:132px;height:132px;display:block;margin:0 auto 18px}
+  h1{font-size:22px;font-weight:600;margin:0 0 8px}
+  p{margin:0 auto 22px;max-width:30ch;color:#9fb0d6}
+  button{font:600 15px/1 system-ui,sans-serif;color:#010c2c;background:#f5b301;border:0;border-radius:24px;padding:14px 28px}
+  button:active{transform:scale(.97)}
+</style>
+</head>
+<body>
+<main>
+  <img src="logo.png" alt="Overlytix">
+  <h1>You're offline</h1>
+  <p>Overlytix needs a connection the first time it opens. After that, the last season data stays on your phone.</p>
+  <button type="button" onclick="go()">Try again</button>
+</main>
+<script>
+  var HOME = 'https://prashobhpaul.github.io/OverlytiX/';
+  function go(){ location.replace(HOME); }
+</script>
+</body>
+</html>

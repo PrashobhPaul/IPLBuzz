@@ -832,6 +832,7 @@ nav button.on::after{width:60%}
 .site-foot{max-width:920px;margin:28px auto 0;padding:18px 18px 90px;border-top:1px solid var(--bd);font-size:11.5px;line-height:1.55;color:var(--dim)}
 .site-foot p+p{margin-top:6px}
 .foot-brand{display:flex;align-items:center;gap:9px}
+.in-app .foot-app{display:none}
 .foot-brand img{width:26px;height:26px;border-radius:6px;flex-shrink:0}
 .site-foot b{color:var(--dim2)}
 .site-foot a{color:var(--dim2)}
@@ -851,6 +852,8 @@ nav button.on::after{width:60%}
 </div>
 <div id="busy" aria-hidden="true"><i></i></div>
 <script>
+// Inside the Android app (its browser signature carries "OverlytixApp") there is no point offering the download.
+if(/OverlytixApp\//.test(navigator.userAgent)) document.documentElement.classList.add('in-app');
 // Loader: one loading language for the whole app.
 //   Loader.done()            fade the loading screen out (safe to call more than once)
 //   Loader.busy(true|false)  thin bar under the header, for a season switch
@@ -1503,8 +1506,33 @@ function showView(viewId){
   // renderSchedule() is kept below for reuse in future seasons with upcoming fixtures.
   updateDataStamp(viewId);
   if(targetView){ window.scrollTo({top:0,behavior:'auto'}); Premium.enhance(targetView); }
-  if(navBtn && history.replaceState) history.replaceState(null,'',viewId==='home'?location.pathname:'#'+viewId);
+  recordView(viewId);
 }
+
+// ── Back button (browser, installed app, Android) ──
+// The history stack is kept shallow on purpose: Home, then one section, then one match.
+// Back from a match returns to its list, back from a section returns Home, back at Home leaves the app.
+var _hist = [], _hIdx = 0, _fromBack = false, _navMatch = null;
+function recordView(viewId){
+  if(!history.pushState) return;
+  var st = { v:viewId, m:(viewId==='match-detail' ? _navMatch : null), d:_hIdx };
+  var url = viewId==='home' ? location.pathname+location.search : '#'+(viewId==='match-detail' ? 'matches' : viewId);
+  var cur = _hist[_hIdx], prev = _hIdx>0 ? _hist[_hIdx-1] : null;
+  try{
+    if(_fromBack || !cur){ _hist[_hIdx] = st; history.replaceState(st,'',url); return; }       // first view, or arrived by Back
+    if(prev && prev.v===st.v && prev.m===st.m){ history.back(); return; }                         // stepping back to where we came from
+    if(viewId==='home' && _hIdx>0 && _hist[0] && _hist[0].v==='home'){ history.go(-_hIdx); return; }
+    var deeper = (viewId==='match-detail' && cur.v!=='match-detail') || (_hIdx===0 && viewId!==cur.v);
+    if(deeper){ _hIdx++; st.d = _hIdx; _hist.length = _hIdx; _hist[_hIdx] = st; history.pushState(st,'',url); }
+    else { _hist[_hIdx] = st; history.replaceState(st,'',url); }
+  }catch(e){}
+}
+window.addEventListener('popstate', function(e){
+  var st = e.state; if(!st || !st.v) return;
+  _hIdx = st.d || 0; _hist[_hIdx] = st; _fromBack = true;
+  try{ if(st.v==='match-detail' && st.m!=null) viewMatch(st.m); else showView(st.v); }
+  finally{ _fromBack = false; }
+});
 
 // ═══════════════ PREMIUM INTERACTIONS ═══════════════
 var Premium = (function(){
@@ -2169,6 +2197,7 @@ function renderMatches(){
 }
 
 function viewMatch(matchId){
+  _navMatch = matchId;
   showView('match-detail');
   renderMatchDetail(matchId);
 }
@@ -3067,6 +3096,7 @@ document.addEventListener('DOMContentLoaded', async function(){
   <p class="foot-brand"><img src="logo-192.png" alt="" width="26" height="26" loading="lazy"><span><b>Overlytix</b> · Beyond the Game. Into Intelligence.</span></p>
   <p>Overlytix is independent fan analytics. It is not affiliated with, endorsed by or sponsored by the BCCI, the Indian Premier League or any franchise. Team emblems and player avatars are original artwork created for identification; they are not the official logos of any team. Team names are used only to identify the teams.</p>
   <p>Data: ball-by-ball records from <a href="https://cricsheet.org/" target="_blank" rel="noopener">Cricsheet</a> (ODbL) and official IPL releases.</p>
+  <p class="foot-app"><a href="downloads/Overlytix.apk" download>Get the Android app</a> (.apk, Android 8 or later)</p>
 </footer>
 
 <!-- SCHEDULE VIEW -->

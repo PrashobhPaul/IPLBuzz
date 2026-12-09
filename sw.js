@@ -1,4 +1,4 @@
-const VERSION = 'overlytix-v14';
+const VERSION = 'overlytix-v15';
 const STATIC_CACHE = `${VERSION}-static`;
 const DATA_CACHE = `${VERSION}-data`;
 
@@ -57,6 +57,8 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
+  // The Android download is large and must never be cached or served stale.
+  if (/\.apk$/i.test(url.pathname)) return;
   // Live auction file: always from the network (the page polls it with a cache-busting query).
   if (/\/data\/auction\/live-\d+\.json$/.test(url.pathname)) return;
   // News: newest first. The last copy is kept only for reading offline.
