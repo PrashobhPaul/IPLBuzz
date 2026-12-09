@@ -1,0 +1,23 @@
+{
+ "_how": "Channels whose video titles are read for the players they discuss (owner's choice, 10 Dec 2026). kind: 'expert' (a professional analyst or newsroom) or 'fan' (a supporter's view: shown with that label). Add a channel with its name and channel id (starts with UC).",
+ "channels": [
+  {
+   "name": "Cricbuzz",
+   "channelId": "UCSRQXk5yErn4e14vN76upOw",
+   "url": "https://www.youtube.com/@cricbuzz",
+   "kind": "expert"
+  },
+  {
+   "name": "R Ashwin",
+   "channelId": "UCYbge2419-UBBDyv6frJ3jA",
+   "url": "https://www.youtube.com/@AshwinRavi99",
+   "kind": "expert"
+  },
+  {
+   "name": "Ashwath Bobo",
+   "channelId": "UCHvCjdydhU45Om-50eVXM0A",
+   "url": "https://www.youtube.com/@ashwathbobo",
+   "kind": "fan"
+  }
+ ]
+}

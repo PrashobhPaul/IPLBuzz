@@ -58,7 +58,7 @@
     [/\bpower ?play\b/g, 'powerplay'], [/\bdeath overs?\b|\bat the death\b|\bslog overs?\b/g, 'death'], [/\bmiddle overs?\b/g, 'middle'], [/\b(last|previous) (season|year)\b/g, 'lastseason'],
     [/\bpoints? table\b|\bstandings\b|\bleague table\b/g, 'table'], [/\bnet run rate\b/g, 'nrr'], [/\bfinal (auction )?list\b|\bauction list\b|\bauction pool\b/g, 'finallist'],
     [/\bqualifier (one|1)\b|\bq1\b/g, 'qualifier1'], [/\bqualifier (two|2)\b|\bq2\b/g, 'qualifier2'], [/\b(first|opening) (match|game)\b/g, 'opening'], [/\ball ?rounders?\b/g, 'allrounder'],
-    [/\bwicket ?keepers?\b|\bkeepers?\b/g, 'keeper'], [/\bwho will win\b|\bwill win\b/g, 'predict'], [/\bthis week\b|\btoday\b|\byesterday\b/g, 'recent']];
+    [/\bwicket ?keepers?\b|\bkeepers?\b/g, 'keeper'], [/\bwho will win\b|\bwill win\b/g, 'predict'], [/\bthis week\b|\btoday\b|\byesterday\b/g, 'recent'], [/\bin the talk\b|\bexpert (talk|views?|picks?|opinions?)\b|\bfan views?\b/g, 'experts']];
   var SYN = {};
   function syn(canon, words) { SYN[canon] = canon; words.split(' ').forEach(function (w) { SYN[w] = canon; }); }
   syn('runs', 'run scored scorer scorers scoring'); syn('wickets', 'wicket wkt wkts'); syn('sixes', 'six maximums hitter hitters'); syn('fours', 'four boundary boundaries');
@@ -66,7 +66,7 @@
   syn('price', 'prices sold bought paid cost costs salary fetched fetch bid'); syn('captain', 'skipper captained captaincy'); syn('coach', 'coaches');
   syn('venue', 'venues stadium ground grounds'); syn('champion', 'champions winner winners trophy trophies title titles'); syn('won', 'win wins beat defeated');
   syn('news', 'headlines latest rumour rumours rumor rumors update updates happening buzz'); syn('trade', 'trades traded transfer transfers swap swapped');
-  syn('injury', 'injured injuries fitness'); syn('catches', 'catch caught fielder fielders fielding'); syn('stumpings', 'stumping stumped'); syn('ducks', 'duck'); syn('dismiss', 'dismissed dismissal dismissals dismisses'); syn('replace', 'replaced replacement replacements'); syn('retain', 'retained retention retentions kept'); syn('release', 'released releases'); syn('squad', 'squads players roster lineup');
+  syn('injury', 'injured injuries fitness'); syn('catches', 'catch caught fielder fielders fielding'); syn('stumpings', 'stumping stumped'); syn('ducks', 'duck'); syn('dismiss', 'dismissed dismissal dismissals dismisses'); syn('experts', 'expert pundit pundits analysts linked'); syn('replace', 'replaced replacement replacements'); syn('retain', 'retained retention retentions kept'); syn('release', 'released releases'); syn('squad', 'squads players roster lineup');
   syn('purse', 'budget money funds'); syn('auction', 'auctions'); syn('slots', 'slot vacancies'); syn('target', 'targets'); syn('bargain', 'bargains steal steals');
   syn('bust', 'overpaid flop flops busts waste wasted'); syn('costliest', 'expensive priciest'); syn('most', 'top highest best leading maximum leader leaders biggest largest');
   syn('least', 'lowest fewest worst smallest'); syn('compare', 'vs versus comparison better'); syn('predict', 'prediction predictions favourite favourites favorite favorites');
@@ -683,6 +683,27 @@
     });
   }
 
+  // Expert talk: who the expert and fan channels are discussing for each team (data/experts.json), beside our own price.
+  function expertAnswer(x, player) {
+    return J('./data/experts.json').then(function (d) {
+      if (!d || !d.teams) return 'The expert talk could not be loaded just now. ' + ask('Latest news');
+      var fair = {}; ((x.fair && x.fair.players) || []).forEach(function (p) { fair[p.name] = p; });
+      var who = function (by) { var seen = {}; return by.filter(function (b) { return !seen[b.channel] && (seen[b.channel] = 1); }).map(function (b) {
+        return esc(b.channel) + (b.kind === 'fan' ? ' (fan view)' : '') + (/^[A-Za-z0-9_-]{11}$/.test(b.id) ? ' <a class="cb-link" href="https://www.youtube.com/watch?v=' + b.id + '" target="_blank" rel="noopener">video</a>' : ''); }).join(', '); };
+      var price = function (n) { var f = fair[n]; return f && f.fair != null ? '; our fair price <b>' + cr(f.fair) + '</b>' : f && f.base ? '; base ' + cr(f.base) + ', no fair price from us' : ''; };
+      var foot = dim('Named in the titles of the channels credited: discussed, not recommended. Prices are our own estimate.');
+      if (player) {
+        var rows = []; Object.keys(d.teams).forEach(function (t) { d.teams[t].forEach(function (r) { if (r.player === player.name) rows.push(esc(tname(t)) + ': ' + who(r.by)); }); });
+        return rows.length ? '<b>' + esc(player.name) + ', in the talk</b>' + price(player.name).replace('; ', ' (') + (price(player.name) ? ')' : '') + list(rows) + foot : 'No channel we follow has named ' + esc(player.name) + ' for a team in a video title in the last ' + (d.windowDays || 21) + ' days. ' + ask('His auction status', player.name + ' auction');
+      }
+      var code = x.teams.filter(function (t) { return TEAMS[t]; })[0], a = x.a27 && code && x.a27.teams[code];
+      if (code) return (d.teams[code] ? '<b>In the talk for ' + esc(tname(code)) + '</b>' + list(d.teams[code].map(function (r) { return ask(r.player) + ', ' + who(r.by) + price(r.player); })) : 'No channel we follow has named a player for ' + esc(tname(code)) + ' in a video title in the last ' + (d.windowDays || 21) + ' days.<br>') +
+        (a ? esc(tname(code)) + ' have ' + cr(a.purseLeft) + ' for ' + a.slots + ' places. ' : '') + foot + ' ' + ask('Best-value targets', tname(code) + ' targets');
+      var codes = Object.keys(d.teams);
+      return codes.length ? '<b>In the talk before the auction</b>' + list(codes.map(function (t) { return ask(tname(t), 'expert talk ' + tname(t)) + ': ' + d.teams[t].map(function (r) { return esc(r.player); }).join(', '); })) + foot : 'Nothing in the talk yet: no channel we follow has named a player for a team in a video title in the last ' + (d.windowDays || 21) + ' days.';
+    });
+  }
+
   // ── 4. Search: every fact the app holds, ranked (BM25, with fuzzy and prefix matching for words it has not seen) ──
   function tok(s) { return norm(s).split(' ').filter(function (w) { return w && !STOP[w]; }).map(function (w) { return w.length > 4 && w.charAt(w.length - 1) === 's' ? w.slice(0, -1) : w; }); }
   var IX = null, IXfor = null;
@@ -787,6 +808,7 @@
     var newsy = /\b(news|headlines?|rumou?rs?|buzz|unconfirmed)\b/.test(raw) || c.trade || c.injury || ((c.news || c.recent) && !stats && !x.matchNo && !x.stage);
     if (newsy) return newsAnswer(x, strong && strong.p);
     if (c.h2h && cur.length < 2) return 'Name two teams and I will list their meetings. ' + ask('RCB vs GT') + ' ' + ask('CSK vs MI');
+    if (c.experts) return expertAnswer(x, strong && strong.p);
     if (strong && rival && (c.compare || rival.score >= 3) && !x.old) return compare(x, strong, rival);
     if (strong && !(cur.length && (c.squad || c.purse || c.slots || c.target))) return playerRoute(x, strong, others);
 

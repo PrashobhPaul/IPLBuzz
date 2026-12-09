@@ -118,6 +118,7 @@ with sync_playwright() as p:
         fact("career records are held from 2008", "V Kohli" in says("most runs all time")[0])
         fact("another season's scorecards load on demand", "IPL 2025" in says("virat kohli 2025")[0])
         fact("dismissals are read from the scorecard lines", "Out" in says("how did kohli get out")[0] and "catches" in says("most catches")[0].lower())
+        a = says("expert talk csk")[0]; fact("expert talk is credited and marked as discussion", ("In the talk for Chennai Super Kings" in a and "discussed, not recommended" in a) or "No channel we follow" in a)
         a = says("asdfgh qwerty zzz")[0]; fact("nonsense is declined, with suggestions", ("could not find" in a or "no data on" in a) and "data-ask" in a)
         a = says("<img src=x onerror=alert(1)>")[0]; fact("typed markup never comes back as markup", "<img" not in a and "onerror=" not in a.replace("&lt;", ""))
         fact("an answer takes well under a second", says("kohli strike rate")[1] < 300)

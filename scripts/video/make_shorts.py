@@ -119,19 +119,26 @@ def spec_targets(code):
     T, a, f = teams(), J(f"data/auction/{AUCTION}.json"), J(f"data/auction/fair-{AUCTION}.json")
     t, ft, name = a["teams"][code], f["teams"][code], T[code]["name"]
     top = ft["targets"][:5]
+    try:                                                    # who is talking about whom for this team (scripts/build_expert_talk.py)
+        talk = {x["player"]: sorted({b["channel"] + (" (fan view)" if b.get("kind") == "fan" else "") for b in x["by"]}) for x in J("data/experts.json").get("teams", {}).get(code, [])}
+    except (OSError, ValueError):
+        talk = {}
+    said = sorted({c for v in talk.values() for c in v})
     kicker = f"IPL {AUCTION} auction · {name}"
     money = lambda v: f"₹{v * 100:.0f} lakh" if v < 1 else f"₹{v:g} cr"      # short, so it fits under a short bar
     needs = ", ".join(f"{n} {ROLE.get(r, r)}{'s' if n > 1 else ''}" for r, n in ft["needs"].items()) or "nothing in particular"
     return {"slug": f"auction-targets-{code.lower()}-{AUCTION}", "kicker": kicker if len(kicker) <= 40 else name, "title": ["Best-value buys", f"for {code}"], "format": "cr",
             "note": f"₹{t['purseLeft']:.2f} crore for {t['slots']} places ({t['overseasSlots']} overseas). Short of: {needs}. "
-                    "Bars show our fair price, an estimate from past performance and not a forecast of the bid. " + NOTE,
+                    "Bars show our fair price, an estimate from past performance and not a forecast of the bid. "
+                    + ("In the talk: " + "; ".join(f"{n} ({', '.join(v)})" for n, v in talk.items()) + ". " if talk else "") + NOTE,
             "cta": "Fair prices for every player in the auction are in the app",
             "rows": [{"name": p["name"], "initials": initials(p["name"]), "color": T[code]["color"],
-                      "sub": ("overseas " if p.get("overseas") else "") + f"{ROLE.get(p['role'], p['role'])} · base {money(p['base'])}", "value": p["fair"]} for p in top],
+                      "sub": ("overseas " if p.get("overseas") else "") + ROLE.get(p["role"], p["role"]) + (" · in the talk" if p["name"] in talk else f" · base {money(p['base'])}"), "value": p["fair"]} for p in top],
             "yt": {"title": f"IPL {AUCTION} auction: the best-value buys for {name} #Shorts",
                    "description": f"{name} go into the IPL {AUCTION} auction with Rs {t['purseLeft']:.2f} crore for {t['slots']} places ({t['overseasSlots']} overseas) and are short of {needs}. "
                                   f"These are the best-value targets in our fair-price model, led by {top[0]['name']} at Rs {top[0]['fair']:.2f} crore. "
-                                  "Fair price is our estimate from past performance, not a prediction of what anyone will bid.",
+                                  "Fair price is our estimate from past performance, not a prediction of what anyone will bid."
+                                  + (f" Players being talked about for them, from the video titles of {', '.join(said)}: {', '.join(talk)}." if talk else ""),
                    "tags": ["IPL auction", f"IPL {AUCTION}", name, "auction targets", "cricket analytics"]}}
 
 
