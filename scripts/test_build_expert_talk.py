@@ -40,6 +40,15 @@ class ExpertTalk(unittest.TestCase):
         self.assertEqual(d["items"][0]["teams"], ["CSK"])
         self.assertNotIn("SECRET", json.dumps(d))
 
+    def test_shorts_are_followed_and_marked(self):
+        rows = X.parse_feed(feed(("AAAAAAAAAA1", "IPL 2027: Who can CSK buy at the auction?", "2026-12-08")))
+        shorts = X.parse_feed(feed(("BBBBBBBBBB2", "RCB WILL GO ALL OUT FOR TRENT BOULT! #iplauction", "2026-12-09")))
+        merged = X.merge_feeds(rows, rows, shorts + rows[:0])
+        self.assertEqual([(e["id"], bool(e.get("short"))) for e in merged], [("BBBBBBBBBB2", True), ("AAAAAAAAAA1", False)])
+        d = X.build([("R Ashwin", merged)], FAIR, NOW)
+        self.assertEqual([(i["id"], i["short"]) for i in d["items"]], [("BBBBBBBBBB2", True), ("AAAAAAAAAA1", False)])
+        self.assertTrue(d["teams"]["RCB"][0]["by"][0]["short"])
+
     def test_the_owners_notes_are_added(self):
         d = self.build(manual=[{"team": "SRH", "player": "Trent Boult", "channel": "Cricbuzz", "id": "FCApCXh39Ng", "title": "Who can SRH buy?", "published": "2026-12-08"}])
         self.assertTrue(d["teams"]["SRH"][0]["by"][0]["curated"])

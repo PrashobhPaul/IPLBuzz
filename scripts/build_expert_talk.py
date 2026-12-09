@@ -60,6 +60,21 @@ def parse_feed(xml_text):
     return out
 
 
+def read_feed(query):
+    return parse_feed(urllib.request.urlopen(urllib.request.Request("https://www.youtube.com/feeds/videos.xml?" + query, headers={"User-Agent": UA}), timeout=30).read())
+
+
+def merge_feeds(uploads, long_form, shorts):
+    """One list of a channel's recent uploads from its three feeds (each holds the latest 15), with Shorts marked.
+    Reading the long-video and Shorts lists separately means a burst of Shorts cannot push a video out unseen."""
+    by = {}
+    for e in list(uploads) + list(long_form):
+        by.setdefault(e["id"], dict(e))
+    for e in shorts:
+        by.setdefault(e["id"], dict(e))["short"] = True
+    return sorted(by.values(), key=lambda e: e["published"], reverse=True)
+
+
 def pool_index(fair):
     """Names we can recognise: every player on the final auction list, by full name and, when it is his alone, by surname."""
     players = [p for p in (fair or {}).get("players", []) if p.get("inFinal") is not False]
@@ -98,11 +113,11 @@ def build(feeds, fair, now, manual=(), kinds=None):
             if when < cutoff or not (ABOUT.search(e["title"]) or teams) or not (teams or players):
                 continue
             item = {"id": e["id"], "title": e["title"], "channel": channel, "published": e["published"],
-                    "url": "https://www.youtube.com/watch?v=" + e["id"], "teams": teams, "players": players, "kind": kinds.get(channel, "expert")}
+                    "url": "https://www.youtube.com/watch?v=" + e["id"], "teams": teams, "players": players, "kind": kinds.get(channel, "expert"), "short": bool(e.get("short"))}
             items.append(item)
             if len(teams) == 1:
                 for p in players:
-                    by_team.setdefault(teams[0], {}).setdefault(p, []).append({"channel": channel, "kind": kinds.get(channel, "expert"), "id": e["id"], "title": e["title"], "published": e["published"]})
+                    by_team.setdefault(teams[0], {}).setdefault(p, []).append({"channel": channel, "kind": kinds.get(channel, "expert"), "id": e["id"], "title": e["title"], "published": e["published"], "short": bool(e.get("short"))})
     for m in manual:                                        # the owner's own notes from watching a video
         if m.get("team") in TEAMS and m.get("player") and m.get("channel"):
             by_team.setdefault(m["team"], {}).setdefault(m["player"], []).append(
@@ -113,16 +128,21 @@ def build(feeds, fair, now, manual=(), kinds=None):
                  for code, named in sorted(by_team.items())}
     return {"generatedAt": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "season": AUCTION, "windowDays": WINDOW_DAYS,
             "note": "Players named in the titles of expert channels' videos, and the owner's notes. Discussed, not recommended.",
-            "items": items[:60], "teams": teams_out}
+            "items": items[:80], "teams": teams_out}
 
 
 def main():
     cfg, now, feeds, health = load(CONFIG, {}), dt.datetime.now(dt.timezone.utc), [], []
     for ch in cfg.get("channels", []):
         try:
-            raw = urllib.request.urlopen(urllib.request.Request(
-                "https://www.youtube.com/feeds/videos.xml?channel_id=" + ch["channelId"], headers={"User-Agent": UA}), timeout=30).read()
-            entries = parse_feed(raw)
+            cid, extra = ch["channelId"], []
+            uploads = read_feed("channel_id=" + cid)
+            for prefix in ("UULF", "UUSH"):                  # YouTube's own lists of a channel's long videos and of its Shorts
+                try:
+                    extra.append(read_feed("playlist_id=" + prefix + cid[2:]))
+                except Exception:
+                    extra.append([])                         # the uploads feed above still covers the channel
+            entries = merge_feeds(uploads, extra[0], extra[1])
             feeds.append((ch["name"], entries)); health.append({"channel": ch["name"], "ok": True, "uploads": len(entries)})
         except Exception as e:                               # one channel failing must not empty the file
             health.append({"channel": ch["name"], "ok": False, "error": str(e)[:120]})

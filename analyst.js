@@ -699,8 +699,10 @@
       var code = x.teams.filter(function (t) { return TEAMS[t]; })[0], a = x.a27 && code && x.a27.teams[code];
       if (code) return (d.teams[code] ? '<b>In the talk for ' + esc(tname(code)) + '</b>' + list(d.teams[code].map(function (r) { return ask(r.player) + ', ' + who(r.by) + price(r.player); })) : 'No channel we follow has named a player for ' + esc(tname(code)) + ' in a video title in the last ' + (d.windowDays || 21) + ' days.<br>') +
         (a ? esc(tname(code)) + ' have ' + cr(a.purseLeft) + ' for ' + a.slots + ' places. ' : '') + foot + ' ' + ask('Best-value targets', tname(code) + ' targets');
-      var codes = Object.keys(d.teams);
-      return codes.length ? '<b>In the talk before the auction</b>' + list(codes.map(function (t) { return ask(tname(t), 'expert talk ' + tname(t)) + ': ' + d.teams[t].map(function (r) { return esc(r.player); }).join(', '); })) + foot : 'Nothing in the talk yet: no channel we follow has named a player for a team in a video title in the last ' + (d.windowDays || 21) + ' days.';
+      var codes = Object.keys(d.teams), latest = (d.items || []).filter(function (i) { return /^[A-Za-z0-9_-]{11}$/.test(i.id); }).slice(0, 5).map(function (i) {
+        return esc(i.channel) + (i.short ? ' ' + dim('Short') : '') + ': ' + esc(i.title) + ' <a class="cb-link" href="https://www.youtube.com/watch?v=' + i.id + '" target="_blank" rel="noopener">watch</a> ' + dim(esc(ago(i.published))); });
+      var tail = latest.length ? '<br><b>Latest from the channels we follow</b>' + list(latest) : '';
+      return (codes.length ? '<b>In the talk before the auction</b>' + list(codes.map(function (t) { return ask(tname(t), 'expert talk ' + tname(t)) + ': ' + d.teams[t].map(function (r) { return esc(r.player); }).join(', '); })) + foot : 'Nothing in the talk yet: no channel we follow has named a player for a team in a video title in the last ' + (d.windowDays || 21) + ' days.') + tail;
     });
   }
 

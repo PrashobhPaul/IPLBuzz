@@ -10,7 +10,7 @@ name: Expert talk
 # - On working branches it only runs the tests.
 on:
   schedule:
-    - cron: "23 */2 * * *"
+    - cron: "13,43 * * * *"
   workflow_dispatch:
   push:
     branches: ["main", "claude/**"]

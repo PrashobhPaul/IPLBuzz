@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-09T21:36:08Z",
+ "generatedAt": "2026-12-09T21:45:40Z",
  "season": "2027",
  "windowDays": 21,
  "note": "Players named in the titles of expert channels' videos, and the owner's notes. Discussed, not recommended.",
@@ -16,7 +16,8 @@
    "players": [
     "Trent Boult"
    ],
-   "kind": "fan"
+   "kind": "fan",
+   "short": false
   },
   {
    "id": "3IxLBS_NPd0",
@@ -35,7 +36,8 @@
     "LSG"
    ],
    "players": [],
-   "kind": "fan"
+   "kind": "fan",
+   "short": false
   },
   {
    "id": "xJ9As1NuPrA",
@@ -47,7 +49,8 @@
     "SRH"
    ],
    "players": [],
-   "kind": "expert"
+   "kind": "expert",
+   "short": true
   },
   {
    "id": "FCApCXh39Ng",
@@ -59,7 +62,8 @@
     "SRH"
    ],
    "players": [],
-   "kind": "expert"
+   "kind": "expert",
+   "short": false
   },
   {
    "id": "zgwvwCuYLCI",
@@ -71,7 +75,8 @@
     "RCB"
    ],
    "players": [],
-   "kind": "expert"
+   "kind": "expert",
+   "short": true
   },
   {
    "id": "YCHNV5pIEuU",
@@ -83,7 +88,8 @@
     "RCB"
    ],
    "players": [],
-   "kind": "expert"
+   "kind": "expert",
+   "short": false
   },
   {
    "id": "N1zWTlyGqrg",
@@ -95,7 +101,8 @@
     "CSK"
    ],
    "players": [],
-   "kind": "expert"
+   "kind": "expert",
+   "short": true
   },
   {
    "id": "609TG8asI_I",
@@ -107,7 +114,8 @@
     "CSK"
    ],
    "players": [],
-   "kind": "expert"
+   "kind": "expert",
+   "short": false
   },
   {
    "id": "_JBCS9IUwKI",
@@ -119,7 +127,8 @@
     "MI"
    ],
    "players": [],
-   "kind": "expert"
+   "kind": "expert",
+   "short": false
   },
   {
    "id": "WXPYG7v6BfM",
@@ -133,7 +142,8 @@
    "players": [
     "Trent Boult"
    ],
-   "kind": "expert"
+   "kind": "expert",
+   "short": true
   },
   {
    "id": "8RzMw1j-SYY",
@@ -148,7 +158,8 @@
     "Ben Stokes",
     "Trent Boult"
    ],
-   "kind": "expert"
+   "kind": "expert",
+   "short": false
   },
   {
    "id": "P33R2IY9Drw",
@@ -161,7 +172,8 @@
     "LSG"
    ],
    "players": [],
-   "kind": "expert"
+   "kind": "expert",
+   "short": true
   },
   {
    "id": "l2RaFoAXruQ",
@@ -173,7 +185,47 @@
     "CSK"
    ],
    "players": [],
-   "kind": "expert"
+   "kind": "expert",
+   "short": true
+  },
+  {
+   "id": "ccLwfjncS_Q",
+   "title": "ROHIT SHARMA STILL THE BEST MAN TO LEAD MI. #rohitsharma",
+   "channel": "R Ashwin",
+   "published": "2026-11-28T04:35:59+00:00",
+   "url": "https://www.youtube.com/watch?v=ccLwfjncS_Q",
+   "teams": [
+    "MI"
+   ],
+   "players": [],
+   "kind": "expert",
+   "short": true
+  },
+  {
+   "id": "MdRpaiHO_hw",
+   "title": "🚨 𝐓𝐇𝐄 𝐇𝐈𝐓𝐌𝐀𝐍 𝐈𝐒 𝐁𝐀𝐂𝐊 𝐀𝐓 𝐓𝐇𝐄 𝐇𝐄𝐋𝐌! 💙 Rohit Sharma named Mumbai Indians captain for #IPL2027 🔥",
+   "channel": "Cricbuzz",
+   "published": "2026-11-27T12:20:20+00:00",
+   "url": "https://www.youtube.com/watch?v=MdRpaiHO_hw",
+   "teams": [
+    "MI"
+   ],
+   "players": [],
+   "kind": "expert",
+   "short": true
+  },
+  {
+   "id": "_HYBZm6tK1I",
+   "title": "Mumbai Cha Raja Rohit Returns as MI Captain | Siraj's Exclusion | Is Cricket Falling Behind in R&D?",
+   "channel": "R Ashwin",
+   "published": "2026-11-27T12:16:20+00:00",
+   "url": "https://www.youtube.com/watch?v=_HYBZm6tK1I",
+   "teams": [
+    "MI"
+   ],
+   "players": [],
+   "kind": "expert",
+   "short": false
   }
  ],
  "teams": {
@@ -186,14 +238,16 @@
       "kind": "fan",
       "id": "6P7_oO-jG6g",
       "title": "CSK's Auction Strategy? 6 Slots with 2 Overseas, ₹28.05 Crores Purse | Will They Go For Trent Boult?",
-      "published": "2026-12-09T08:33:29+00:00"
+      "published": "2026-12-09T08:33:29+00:00",
+      "short": false
      },
      {
       "channel": "R Ashwin",
       "kind": "expert",
       "id": "8RzMw1j-SYY",
       "title": "Should CSK Target Ben Stokes? Who Will Land Trent Boult? | CSK's Probable Bids | Ash x PDogg",
-      "published": "2026-11-30T10:01:15+00:00"
+      "published": "2026-11-30T10:01:15+00:00",
+      "short": false
      }
     ]
    },
@@ -205,7 +259,8 @@
       "kind": "expert",
       "id": "8RzMw1j-SYY",
       "title": "Should CSK Target Ben Stokes? Who Will Land Trent Boult? | CSK's Probable Bids | Ash x PDogg",
-      "published": "2026-11-30T10:01:15+00:00"
+      "published": "2026-11-30T10:01:15+00:00",
+      "short": false
      }
     ]
    }
@@ -219,7 +274,8 @@
       "kind": "expert",
       "id": "WXPYG7v6BfM",
       "title": "RCB WILL GO ALL OUT FOR TRENT BOULT! #iplauction #rcb #trentboult",
-      "published": "2026-12-01T13:41:24+00:00"
+      "published": "2026-12-01T13:41:24+00:00",
+      "short": true
      }
     ]
    }
@@ -229,17 +285,22 @@
   {
    "channel": "Cricbuzz",
    "ok": true,
-   "uploads": 15
+   "uploads": 30
   },
   {
    "channel": "R Ashwin",
    "ok": true,
-   "uploads": 15
+   "uploads": 30
+  },
+  {
+   "channel": "Harsha Bhogle",
+   "ok": true,
+   "uploads": 30
   },
   {
    "channel": "Ashwath Bobo",
    "ok": true,
-   "uploads": 15
+   "uploads": 30
   }
  ]
 }
