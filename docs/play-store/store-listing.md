@@ -51,6 +51,6 @@ Do not add "official", "IPL app", player names as keywords, or any sponsor or br
 |---|---|---|
 | App icon | 512 x 512 PNG | `docs/play-store/graphics/icon-512.png` |
 | Feature graphic | 1024 x 500 | `docs/play-store/graphics/feature-1024x500.png` |
-| Phone screenshots | 2 to 8, 9:16, each side 320 to 3840 px | `docs/play-store/graphics/phone-*.png` (1080 x 1920) |
+| Phone screenshots | 2 to 8, 9:16, each side 320 to 3840 px | `docs/play-store/graphics/phone-*.jpg` (1080 x 1920) |
 
 `scripts/brand/make_play_graphics.py` regenerates all of them from the live app and the logo.

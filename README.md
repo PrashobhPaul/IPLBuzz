@@ -76,7 +76,7 @@ The IPL 2027 player auction starts in Goa at 11:00 Indian Standard Time (IST). U
 
 Overlytix is a progressive web app (PWA): it installs from the browser, launches like a native app and keeps working with no network.
 
-- **Android app:** download [Overlytix.apk](https://prashobhpaul.github.io/OverlytiX/downloads/Overlytix.apk) and open it. Android will ask you to allow installs from your browser, because the app is not on the Play Store yet. Needs Android 8 or later. The app shows the live site, so it stays current without reinstalling.
+- **Android app:** download [Overlytix.apk](https://prashobhpaul.github.io/OverlytiX/downloads/Overlytix.apk) (every version is also under [Releases](https://github.com/PrashobhPaul/OverlytiX/releases)) and open it. Android will ask you to allow installs from your browser, because the app is not on the Play Store yet. Needs Android 8 or later. The app shows the live site, so it stays current without reinstalling.
 - **Android or iPhone, without the download:** open the [live app](https://prashobhpaul.github.io/OverlytiX/), then choose **Add to Home Screen**.
 - **Desktop (Chrome or Edge):** open the [live app](https://prashobhpaul.github.io/OverlytiX/) and click the **Install** icon in the address bar.
 
@@ -95,7 +95,7 @@ Overlytix is a progressive web app (PWA): it installs from the browser, launches
 - **News labels are set by rule, not by a reporter.** A story is marked Unconfirmed from the wording of its headlines, and Widely reported from the number of publishers carrying it. Neither means it is true. We show headlines and links only, and take a story down when it proves wrong.
 - **Fair prices are estimates.** They show what a player's recent impact is worth, not what a team will bid, and one season's impact only weakly predicts the next.
 - **Runs Added covers batting and bowling only.** Fielding, wicketkeeping and captaincy are not counted.
-- **The Android app is a shell around the live site.** It needs a connection the first time it opens, and it is installed from a download, not from the Play Store.
+- **The Android app is a shell around the live site** with a copy of the app packed inside, so it opens at once and works offline; news and live data still need a connection. It is installed from a download, not from the Play Store yet.
 - **No official logos or player photos.** Team emblems and player avatars are our own artwork, used only to tell teams and players apart.
 
 ## What's next

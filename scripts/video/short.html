@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Overlytix Short</title>
+<style>
+/* One 1080 x 1920 frame of an Overlytix Short. Nothing here animates by itself:
+   render(t) places everything for time t, so every frame can be captured exactly. */
+@font-face{font-family:'Teko';src:url(../../fonts/teko-var-latin.woff2) format('woff2');font-weight:500 700}
+@font-face{font-family:'Teko';src:url(../../fonts/teko-var-latin-ext.woff2) format('woff2');font-weight:500 700;unicode-range:U+20A0-20C0}
+@font-face{font-family:'DM Sans';src:url(../../fonts/dm-sans-var-latin.woff2) format('woff2');font-weight:400 500}
+@font-face{font-family:'DM Sans';src:url(../../fonts/dm-sans-var-latin-ext.woff2) format('woff2');font-weight:400 500;unicode-range:U+20A0-20C0}
+@font-face{font-family:'Barlow Condensed';src:url(../../fonts/barlow-condensed-700-latin.woff2) format('woff2');font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#010c2c}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;color:#eef2fc;font-family:'DM Sans',sans-serif;
+  background:radial-gradient(120% 60% at 80% 4%,rgba(30,143,255,.38),transparent 60%),radial-gradient(90% 50% at 0% 100%,rgba(255,122,26,.16),transparent 62%),linear-gradient(180deg,#06173f 0%,#010c2c 46%,#00061a 100%)}
+#stage::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.022) 0 2px,transparent 2px 46px);pointer-events:none}
+.head{position:absolute;left:72px;top:150px;display:flex;align-items:center;gap:22px}
+.head img{width:92px;height:92px;border-radius:22px}
+.head b{font:700 66px/1 'Teko',sans-serif;letter-spacing:3px;padding-top:8px}
+.head b i{font-style:normal;color:#ffb21f}
+.kick{position:absolute;left:72px;top:318px;font:700 46px/1 'Barlow Condensed',sans-serif;letter-spacing:5px;text-transform:uppercase;color:#ffb21f}
+.title{position:absolute;left:72px;right:72px;top:384px;font:700 118px/.94 'Teko',sans-serif;letter-spacing:.5px;text-wrap:balance}
+.title span{display:block}
+#rows{position:absolute;left:60px;right:60px}
+.row{position:absolute;left:0;right:0;display:grid;grid-template-columns:86px auto 1fr auto;align-items:center;column-gap:22px;padding:0 26px;border-radius:26px}
+.row .hl{position:absolute;inset:0;border-radius:26px;background:linear-gradient(90deg,rgba(255,178,31,.20),rgba(255,178,31,.05));border:2px solid rgba(255,178,31,.6);opacity:0}
+.rk{font:600 62px/1 'Teko',sans-serif;color:#7f93c2;text-align:center;padding-top:8px}
+.bd{position:relative;border-radius:50%;display:grid;place-items:center;background:#0b1c45;border:4px solid var(--c,#37527f);overflow:visible}
+.bd img{width:100%;height:100%;border-radius:50%;object-fit:contain;display:block}
+.bd .in{font:700 40px/1 'Barlow Condensed',sans-serif;letter-spacing:1px;color:#fff}
+.bd .tm{position:absolute;right:-12px;bottom:-10px;width:48%;height:48%;border-radius:50%;background:#010c2c;border:3px solid #010c2c}
+.nm{min-width:0}
+.nm b{display:block;font-weight:500;font-size:44px;line-height:1.08;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nm small{display:block;font-size:29px;color:#9fb0d6;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr{display:block;height:12px;border-radius:8px;background:rgba(255,255,255,.09);margin-top:14px;overflow:hidden}
+.tr i{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,#1e8fff,#ffc21f 70%,#ff7a1a)}
+.vl{font:600 74px/1 'Teko',sans-serif;color:#ffc21f;text-align:right;padding-top:10px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.vl small{font:500 30px/1 'DM Sans',sans-serif;color:#c9d3ea;margin-left:6px}
+.note{position:absolute;left:72px;right:72px;top:1552px;font-size:25px;line-height:1.35;color:#7f93c2}
+#outro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;text-align:center;padding:0 90px 180px;opacity:0;
+  background:radial-gradient(90% 55% at 50% 42%,rgba(6,28,84,.97),rgba(1,10,38,.985) 70%)}
+#outro img{width:300px;height:300px;border-radius:64px}
+#outro .w{font:700 150px/1 'Teko',sans-serif;letter-spacing:6px}
+#outro .w i{font-style:normal;color:#ffb21f}
+#outro .l{font:500 52px/1.2 'DM Sans',sans-serif}
+#outro .s{font-size:36px;color:#9fb0d6}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="head" id="head"><img src="../../logo.png" alt=""><b>OVERLY<i>TIX</i></b></div>
+  <div class="kick" id="kick"></div>
+  <div class="title" id="title"></div>
+  <div id="rows"></div>
+  <div class="note" id="note"></div>
+  <div id="outro"><img src="../../logo.png" alt=""><div class="w">OVERLY<i>TIX</i></div><div class="l" id="cta"></div><div class="s">Beyond the Game. Into Intelligence.</div></div>
+</div>
+<script>
+(function(){
+  var S = window.SPEC, N = S.rows.length;
+  var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+  var clamp = function(x){ return Math.max(0, Math.min(1, x)); };
+  var ease = function(x){ x = clamp(x); return 1 - Math.pow(1 - x, 3); };
+  var fmt = function(v){
+    if (S.format === 'cr') return '₹' + v.toFixed(2) + '<small>cr</small>';
+    if (S.format === 'signed') return (v >= 0 ? '+' : '−') + Math.abs(Math.round(v)) + (S.unit ? '<small>' + esc(S.unit) + '</small>' : '');
+    return Math.round(v) + (S.unit ? '<small>' + esc(S.unit) + '</small>' : '');
+  };
+  document.getElementById('kick').textContent = S.kicker;
+  document.getElementById('title').innerHTML = S.title.map(function(l){ return '<span>' + esc(l) + '</span>'; }).join('');
+  document.getElementById('note').textContent = S.note;
+  document.getElementById('cta').textContent = S.cta;
+
+  // Rows fill the band between the title and the note, whatever the count.
+  var top = 384 + S.title.length * 111 + 46, bottom = 1520, rowH = Math.min(168, (bottom - top) / N), badge = Math.min(104, rowH - 20);
+  var rows = document.getElementById('rows'); rows.style.top = top + 'px'; rows.style.height = (bottom - top) + 'px';
+  var max = Math.max.apply(null, S.rows.map(function(r){ return Math.abs(r.value); })) || 1;
+  rows.innerHTML = S.rows.map(function(r, i){
+    var art = r.emblem ? '<img src="../../logos/' + esc(r.emblem) + '.webp" alt="">' : '<span class="in">' + esc(r.initials || '') + '</span>' + (r.team ? '<img class="tm" src="../../logos/' + esc(r.team) + '.webp" alt="">' : '');
+    return '<div class="row" style="top:' + (i * rowH) + 'px;height:' + (rowH - 10) + 'px"><span class="hl"></span><span class="rk">' + (i + 1) + '</span>' +
+      '<span class="bd" style="width:' + badge + 'px;height:' + badge + 'px;--c:' + esc(r.color || '#37527f') + '">' + art + '</span>' +
+      '<span class="nm"><b>' + esc(r.name) + '</b>' + (r.sub ? '<small>' + esc(r.sub) + '</small>' : '') + '<span class="tr"><i></i></span></span><span class="vl"></span></div>';
+  }).join('');
+  if (rowH < 120) { rows.querySelectorAll('.nm b').forEach(function(e){ e.style.fontSize = '38px'; }); rows.querySelectorAll('.nm small').forEach(function(e){ e.style.display = 'none'; }); rows.querySelectorAll('.vl').forEach(function(e){ e.style.fontSize = '62px'; }); rows.querySelectorAll('.rk').forEach(function(e){ e.style.fontSize = '52px'; }); }
+  var els = Array.prototype.slice.call(rows.children);
+
+  // Timeline (seconds): title in, rows revealed from last place up to first, a hold on the leader, then the sign-off.
+  var T0 = 1.7, STEP = N > 7 ? 1.0 : 1.75, HOLD = 1.6, OUT = 3.2;
+  var tRows = T0 + N * STEP, tOut = tRows + HOLD;
+  window.DURATION = tOut + OUT;
+  window.POSTER_AT = tRows + HOLD * 0.6;
+  var head = document.getElementById('head'), kick = document.getElementById('kick'), title = document.getElementById('title'), note = document.getElementById('note'), outro = document.getElementById('outro');
+  var lines = Array.prototype.slice.call(title.children);
+
+  window.render = function(t){
+    var a = ease(t / 0.5);
+    head.style.opacity = a; head.style.transform = 'translateY(' + (1 - a) * -24 + 'px)';
+    var k = ease((t - 0.25) / 0.5); kick.style.opacity = k; kick.style.transform = 'translateX(' + (1 - k) * -30 + 'px)';
+    lines.forEach(function(l, i){ var p = ease((t - 0.4 - i * 0.16) / 0.6); l.style.opacity = p; l.style.transform = 'translateY(' + (1 - p) * 46 + 'px)'; });
+    note.style.opacity = ease((t - 1.1) / 0.6);
+    els.forEach(function(el, i){
+      var start = T0 + (N - 1 - i) * STEP, p = (t - start);
+      var show = ease(p / 0.4), grow = ease((p - 0.15) / Math.min(0.9, STEP * 0.8)), r = S.rows[i];
+      el.style.opacity = show; el.style.transform = 'translateX(' + (1 - show) * 60 + 'px)';
+      el.querySelector('.tr i').style.width = (Math.abs(r.value) / max * 100 * grow) + '%';
+      el.querySelector('.vl').innerHTML = fmt(r.value * grow);
+      var lead = i === 0 ? clamp((t - tRows + 0.2) / 0.5) : 0;
+      el.querySelector('.hl').style.opacity = lead * (0.82 + 0.18 * Math.sin((t - tRows) * 5));
+    });
+    var o = ease((t - tOut) / 0.6); outro.style.opacity = o; outro.style.transform = 'scale(' + (1.04 - 0.04 * o) + ')';
+  };
+  window.render(0);
+  window.READY = Promise.all([document.fonts.ready].concat(Array.prototype.map.call(document.images, function(im){ return im.complete ? null : new Promise(function(r){ im.onload = im.onerror = r; }); })));
+})();
+</script>
+</body>
+</html>
