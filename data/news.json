@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-11T15:53:49Z",
+ "generatedAt": "2026-12-11T21:52:38Z",
  "windowDays": 5,
  "counts": {
+  "reported": 17,
   "analysis": 3,
-  "reported": 15,
   "unconfirmed": 1,
   "official": 2
  },
@@ -46,15 +46,34 @@
  ],
  "stories": [
   {
+   "id": "0dc543e68a",
+   "title": "IPL 2027 auction: Stokes, Hope, Avesh among players set for big bids",
+   "by": "ESPNcricinfo",
+   "status": "reported",
+   "teams": [],
+   "firstSeen": "2026-12-11T18:03:00Z",
+   "lastUpdate": "2026-12-11T18:03:00Z",
+   "publishers": 1,
+   "sources": [
+    {
+     "name": "ESPNcricinfo",
+     "site": "cricinfo.com",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOU3dac3lhNHlCMnp6NFNlLVNaOU8yWEJTZTlKVHVRS3dxaWEyQy1OYTRpNHBjb05PWFJqYmVRcmZwY1UzXzlQUGhBUUFNMmxYVFJUQzZYRDRlX09GZzEwVUh6OEFiNnRxOUZrME9qc1dSQ1V4c29VVlJDSnVqOTFxR1Q3YmNPZld6MUwxS09ndWljTWFOMm90SDlkZ1Q5YklhWWstR3F4TWJFRFZvOGdBSXE1bl85a1paNWfSAcsBQVVfeXFMTldMbkEtR3VwY2owbnBhNmxETXlnMVIxY25Sd0ZCQkRJSzAxSV9oU1lZMjhjaml1c0l6VE5Vd2dWbVVIR2Q4TkNHWG90eGZKczFtREwzMUZ6dlFVTzF3VHVBR196RzVvR3BXZGFoTmhyVVo5VXNMNnZyTU1MX2Zya0NMdy1hRWpyRDJJNXJaNzBEV3ZQOWk4aWIta0MzMlhTeW0zWnpaN3dHSU9wM0tLRzVoY3dTMUZQRklQeUQ1cjJ0NVp2UXdXSXB1NFk?oc=5",
+     "title": "IPL 2027 auction: Stokes, Hope, Avesh among players set for big bids",
+     "time": "2026-12-11T18:03:00Z"
+    }
+   ]
+  },
+  {
    "id": "3313fa441b",
    "title": "IPL 2027: Who can PBKS buy at the auction?",
    "by": "Cricbuzz",
    "status": "analysis",
    "teams": [
     "KKR",
-    "DC",
     "LSG",
     "RR",
+    "DC",
     "PBKS"
    ],
    "firstSeen": "2026-12-09T17:02:02Z",
@@ -183,17 +202,10 @@
    "teams": [
     "DC"
    ],
-   "firstSeen": "2026-12-10T08:00:00Z",
+   "firstSeen": "2026-12-11T05:40:18Z",
    "lastUpdate": "2026-12-11T05:40:18Z",
-   "publishers": 2,
+   "publishers": 1,
    "sources": [
-    {
-     "name": "ESPNcricinfo",
-     "site": "cricinfo.com",
-     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPZHFOaThvMkRwaGlVc0pxdXFDMjh2eEd6b3FGX1J1ekZ5VlRBVXc1NGJpXzVBWUE3alBuMEk3anMyZzBOaEUtTnVTaUl1LWl0UmlsTE5vRGlBR2dycWJhVktVX3R6RmVPV0xZM2Q3cjFVQnBmZ2ZzaE9qOGh3c2p0cTJJWnBYYVJrcWZkb2w1aFlyMjVQb3l3elZSM1Z1SUpZcUZFblJiTFNTdHI4NTNlei1tT2FuTEYyN0E?oc=5",
-     "title": "IPL 2027 - Chatter - Why did the Yashasvi Jaiswal trade talks fall through",
-     "time": "2026-12-10T08:00:00Z"
-    },
     {
      "name": "Cricbuzz",
      "site": "cricbuzz.com",
@@ -219,6 +231,25 @@
      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOSVlnSVJiZEpYSDVLM29lS2NGOFNadGhjWUF5NFBfbDluYWo5ZWl6YXBIalVHS0NzSUpmRjRzWmwwWlQ4UDZFdWpGSWZhTGloemladnQwRy1pLXM1c1MyNm05Vm5VdW9WQXBoMFprazRQNGpvMVUyZlY5ZGU2TmVDTW84R0tvT296VmI3aTF5Mkh5cElzVlhV?oc=5",
      "title": "Uncapped players to watch out for at the IPL 2027 auction",
      "time": "2026-12-10T14:08:00Z"
+    }
+   ]
+  },
+  {
+   "id": "f02d88b27e",
+   "title": "IPL 2027 - Chatter - Why did the Yashasvi Jaiswal trade talks fall through",
+   "by": "ESPNcricinfo",
+   "status": "reported",
+   "teams": [],
+   "firstSeen": "2026-12-10T08:00:00Z",
+   "lastUpdate": "2026-12-10T08:00:00Z",
+   "publishers": 1,
+   "sources": [
+    {
+     "name": "ESPNcricinfo",
+     "site": "cricinfo.com",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPZHFOaThvMkRwaGlVc0pxdXFDMjh2eEd6b3FGX1J1ekZ5VlRBVXc1NGJpXzVBWUE3alBuMEk3anMyZzBOaEUtTnVTaUl1LWl0UmlsTE5vRGlBR2dycWJhVktVX3R6RmVPV0xZM2Q3cjFVQnBmZ2ZzaE9qOGh3c2p0cTJJWnBYYVJrcWZkb2w1aFlyMjVQb3l3elZSM1Z1SUpZcUZFblJiTFNTdHI4NTNlei1tT2FuTEYyN0E?oc=5",
+     "title": "IPL 2027 - Chatter - Why did the Yashasvi Jaiswal trade talks fall through",
+     "time": "2026-12-10T08:00:00Z"
     }
    ]
   },
