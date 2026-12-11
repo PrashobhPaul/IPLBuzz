@@ -9,6 +9,7 @@ on:
   push:
     paths:
       - "scripts/build_history.py"
+      - "scripts/build_captains.py"
       - ".github/workflows/build-data.yml"
 
 permissions:
@@ -32,6 +33,11 @@ jobs:
         # A failed step skips the commit below, so stale data is never pushed.
         shell: bash
         run: python scripts/build_history.py | tee build-log.txt
+      - name: Captaincy record (Wikipedia's list, ESPNcricinfo figures, checked against our finals)
+        # Kept apart from the history build: if the page cannot be read or a check fails, the old file stays
+        # and the history above is still committed.
+        continue-on-error: true
+        run: python scripts/build_captains.py
       - name: Commit data if it changed
         run: |
           git config user.name "iplbuzz-data-bot"

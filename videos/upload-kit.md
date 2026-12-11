@@ -171,3 +171,35 @@ Full analysis: https://prashobhpaul.github.io/OverlytiX/
 - `1:18.0` So who's your greatest? Tell us in the comments.
 - `1:22.0` Every record since 2008 is in the Overlytix app.
 
+## greatest-captain-2008-2026.mp4 (85 seconds)
+
+**Title:** Who is the IPL's greatest captain? Dhoni vs Rohit vs Gambhir in 7 rounds #Shorts
+
+**Description:**
+
+```
+MS Dhoni, Rohit Sharma and Gautam Gambhir, the three captains with the most IPL titles, compared over 7 rounds: titles, finals led, finals won, win rate, finals against each other, games as captain, quickest to a title. Final score: Dhoni 4, Rohit 4, Gambhir 1. Dead heat: Dhoni and Rohit, 4 each. Rohit never lost a final: 5 from 5, 3 of them against Dhoni. The new name: Rajat Patidar, 2 titles in his first 2 seasons as captain, winning 71% of games. Who's your greatest captain? Settle it in the comments.
+
+Overlytix is independent fan analytics, not affiliated with the BCCI, the IPL or any team. Team emblems are original artwork. Data: Cricsheet (ODbL) and official league releases.
+Full analysis: https://prashobhpaul.github.io/OverlytiX/
+
+#Shorts #IPL #Cricket #CricketAnalytics
+```
+
+**Tags:** IPL, IPL captains, greatest IPL captain, Dhoni vs Rohit vs Gambhir, MS Dhoni, Rohit Sharma, Gautam Gambhir, IPL records, cricket analytics
+
+**Voiceover (optional, in your own voice):** in the YouTube app, open the Short in the editor, tap Voiceover and read each line from its time. Your own commentary is what YouTube looks for in an original channel. If you record it, mute the music under it.
+
+- `0:00.0` Dhoni, Rohit, Gambhir. Who's the greatest IPL captain? 7 rounds. Every season since 2008.
+- `0:06.0` Round one: titles as captain. Dhoni 5, Rohit 5, Gambhir 2. A point each to Dhoni and Rohit.
+- `0:14.5` Round two: finals as captain. Dhoni 10, Rohit 5, Gambhir 2. Point to Dhoni.
+- `0:23.0` Round three: finals won. Rohit and Gambhir never lost one. Point to Rohit and Gambhir.
+- `0:31.5` Round four: win rate as captain. Dhoni, 58.4 per cent. Point to Dhoni.
+- `0:40.0` Round five: finals against each other. Rohit beat Dhoni 3 times. Point to Rohit.
+- `0:48.5` Round six: games as captain. Dhoni, 235. Point to Dhoni.
+- `0:57.0` Last round: quickest to a title. Rohit won it in his 1st season as captain. Point to Rohit.
+- `1:05.5` Final score: Dhoni 4, Rohit 4, Gambhir 1. A dead heat between Dhoni and Rohit.
+- `1:11.0` And Rohit never lost a final: 5 from 5, 3 of them against Dhoni. The new name: Rajat Patidar, 2 titles in his first 2 seasons as captain, winning 71% of games.
+- `1:18.0` So who's your greatest captain? Settle it in the comments.
+- `1:22.0` Every record since 2008 is in the Overlytix app.
+

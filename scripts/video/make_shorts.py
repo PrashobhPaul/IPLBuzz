@@ -17,6 +17,7 @@ Writes, for every Short:
 Needs: playwright (chromium) and ffmpeg.
 """
 import argparse, csv, functools, http.server, json, os, re, subprocess, sys, threading
+from fractions import Fraction
 from collections import defaultdict
 from playwright.sync_api import sync_playwright
 
@@ -170,7 +171,7 @@ def spec_debate():
     name = {c: T[c]["name"] for c in C}
     city = {c: T[c].get("city") or T[c]["name"] for c in T}
     other = lambda c: [o for o in C if o != c]
-    def top(values, higher=True):
+    def top(values, higher=True):              # values may be exact Fractions: winners never ride on rounding
         best = (max if higher else min)(values.values())
         return [c for c in C if values[c] == best]
     def both(ws):
@@ -193,13 +194,13 @@ def spec_debate():
                    "verdict": f"Point to {both(w)}: {v[w[0]]} finals" + (" each" if len(w) > 1 else ""),
                    "say": f"Round two: finals reached. {each(v)}. Point to {say(w)}."})
 
-    v = {c: round(100 * len(TM[c]["titles"]) / len(TM[c]["finals"]), 1) for c in C}; w = top(v)
+    v = {c: round(100 * len(TM[c]["titles"]) / len(TM[c]["finals"]), 1) for c in C}; w = top({c: Fraction(len(TM[c]["titles"]), len(TM[c]["finals"])) for c in C})
     rounds.append({"kind": "donut", "label": "Finals won", "q": "Who wins the final once they are in it?", "values": v, "winners": w,
                    "items": {c: {"of": f"{len(TM[c]['titles'])} of {len(TM[c]['finals'])}"} for c in C},
                    "verdict": f"Point to {both(w)}: won {len(TM[w[0]]['titles'])} of {len(TM[w[0]]['finals'])} finals",
                    "say": f"Round three: finals won. {say(w)} won {len(TM[w[0]]['titles'])} of their {len(TM[w[0]]['finals'])}. Point to {say(w)}."})
 
-    v = {c: TM[c]["winPct"] for c in C}; w = top(v)
+    v = {c: TM[c]["winPct"] for c in C}; w = top({c: Fraction(TM[c]["w"], TM[c]["w"] + TM[c]["l"]) for c in C})
     rounds.append({"kind": "bars", "label": "Win rate", "q": f"Who wins most often, every game since {first}?", "values": v, "winners": w,
                    "items": {c: {"sub": f"{TM[c]['w']} won · {TM[c]['l']} lost"} for c in C},
                    "verdict": f"Point to {both(w)}: won {v[w[0]]:g}% of games",
@@ -208,7 +209,7 @@ def spec_debate():
     pairs = [(a, b, H2H[a][b]["w"], H2H[b][a]["w"]) for i, a in enumerate(C) for b in C[i + 1:]]
     won = {c: sum(H2H[c][o]["w"] for o in other(c)) for c in C}
     lost = {c: sum(H2H[c][o]["l"] for o in other(c)) for c in C}
-    v = {c: round(100 * won[c] / (won[c] + lost[c]), 1) for c in C}; w = top(v)
+    v = {c: round(100 * won[c] / (won[c] + lost[c]), 1) for c in C}; w = top({c: Fraction(won[c], won[c] + lost[c]) for c in C})
     rounds.append({"kind": "h2h", "label": "Against each other", "q": "Who comes out on top when they meet?", "values": v, "winners": w,
                    "pairs": [{"a": a, "b": b, "wa": wa, "wb": wb} for a, b, wa, wb in pairs],
                    "items": {c: {"sub": f"{won[c]} of {won[c] + lost[c]}"} for c in C},
@@ -243,7 +244,8 @@ def spec_debate():
         hw = {c: sum(H2H[c][o]["w"] for o in lead if o != c) for c in lead}
         hl = {c: sum(H2H[c][o]["l"] for o in lead if o != c) for c in lead}
         hv = {c: round(100 * hw[c] / max(1, hw[c] + hl[c]), 1) for c in lead}
-        best = max(hv.values()); w = [c for c in lead if hv[c] == best]
+        exact = {c: Fraction(hw[c], max(1, hw[c] + hl[c])) for c in lead}
+        best = max(exact.values()); w = [c for c in lead if exact[c] == best]
         w = w if len(w) == 1 else []
         rounds.append({"kind": "h2h", "label": "Tiebreak", "q": "Level on points: who wins when they meet?", "values": {c: hv.get(c, 0) for c in C}, "winners": w,
                        "pairs": [{"a": a, "b": b, "wa": H2H[a][b]["w"], "wb": H2H[b][a]["w"]} for i, a in enumerate(lead) for b in lead[i + 1:]],
@@ -307,7 +309,151 @@ def spec_debate():
                    "tags": ["IPL", "IPL records", "IPL all time records", " vs ".join(C)] + [name[c] for c in C] + ["IPL history", "cricket analytics"]}}
 
 
-SPECS = [spec_debate, spec_purse, spec_steals, spec_runs, spec_wickets] + [(lambda c=c: spec_targets(c)) for c in TARGET_TEAMS]
+SHORT = {"MS Dhoni": "Dhoni", "Rohit Sharma": "Rohit", "Virat Kohli": "Kohli", "Gautam Gambhir": "Gambhir",
+         "Shreyas Iyer": "Shreyas", "Hardik Pandya": "Hardik", "Rajat Patidar": "Patidar", "Sachin Tendulkar": "Sachin"}
+ORD = lambda n: f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+
+
+def spec_captains():
+    """The same debate, for captains: the three IPL captains with the most titles, compared on seven records.
+    Captaincy figures come from data/history/captains.json (scripts/build_captains.py: ESPNcricinfo's figures as
+    listed by Wikipedia, every final's captains checked against our finals). One point a round, shared on a tie; a
+    level score after seven rounds stays level (there is no fair head-to-head of captains to break it). Players are
+    shown only as initials badges in their team's colour."""
+    T, H = teams(), (lambda f: J(f"data/history/{f}.json"))
+    seasons, CAP = H("seasons"), H("captains")
+    first, last = seasons[0]["season"], seasons[-1]["season"]
+    CP, FIN = {c["name"]: c for c in CAP["captains"]}, CAP["finals"]
+    titles = lambda n: [f["season"] for f in FIN if f["winnerCaptain"] == n]
+    finals = lambda n: [{"y": f["season"], "won": f["winnerCaptain"] == n, "vs": f["runnerUpCaptain"] if f["winnerCaptain"] == n else f["winnerCaptain"]}
+                        for f in FIN if n in (f["winnerCaptain"], f["runnerUpCaptain"])]
+    ranked = sorted(CP, key=lambda n: (-CP[n]["titles"], -len(finals(n)), -CP[n]["m"]))
+    N = ranked[:3]
+    sh = lambda n: SHORT.get(n, n.split()[-1])
+    def home(n):                                   # the team he won with, else the first he led
+        won = [f["winner"] for f in FIN if f["winnerCaptain"] == n]
+        return max(set(won), key=won.count) if won else CP[n]["teams"][0]
+    def person(n):
+        team = home(n); col = shown(T[team]["color"]) if team in T else "#9fb0d6"
+        r, g, b = (int(col[i:i + 2], 16) / 255 for i in (1, 3, 5))
+        initials = "".join(w if w.isupper() and len(w) <= 3 else w[0] for w in n.replace(".", "").split()).upper()
+        return {"code": sh(n).upper(), "name": n, "label": sh(n).upper(), "shown": col, "team": team,
+                "initials": initials, "ink": "#0b1530" if 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.45 else "#ffffff",
+                "sub": " · ".join(CP[n]["teams"]), "emblem": team.lower()}
+    P = {n: person(n) for n in N}
+    code = {n: P[n]["code"] for n in N}
+    def top(exact, higher=True):
+        best = (max if higher else min)(exact.values())
+        return [n for n in N if exact[n] == best]
+    def both(ws):
+        ws = [sh(n) for n in ws]
+        return ws[0] if len(ws) == 1 else ", ".join(ws[:-1]) + " and " + ws[-1]
+    each = lambda vals: ", ".join(f"{sh(n)} {vals[n]}" for n in N)
+    K = lambda d: {code[n]: v for n, v in d.items()}           # the page keys contenders by their code
+    rounds = []
+    def add(kind, label, q, values, winners, items, verdict, say, **extra):
+        rounds.append({"kind": kind, "label": label, "q": q, "values": K(values), "winners": [code[n] for n in winners],
+                       "items": K(items), "verdict": verdict, "say": say, **extra})
+
+    v = {n: len(titles(n)) for n in N}; w = top(v)
+    add("shelf", "Titles", "Who has lifted the trophy most often as captain?", v, w, {n: [{"y": y} for y in titles(n)] for n in N},
+        f"Point to {both(w)}: {v[w[0]]} titles" + (" each" if len(w) > 1 else ""),
+        f"Round one: titles as captain. {each(v)}. " + (f"A point each to {both(w)}." if len(w) > 1 else f"Point to {both(w)}."))
+
+    v = {n: len(finals(n)) for n in N}; w = top(v)
+    add("pills", "Finals led", "Who led his side to the most finals?", v, w, {n: finals(n) for n in N},
+        f"Point to {both(w)}: {v[w[0]]} finals" + (" each" if len(w) > 1 else ""),
+        f"Round two: finals as captain. {each(v)}. Point to {both(w)}.")
+
+    tf = {n: (len(titles(n)), len(finals(n))) for n in N}
+    w = top({n: Fraction(*tf[n]) for n in N})
+    add("donut", "Finals won", "Who wins the final once he gets there?", {n: round(100 * tf[n][0] / tf[n][1], 1) for n in N}, w,
+        {n: {"of": f"{tf[n][0]} of {tf[n][1]}"} for n in N},
+        f"Point to {both(w)}: " + ("won every final" if all(tf[x][0] == tf[x][1] for x in w) else f"won {tf[w[0]][0]} of {tf[w[0]][1]} finals"),
+        f"Round three: finals won. {both(w)} " + ("never lost one" if all(tf[x][0] == tf[x][1] for x in w) else f"won {tf[w[0]][0]} of {tf[w[0]][1]}") + f". Point to {both(w)}.")
+
+    w = top({n: Fraction(CP[n]["w"], CP[n]["m"] - CP[n]["nr"]) for n in N})
+    add("bars", "Win rate", "Who wins most often as captain?", {n: CP[n]["pct"] for n in N}, w,
+        {n: {"sub": f"{CP[n]['w']} won · {CP[n]['l']} lost" + (f" · {CP[n]['t']} tied" if CP[n]["t"] else "")} for n in N},
+        f"Point to {both(w)}: won {CP[w[0]]['pct']:.1f}% of games", f"Round four: win rate as captain. {both(w)}, {CP[w[0]]['pct']:.1f} per cent. Point to {both(w)}.", fmt="pct")
+
+    met = {n: [x for x in finals(n) if x["vs"] in N] for n in N}
+    if any(met.values()):
+        v = {n: sum(x["won"] for x in met[n]) for n in N}; w = top(v)
+        beat = {n: [x["vs"] for x in met[n] if x["won"]] for n in w}
+        most = {n: max(set(beat[n]), key=beat[n].count) for n in w if beat[n]}
+        add("pills", "Finals against each other", "When two of them met in a final, who won?", v, w,
+            {n: [{"y": x["y"], "won": x["won"]} for x in met[n]] for n in N},
+            f"Point to {both(w)}: " + "; ".join(f"beat {sh(most[n])} in {beat[n].count(most[n])} final{'s' if beat[n].count(most[n]) > 1 else ''}" for n in w if n in most),
+            f"Round five: finals against each other. " + " ".join(f"{sh(n)} beat {sh(most[n])} {beat[n].count(most[n])} times." for n in w if n in most) + f" Point to {both(w)}.",
+            count="won")
+
+    v = {n: CP[n]["m"] for n in N}; w = top(v)
+    add("bars", "Games as captain", "Who was trusted with the job the longest?", v, w,
+        {n: {"sub": f"{CP[n]['first']}–{CP[n]['last']} · {P[n]['sub']}"} for n in N},
+        f"Point to {both(w)}: {v[w[0]]} games in charge", f"Round six: games as captain. {both(w)}, {v[w[0]]}. Point to {both(w)}.",
+        fmt="int", scale=max(v.values()))
+
+    v = {n: min(titles(n)) - CP[n]["first"] + 1 for n in N}; w = top(v, higher=False)
+    add("bars", "Quickest to a title", "How soon after taking charge did he win it?", v, w,
+        {n: {"sub": f"captain from {CP[n]['first']}, champion in {min(titles(n))}", "label": f"{ORD(v[n])} season"} for n in N},
+        f"Point to {both(w)}: champion in his {ORD(v[w[0]])} season in charge",
+        f"Last round: quickest to a title. {both(w)} won it in his {ORD(v[w[0]])} season as captain. Point to {both(w)}.",
+        fmt="ord", scale=max(v.values()), lower=True)
+
+    score = {n: sum(code[n] in r["winners"] for r in rounds) for n in N}
+    lead = top(score); winner = lead[0] if len(lead) == 1 else None
+    final_line = f"The data picks {winner}" if winner else f"Dead heat: {both(lead)}, {score[lead[0]]} each"
+
+    twist, extra = [], {}
+    best = max(N, key=lambda n: (Fraction(*tf[n]), tf[n][1]))
+    if best != winner:
+        beaten = [x["vs"] for x in finals(best) if x["won"] and x["vs"] in N]
+        rival = max(set(beaten), key=beaten.count) if beaten else None
+        txt = (f"{sh(best)} never lost a final: {tf[best][0]} from {tf[best][1]}" if tf[best][0] == tf[best][1]
+               else f"{sh(best)} won {tf[best][0]} of {tf[best][1]} finals")
+        txt += f", {beaten.count(rival)} of them against {sh(rival)}." if rival and beaten.count(rival) > 1 else "."
+        twist.append({"team": code[best], "text": txt, "say": txt})
+    nxt = next((n for n in ranked[3:] if CP[n]["titles"] and CP[n]["last"] == last), None)
+    if nxt:
+        yrs = CP[nxt]["last"] - CP[nxt]["first"] + 1
+        p = person(nxt); extra[p["code"]] = p
+        txt = (f"The new name: {nxt}, {CP[nxt]['titles']} title{'s' if CP[nxt]['titles'] > 1 else ''} in {'his first ' + str(yrs) + ' seasons' if yrs > 1 else 'his first season'} "
+               f"as captain, winning {CP[nxt]['pct']:.0f}% of games.")
+        twist.append({"team": p["code"], "text": txt, "say": txt})
+
+    timing = {"hook": 6.0, "round": 8.5, "final": 5.5, "twist": 7.0, "ask": 4.0, "outro": 3.4}
+    t = timing["hook"]
+    vo = [(0, f"{', '.join(sh(n) for n in N)}. Who's the greatest IPL captain? {len(rounds)} rounds. Every season since {first}.")]
+    for r in rounds:
+        vo.append((t, r["say"])); t += timing["round"]
+    vo.append((t, f"Final score: {each(score)}. " + (f"The data picks {sh(winner)}." if winner else f"A dead heat between {both(lead)}.")))
+    t += timing["final"]
+    if twist:
+        vo.append((t, ("But " if winner else "And ") + " ".join(x["say"] for x in twist)))
+    t += timing["twist"]
+    vo.append((t, "So who's your greatest captain? Settle it in the comments.")); t += timing["ask"]
+    vo.append((t, f"Every record since {first} is in the Overlytix app."))
+    slug = f"greatest-captain-{first}-{last}"
+    read = CAP["source"]["read"][:10]
+    return {"slug": slug, "page": "debate.html", "kicker": "Data lab", "title": ["Who is the IPL's", "greatest captain?"],
+            "intro": f"The three captains with the most titles · {len(rounds)} rounds · every IPL season since {first}",
+            "rule": "One point a round. A tie shares the point.", "teams": [P[n] for n in N], "extra": list(extra.values()),
+            "rounds": rounds, "score": K(score), "winner": code[winner] if winner else None, "finalLine": final_line,
+            "twistHead": "But…" if winner else "And…", "twist": twist,
+            "ask": "Who's your greatest captain?", "askSub": "Settle it in the comments",
+            "cta": f"Every record since {first} is in the Overlytix app",
+            "note": f"Captaincy record: ESPNcricinfo figures as listed on Wikipedia (read {read}); every final {first}–{last} checked against Cricsheet records. " + NOTE,
+            "timing": timing, "voiceover": vo,
+            "yt": {"title": f"Who is the IPL's greatest captain? {' vs '.join(sh(n) for n in N)} in {len(rounds)} rounds #Shorts",
+                   "description": f"{', '.join(N[:-1])} and {N[-1]}, the three captains with the most IPL titles, compared over {len(rounds)} rounds: "
+                                  + ", ".join(r["label"].lower() for r in rounds) + ". "
+                                  + f"Final score: {each(score)}. {final_line}. " + " ".join(x["text"] for x in twist)
+                                  + " Who's your greatest captain? Settle it in the comments.",
+                   "tags": ["IPL", "IPL captains", "greatest IPL captain", " vs ".join(sh(n) for n in N)] + N + ["IPL records", "cricket analytics"]}}
+
+
+SPECS = [spec_captains, spec_debate, spec_purse, spec_steals, spec_runs, spec_wickets] + [(lambda c=c: spec_targets(c)) for c in TARGET_TEAMS]
 FOOT = ("\n\nOverlytix is independent fan analytics, not affiliated with the BCCI, the IPL or any team. "
         "Team emblems are original artwork. Data: Cricsheet (ODbL) and official league releases.\n"
         "Full analysis: https://prashobhpaul.github.io/OverlytiX/\n\n#Shorts #IPL #Cricket #CricketAnalytics")
