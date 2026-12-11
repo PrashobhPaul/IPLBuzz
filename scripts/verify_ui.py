@@ -36,8 +36,10 @@ with sync_playwright() as p:
         page.wait_for_timeout(1200)
         page.screenshot(path=f"{OUT}/{label}-home.png")
         check(page, f"{label} home banner", "!!document.querySelector('.hb-home')")
-        STAMP = "/^Data refreshed .+ IST$/.test(document.getElementById('data-stamp')?.textContent||'') && !document.getElementById('data-stamp').hidden"
+        STAMP = "/^Updated .+ IST(just now|\\d+ (min|hours?|days?) ago)$/.test(document.getElementById('data-stamp')?.textContent||'') && !document.getElementById('data-stamp').hidden"
         check(page, f"{label} home: data refreshed stamp", STAMP)
+        # Home shows the newest data the app holds: the later of the season build and the news read
+        check(page, f"{label} home: stamp shows the newest data time", "(function(){var a=Date.parse(CONFIG.dataBuiltAt||0),b=Date.parse((window.News&&News.builtAt())||0),t=fmtIST(new Date(Math.max(a,b)).toISOString());return (document.getElementById('data-stamp').textContent||'').indexOf(t)===8})()")
         check(page, f"{label} footer disclaimer", "/not affiliated with.*BCCI/.test(document.querySelector('.site-foot')?.textContent||'')")
         NO_IMG = "Array.from(document.images).every(i=>i.src.startsWith('data:image/svg+xml')||/\\/logo(-192)?\\.png$/.test(i.src)||/\\/logo-nav\\.webp$/.test(i.src)||/\\/videos\\/posters\\/[\\w-]+\\.webp$/.test(i.src)||/\\/logo-splash\\.webp$/.test(i.src)||/\\/logos\\/[a-z]{2,4}\\.webp$/.test(i.src))"
         check(page, f"{label} loading screen: gone once the app is ready", "!document.getElementById('splash') && !document.body.classList.contains('booting')")

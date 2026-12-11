@@ -22,7 +22,7 @@
   "retainedOverseas": 55,
   "released": 89,
   "releasedOverseas": 34,
-  "purseLeft": 295.6,
+  "purseLeft": 294.9,
   "slots": 66,
   "overseasSlots": 25
  },
@@ -844,7 +844,7 @@
    ]
   },
   "GT": {
-   "purseLeft": 9.75,
+   "purseLeft": 9.05,
    "slots": 3,
    "overseasSlots": 2,
    "retained": [
@@ -1060,16 +1060,16 @@
    "url": "https://www.iplt20.com/auction/2027"
   },
   {
-   "label": "PBKS-GT trade cleared by the BCCI, 8 Dec 2026 (Suryansh Shedge to GT, Gurnoor Singh Brar to PBKS); press reports, no IPL advisory yet",
-   "url": "https://www.crictracker.com/cricket-news/bcci-clears-pbks-gt-trade-involving-suryansh-shedge-and-gurnoor-brar-5237/"
+   "label": "IPL advisory, 9 Dec 2026: PBKS–GT trade (Shedge, Brar)",
+   "url": "https://www.iplt20.com/news/article/pbks-gt-complete-player-trade-involving-suryansh-shedge-and-gurnoor-brar"
   }
  ],
- "verifiedAt": "2026-12-09",
+ "verifiedAt": "2026-12-11",
  "notes": [
   "(T) = joined by trade. Names are spelled as the official lists print them.",
   "MI's purse was Rs 32.60 cr in the 18 Nov advisory and Rs 30.25 cr in the 25 Nov advisory; the later official figure (30.25) is used, so the combined purse is Rs 295.60 cr.",
   "Where the official list spells a name differently from Cricsheet, the link was checked by team and season before career figures are shown.",
-  "8 Dec 2026 trade: Suryansh Shedge (PBKS to GT) for Gurnoor Singh Brar (GT to PBKS), reported as cleared by the BCCI. Reports put the purse adjustment at Rs 1 cr from Punjab Kings to Gujarat Titans, which equals the difference in the players' 2025 auction fees (Brar Rs 1.30 cr, Shedge Rs 0.30 cr): PBKS 18.60 to 17.60, GT 8.75 to 9.75. Slots are unchanged. Taken from press reports; replace with the official figures when an IPL advisory is published."
+  "PBKS–GT trade (IPL advisory, 9 Dec 2026): Suryansh Shedge moves to GT at a revised fee of Rs 1 cr (he joined PBKS for Rs 30 lakh and is now a capped player); Gurnoor Brar moves to PBKS at his existing Rs 1.3 cr. The advisory gives no purse figures, so the purses here are worked out from the 25 Nov purses and those fees: PBKS 18.60 + 0.30 − 1.30 = 17.60, GT 8.75 + 1.30 − 1.00 = 9.05. Replace them with the IPL's own figures when it publishes them."
  ],
  "register": {
   "total": 1220,

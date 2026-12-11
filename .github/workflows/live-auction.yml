@@ -3,17 +3,26 @@ name: Live auction tracker
 # IPL 2027 auction day (16 Dec 2026, 11:00 IST): polls the official iplt20.com auction feeds
 # and commits data/auction/live-2027.json when it changes. See scripts/poll_auction.py.
 #
-# - Scheduled every 5 minutes (GitHub's minimum) on 16 and 17 Dec only; the script also checks
-#   the exact window (AUCTION_WINDOWS, below) and fetches nothing outside it. GitHub can start
-#   scheduled runs late or skip them when busy, so updates may lag by more than 5 minutes.
+# - On auction day the tracker runs as one long job (mode live, scripts/tracker_loop.py): it polls every
+#   minute and pushes at most every 5 minutes (sooner when the auction starts, pauses or ends), and hands
+#   over to a fresh run before GitHub's 6-hour limit. Pulse starts it, in standby up to 36 hours ahead of
+#   the first window (AUCTION_WINDOWS, below), because GitHub's schedules can start hours late.
+# - The 5-minute schedule on 16 and 17 Dec is a backstop: a single poll, skipped while the long run is on.
 # - Editing data/auction/live-2027-manual.json on main (the fallback) re-merges straight away.
-# - Run it by hand from the Actions tab (Run workflow); tick "force" to poll outside the window.
+# - Run it by hand from the Actions tab (Run workflow): mode "live" or "standby" starts the long run;
+#   mode "once" polls a single time (tick "force" to poll outside the window).
 # - On working branches it only runs the tests and a read-only check of the official feeds.
+run-name: Live auction tracker (${{ github.event_name == 'workflow_dispatch' && inputs.mode || github.event_name }})
 on:
   schedule:
     - cron: "*/5 4-20 16,17 12 *"   # 09:30-02:25 IST, 16-17 Dec (UTC hours 4-20)
   workflow_dispatch:
     inputs:
+      mode:
+        description: "once: a single poll; live: poll all day; standby: wait for the auction window, then poll"
+        type: choice
+        options: [once, live, standby]
+        default: once
       force:
         description: "Poll even outside the auction window"
         type: boolean
@@ -30,10 +39,7 @@ on:
 
 permissions:
   contents: write
-
-concurrency:
-  group: live-auction-${{ github.ref }}
-  cancel-in-progress: false
+  actions: write
 
 env:
   AUCTION_WINDOWS: "2026-12-16T10:00+05:30/2026-12-17T01:30+05:30,2026-12-17T10:00+05:30/2026-12-18T01:30+05:30"
@@ -66,18 +72,32 @@ jobs:
           EOF
 
   poll:
-    if: always() && github.ref == 'refs/heads/main' && (github.event_name != 'push' || needs.test.result == 'success')
+    if: always() && github.ref == 'refs/heads/main' && (github.event_name != 'push' || needs.test.result == 'success') && (github.event_name != 'workflow_dispatch' || inputs.mode == 'once')
     needs: [test]
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    concurrency:
+      group: live-auction-once-${{ github.ref }}
+      cancel-in-progress: false
     steps:
+      - name: Skip while the long run is polling
+        id: busy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh run list -R "$GITHUB_REPOSITORY" --workflow live-auction.yml --status in_progress --json displayTitle --jq '[.[] | select(.displayTitle | test("[(](live|standby)[)]"))] | length')
+          echo "long=$n" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
+        if: steps.busy.outputs.long == '0'
       - uses: actions/setup-python@v5
+        if: steps.busy.outputs.long == '0'
         with:
           python-version: "3.12"
       - name: Poll and merge
+        if: steps.busy.outputs.long == '0'
         run: python scripts/poll_auction.py ${{ inputs.force && '--force' || '' }}
       - name: Commit if the data changed
+        if: steps.busy.outputs.long == '0'
         run: |
           git config user.name "iplbuzz-auction-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -86,3 +106,23 @@ jobs:
           git commit -q -m "data: live auction update"
           for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 5; done
           exit 1
+
+  long:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.mode != 'once'
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    concurrency:
+      group: live-auction-long-${{ github.ref }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Wait for the window, then poll every minute
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "iplbuzz-auction-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python scripts/tracker_loop.py

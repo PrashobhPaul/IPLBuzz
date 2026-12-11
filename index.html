@@ -887,6 +887,8 @@ nav button.on::after{width:60%}
 .data-stamp[hidden]{display:none}
 .data-stamp b{color:var(--dim2);font-weight:500}
 .ds-dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 6px rgba(63,185,110,.6);flex-shrink:0}
+.data-stamp.stale .ds-dot{background:#e0a43a;box-shadow:0 0 6px rgba(224,164,58,.6)}
+.ds-ago{color:var(--dim)}.ds-ago:before{content:"\00b7";margin:0 6px 0 2px}
 @media (max-width:560px){.data-stamp{justify-content:flex-start;padding:0 16px}}
 .site-foot{max-width:920px;margin:28px auto 0;padding:18px 18px 90px;border-top:1px solid var(--bd);font-size:11.5px;line-height:1.55;color:var(--dim)}
 .site-foot p+p{margin-top:6px}
@@ -1568,7 +1570,24 @@ var _histBuiltAt = null, _histMetaReq = null;
 function fmtIST(iso){
   var d = new Date(iso);
   if(!iso || isNaN(d)) return '';
-  return d.toLocaleString('en-IN', { timeZone:'Asia/Kolkata', day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit', hour12:true }) + ' IST';
+  var o = { timeZone:'Asia/Kolkata', day:'numeric', month:'short', hour:'numeric', minute:'2-digit', hour12:true };
+  if(d.getFullYear() !== new Date().getFullYear()) o.year = 'numeric';
+  return d.toLocaleString('en-IN', o) + ' IST';
+}
+function agoText(iso){
+  var m = Math.round((Date.now() - Date.parse(iso)) / 60000);
+  if(isNaN(m)) return '';
+  if(m < 1) return 'just now';
+  if(m < 60) return m + ' min ago';
+  var h = Math.round(m / 60);
+  if(h < 24) return h + (h === 1 ? ' hour ago' : ' hours ago');
+  var d = Math.round(h / 24);
+  return d + (d === 1 ? ' day ago' : ' days ago');
+}
+function latestIso(){
+  var best = null;
+  for(var i = 0; i < arguments.length; i++){ var v = arguments[i]; if(v && !isNaN(Date.parse(v)) && (!best || Date.parse(v) > Date.parse(best))) best = v; }
+  return best;
 }
 function updateDataStamp(viewId){
   var el = document.getElementById('data-stamp');
@@ -1580,13 +1599,22 @@ function updateDataStamp(viewId){
   _histMetaReq.then(function(){
     var cur = document.querySelector('.view.on');
     if(cur && cur.id !== 'view-'+viewId && viewId !== 'match-detail') return;      // the reader has moved on
-    var news = viewId === 'news';
-    var iso = news ? (window.News && News.builtAt()) : viewId === 'history' ? (_histBuiltAt || CONFIG.dataBuiltAt) : (CONFIG.dataBuiltAt || _histBuiltAt);
+    // News: when the feed was last read. History: when the history files were built.
+    // Everywhere else: the newest of the season build and the news read, which is the latest data the app holds.
+    var news = viewId === 'news', nb = window.News && News.builtAt();
+    var iso = news ? nb : viewId === 'history' ? (_histBuiltAt || CONFIG.dataBuiltAt) : (latestIso(CONFIG.dataBuiltAt, nb) || _histBuiltAt);
     var txt = fmtIST(iso);
     el.hidden = !txt;
-    if(txt) el.innerHTML = '<span class="ds-dot"></span>' + (news ? 'News checked ' : 'Data refreshed ') + '<b>' + txt + '</b>';
+    if(!txt) return;
+    el.classList.toggle('stale', Date.now() - Date.parse(iso) > 2 * 3600 * 1000);   // amber when older than two hours
+    el.innerHTML = '<span class="ds-dot"></span>' + (news ? 'News checked ' : 'Updated ') + '<b>' + txt + '</b><span class="ds-ago">' + agoText(iso) + '</span>';
   });
 }
+// Keep "x min ago" true while the page stays open.
+setInterval(function(){
+  var on = document.querySelector('.view.on');
+  if(on && document.visibilityState === 'visible') updateDataStamp(on.id.slice(5));
+}, 60000);
 
 function showView(viewId){
   document.querySelectorAll('.view').forEach(function(v){ v.classList.remove('on'); });

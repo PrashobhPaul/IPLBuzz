@@ -1,10 +1,10 @@
 {
- "generatedAt": "2026-12-09T15:56:55Z",
+ "generatedAt": "2026-12-11T00:36:14Z",
  "windowDays": 5,
  "counts": {
-  "reported": 9,
-  "official": 1,
-  "analysis": 2
+  "reported": 14,
+  "analysis": 2,
+  "official": 1
  },
  "feeds": [
   {
@@ -35,7 +35,7 @@
   {
    "feed": "google-cricinfo",
    "ok": true,
-   "items": 2
+   "items": 1
   },
   {
    "feed": "google-official",
@@ -44,6 +44,120 @@
   }
  ],
  "stories": [
+  {
+   "id": "f02d88b27e",
+   "title": "IPL 2027 Delhi Capitals trade news Yashasvi Jaiswal trade stalls KL Rahul emerges as DC captaincy frontrunner",
+   "by": "Cricbuzz",
+   "status": "reported",
+   "teams": [
+    "DC"
+   ],
+   "firstSeen": "2026-12-10T08:00:00Z",
+   "lastUpdate": "2026-12-10T16:55:19Z",
+   "publishers": 2,
+   "sources": [
+    {
+     "name": "ESPNcricinfo",
+     "site": "cricinfo.com",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPZHFOaThvMkRwaGlVc0pxdXFDMjh2eEd6b3FGX1J1ekZ5VlRBVXc1NGJpXzVBWUE3alBuMEk3anMyZzBOaEUtTnVTaUl1LWl0UmlsTE5vRGlBR2dycWJhVktVX3R6RmVPV0xZM2Q3cjFVQnBmZ2ZzaE9qOGh3c2p0cTJJWnBYYVJrcWZkb2w1aFlyMjVQb3l3elZSM1Z1SUpZcUZFblJiTFNTdHI4NTNlei1tT2FuTEYyN0E?oc=5",
+     "title": "IPL 2027 - Chatter - Why did the Yashasvi Jaiswal trade talks fall through",
+     "time": "2026-12-10T08:00:00Z"
+    },
+    {
+     "name": "Cricbuzz",
+     "site": "m.cricbuzz.com",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNSlhyQTJvVVlILVpZSEw0aWQ0cjVhVUVYcFo1S0QyQzFJTGxKUm1uWXZaUk9nVmJUR2p3T1puSlAxdmlRYjI1UEY3RlhMaVZyUkU0ZUhqT01NOE9aMTBIa2xZaHJsMWU4MlJQNEdvZkJMdVliU1ZxS3k2Mzl6TWpjZmt3ZFZkT2pQYVM3c3V4aGVrMVZXSE5mQ19LOVEwVTY4UE1vUTd4RVk?oc=5",
+     "title": "IPL 2027 Delhi Capitals trade news Yashasvi Jaiswal trade stalls KL Rahul emerges as DC captaincy frontrunner",
+     "time": "2026-12-10T16:55:19Z"
+    }
+   ]
+  },
+  {
+   "id": "8d5afbe4a9",
+   "title": "Uncapped players to watch out for at the IPL 2027 auction",
+   "by": "ESPNcricinfo",
+   "status": "reported",
+   "teams": [],
+   "firstSeen": "2026-12-10T14:08:00Z",
+   "lastUpdate": "2026-12-10T14:08:00Z",
+   "publishers": 1,
+   "sources": [
+    {
+     "name": "ESPNcricinfo",
+     "site": "espn.com",
+     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOSVlnSVJiZEpYSDVLM29lS2NGOFNadGhjWUF5NFBfbDluYWo5ZWl6YXBIalVHS0NzSUpmRjRzWmwwWlQ4UDZFdWpGSWZhTGloemladnQwRy1pLXM1c1MyNm05Vm5VdW9WQXBoMFprazRQNGpvMVUyZlY5ZGU2TmVDTW84R0tvT296VmI3aTF5Mkh5cElzVlhV?oc=5",
+     "title": "Uncapped players to watch out for at the IPL 2027 auction",
+     "time": "2026-12-10T14:08:00Z"
+    }
+   ]
+  },
+  {
+   "id": "3313fa441b",
+   "title": "IPL 2027: Who can Delhi Capitals buy at the auction?",
+   "by": "Cricbuzz",
+   "status": "analysis",
+   "teams": [
+    "SRH",
+    "KKR",
+    "LSG",
+    "DC"
+   ],
+   "firstSeen": "2026-12-08T03:45:53Z",
+   "lastUpdate": "2026-12-10T03:54:00Z",
+   "publishers": 1,
+   "sources": [
+    {
+     "name": "Cricbuzz",
+     "site": "cricbuzz.com",
+     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPeWhjQjZndTNmRVBpNnpaWTFwYjRhVm5MMVBJcXBBMzloZUFNUHJaRVoxZTc1UFotOFR0SndGeUlNdDZ3U1hjaHU4R2h2RS1fZmQ4SGJHOG1ja3A3QmNYS3RzMDBwYjE4MWZjU3hiQmdEY1pOc1kyQUF3dkN3b0d5ck1pRnVjS1p1Z0pJZlRkbzZ0dWcxbzNoSkNvdnA?oc=5",
+     "title": "IPL 2027: Who can Delhi Capitals buy at the auction?",
+     "time": "2026-12-10T03:54:00Z"
+    }
+   ]
+  },
+  {
+   "id": "f2b987111e",
+   "title": "KL Rahul to replace Axar Patel as Delhi Capitals captain",
+   "by": "ESPNcricinfo",
+   "status": "reported",
+   "teams": [
+    "DC"
+   ],
+   "firstSeen": "2026-12-10T03:07:51Z",
+   "lastUpdate": "2026-12-10T03:07:51Z",
+   "publishers": 1,
+   "sources": [
+    {
+     "name": "ESPNcricinfo",
+     "site": "cricinfo.com",
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPZUQ4Rk5HVXJPaTRNX0c4THBDbGYzWWtYOEs5UExuWlppQlNCSzZCaE85MjdVRGp2eVVPbkVkUmNzM3dHUm9sV1ZLZmlZTldJWWxyUk1yWUgtanh0eG84UllsaE1GQllYRTFWWjNIREJZbVNzT3hXV3JzdUdWeUJFeEJCWTVtNUtYbFk5X3Z5RHlHanNLbWE5Qnlad19zcHYtQ042VHQ5QdIBuAFBVV95cUxPcE5QU3RjM1VKVmw1cEU1NU83VTZyYUFESWZkMDZ1MjBTbWlwNnBXZlhTdlRXLURueDA4STNhZWZVRGp5SVdSU3dvcFFrV25iWW5ZcTgzaDNLMGVfdU80RmRTU0Zra2d6RE0xZGx4WGtFQ3daTXhZZjZ2c2VqU2hWcHNFcXpKUU5PTXY2QlNmLTE5V005c0toRFBVRDE1NXNLVEJNemo4QXZlamRCcUF4cll3S1YxVGdB?oc=5",
+     "title": "KL Rahul to replace Axar Patel as Delhi Capitals captain",
+     "time": "2026-12-10T03:07:51Z"
+    }
+   ]
+  },
+  {
+   "id": "d95e71a1c4",
+   "title": "RR-DC Jaiswal trade in limbo as deadline passes",
+   "by": "ESPNcricinfo",
+   "status": "reported",
+   "teams": [
+    "DC",
+    "RR"
+   ],
+   "firstSeen": "2026-12-10T01:02:45Z",
+   "lastUpdate": "2026-12-10T01:02:45Z",
+   "publishers": 1,
+   "sources": [
+    {
+     "name": "ESPNcricinfo",
+     "site": "cricinfo.com",
+     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNd3ZJR2tHdTZjU0U4ZElsbC1GYzZmZHBUNkM1VmZhNk5xTXFieUlrRU5QNWg0UWh0X3dTUlZwamllbjJoV0pyYjNjeHBWWm5mXzdLazNXVlp1NlIyWGc5OHZCaXFhb1BlSVFoQVFVdzR2Z1BCa2toUmh4M1dGV1M0QnBfdU84Y2IwSHpZbUozbVAyWDZiOF9Nek1ENC00Y1FDOFNWRWVn0gG3AUFVX3lxTE4zVVQzdkRyamc0YzJSWTE1aUdLXzJ0ZzBJUmNyQS12WFN1UEVwNHJoU25DdnZnVzdOUnJmQW1acHBsaC1HZ3ZpUXdjRTRsV2JWYno5V0VnQkxPWEZQMHVRMmNHSWlGa2dBQlhnbFdVUlBoMEVyZ29tSHJ1QlM5Q0ltVUJHRko3NUowOE1uelRnNm8yWjk1U3dtQU91cHFiUEt1cl82QU5lbWJsZllpSWo0N3NiRC1yNA?oc=5",
+     "title": "RR-DC Jaiswal trade in limbo as deadline passes",
+     "time": "2026-12-10T01:02:45Z"
+    }
+   ]
+  },
   {
    "id": "801f9a1c9d",
    "title": "Stokes: Entering IPL auction was last-minute call",
@@ -72,7 +186,7 @@
     "PBKS",
     "GT"
    ],
-   "firstSeen": "2026-12-05T12:52:10Z",
+   "firstSeen": "2026-12-09T06:55:00Z",
    "lastUpdate": "2026-12-09T10:49:46Z",
    "publishers": 5,
    "sources": [
@@ -101,7 +215,7 @@
      "name": "Punjab Kings | Official Website",
      "site": "punjabkingsipl.in",
      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNbTFGbGRDTUpMb2JuZzFDUkFaeDRGVFN2aE44SDI1a0F0QjNQSnRYd2J4bFZwSWN3SEdMV2ZXRnJIUlNCVWpNenQ2Ukw3eTBkWnhvcFpUaTB4MFpiQmtMbnFPa0NrckJPd0pPX3NKclBEejZGanoxcmlRSGhiN0tzMmNfUDQzdHZmVjRvcmx4M1JtRWxudVE?oc=5",
-     "title": "Gurnoor Singh Brar Returns to Punjab Kings in Trade Deal",
+     "title": "Gurnoor Brar Returns to Punjab Kings in Trade Deal",
      "time": "2026-12-09T08:03:33Z"
     },
     {
@@ -159,7 +273,7 @@
    "by": "ESPNcricinfo",
    "status": "reported",
    "teams": [],
-   "firstSeen": "2026-12-07T08:00:00Z",
+   "firstSeen": "2026-12-09T03:10:00Z",
    "lastUpdate": "2026-12-09T03:10:00Z",
    "publishers": 1,
    "sources": [
@@ -211,6 +325,25 @@
    ]
   },
   {
+   "id": "6648487b43",
+   "title": "IPL 2026 News – Latest Cricket Updates, Match Reports & Breaking Stories",
+   "by": "Cricbuzz",
+   "status": "reported",
+   "teams": [],
+   "firstSeen": "2026-12-08T11:29:06Z",
+   "lastUpdate": "2026-12-08T11:29:06Z",
+   "publishers": 1,
+   "sources": [
+    {
+     "name": "Cricbuzz",
+     "site": "m.cricbuzz.com",
+     "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5Qc05kWUpwcVI3emxpYkFhY2tacG5GRy02S2FjNHNxbTNnZm5ldlNpcTZYWGI2LUpPTnQ3cDVnaVdfai1SZnNrZzVOOHlJUlJvMW1XdDJuOHczZjVfeC1ERmJB?oc=5",
+     "title": "IPL 2026 News – Latest Cricket Updates, Match Reports & Breaking Stories",
+     "time": "2026-12-08T11:29:06Z"
+    }
+   ]
+  },
+  {
    "id": "7dc9bec48b",
    "title": "Perth Scorchers start sales process, to meet an IPL club in Chennai",
    "by": "ESPNcricinfo",
@@ -226,28 +359,6 @@
      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNMXA1cDYteDlydGdsSXBpd2lVakJraU9EWkttcEhYVDdMUkFoVzJMZldURUoyS2hCVHFwWjMyZVZ4UGZmc1BDV2hsaXpaSTVUSXI5VU1hVXA3c05FYVpTZ0I1dHBiem1KZ2xCdGFyZjBSR0czLUd6M010Q19WQWRmekJRODFhNXNtelJPOTRKU0ZENTFCemRjWkRGYlotQTRXbEdwZjBxVkwyQWRFQ0xNWXEyR0RQQ0JFd3lUMXN3QldEMTB3N0Q2bHNwQQ?oc=5",
      "title": "Perth Scorchers start sales process, to meet an IPL club in Chennai",
      "time": "2026-12-08T05:00:00Z"
-    }
-   ]
-  },
-  {
-   "id": "3313fa441b",
-   "title": "IPL 2027: Who can SRH buy at the auction?",
-   "by": "Cricbuzz",
-   "status": "analysis",
-   "teams": [
-    "RCB",
-    "SRH"
-   ],
-   "firstSeen": "2026-12-07T11:10:24Z",
-   "lastUpdate": "2026-12-08T03:45:53Z",
-   "publishers": 1,
-   "sources": [
-    {
-     "name": "Cricbuzz",
-     "site": "cricbuzz.com",
-     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPakhSRzFLSE9Ea1Y3Q01iV0tPNkN2Qjk2M213NWdMejNpOU1HeDRXT2FKVTFKdllEc3J2VmxiclMtc1dVLW9VOEUxMUpNNFVIQzgwNzQzM0RGZ0E4ZnpoRU96VGNJUDlOSmlRanpUd0dkN0QzdHlWTmsyc2FOcWdOUXlzTWVuN3lpZUVteUx3?oc=5",
-     "title": "IPL 2027: Who can SRH buy at the auction?",
-     "time": "2026-12-08T03:45:53Z"
     }
    ]
   },

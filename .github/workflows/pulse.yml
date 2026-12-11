@@ -1,0 +1,55 @@
+name: Pulse
+
+# Starts the data jobs that are due (news, expert talk, videos, daily and weekly builds, the auction tracker).
+# GitHub's own schedules have been starting hours late or not at all, so the app's "Updated" time fell behind.
+# A workflow_dispatch run starts at once, so pulse checks when each job last ran and dispatches the overdue ones.
+#
+# - Punctual when an outside clock calls workflow_dispatch on this file every 5 minutes (docs/architecture.md, "The clock").
+# - Its own schedule below is the backstop; it is as late as GitHub's other schedules.
+# - It writes nothing. Each job it starts commits its own data, only when the data changed.
+# - Run it by hand from the Actions tab (Run workflow) to catch everything up.
+run-name: Pulse (${{ github.event_name }})
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "4,14,24,34,44,54 * * * *"
+  push:
+    branches: ["claude/**"]
+    paths:
+      - "scripts/pulse.py"
+      - "scripts/tracker_loop.py"
+      - "scripts/test_pulse.py"
+      - ".github/workflows/pulse.yml"
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: pulse-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rule tests
+        run: python3 scripts/test_pulse.py
+
+  pulse:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts
+            data/auction
+            .github/workflows
+      - name: Start what is due
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/pulse.py
