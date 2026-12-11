@@ -4,9 +4,11 @@ plugins {
 
 // Overlytix for Android: a thin shell around the live web app.
 // The app shows https://prashobhpaul.github.io/OverlytiX/ and updates whenever the site does.
-// A copy of the site's own files (page, scripts, styles, fonts, emblems and the latest finished
-// season) is packed into the APK at build time, so the very first launch paints at once and
-// works with no connection. From then on the site's service worker keeps the phone up to date.
+// A copy of the site's own files (page, scripts, styles, fonts, emblems, every season in the index,
+// the record book since 2008 and those seasons' auctions) is packed into the APK at build time, so
+// the very first launch paints at once and works with no connection. News, expert talk and the
+// coming auction are not packed: they change by the hour and always come from the network.
+// From then on the site's service worker keeps the phone up to date.
 // Rebuild when something in this folder changes, or to refresh the packed copy.
 //
 // Signing: the release key is NOT in this repository. Pass it in through the environment:
@@ -22,8 +24,8 @@ android {
         applicationId "com.prashobhpaul.overlytix"
         minSdk 26
         targetSdk 36
-        versionCode 4
-        versionName "1.1.2"
+        versionCode 5
+        versionName "1.1.3"
     }
 
     signingConfigs {
@@ -63,7 +65,11 @@ android {
 // ── Pack the web app into the APK (assets/www), straight from the repository root ──
 def webRoot = rootProject.projectDir.parentFile
 def seasons = new groovy.json.JsonSlurper().parse(new File(webRoot, "data/seasons/index.json"))
-def latestSeason = (seasons instanceof Map ? (seasons.seasons ?: seasons.list ?: []) : seasons).collect { it instanceof Map ? (it.season ?: it.year ?: it.id) : it }.collect { it.toString() }.max()
+// Every season in the index, the one being played included: the app opens on the newest season, so leaving it
+// out would show the wrong data offline. A season in progress is packed as it stood at build time; the packed
+// copy answers only for the first session, and rebuilding refreshes it.
+def packedSeasons = (seasons instanceof Map ? (seasons.seasons ?: seasons.list ?: []) : seasons)
+        .collect { it instanceof Map ? (it.season ?: it.year ?: it.id) : it }.collect { it.toString() }
 def packedWeb = layout.buildDirectory.dir("generated/web")
 
 tasks.register("packWeb", Sync) {
@@ -72,7 +78,13 @@ tasks.register("packWeb", Sync) {
         include "logo-nav.webp", "logo-splash.webp", "logo-192.png", "favicon-32.png"
         include "fonts/*.woff2", "logos/*.webp"
         include "data/seasons/index.json", "data/seasons/curated.json", "data/names.json"
-        include "data/seasons/${latestSeason}/*.csv", "data/seasons/${latestSeason}/*.json"
+        include "data/history/*.json"                            // the record book since 2008
+        packedSeasons.each { y ->
+            include "data/seasons/${y}/*.csv", "data/seasons/${y}/*.json"
+            include "data/auction/${y}.json", "data/auction/report-${y}.json"   // that season's auction, held before it began
+        }
+        // Left out on purpose: news, expert talk, videos and the coming auction (purses, fair prices, live feed).
+        // They change by the hour; a packed copy would show them stale for the first session.
     }
     into(packedWeb.map { it.dir("www") })
 }
