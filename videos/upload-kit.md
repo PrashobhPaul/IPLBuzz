@@ -199,7 +199,7 @@ Full analysis: https://prashobhpaul.github.io/OverlytiX/
 - `0:48.5` Round six: games as captain. Dhoni, 235. Point to Dhoni.
 - `0:57.0` Last round: quickest to a title. Rohit won it in his 1st season as captain. Point to Rohit.
 - `1:05.5` Final score: Dhoni 4, Rohit 4, Gambhir 1. A dead heat between Dhoni and Rohit.
-- `1:11.0` And Rohit never lost a final: 5 from 5, 3 of them against Dhoni. The new name: Rajat Patidar, 2 titles in his first 2 seasons as captain, winning 71% of games.
+- `1:11.0` And Rohit never lost a final: 5 from 5. And watch Patidar: 2 titles in 2 seasons.
 - `1:18.0` So who's your greatest captain? Settle it in the comments.
 - `1:22.0` Every record since 2008 is in the Overlytix app.
 

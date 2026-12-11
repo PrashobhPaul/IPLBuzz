@@ -413,14 +413,14 @@ def spec_captains():
         txt = (f"{sh(best)} never lost a final: {tf[best][0]} from {tf[best][1]}" if tf[best][0] == tf[best][1]
                else f"{sh(best)} won {tf[best][0]} of {tf[best][1]} finals")
         txt += f", {beaten.count(rival)} of them against {sh(rival)}." if rival and beaten.count(rival) > 1 else "."
-        twist.append({"team": code[best], "text": txt, "say": txt})
+        twist.append({"team": code[best], "text": txt, "say": f"{sh(best)} never lost a final: {tf[best][0]} from {tf[best][1]}." if tf[best][0] == tf[best][1] else f"{sh(best)} won {tf[best][0]} of {tf[best][1]} finals."})
     nxt = next((n for n in ranked[3:] if CP[n]["titles"] and CP[n]["last"] == last), None)
     if nxt:
         yrs = CP[nxt]["last"] - CP[nxt]["first"] + 1
         p = person(nxt); extra[p["code"]] = p
         txt = (f"The new name: {nxt}, {CP[nxt]['titles']} title{'s' if CP[nxt]['titles'] > 1 else ''} in {'his first ' + str(yrs) + ' seasons' if yrs > 1 else 'his first season'} "
                f"as captain, winning {CP[nxt]['pct']:.0f}% of games.")
-        twist.append({"team": p["code"], "text": txt, "say": txt})
+        twist.append({"team": p["code"], "text": txt, "say": f"And watch {sh(nxt)}: {CP[nxt]['titles']} titles in {yrs} seasons."})
 
     timing = {"hook": 6.0, "round": 8.5, "final": 5.5, "twist": 7.0, "ask": 4.0, "outro": 3.4}
     t = timing["hook"]
