@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/navy" />
+    <item android:gravity="center" android:width="200dp" android:height="200dp">
+        <bitmap android:src="@drawable/launch_logo" android:gravity="fill" />
+    </item>
+</layer-list>

@@ -1,0 +1,39 @@
+name: Make Shorts
+
+# Renders the Overlytix Shorts from the current data and attaches them to a GitHub Release,
+# so they can be downloaded on a phone and uploaded to YouTube. Run it by hand when wanted.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: sudo apt-get install -y ffmpeg
+      - run: python scripts/video/make_shorts.py
+      - name: Attach the videos to a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="shorts-$(date -u +%Y-%m-%d)"
+          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --title "Shorts, $(date -u +'%-d %b %Y')" --notes-file videos/upload-kit.md
+          gh release upload "$tag" videos/out/*.mp4 videos/upload-kit.md --clobber
+      - name: Keep the posters and the upload kit in the repository
+        run: |
+          if [ -n "$(git status --porcelain videos/posters videos/upload-kit.md)" ]; then
+            git config user.name "iplbuzz-videos-bot"
+            git config user.email "actions@github.com"
+            git add videos/posters videos/upload-kit.md
+            git commit -m "videos: posters and upload kit"
+            git pull --rebase --autostash origin main
+            git push
+          fi

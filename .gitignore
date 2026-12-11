@@ -1,3 +1,11 @@
 __pycache__/
 data/seasons/*/_generated/
 _verify/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.keystore
+*.jks
+_perf/
+videos/out/

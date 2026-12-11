@@ -1,0 +1,5 @@
+{
+ "_how": "The channel is DataScience with Prashobh (@PrashobhsWorld), which also carries data-science videos. Only uploads whose title or description contains the word in `only` are listed in the app; the upload kit's description already includes it. Leave channelId empty to list videos only by hand in videos-manual.json.",
+ "channelId": "UCx2Ji-ODCV69vtI52SkiOgA",
+ "only": "overlytix"
+}

@@ -1,0 +1,48 @@
+name: Publish Android release
+
+# When a new signed APK lands in downloads/, publish it as a GitHub Release so every version
+# stays downloadable. The APK is built and signed outside this repository (the release key is
+# never here); this job only checks it and publishes it.
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "downloads/Overlytix.apk"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the version from the build file
+        id: v
+        run: |
+          echo "name=$(grep -oP 'versionName "\K[^"]+' android/app/build.gradle)" >> "$GITHUB_OUTPUT"
+          echo "code=$(grep -oP 'versionCode \K\d+' android/app/build.gradle)" >> "$GITHUB_OUTPUT"
+      - name: Check the APK is that version and carries our signature
+        run: |
+          tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$tools/aapt2" dump badging downloads/Overlytix.apk | tee badging.txt | head -3
+          grep -q "versionName='${{ steps.v.outputs.name }}'" badging.txt
+          grep -q "versionCode='${{ steps.v.outputs.code }}'" badging.txt
+          "$tools/apksigner" verify --print-certs downloads/Overlytix.apk | tee certs.txt
+          grep -qi "4e09bd0e5f79e3cdbe66db33b264f54a8452b8a9bac35e3fc1427446c142ed76" certs.txt
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v="${{ steps.v.outputs.name }}"; tag="v$v"; file="Overlytix-$v.apk"
+          cp downloads/Overlytix.apk "$file"
+          awk -v v="## $v" '$0==v{on=1;next} /^## /{on=0} on' android/CHANGELOG.md > notes.md
+          { echo; echo "Install: download \`$file\` on an Android phone (Android 8 or later) and open it."; echo; echo "SHA-256: \`$(sha256sum "$file" | cut -d' ' -f1)\`"; } >> notes.md
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "$file" --clobber
+            gh release edit "$tag" --notes-file notes.md
+          else
+            gh release create "$tag" "$file" --title "Overlytix $v for Android" --notes-file notes.md
+          fi
