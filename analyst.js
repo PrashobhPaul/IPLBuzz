@@ -11,8 +11,19 @@
    Analyst.answer(text) -> Promise<safe HTML> */
 (function () {
   'use strict';
+  // Each data file is fetched once and shared. A file that is not there (404) is remembered as missing;
+  // a read that failed (offline, the service worker's 503, server trouble) is forgotten, so the next question tries again.
   var files = {};
-  function get(path, kind) { var k = kind + ':' + path; return files[k] || (files[k] = fetch(path).then(function (r) { return r.ok ? r[kind]() : null; }).catch(function () { return null; })); }
+  function get(path, kind) {
+    var k = kind + ':' + path;
+    if (files[k]) return files[k];
+    var p = fetch(path).then(function (r) {
+      if (r.ok) return r[kind]();
+      if (r.status === 404) return null;
+      throw new Error('HTTP ' + r.status);
+    }).catch(function () { if (files[k] === p) delete files[k]; return null; });
+    return (files[k] = p);
+  }
   function J(p) { return get(p, 'json'); }
   function T(p) { return get(p, 'text'); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }

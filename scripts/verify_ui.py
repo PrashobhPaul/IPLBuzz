@@ -112,6 +112,11 @@ with sync_playwright() as p:
         check(page, f"{label} analyst: not loaded until it is opened", "typeof Analyst==='undefined' && !performance.getEntriesByType('resource').some(r=>/analyst\\.js/.test(r.name))")
         def says(q): return page.evaluate("async q => { await loadAnalyst(); const t = performance.now(); const h = await Analyst.answer(q); return [h, performance.now() - t]; }", q)
         def fact(name, ok): report["checks"].append({"name": f"{label} analyst: {name}", "ok": bool(ok)})
+        # A data file that could not be read (offline) is fetched again on the next question, not remembered as missing.
+        page.route("**/data/history/*.json*", lambda r: r.abort())
+        offline = page.evaluate("async q => { await loadAnalyst(); try { return await Analyst.answer(q); } catch (e) { return 'error ' + e; } }", "who won ipl 2016")
+        page.unroute("**/data/history/*.json*")
+        fact("a file that failed to load is tried again on the next question", "could not find" in offline and "Sunrisers Hyderabad beat" in says("who won ipl 2016")[0])
         a = says("Sanju")[0]; fact("a first name finds the player and his figures", "Sanju Samson" in a and "Batting:" in a)
         a = says("Which are the major traids that happened this week?")[0]; fact("a misspelt news question gets the trade stories, not a stock line", "Trades" in a and "is complete" not in a)
         a = says("how many runs did kohli score against gt")[0]; fact("player against a team is worked out from the scorecards", "against Gujarat Titans" in a and "runs" in a)

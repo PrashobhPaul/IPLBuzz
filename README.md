@@ -95,7 +95,7 @@ Overlytix is a progressive web app (PWA): it installs from the browser, launches
 - **News labels are set by rule, not by a reporter.** A story is marked Unconfirmed from the wording of its headlines, and Widely reported from the number of publishers carrying it. Neither means it is true. We show headlines and links only, and take a story down when it proves wrong.
 - **Fair prices are estimates.** They show what a player's recent impact is worth, not what a team will bid, and one season's impact only weakly predicts the next.
 - **Runs Added covers batting and bowling only.** Fielding, wicketkeeping and captaincy are not counted.
-- **The Android app is a shell around the live site** with a copy of the app packed inside, so it opens at once and works offline; news and live data still need a connection. It is installed from a download, not from the Play Store yet.
+- **The Android app is a shell around the live site** with a copy of the app packed inside, so it opens at once and works offline from the first launch for every finished season, the record book and past auctions; news, expert talk and the coming auction need a connection. It is installed from a download, not from the Play Store yet.
 - **No official logos or player photos.** Team emblems and player avatars are our own artwork, used only to tell teams and players apart.
 
 ## What's next
@@ -151,7 +151,7 @@ Everything season-specific sits in one `CONFIG` block at the top of `index.html`
 
 - Point `CONFIG.data.*` at the next season's files and change `CONFIG.season`; the app adapts with no other code changes.
 - `CONFIG.live` switches live scores back on: `worker.js` (a Cloudflare Worker) polls CricAPI into Firebase and the app reads from there. `admin.html` ingests fresh CSV files.
-- `CONFIG.chat.apiKey` switches the in-app analyst from the built-in offline engine to a hosted language model.
+- The in-app analyst (`analyst.js`) works on the device from the app's own data. By the owner's rule it never calls a language model and needs no key.
 
 </details>
 

@@ -34,7 +34,7 @@ THE RECORD BOOK
 • Champions, finals, award winners and records for every season since 2008.
 
 BUILT TO BE FAST AND PRIVATE
-• Opens at once, even on a slow connection, and keeps working offline.
+• Opens at once, even on a slow connection. Seasons, records and past auctions work offline; news and the live auction need a connection.
 • No account, no ads, no tracking. The app collects no personal information.
 • Open source: the code and the data pipeline are public.
 
