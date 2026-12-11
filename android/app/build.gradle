@@ -4,7 +4,7 @@ plugins {
 
 // Overlytix for Android: a thin shell around the live web app.
 // The app shows https://prashobhpaul.github.io/OverlytiX/ and updates whenever the site does.
-// A copy of the site's own files (page, scripts, styles, fonts, emblems, every finished season,
+// A copy of the site's own files (page, scripts, styles, fonts, emblems, every season in the index,
 // the record book since 2008 and those seasons' auctions) is packed into the APK at build time, so
 // the very first launch paints at once and works with no connection. News, expert talk and the
 // coming auction are not packed: they change by the hour and always come from the network.
@@ -65,10 +65,10 @@ android {
 // ── Pack the web app into the APK (assets/www), straight from the repository root ──
 def webRoot = rootProject.projectDir.parentFile
 def seasons = new groovy.json.JsonSlurper().parse(new File(webRoot, "data/seasons/index.json"))
-// Finished seasons only: a season still being played changes every day, and the packed copy answers for
-// the whole first session, so it would show old scores. The network answers for a season in progress.
-def finishedSeasons = (seasons instanceof Map ? (seasons.seasons ?: seasons.list ?: []) : seasons)
-        .findAll { !(it instanceof Map) || it.complete != false }
+// Every season in the index, the one being played included: the app opens on the newest season, so leaving it
+// out would show the wrong data offline. A season in progress is packed as it stood at build time; the packed
+// copy answers only for the first session, and rebuilding refreshes it.
+def packedSeasons = (seasons instanceof Map ? (seasons.seasons ?: seasons.list ?: []) : seasons)
         .collect { it instanceof Map ? (it.season ?: it.year ?: it.id) : it }.collect { it.toString() }
 def packedWeb = layout.buildDirectory.dir("generated/web")
 
@@ -79,9 +79,9 @@ tasks.register("packWeb", Sync) {
         include "fonts/*.woff2", "logos/*.webp"
         include "data/seasons/index.json", "data/seasons/curated.json", "data/names.json"
         include "data/history/*.json"                            // the record book since 2008
-        finishedSeasons.each { y ->
+        packedSeasons.each { y ->
             include "data/seasons/${y}/*.csv", "data/seasons/${y}/*.json"
-            include "data/auction/${y}.json", "data/auction/report-${y}.json"   // that season's auction, long finished
+            include "data/auction/${y}.json", "data/auction/report-${y}.json"   // that season's auction, held before it began
         }
         // Left out on purpose: news, expert talk, videos and the coming auction (purses, fair prices, live feed).
         // They change by the hour; a packed copy would show them stale for the first session.

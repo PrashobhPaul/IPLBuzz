@@ -4,7 +4,7 @@ Newest first. The release workflow publishes the section for the version in `and
 
 ## 1.1.3
 
-- Offline from the first launch now covers every finished season, the record book since 2008 and past auctions, so History, the Analyst and past auctions open with no connection. News, expert talk and the coming auction still need one, because they change by the hour.
+- Offline from the first launch now covers every season, the record book since 2008 and past auctions, so History, the Analyst and past auctions open with no connection. News, expert talk and the coming auction still need one, because they change by the hour.
 - The Analyst tries again when a file could not be read, for example when it was first opened offline, instead of saying it has no data until the app is restarted.
 
 ## 1.1.2
