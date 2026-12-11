@@ -138,3 +138,36 @@ Full analysis: https://prashobhpaul.github.io/OverlytiX/
 ```
 
 **Tags:** IPL auction, IPL 2027, Sunrisers Hyderabad, auction targets, cricket analytics
+
+## greatest-team-2008-2026.mp4 (85 seconds)
+
+**Title:** Who is the IPL's greatest team? CSK vs MI vs KKR in 7 rounds #Shorts
+
+**Description:**
+
+```
+Chennai Super Kings, Mumbai Indians and Kolkata Knight Riders, the three teams with the most IPL titles, compared over 7 rounds using every match since 2008 (1,243 matches): titles, finals reached, finals won, win rate, head-to-head, latest title, Orange and Purple Caps won by their players. Final score: CSK 4, MI 3, KKR 1. The data picks Chennai Super Kings. MI won 5 of their 6 finals, and 3 of the 4 against CSK. And the last two titles? None of the three: Royal Challengers Bengaluru won 2025 and 2026. Who's your greatest? Tell us in the comments.
+
+Overlytix is independent fan analytics, not affiliated with the BCCI, the IPL or any team. Team emblems are original artwork. Data: Cricsheet (ODbL) and official league releases.
+Full analysis: https://prashobhpaul.github.io/OverlytiX/
+
+#Shorts #IPL #Cricket #CricketAnalytics
+```
+
+**Tags:** IPL, IPL records, IPL all time records, CSK vs MI vs KKR, Chennai Super Kings, Mumbai Indians, Kolkata Knight Riders, IPL history, cricket analytics
+
+**Voiceover (optional, in your own voice):** in the YouTube app, open the Short in the editor, tap Voiceover and read each line from its time. Your own commentary is what YouTube looks for in an original channel. If you record it, mute the music under it.
+
+- `0:00.0` Chennai, Mumbai, Kolkata. Who's the greatest IPL team? 7 rounds. Every match since 2008.
+- `0:06.0` Round one: titles. Chennai 5, Mumbai 5, Kolkata 3. A point each to Chennai and Mumbai.
+- `0:14.5` Round two: finals reached. Chennai 10, Mumbai 6, Kolkata 4. Point to Chennai.
+- `0:23.0` Round three: finals won. Mumbai won 5 of their 6. Point to Mumbai.
+- `0:31.5` Round four: win rate, every game. Chennai, 55.8 per cent. Point to Chennai.
+- `0:40.0` Round five: against each other. Mumbai win 59 per cent. Point to Mumbai.
+- `0:48.5` Round six: latest title. Kolkata, champions in 2024. Point to Kolkata.
+- `0:57.0` Last round: Orange and Purple Caps. Chennai's players have 7. Point to Chennai.
+- `1:05.5` Final score: Chennai 4, Mumbai 3, Kolkata 1. The data picks Chennai.
+- `1:11.0` But Mumbai won 5 of their 6 finals, and 3 of 4 against Chennai. And the last two titles? Bengaluru.
+- `1:18.0` So who's your greatest? Tell us in the comments.
+- `1:22.0` Every record since 2008 is in the Overlytix app.
+
