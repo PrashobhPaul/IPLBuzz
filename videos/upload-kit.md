@@ -203,3 +203,84 @@ Full analysis: https://prashobhpaul.github.io/OverlytiX/
 - `1:18.0` So who's your greatest captain? Settle it in the comments.
 - `1:22.0` Every record since 2008 is in the Overlytix app.
 
+## captain-dhoni-vs-every-team-2008-2026.mp4 (48 seconds)
+
+**Title:** MS Dhoni as captain vs every IPL team #Shorts
+
+**Description:**
+
+```
+MS Dhoni's record as IPL captain against every team, 2008–2026: 235 games, 136 wins, 5 titles. Favourite opponent: Sunrisers Hyderabad (won 15 of 20 games). Toughest: Mumbai Indians (won 16 of 37 games). Finals: 5 won, 5 lost. Playoffs: 17 won, 9 lost. Against Rohit's sides 10–12; against Gambhir's sides 7–8. Which Dhoni win do you remember most? Tell us in the comments.
+
+Overlytix is independent fan analytics, not affiliated with the BCCI, the IPL or any team. Team emblems are original artwork. Data: Cricsheet (ODbL) and official league releases.
+Full analysis: https://prashobhpaul.github.io/OverlytiX/
+
+#Shorts #IPL #Cricket #CricketAnalytics
+```
+
+**Tags:** IPL, IPL captains, MS Dhoni, MS Dhoni captaincy, Dhoni vs every team, IPL records, cricket analytics
+
+**Voiceover (optional, in your own voice):** in the YouTube app, open the Short in the editor, tap Voiceover and read each line from its time. Your own commentary is what YouTube looks for in an original channel. If you record it, mute the music under it.
+
+- `0:00.0` MS Dhoni as captain, against every IPL team. 235 games, 136 wins, 5 titles.
+- `0:05.5` Here's his record against each side, best first. Top of the list: Sunrisers Hyderabad.
+- `0:21.0` Favourite opponent: Sunrisers Hyderabad. He won 15 of 20 games.
+- `0:27.0` Toughest: Mumbai Indians. He won 16 of 37 games.
+- `0:33.0` Finals: 5 won, 5 lost. Playoffs: 17 wins in 26. Against Rohit's sides: 10–12. Against Gambhir's sides: 7–8.
+- `0:41.0` Which Dhoni win do you remember most? Tell us in the comments.
+- `0:45.0` Every record since 2008 is in the Overlytix app.
+
+## captain-rohit-vs-every-team-2008-2026.mp4 (48 seconds)
+
+**Title:** Rohit Sharma as captain vs every IPL team #Shorts
+
+**Description:**
+
+```
+Rohit Sharma's record as IPL captain against every team, 2008–2026: 158 games, 87 wins, 5 titles. Favourite opponent: Kolkata Knight Riders (won 14 of 21 games). Toughest: Chennai Super Kings (won 12 of 22 games). Finals: 5 won, 0 lost. Playoffs: 11 won, 4 lost. Against Dhoni's sides 12–10; against Gambhir's sides 8–4. Which Rohit win do you remember most? Tell us in the comments.
+
+Overlytix is independent fan analytics, not affiliated with the BCCI, the IPL or any team. Team emblems are original artwork. Data: Cricsheet (ODbL) and official league releases.
+Full analysis: https://prashobhpaul.github.io/OverlytiX/
+
+#Shorts #IPL #Cricket #CricketAnalytics
+```
+
+**Tags:** IPL, IPL captains, Rohit Sharma, Rohit Sharma captaincy, Rohit vs every team, IPL records, cricket analytics
+
+**Voiceover (optional, in your own voice):** in the YouTube app, open the Short in the editor, tap Voiceover and read each line from its time. Your own commentary is what YouTube looks for in an original channel. If you record it, mute the music under it.
+
+- `0:00.0` Rohit Sharma as captain, against every IPL team. 158 games, 87 wins, 5 titles.
+- `0:05.5` Here's his record against each side, best first. Top of the list: Kolkata Knight Riders.
+- `0:21.0` Favourite opponent: Kolkata Knight Riders. He won 14 of 21 games.
+- `0:27.0` Toughest: Chennai Super Kings. He won 12 of 22 games.
+- `0:33.0` Finals: 5 from 5, never lost one. Playoffs: 11 wins in 15. Against Dhoni's sides: 12–10. Against Gambhir's sides: 8–4.
+- `0:41.0` Which Rohit win do you remember most? Tell us in the comments.
+- `0:45.0` Every record since 2008 is in the Overlytix app.
+
+## captain-gambhir-vs-every-team-2008-2026.mp4 (48 seconds)
+
+**Title:** Gautam Gambhir as captain vs every IPL team #Shorts
+
+**Description:**
+
+```
+Gautam Gambhir's record as IPL captain against every team, 2008–2026: 129 games, 71 wins, 2 titles. Favourite opponent: Delhi Capitals (won 10 of 14 games). Toughest: Mumbai Indians (won 6 of 19 games). Finals: 2 won, 0 lost. Playoffs: 5 won, 3 lost. Against Dhoni's sides 8–7; against Rohit's sides 4–8. Which Gambhir win do you remember most? Tell us in the comments.
+
+Overlytix is independent fan analytics, not affiliated with the BCCI, the IPL or any team. Team emblems are original artwork. Data: Cricsheet (ODbL) and official league releases.
+Full analysis: https://prashobhpaul.github.io/OverlytiX/
+
+#Shorts #IPL #Cricket #CricketAnalytics
+```
+
+**Tags:** IPL, IPL captains, Gautam Gambhir, Gautam Gambhir captaincy, Gambhir vs every team, IPL records, cricket analytics
+
+**Voiceover (optional, in your own voice):** in the YouTube app, open the Short in the editor, tap Voiceover and read each line from its time. Your own commentary is what YouTube looks for in an original channel. If you record it, mute the music under it.
+
+- `0:00.0` Gautam Gambhir as captain, against every IPL team. 129 games, 71 wins, 2 titles.
+- `0:05.5` Here's his record against each side, best first. Top of the list: Delhi Capitals.
+- `0:21.0` Favourite opponent: Delhi Capitals. He won 10 of 14 games.
+- `0:27.0` Toughest: Mumbai Indians. He won 6 of 19 games.
+- `0:33.0` Finals: 2 from 2, never lost one. Playoffs: 5 wins in 8. Against Dhoni's sides: 8–7. Against Rohit's sides: 4–8.
+- `0:41.0` Which Gambhir win do you remember most? Tell us in the comments.
+- `0:45.0` Every record since 2008 is in the Overlytix app.
+

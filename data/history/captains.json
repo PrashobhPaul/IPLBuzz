@@ -2,7 +2,7 @@
  "source": {
   "page": "https://en.wikipedia.org/wiki/List_of_Indian_Premier_League_captains",
   "figures": "ESPNcricinfo captaincy records, as listed on the page",
-  "read": "2026-12-11T05:08Z",
+  "read": "2026-12-11T05:30Z",
   "sha256": "d1d9c39ae2d175e3432fce6d969bf7ed9b5180dc59c6392bdd89f3141ab6229a"
  },
  "method": "pct = won / (matches - no result); a tie is not a win. Finals captains checked against data/history/seasons.json.",
@@ -1379,5 +1379,3986 @@
    "runnerUp": "GT",
    "runnerUpCaptain": "Shubman Gill"
   }
- ]
+ ],
+ "led": {
+  "method": "Spells from LED in scripts/build_captains.py applied to Cricsheet's elevens; won, lost and tied match the list exactly.",
+  "records": {
+   "MS Dhoni": {
+    "games": {
+     "p": 234,
+     "w": 136,
+     "l": 97,
+     "t": 0,
+     "nr": 1
+    },
+    "notInCricsheet": 1,
+    "byOpponent": {
+     "DC": {
+      "p": 30,
+      "w": 20,
+      "l": 10,
+      "t": 0,
+      "nr": 0
+     },
+     "DCG": {
+      "p": 10,
+      "w": 6,
+      "l": 4,
+      "t": 0,
+      "nr": 0
+     },
+     "GL": {
+      "p": 2,
+      "w": 0,
+      "l": 2,
+      "t": 0,
+      "nr": 0
+     },
+     "GT": {
+      "p": 5,
+      "w": 3,
+      "l": 2,
+      "t": 0,
+      "nr": 0
+     },
+     "KKR": {
+      "p": 31,
+      "w": 19,
+      "l": 12,
+      "t": 0,
+      "nr": 0
+     },
+     "KTK": {
+      "p": 2,
+      "w": 1,
+      "l": 1,
+      "t": 0,
+      "nr": 0
+     },
+     "LSG": {
+      "p": 3,
+      "w": 2,
+      "l": 0,
+      "t": 0,
+      "nr": 1
+     },
+     "MI": {
+      "p": 37,
+      "w": 16,
+      "l": 21,
+      "t": 0,
+      "nr": 0
+     },
+     "PBKS": {
+      "p": 28,
+      "w": 16,
+      "l": 12,
+      "t": 0,
+      "nr": 0
+     },
+     "PWI": {
+      "p": 6,
+      "w": 4,
+      "l": 2,
+      "t": 0,
+      "nr": 0
+     },
+     "RCB": {
+      "p": 31,
+      "w": 19,
+      "l": 12,
+      "t": 0,
+      "nr": 0
+     },
+     "RR": {
+      "p": 29,
+      "w": 15,
+      "l": 14,
+      "t": 0,
+      "nr": 0
+     },
+     "SRH": {
+      "p": 20,
+      "w": 15,
+      "l": 5,
+      "t": 0,
+      "nr": 0
+     }
+    },
+    "playoffs": {
+     "p": 26,
+     "w": 17,
+     "l": 9,
+     "t": 0,
+     "nr": 0
+    },
+    "log": [
+     {
+      "date": "2008-04-19",
+      "team": "CSK",
+      "opp": "PBKS",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2008-04-23",
+      "team": "CSK",
+      "opp": "MI",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2008-04-26",
+      "team": "CSK",
+      "opp": "KKR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2008-04-28",
+      "team": "CSK",
+      "opp": "RCB",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2008-05-02",
+      "team": "CSK",
+      "opp": "DC",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2008-05-04",
+      "team": "CSK",
+      "opp": "RR",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2008-05-06",
+      "team": "CSK",
+      "opp": "DCG",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2008-05-08",
+      "team": "CSK",
+      "opp": "DC",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2008-05-10",
+      "team": "CSK",
+      "opp": "PBKS",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2008-05-14",
+      "team": "CSK",
+      "opp": "MI",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2008-05-18",
+      "team": "CSK",
+      "opp": "KKR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2008-05-21",
+      "team": "CSK",
+      "opp": "RCB",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2008-05-24",
+      "team": "CSK",
+      "opp": "RR",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2008-05-27",
+      "team": "CSK",
+      "opp": "DCG",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2008-05-31",
+      "team": "CSK",
+      "opp": "PBKS",
+      "res": "w",
+      "stage": "Semi Final"
+     },
+     {
+      "date": "2008-06-01",
+      "team": "CSK",
+      "opp": "RR",
+      "res": "l",
+      "stage": "Final"
+     },
+     {
+      "date": "2009-04-18",
+      "team": "CSK",
+      "opp": "MI",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2009-04-20",
+      "team": "CSK",
+      "opp": "RCB",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2009-04-23",
+      "team": "CSK",
+      "opp": "DC",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2009-04-27",
+      "team": "CSK",
+      "opp": "DCG",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2009-04-30",
+      "team": "CSK",
+      "opp": "RR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2009-05-02",
+      "team": "CSK",
+      "opp": "DC",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2009-05-04",
+      "team": "CSK",
+      "opp": "DCG",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2009-05-07",
+      "team": "CSK",
+      "opp": "PBKS",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2009-05-09",
+      "team": "CSK",
+      "opp": "RR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2009-05-14",
+      "team": "CSK",
+      "opp": "RCB",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2009-05-16",
+      "team": "CSK",
+      "opp": "MI",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2009-05-18",
+      "team": "CSK",
+      "opp": "KKR",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2009-05-20",
+      "team": "CSK",
+      "opp": "PBKS",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2009-05-23",
+      "team": "CSK",
+      "opp": "RCB",
+      "res": "l",
+      "stage": "Semi Final"
+     },
+     {
+      "date": "2010-03-14",
+      "team": "CSK",
+      "opp": "DCG",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2010-03-16",
+      "team": "CSK",
+      "opp": "KKR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2010-03-25",
+      "team": "CSK",
+      "opp": "MI",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2010-03-28",
+      "team": "CSK",
+      "opp": "RR",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2010-03-31",
+      "team": "CSK",
+      "opp": "RCB",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2010-04-03",
+      "team": "CSK",
+      "opp": "RR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2010-04-06",
+      "team": "CSK",
+      "opp": "MI",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2010-04-10",
+      "team": "CSK",
+      "opp": "DCG",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2010-04-13",
+      "team": "CSK",
+      "opp": "KKR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2010-04-15",
+      "team": "CSK",
+      "opp": "DC",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2010-04-18",
+      "team": "CSK",
+      "opp": "PBKS",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2010-04-22",
+      "team": "CSK",
+      "opp": "DCG",
+      "res": "w",
+      "stage": "Semi Final"
+     },
+     {
+      "date": "2010-04-25",
+      "team": "CSK",
+      "opp": "MI",
+      "res": "w",
+      "stage": "Final"
+     },
+     {
+      "date": "2011-04-08",
+      "team": "CSK",
+      "opp": "KKR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2011-04-13",
+      "team": "CSK",
+      "opp": "PBKS",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2011-04-16",
+      "team": "CSK",
+      "opp": "RCB",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2011-04-18",
+      "team": "CSK",
+      "opp": "KTK",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2011-04-22",
+      "team": "CSK",
+      "opp": "MI",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2011-04-25",
+      "team": "CSK",
+      "opp": "PWI",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2011-04-27",
+      "team": "CSK",
+      "opp": "PWI",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2011-05-01",
+      "team": "CSK",
+      "opp": "DCG",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2011-05-04",
+      "team": "CSK",
+      "opp": "RR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2011-05-07",
+      "team": "CSK",
+      "opp": "KKR",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2011-05-09",
+      "team": "CSK",
+      "opp": "RR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2011-05-12",
+      "team": "CSK",
+      "opp": "DC",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2011-05-18",
+      "team": "CSK",
+      "opp": "KTK",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2011-05-22",
+      "team": "CSK",
+      "opp": "RCB",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2011-05-24",
+      "team": "CSK",
+      "opp": "RCB",
+      "res": "w",
+      "stage": "Qualifier 1"
+     },
+     {
+      "date": "2011-05-28",
+      "team": "CSK",
+      "opp": "RCB",
+      "res": "w",
+      "stage": "Final"
+     },
+     {
+      "date": "2012-04-04",
+      "team": "CSK",
+      "opp": "MI",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2012-04-07",
+      "team": "CSK",
+      "opp": "DCG",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2012-04-10",
+      "team": "CSK",
+      "opp": "DC",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2012-04-12",
+      "team": "CSK",
+      "opp": "RCB",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2012-04-14",
+      "team": "CSK",
+      "opp": "PWI",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2012-04-19",
+      "team": "CSK",
+      "opp": "PWI",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2012-04-21",
+      "team": "CSK",
+      "opp": "RR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2012-04-28",
+      "team": "CSK",
+      "opp": "PBKS",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2012-04-30",
+      "team": "CSK",
+      "opp": "KKR",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2012-05-04",
+      "team": "CSK",
+      "opp": "DCG",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2012-05-06",
+      "team": "CSK",
+      "opp": "MI",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2012-05-10",
+      "team": "CSK",
+      "opp": "RR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2012-05-12",
+      "team": "CSK",
+      "opp": "DC",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2012-05-14",
+      "team": "CSK",
+      "opp": "KKR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2012-05-17",
+      "team": "CSK",
+      "opp": "PBKS",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2012-05-23",
+      "team": "CSK",
+      "opp": "MI",
+      "res": "w",
+      "stage": "Elimination Final"
+     },
+     {
+      "date": "2012-05-25",
+      "team": "CSK",
+      "opp": "DC",
+      "res": "w",
+      "stage": "Qualifier 2"
+     },
+     {
+      "date": "2012-05-27",
+      "team": "CSK",
+      "opp": "KKR",
+      "res": "l",
+      "stage": "Final"
+     },
+     {
+      "date": "2013-04-06",
+      "team": "CSK",
+      "opp": "MI",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2013-04-10",
+      "team": "CSK",
+      "opp": "PBKS",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2013-04-13",
+      "team": "CSK",
+      "opp": "RCB",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2013-04-15",
+      "team": "CSK",
+      "opp": "PWI",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2013-04-18",
+      "team": "CSK",
+      "opp": "DC",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2013-04-20",
+      "team": "CSK",
+      "opp": "KKR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2013-04-22",
+      "team": "CSK",
+      "opp": "RR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2013-04-25",
+      "team": "CSK",
+      "opp": "SRH",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2013-04-28",
+      "team": "CSK",
+      "opp": "KKR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2013-04-30",
+      "team": "CSK",
+      "opp": "PWI",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2013-05-02",
+      "team": "CSK",
+      "opp": "PBKS",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2013-05-05",
+      "team": "CSK",
+      "opp": "MI",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2013-05-08",
+      "team": "CSK",
+      "opp": "SRH",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2013-05-12",
+      "team": "CSK",
+      "opp": "RR",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2013-05-14",
+      "team": "CSK",
+      "opp": "DC",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2013-05-18",
+      "team": "CSK",
+      "opp": "RCB",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2013-05-21",
+      "team": "CSK",
+      "opp": "MI",
+      "res": "w",
+      "stage": "Qualifier 1"
+     },
+     {
+      "date": "2013-05-26",
+      "team": "CSK",
+      "opp": "MI",
+      "res": "l",
+      "stage": "Final"
+     },
+     {
+      "date": "2014-04-18",
+      "team": "CSK",
+      "opp": "PBKS",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2014-04-21",
+      "team": "CSK",
+      "opp": "DC",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2014-04-23",
+      "team": "CSK",
+      "opp": "RR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2014-04-25",
+      "team": "CSK",
+      "opp": "MI",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2014-04-27",
+      "team": "CSK",
+      "opp": "SRH",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2014-05-02",
+      "team": "CSK",
+      "opp": "KKR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2014-05-05",
+      "team": "CSK",
+      "opp": "DC",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2014-05-07",
+      "team": "CSK",
+      "opp": "PBKS",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2014-05-10",
+      "team": "CSK",
+      "opp": "MI",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2014-05-13",
+      "team": "CSK",
+      "opp": "RR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2014-05-18",
+      "team": "CSK",
+      "opp": "RCB",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2014-05-20",
+      "team": "CSK",
+      "opp": "KKR",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2014-05-22",
+      "team": "CSK",
+      "opp": "SRH",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2014-05-24",
+      "team": "CSK",
+      "opp": "RCB",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2014-05-28",
+      "team": "CSK",
+      "opp": "MI",
+      "res": "w",
+      "stage": "Eliminator"
+     },
+     {
+      "date": "2014-05-30",
+      "team": "CSK",
+      "opp": "PBKS",
+      "res": "l",
+      "stage": "Qualifier 2"
+     },
+     {
+      "date": "2015-04-09",
+      "team": "CSK",
+      "opp": "DC",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2015-04-11",
+      "team": "CSK",
+      "opp": "SRH",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2015-04-17",
+      "team": "CSK",
+      "opp": "MI",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2015-04-19",
+      "team": "CSK",
+      "opp": "RR",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2015-04-22",
+      "team": "CSK",
+      "opp": "RCB",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2015-04-25",
+      "team": "CSK",
+      "opp": "PBKS",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2015-04-28",
+      "team": "CSK",
+      "opp": "KKR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2015-04-30",
+      "team": "CSK",
+      "opp": "KKR",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2015-05-02",
+      "team": "CSK",
+      "opp": "SRH",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2015-05-04",
+      "team": "CSK",
+      "opp": "RCB",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2015-05-08",
+      "team": "CSK",
+      "opp": "MI",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2015-05-10",
+      "team": "CSK",
+      "opp": "RR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2015-05-12",
+      "team": "CSK",
+      "opp": "DC",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2015-05-16",
+      "team": "CSK",
+      "opp": "PBKS",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2015-05-19",
+      "team": "CSK",
+      "opp": "MI",
+      "res": "l",
+      "stage": "Qualifier 1"
+     },
+     {
+      "date": "2015-05-22",
+      "team": "CSK",
+      "opp": "RCB",
+      "res": "w",
+      "stage": "Qualifier 2"
+     },
+     {
+      "date": "2015-05-24",
+      "team": "CSK",
+      "opp": "MI",
+      "res": "l",
+      "stage": "Final"
+     },
+     {
+      "date": "2016-04-09",
+      "team": "RPS",
+      "opp": "MI",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2016-04-14",
+      "team": "RPS",
+      "opp": "GL",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2016-04-17",
+      "team": "RPS",
+      "opp": "PBKS",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2016-04-22",
+      "team": "RPS",
+      "opp": "RCB",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2016-04-24",
+      "team": "RPS",
+      "opp": "KKR",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2016-04-26",
+      "team": "RPS",
+      "opp": "SRH",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2016-04-29",
+      "team": "RPS",
+      "opp": "GL",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2016-05-01",
+      "team": "RPS",
+      "opp": "MI",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2016-05-05",
+      "team": "RPS",
+      "opp": "DC",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2016-05-07",
+      "team": "RPS",
+      "opp": "RCB",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2016-05-10",
+      "team": "RPS",
+      "opp": "SRH",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2016-05-14",
+      "team": "RPS",
+      "opp": "KKR",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2016-05-17",
+      "team": "RPS",
+      "opp": "DC",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2016-05-21",
+      "team": "RPS",
+      "opp": "PBKS",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2018-04-07",
+      "team": "CSK",
+      "opp": "MI",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2018-04-10",
+      "team": "CSK",
+      "opp": "KKR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2018-04-15",
+      "team": "CSK",
+      "opp": "PBKS",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2018-04-20",
+      "team": "CSK",
+      "opp": "RR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2018-04-22",
+      "team": "CSK",
+      "opp": "SRH",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2018-04-25",
+      "team": "CSK",
+      "opp": "RCB",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2018-04-28",
+      "team": "CSK",
+      "opp": "MI",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2018-04-30",
+      "team": "CSK",
+      "opp": "DC",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2018-05-03",
+      "team": "CSK",
+      "opp": "KKR",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2018-05-05",
+      "team": "CSK",
+      "opp": "RCB",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2018-05-11",
+      "team": "CSK",
+      "opp": "RR",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2018-05-13",
+      "team": "CSK",
+      "opp": "SRH",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2018-05-18",
+      "team": "CSK",
+      "opp": "DC",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2018-05-20",
+      "team": "CSK",
+      "opp": "PBKS",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2018-05-22",
+      "team": "CSK",
+      "opp": "SRH",
+      "res": "w",
+      "stage": "Qualifier 1"
+     },
+     {
+      "date": "2018-05-27",
+      "team": "CSK",
+      "opp": "SRH",
+      "res": "w",
+      "stage": "Final"
+     },
+     {
+      "date": "2019-03-23",
+      "team": "CSK",
+      "opp": "RCB",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2019-03-26",
+      "team": "CSK",
+      "opp": "DC",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2019-03-31",
+      "team": "CSK",
+      "opp": "RR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2019-04-03",
+      "team": "CSK",
+      "opp": "MI",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2019-04-06",
+      "team": "CSK",
+      "opp": "PBKS",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2019-04-09",
+      "team": "CSK",
+      "opp": "KKR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2019-04-11",
+      "team": "CSK",
+      "opp": "RR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2019-04-14",
+      "team": "CSK",
+      "opp": "KKR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2019-04-21",
+      "team": "CSK",
+      "opp": "RCB",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2019-04-23",
+      "team": "CSK",
+      "opp": "SRH",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2019-05-01",
+      "team": "CSK",
+      "opp": "DC",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2019-05-05",
+      "team": "CSK",
+      "opp": "PBKS",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2019-05-07",
+      "team": "CSK",
+      "opp": "MI",
+      "res": "l",
+      "stage": "Qualifier 1"
+     },
+     {
+      "date": "2019-05-10",
+      "team": "CSK",
+      "opp": "DC",
+      "res": "w",
+      "stage": "Qualifier 2"
+     },
+     {
+      "date": "2019-05-12",
+      "team": "CSK",
+      "opp": "MI",
+      "res": "l",
+      "stage": "Final"
+     },
+     {
+      "date": "2020-09-19",
+      "team": "CSK",
+      "opp": "MI",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2020-09-22",
+      "team": "CSK",
+      "opp": "RR",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2020-09-25",
+      "team": "CSK",
+      "opp": "DC",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2020-10-02",
+      "team": "CSK",
+      "opp": "SRH",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2020-10-04",
+      "team": "CSK",
+      "opp": "PBKS",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2020-10-07",
+      "team": "CSK",
+      "opp": "KKR",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2020-10-10",
+      "team": "CSK",
+      "opp": "RCB",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2020-10-13",
+      "team": "CSK",
+      "opp": "SRH",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2020-10-17",
+      "team": "CSK",
+      "opp": "DC",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2020-10-19",
+      "team": "CSK",
+      "opp": "RR",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2020-10-23",
+      "team": "CSK",
+      "opp": "MI",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2020-10-25",
+      "team": "CSK",
+      "opp": "RCB",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2020-10-29",
+      "team": "CSK",
+      "opp": "KKR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2020-11-01",
+      "team": "CSK",
+      "opp": "PBKS",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2021-04-10",
+      "team": "CSK",
+      "opp": "DC",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2021-04-16",
+      "team": "CSK",
+      "opp": "PBKS",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2021-04-19",
+      "team": "CSK",
+      "opp": "RR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2021-04-21",
+      "team": "CSK",
+      "opp": "KKR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2021-04-25",
+      "team": "CSK",
+      "opp": "RCB",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2021-04-28",
+      "team": "CSK",
+      "opp": "SRH",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2021-05-01",
+      "team": "CSK",
+      "opp": "MI",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2021-09-19",
+      "team": "CSK",
+      "opp": "MI",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2021-09-24",
+      "team": "CSK",
+      "opp": "RCB",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2021-09-26",
+      "team": "CSK",
+      "opp": "KKR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2021-09-30",
+      "team": "CSK",
+      "opp": "SRH",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2021-10-02",
+      "team": "CSK",
+      "opp": "RR",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2021-10-04",
+      "team": "CSK",
+      "opp": "DC",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2021-10-07",
+      "team": "CSK",
+      "opp": "PBKS",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2021-10-10",
+      "team": "CSK",
+      "opp": "DC",
+      "res": "w",
+      "stage": "Qualifier 1"
+     },
+     {
+      "date": "2021-10-15",
+      "team": "CSK",
+      "opp": "KKR",
+      "res": "w",
+      "stage": "Final"
+     },
+     {
+      "date": "2022-05-01",
+      "team": "CSK",
+      "opp": "SRH",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2022-05-04",
+      "team": "CSK",
+      "opp": "RCB",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2022-05-08",
+      "team": "CSK",
+      "opp": "DC",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2022-05-12",
+      "team": "CSK",
+      "opp": "MI",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2022-05-15",
+      "team": "CSK",
+      "opp": "GT",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2022-05-20",
+      "team": "CSK",
+      "opp": "RR",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2023-03-31",
+      "team": "CSK",
+      "opp": "GT",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2023-04-03",
+      "team": "CSK",
+      "opp": "LSG",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2023-04-08",
+      "team": "CSK",
+      "opp": "MI",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2023-04-12",
+      "team": "CSK",
+      "opp": "RR",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2023-04-17",
+      "team": "CSK",
+      "opp": "RCB",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2023-04-21",
+      "team": "CSK",
+      "opp": "SRH",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2023-04-23",
+      "team": "CSK",
+      "opp": "KKR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2023-04-27",
+      "team": "CSK",
+      "opp": "RR",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2023-04-30",
+      "team": "CSK",
+      "opp": "PBKS",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2023-05-03",
+      "team": "CSK",
+      "opp": "LSG",
+      "res": "nr",
+      "stage": null
+     },
+     {
+      "date": "2023-05-06",
+      "team": "CSK",
+      "opp": "MI",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2023-05-10",
+      "team": "CSK",
+      "opp": "DC",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2023-05-14",
+      "team": "CSK",
+      "opp": "KKR",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2023-05-20",
+      "team": "CSK",
+      "opp": "DC",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2023-05-23",
+      "team": "CSK",
+      "opp": "GT",
+      "res": "w",
+      "stage": "Qualifier 1"
+     },
+     {
+      "date": "2023-05-29",
+      "team": "CSK",
+      "opp": "GT",
+      "res": "w",
+      "stage": "Final"
+     },
+     {
+      "date": "2025-04-11",
+      "team": "CSK",
+      "opp": "KKR",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2025-04-14",
+      "team": "CSK",
+      "opp": "LSG",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2025-04-20",
+      "team": "CSK",
+      "opp": "MI",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2025-04-25",
+      "team": "CSK",
+      "opp": "SRH",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2025-04-30",
+      "team": "CSK",
+      "opp": "PBKS",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2025-05-03",
+      "team": "CSK",
+      "opp": "RCB",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2025-05-07",
+      "team": "CSK",
+      "opp": "KKR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2025-05-20",
+      "team": "CSK",
+      "opp": "RR",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2025-05-25",
+      "team": "CSK",
+      "opp": "GT",
+      "res": "w",
+      "stage": null
+     }
+    ]
+   },
+   "Rohit Sharma": {
+    "games": {
+     "p": 158,
+     "w": 87,
+     "l": 67,
+     "t": 4,
+     "nr": 0
+    },
+    "notInCricsheet": 0,
+    "byOpponent": {
+     "CSK": {
+      "p": 22,
+      "w": 12,
+      "l": 10,
+      "t": 0,
+      "nr": 0
+     },
+     "DC": {
+      "p": 20,
+      "w": 11,
+      "l": 9,
+      "t": 0,
+      "nr": 0
+     },
+     "GL": {
+      "p": 4,
+      "w": 1,
+      "l": 2,
+      "t": 1,
+      "nr": 0
+     },
+     "GT": {
+      "p": 4,
+      "w": 2,
+      "l": 2,
+      "t": 0,
+      "nr": 0
+     },
+     "KKR": {
+      "p": 21,
+      "w": 14,
+      "l": 7,
+      "t": 0,
+      "nr": 0
+     },
+     "LSG": {
+      "p": 4,
+      "w": 1,
+      "l": 3,
+      "t": 0,
+      "nr": 0
+     },
+     "PBKS": {
+      "p": 20,
+      "w": 11,
+      "l": 8,
+      "t": 1,
+      "nr": 0
+     },
+     "PWI": {
+      "p": 1,
+      "w": 1,
+      "l": 0,
+      "t": 0,
+      "nr": 0
+     },
+     "RCB": {
+      "p": 19,
+      "w": 11,
+      "l": 7,
+      "t": 1,
+      "nr": 0
+     },
+     "RPS": {
+      "p": 6,
+      "w": 2,
+      "l": 4,
+      "t": 0,
+      "nr": 0
+     },
+     "RR": {
+      "p": 16,
+      "w": 10,
+      "l": 6,
+      "t": 0,
+      "nr": 0
+     },
+     "SRH": {
+      "p": 21,
+      "w": 11,
+      "l": 9,
+      "t": 1,
+      "nr": 0
+     }
+    },
+    "playoffs": {
+     "p": 15,
+     "w": 11,
+     "l": 4,
+     "t": 0,
+     "nr": 0
+    },
+    "log": [
+     {
+      "date": "2013-04-24",
+      "team": "MI",
+      "opp": "KKR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2013-04-27",
+      "team": "MI",
+      "opp": "RCB",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2013-04-29",
+      "team": "MI",
+      "opp": "PBKS",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2013-05-01",
+      "team": "MI",
+      "opp": "SRH",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2013-05-05",
+      "team": "MI",
+      "opp": "CSK",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2013-05-07",
+      "team": "MI",
+      "opp": "KKR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2013-05-11",
+      "team": "MI",
+      "opp": "PWI",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2013-05-13",
+      "team": "MI",
+      "opp": "SRH",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2013-05-15",
+      "team": "MI",
+      "opp": "RR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2013-05-18",
+      "team": "MI",
+      "opp": "PBKS",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2013-05-21",
+      "team": "MI",
+      "opp": "CSK",
+      "res": "l",
+      "stage": "Qualifier 1"
+     },
+     {
+      "date": "2013-05-24",
+      "team": "MI",
+      "opp": "RR",
+      "res": "w",
+      "stage": "Qualifier 2"
+     },
+     {
+      "date": "2013-05-26",
+      "team": "MI",
+      "opp": "CSK",
+      "res": "w",
+      "stage": "Final"
+     },
+     {
+      "date": "2014-04-16",
+      "team": "MI",
+      "opp": "KKR",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2014-04-19",
+      "team": "MI",
+      "opp": "RCB",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2014-04-25",
+      "team": "MI",
+      "opp": "CSK",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2014-04-27",
+      "team": "MI",
+      "opp": "DC",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2014-04-30",
+      "team": "MI",
+      "opp": "SRH",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2014-05-03",
+      "team": "MI",
+      "opp": "PBKS",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2014-05-06",
+      "team": "MI",
+      "opp": "RCB",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2014-05-10",
+      "team": "MI",
+      "opp": "CSK",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2014-05-12",
+      "team": "MI",
+      "opp": "SRH",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2014-05-14",
+      "team": "MI",
+      "opp": "KKR",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2014-05-19",
+      "team": "MI",
+      "opp": "RR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2014-05-21",
+      "team": "MI",
+      "opp": "PBKS",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2014-05-23",
+      "team": "MI",
+      "opp": "DC",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2014-05-25",
+      "team": "MI",
+      "opp": "RR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2014-05-28",
+      "team": "MI",
+      "opp": "CSK",
+      "res": "l",
+      "stage": "Eliminator"
+     },
+     {
+      "date": "2015-04-08",
+      "team": "MI",
+      "opp": "KKR",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2015-04-12",
+      "team": "MI",
+      "opp": "PBKS",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2015-04-14",
+      "team": "MI",
+      "opp": "RR",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2015-04-17",
+      "team": "MI",
+      "opp": "CSK",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2015-04-19",
+      "team": "MI",
+      "opp": "RCB",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2015-04-23",
+      "team": "MI",
+      "opp": "DC",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2015-04-25",
+      "team": "MI",
+      "opp": "SRH",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2015-05-01",
+      "team": "MI",
+      "opp": "RR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2015-05-03",
+      "team": "MI",
+      "opp": "PBKS",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2015-05-05",
+      "team": "MI",
+      "opp": "DC",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2015-05-08",
+      "team": "MI",
+      "opp": "CSK",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2015-05-10",
+      "team": "MI",
+      "opp": "RCB",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2015-05-14",
+      "team": "MI",
+      "opp": "KKR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2015-05-17",
+      "team": "MI",
+      "opp": "SRH",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2015-05-19",
+      "team": "MI",
+      "opp": "CSK",
+      "res": "w",
+      "stage": "Qualifier 1"
+     },
+     {
+      "date": "2015-05-24",
+      "team": "MI",
+      "opp": "CSK",
+      "res": "w",
+      "stage": "Final"
+     },
+     {
+      "date": "2016-04-09",
+      "team": "MI",
+      "opp": "RPS",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2016-04-13",
+      "team": "MI",
+      "opp": "KKR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2016-04-16",
+      "team": "MI",
+      "opp": "GL",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2016-04-18",
+      "team": "MI",
+      "opp": "SRH",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2016-04-20",
+      "team": "MI",
+      "opp": "RCB",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2016-04-23",
+      "team": "MI",
+      "opp": "DC",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2016-04-25",
+      "team": "MI",
+      "opp": "PBKS",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2016-04-28",
+      "team": "MI",
+      "opp": "KKR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2016-05-01",
+      "team": "MI",
+      "opp": "RPS",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2016-05-08",
+      "team": "MI",
+      "opp": "SRH",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2016-05-11",
+      "team": "MI",
+      "opp": "RCB",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2016-05-13",
+      "team": "MI",
+      "opp": "PBKS",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2016-05-15",
+      "team": "MI",
+      "opp": "DC",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2016-05-21",
+      "team": "MI",
+      "opp": "GL",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2017-04-06",
+      "team": "MI",
+      "opp": "RPS",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2017-04-09",
+      "team": "MI",
+      "opp": "KKR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2017-04-12",
+      "team": "MI",
+      "opp": "SRH",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2017-04-14",
+      "team": "MI",
+      "opp": "RCB",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2017-04-16",
+      "team": "MI",
+      "opp": "GL",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2017-04-20",
+      "team": "MI",
+      "opp": "PBKS",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2017-04-22",
+      "team": "MI",
+      "opp": "DC",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2017-04-24",
+      "team": "MI",
+      "opp": "RPS",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2017-04-29",
+      "team": "MI",
+      "opp": "GL",
+      "res": "t",
+      "stage": null
+     },
+     {
+      "date": "2017-05-01",
+      "team": "MI",
+      "opp": "RCB",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2017-05-06",
+      "team": "MI",
+      "opp": "DC",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2017-05-08",
+      "team": "MI",
+      "opp": "SRH",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2017-05-11",
+      "team": "MI",
+      "opp": "PBKS",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2017-05-13",
+      "team": "MI",
+      "opp": "KKR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2017-05-16",
+      "team": "MI",
+      "opp": "RPS",
+      "res": "l",
+      "stage": "Qualifier 1"
+     },
+     {
+      "date": "2017-05-19",
+      "team": "MI",
+      "opp": "KKR",
+      "res": "w",
+      "stage": "Qualifier 2"
+     },
+     {
+      "date": "2017-05-21",
+      "team": "MI",
+      "opp": "RPS",
+      "res": "w",
+      "stage": "Final"
+     },
+     {
+      "date": "2018-04-07",
+      "team": "MI",
+      "opp": "CSK",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2018-04-12",
+      "team": "MI",
+      "opp": "SRH",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2018-04-14",
+      "team": "MI",
+      "opp": "DC",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2018-04-17",
+      "team": "MI",
+      "opp": "RCB",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2018-04-22",
+      "team": "MI",
+      "opp": "RR",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2018-04-24",
+      "team": "MI",
+      "opp": "SRH",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2018-04-28",
+      "team": "MI",
+      "opp": "CSK",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2018-05-01",
+      "team": "MI",
+      "opp": "RCB",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2018-05-04",
+      "team": "MI",
+      "opp": "PBKS",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2018-05-06",
+      "team": "MI",
+      "opp": "KKR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2018-05-09",
+      "team": "MI",
+      "opp": "KKR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2018-05-13",
+      "team": "MI",
+      "opp": "RR",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2018-05-16",
+      "team": "MI",
+      "opp": "PBKS",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2018-05-20",
+      "team": "MI",
+      "opp": "DC",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2019-03-24",
+      "team": "MI",
+      "opp": "DC",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2019-03-28",
+      "team": "MI",
+      "opp": "RCB",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2019-03-30",
+      "team": "MI",
+      "opp": "PBKS",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2019-04-03",
+      "team": "MI",
+      "opp": "CSK",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2019-04-06",
+      "team": "MI",
+      "opp": "SRH",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2019-04-13",
+      "team": "MI",
+      "opp": "RR",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2019-04-15",
+      "team": "MI",
+      "opp": "RCB",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2019-04-18",
+      "team": "MI",
+      "opp": "DC",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2019-04-20",
+      "team": "MI",
+      "opp": "RR",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2019-04-26",
+      "team": "MI",
+      "opp": "CSK",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2019-04-28",
+      "team": "MI",
+      "opp": "KKR",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2019-05-02",
+      "team": "MI",
+      "opp": "SRH",
+      "res": "t",
+      "stage": null
+     },
+     {
+      "date": "2019-05-05",
+      "team": "MI",
+      "opp": "KKR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2019-05-07",
+      "team": "MI",
+      "opp": "CSK",
+      "res": "w",
+      "stage": "Qualifier 1"
+     },
+     {
+      "date": "2019-05-12",
+      "team": "MI",
+      "opp": "CSK",
+      "res": "w",
+      "stage": "Final"
+     },
+     {
+      "date": "2020-09-19",
+      "team": "MI",
+      "opp": "CSK",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2020-09-23",
+      "team": "MI",
+      "opp": "KKR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2020-09-28",
+      "team": "MI",
+      "opp": "RCB",
+      "res": "t",
+      "stage": null
+     },
+     {
+      "date": "2020-10-01",
+      "team": "MI",
+      "opp": "PBKS",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2020-10-04",
+      "team": "MI",
+      "opp": "SRH",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2020-10-06",
+      "team": "MI",
+      "opp": "RR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2020-10-11",
+      "team": "MI",
+      "opp": "DC",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2020-10-16",
+      "team": "MI",
+      "opp": "KKR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2020-10-18",
+      "team": "MI",
+      "opp": "PBKS",
+      "res": "t",
+      "stage": null
+     },
+     {
+      "date": "2020-11-03",
+      "team": "MI",
+      "opp": "SRH",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2020-11-05",
+      "team": "MI",
+      "opp": "DC",
+      "res": "w",
+      "stage": "Qualifier 1"
+     },
+     {
+      "date": "2020-11-10",
+      "team": "MI",
+      "opp": "DC",
+      "res": "w",
+      "stage": "Final"
+     },
+     {
+      "date": "2021-04-09",
+      "team": "MI",
+      "opp": "RCB",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2021-04-13",
+      "team": "MI",
+      "opp": "KKR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2021-04-17",
+      "team": "MI",
+      "opp": "SRH",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2021-04-20",
+      "team": "MI",
+      "opp": "DC",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2021-04-23",
+      "team": "MI",
+      "opp": "PBKS",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2021-04-29",
+      "team": "MI",
+      "opp": "RR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2021-05-01",
+      "team": "MI",
+      "opp": "CSK",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2021-09-23",
+      "team": "MI",
+      "opp": "KKR",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2021-09-26",
+      "team": "MI",
+      "opp": "RCB",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2021-09-28",
+      "team": "MI",
+      "opp": "PBKS",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2021-10-02",
+      "team": "MI",
+      "opp": "DC",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2021-10-05",
+      "team": "MI",
+      "opp": "RR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2021-10-08",
+      "team": "MI",
+      "opp": "SRH",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2022-03-27",
+      "team": "MI",
+      "opp": "DC",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2022-04-02",
+      "team": "MI",
+      "opp": "RR",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2022-04-06",
+      "team": "MI",
+      "opp": "KKR",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2022-04-09",
+      "team": "MI",
+      "opp": "RCB",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2022-04-13",
+      "team": "MI",
+      "opp": "PBKS",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2022-04-16",
+      "team": "MI",
+      "opp": "LSG",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2022-04-21",
+      "team": "MI",
+      "opp": "CSK",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2022-04-24",
+      "team": "MI",
+      "opp": "LSG",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2022-04-30",
+      "team": "MI",
+      "opp": "RR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2022-05-06",
+      "team": "MI",
+      "opp": "GT",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2022-05-09",
+      "team": "MI",
+      "opp": "KKR",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2022-05-12",
+      "team": "MI",
+      "opp": "CSK",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2022-05-17",
+      "team": "MI",
+      "opp": "SRH",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2022-05-21",
+      "team": "MI",
+      "opp": "DC",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2023-04-02",
+      "team": "MI",
+      "opp": "RCB",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2023-04-08",
+      "team": "MI",
+      "opp": "CSK",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2023-04-11",
+      "team": "MI",
+      "opp": "DC",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2023-04-18",
+      "team": "MI",
+      "opp": "SRH",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2023-04-22",
+      "team": "MI",
+      "opp": "PBKS",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2023-04-25",
+      "team": "MI",
+      "opp": "GT",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2023-04-30",
+      "team": "MI",
+      "opp": "RR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2023-05-03",
+      "team": "MI",
+      "opp": "PBKS",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2023-05-06",
+      "team": "MI",
+      "opp": "CSK",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2023-05-09",
+      "team": "MI",
+      "opp": "RCB",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2023-05-12",
+      "team": "MI",
+      "opp": "GT",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2023-05-16",
+      "team": "MI",
+      "opp": "LSG",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2023-05-21",
+      "team": "MI",
+      "opp": "SRH",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2023-05-24",
+      "team": "MI",
+      "opp": "LSG",
+      "res": "w",
+      "stage": "Eliminator"
+     },
+     {
+      "date": "2023-05-26",
+      "team": "MI",
+      "opp": "GT",
+      "res": "l",
+      "stage": "Qualifier 2"
+     }
+    ]
+   },
+   "Gautam Gambhir": {
+    "games": {
+     "p": 129,
+     "w": 71,
+     "l": 57,
+     "t": 1,
+     "nr": 0
+    },
+    "notInCricsheet": 0,
+    "byOpponent": {
+     "CSK": {
+      "p": 13,
+      "w": 6,
+      "l": 7,
+      "t": 0,
+      "nr": 0
+     },
+     "DC": {
+      "p": 14,
+      "w": 10,
+      "l": 4,
+      "t": 0,
+      "nr": 0
+     },
+     "DCG": {
+      "p": 4,
+      "w": 3,
+      "l": 1,
+      "t": 0,
+      "nr": 0
+     },
+     "GL": {
+      "p": 4,
+      "w": 1,
+      "l": 3,
+      "t": 0,
+      "nr": 0
+     },
+     "KKR": {
+      "p": 5,
+      "w": 3,
+      "l": 2,
+      "t": 0,
+      "nr": 0
+     },
+     "KTK": {
+      "p": 2,
+      "w": 0,
+      "l": 2,
+      "t": 0,
+      "nr": 0
+     },
+     "MI": {
+      "p": 19,
+      "w": 6,
+      "l": 13,
+      "t": 0,
+      "nr": 0
+     },
+     "PBKS": {
+      "p": 19,
+      "w": 12,
+      "l": 7,
+      "t": 0,
+      "nr": 0
+     },
+     "PWI": {
+      "p": 5,
+      "w": 4,
+      "l": 1,
+      "t": 0,
+      "nr": 0
+     },
+     "RCB": {
+      "p": 16,
+      "w": 9,
+      "l": 7,
+      "t": 0,
+      "nr": 0
+     },
+     "RPS": {
+      "p": 4,
+      "w": 3,
+      "l": 1,
+      "t": 0,
+      "nr": 0
+     },
+     "RR": {
+      "p": 12,
+      "w": 6,
+      "l": 5,
+      "t": 1,
+      "nr": 0
+     },
+     "SRH": {
+      "p": 12,
+      "w": 8,
+      "l": 4,
+      "t": 0,
+      "nr": 0
+     }
+    },
+    "playoffs": {
+     "p": 8,
+     "w": 5,
+     "l": 3,
+     "t": 0,
+     "nr": 0
+    },
+    "log": [
+     {
+      "date": "2009-05-02",
+      "team": "DC",
+      "opp": "CSK",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2009-05-05",
+      "team": "DC",
+      "opp": "KKR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2009-05-08",
+      "team": "DC",
+      "opp": "MI",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2009-05-10",
+      "team": "DC",
+      "opp": "KKR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2010-03-13",
+      "team": "DC",
+      "opp": "PBKS",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2010-03-15",
+      "team": "DC",
+      "opp": "RR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2010-03-17",
+      "team": "DC",
+      "opp": "MI",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2010-03-29",
+      "team": "DC",
+      "opp": "KKR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2010-03-31",
+      "team": "DC",
+      "opp": "RR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2010-04-04",
+      "team": "DC",
+      "opp": "RCB",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2010-04-07",
+      "team": "DC",
+      "opp": "KKR",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2010-04-11",
+      "team": "DC",
+      "opp": "PBKS",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2010-04-13",
+      "team": "DC",
+      "opp": "MI",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2010-04-15",
+      "team": "DC",
+      "opp": "CSK",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2010-04-18",
+      "team": "DC",
+      "opp": "DCG",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2011-04-08",
+      "team": "KKR",
+      "opp": "CSK",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2011-04-11",
+      "team": "KKR",
+      "opp": "DCG",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2011-04-15",
+      "team": "KKR",
+      "opp": "RR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2011-04-17",
+      "team": "KKR",
+      "opp": "RR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2011-04-20",
+      "team": "KKR",
+      "opp": "KTK",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2011-04-22",
+      "team": "KKR",
+      "opp": "RCB",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2011-04-28",
+      "team": "KKR",
+      "opp": "DC",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2011-04-30",
+      "team": "KKR",
+      "opp": "PBKS",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2011-05-03",
+      "team": "KKR",
+      "opp": "DCG",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2011-05-05",
+      "team": "KKR",
+      "opp": "KTK",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2011-05-07",
+      "team": "KKR",
+      "opp": "CSK",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2011-05-14",
+      "team": "KKR",
+      "opp": "RCB",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2011-05-19",
+      "team": "KKR",
+      "opp": "PWI",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2011-05-22",
+      "team": "KKR",
+      "opp": "MI",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2011-05-25",
+      "team": "KKR",
+      "opp": "MI",
+      "res": "l",
+      "stage": "Elimination Final"
+     },
+     {
+      "date": "2012-04-05",
+      "team": "KKR",
+      "opp": "DC",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2012-04-08",
+      "team": "KKR",
+      "opp": "RR",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2012-04-10",
+      "team": "KKR",
+      "opp": "RCB",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2012-04-13",
+      "team": "KKR",
+      "opp": "RR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2012-04-15",
+      "team": "KKR",
+      "opp": "PBKS",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2012-04-18",
+      "team": "KKR",
+      "opp": "PBKS",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2012-04-22",
+      "team": "KKR",
+      "opp": "DCG",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2012-04-28",
+      "team": "KKR",
+      "opp": "RCB",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2012-04-30",
+      "team": "KKR",
+      "opp": "CSK",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2012-05-05",
+      "team": "KKR",
+      "opp": "PWI",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2012-05-07",
+      "team": "KKR",
+      "opp": "DC",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2012-05-12",
+      "team": "KKR",
+      "opp": "MI",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2012-05-14",
+      "team": "KKR",
+      "opp": "CSK",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2012-05-16",
+      "team": "KKR",
+      "opp": "MI",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2012-05-19",
+      "team": "KKR",
+      "opp": "PWI",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2012-05-22",
+      "team": "KKR",
+      "opp": "DC",
+      "res": "w",
+      "stage": "Qualifier 1"
+     },
+     {
+      "date": "2012-05-27",
+      "team": "KKR",
+      "opp": "CSK",
+      "res": "w",
+      "stage": "Final"
+     },
+     {
+      "date": "2013-04-03",
+      "team": "KKR",
+      "opp": "DC",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2013-04-08",
+      "team": "KKR",
+      "opp": "RR",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2013-04-11",
+      "team": "KKR",
+      "opp": "RCB",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2013-04-14",
+      "team": "KKR",
+      "opp": "SRH",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2013-04-16",
+      "team": "KKR",
+      "opp": "PBKS",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2013-04-20",
+      "team": "KKR",
+      "opp": "CSK",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2013-04-24",
+      "team": "KKR",
+      "opp": "MI",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2013-04-26",
+      "team": "KKR",
+      "opp": "PBKS",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2013-04-28",
+      "team": "KKR",
+      "opp": "CSK",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2013-05-01",
+      "team": "KKR",
+      "opp": "DC",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2013-05-03",
+      "team": "KKR",
+      "opp": "RR",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2013-05-07",
+      "team": "KKR",
+      "opp": "MI",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2013-05-09",
+      "team": "KKR",
+      "opp": "PWI",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2013-05-12",
+      "team": "KKR",
+      "opp": "RCB",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2013-05-15",
+      "team": "KKR",
+      "opp": "PWI",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2013-05-19",
+      "team": "KKR",
+      "opp": "SRH",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2014-04-16",
+      "team": "KKR",
+      "opp": "MI",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2014-04-19",
+      "team": "KKR",
+      "opp": "DC",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2014-04-24",
+      "team": "KKR",
+      "opp": "RCB",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2014-04-26",
+      "team": "KKR",
+      "opp": "PBKS",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2014-04-29",
+      "team": "KKR",
+      "opp": "RR",
+      "res": "t",
+      "stage": null
+     },
+     {
+      "date": "2014-05-02",
+      "team": "KKR",
+      "opp": "CSK",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2014-05-05",
+      "team": "KKR",
+      "opp": "RR",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2014-05-07",
+      "team": "KKR",
+      "opp": "DC",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2014-05-11",
+      "team": "KKR",
+      "opp": "PBKS",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2014-05-14",
+      "team": "KKR",
+      "opp": "MI",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2014-05-18",
+      "team": "KKR",
+      "opp": "SRH",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2014-05-20",
+      "team": "KKR",
+      "opp": "CSK",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2014-05-22",
+      "team": "KKR",
+      "opp": "RCB",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2014-05-24",
+      "team": "KKR",
+      "opp": "SRH",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2014-05-27",
+      "team": "KKR",
+      "opp": "PBKS",
+      "res": "w",
+      "stage": "Qualifier 1"
+     },
+     {
+      "date": "2014-06-01",
+      "team": "KKR",
+      "opp": "PBKS",
+      "res": "w",
+      "stage": "Final"
+     },
+     {
+      "date": "2015-04-08",
+      "team": "KKR",
+      "opp": "MI",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2015-04-11",
+      "team": "KKR",
+      "opp": "RCB",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2015-04-18",
+      "team": "KKR",
+      "opp": "PBKS",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2015-04-20",
+      "team": "KKR",
+      "opp": "DC",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2015-04-22",
+      "team": "KKR",
+      "opp": "SRH",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2015-04-28",
+      "team": "KKR",
+      "opp": "CSK",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2015-04-30",
+      "team": "KKR",
+      "opp": "CSK",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2015-05-02",
+      "team": "KKR",
+      "opp": "RCB",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2015-05-04",
+      "team": "KKR",
+      "opp": "SRH",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2015-05-07",
+      "team": "KKR",
+      "opp": "DC",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2015-05-09",
+      "team": "KKR",
+      "opp": "PBKS",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2015-05-14",
+      "team": "KKR",
+      "opp": "MI",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2015-05-16",
+      "team": "KKR",
+      "opp": "RR",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2016-04-10",
+      "team": "KKR",
+      "opp": "DC",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2016-04-13",
+      "team": "KKR",
+      "opp": "MI",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2016-04-16",
+      "team": "KKR",
+      "opp": "SRH",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2016-04-19",
+      "team": "KKR",
+      "opp": "PBKS",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2016-04-24",
+      "team": "KKR",
+      "opp": "RPS",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2016-04-28",
+      "team": "KKR",
+      "opp": "MI",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2016-04-30",
+      "team": "KKR",
+      "opp": "DC",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2016-05-02",
+      "team": "KKR",
+      "opp": "RCB",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2016-05-04",
+      "team": "KKR",
+      "opp": "PBKS",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2016-05-08",
+      "team": "KKR",
+      "opp": "GL",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2016-05-14",
+      "team": "KKR",
+      "opp": "RPS",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2016-05-16",
+      "team": "KKR",
+      "opp": "RCB",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2016-05-19",
+      "team": "KKR",
+      "opp": "GL",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2016-05-22",
+      "team": "KKR",
+      "opp": "SRH",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2016-05-25",
+      "team": "KKR",
+      "opp": "SRH",
+      "res": "l",
+      "stage": "Elimination Final"
+     },
+     {
+      "date": "2017-04-07",
+      "team": "KKR",
+      "opp": "GL",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2017-04-09",
+      "team": "KKR",
+      "opp": "MI",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2017-04-13",
+      "team": "KKR",
+      "opp": "PBKS",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2017-04-15",
+      "team": "KKR",
+      "opp": "SRH",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2017-04-17",
+      "team": "KKR",
+      "opp": "DC",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2017-04-21",
+      "team": "KKR",
+      "opp": "GL",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2017-04-23",
+      "team": "KKR",
+      "opp": "RCB",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2017-04-26",
+      "team": "KKR",
+      "opp": "RPS",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2017-04-28",
+      "team": "KKR",
+      "opp": "DC",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2017-04-30",
+      "team": "KKR",
+      "opp": "SRH",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2017-05-03",
+      "team": "KKR",
+      "opp": "RPS",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2017-05-07",
+      "team": "KKR",
+      "opp": "RCB",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2017-05-09",
+      "team": "KKR",
+      "opp": "PBKS",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2017-05-13",
+      "team": "KKR",
+      "opp": "MI",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2017-05-17",
+      "team": "KKR",
+      "opp": "SRH",
+      "res": "w",
+      "stage": "Eliminator"
+     },
+     {
+      "date": "2017-05-19",
+      "team": "KKR",
+      "opp": "MI",
+      "res": "l",
+      "stage": "Qualifier 2"
+     },
+     {
+      "date": "2018-04-08",
+      "team": "DC",
+      "opp": "PBKS",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2018-04-11",
+      "team": "DC",
+      "opp": "RR",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2018-04-14",
+      "team": "DC",
+      "opp": "MI",
+      "res": "w",
+      "stage": null
+     },
+     {
+      "date": "2018-04-16",
+      "team": "DC",
+      "opp": "KKR",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2018-04-21",
+      "team": "DC",
+      "opp": "RCB",
+      "res": "l",
+      "stage": null
+     },
+     {
+      "date": "2018-04-23",
+      "team": "DC",
+      "opp": "PBKS",
+      "res": "l",
+      "stage": null
+     }
+    ]
+   }
+  }
+ }
 }

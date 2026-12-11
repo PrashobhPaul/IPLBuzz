@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Checks on the debate Short's numbers and words, worked out from the real data files (no rendering).
     python scripts/test_make_shorts.py"""
+from fractions import Fraction
 import os, sys, unittest
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "video"))
 import make_shorts as m
@@ -91,6 +92,55 @@ class Captains(unittest.TestCase):
             self.assertTrue(t["initials"].isalpha() and t["initials"].isupper())
         self.assertLessEqual(len(self.s["yt"]["title"]), 100)
         self.assertLessEqual(len(self.s["yt"]["description"] + m.FOOT), 5000)
+
+
+
+class Profiles(unittest.TestCase):
+    """One captain against every team: the numbers must add up to his ESPNcricinfo record and to each other."""
+    @classmethod
+    def setUpClass(cls):
+        cls.cap = m.J("data/history/captains.json")
+        cls.specs = {n: m.spec_profile(n) for n in m.PROFILES}
+
+    def test_opponent_records_add_up_to_the_captains_record(self):
+        listed = {c["name"]: c for c in self.cap["captains"]}
+        for n, s in self.specs.items():
+            rows = s["rows"] + s["old"]
+            c, miss = listed[n], self.cap["led"]["records"][n]["notInCricsheet"]
+            self.assertEqual(sum(r["w"] for r in rows), c["w"], n)
+            self.assertEqual(sum(r["l"] for r in rows), c["l"], n)
+            self.assertEqual(sum(r["p"] for r in rows) + miss, c["m"], n)
+
+    def test_favourite_and_toughest_are_the_best_and_worst_rates_over_eight_games(self):
+        for n, s in self.specs.items():
+            big = [r for r in s["rows"] + s["old"] if r["w"] + r["l"] >= 8]
+            rate = lambda r: Fraction(r["w"], r["w"] + r["l"])
+            self.assertEqual(rate(s["fav"]), max(rate(r) for r in big), n)
+            self.assertEqual(rate(s["tough"]), min(rate(r) for r in big), n)
+            self.assertNotEqual(s["fav"]["code"], s["tough"]["code"], n)
+
+    def test_finals_match_the_official_finals(self):
+        for n, s in self.specs.items():
+            mine = [f for f in self.cap["finals"] if n in (f["winnerCaptain"], f["runnerUpCaptain"])]
+            self.assertEqual([f["y"] for f in s["finals"]], [f["season"] for f in mine], n)
+            self.assertEqual(sum(f["won"] for f in s["finals"]), [c for c in self.cap["captains"] if c["name"] == n][0]["titles"], n)
+
+    def test_head_to_head_records_mirror_each_other(self):
+        rec = {n: {r["code"]: (r["w"], r["l"]) for r in s["rivals"]} for n, s in self.specs.items()}
+        code = {n: s["me"]["code"] for n, s in self.specs.items()}
+        for a in self.specs:
+            for b in self.specs:
+                if a != b and code[b] in rec[a]:
+                    self.assertEqual(rec[a][code[b]], tuple(reversed(rec[b][code[a]])), (a, b))
+
+    def test_each_video_has_its_own_slug_and_finding_and_fits_youtube(self):
+        slugs = [s["slug"] for s in self.specs.values()]
+        self.assertEqual(len(set(slugs)), len(slugs))
+        self.assertEqual(len({(s["fav"]["code"], s["tough"]["code"], s["fav"]["pct"]) for s in self.specs.values()}), len(self.specs))
+        for s in self.specs.values():
+            self.assertTrue(s["me"]["initials"].isalpha() and s["me"]["initials"].isupper())
+            self.assertLessEqual(len(s["yt"]["title"]), 100)
+            self.assertLessEqual(len(s["yt"]["description"] + m.FOOT), 5000)
 
 
 if __name__ == "__main__":

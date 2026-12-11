@@ -314,6 +314,94 @@ SHORT = {"MS Dhoni": "Dhoni", "Rohit Sharma": "Rohit", "Virat Kohli": "Kohli", "
 ORD = lambda n: f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
 
 
+def captain_badge(n, CP, FIN, T):
+    """An initials badge for a captain, in the colour of the team he won with (else the first he led)."""
+    won = [f["winner"] for f in FIN if f["winnerCaptain"] == n]
+    team = max(set(won), key=won.count) if won else CP[n]["teams"][0]
+    col = shown(T[team]["color"]) if team in T else "#9fb0d6"
+    r, g, b = (int(col[i:i + 2], 16) / 255 for i in (1, 3, 5))
+    sh = SHORT.get(n, n.split()[-1])
+    return {"code": sh.upper(), "name": n, "label": sh.upper(), "shown": col, "team": team,
+            "initials": "".join(w if w.isupper() and len(w) <= 3 else w[0] for w in n.replace(".", "").split()).upper(),
+            "ink": "#0b1530" if 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.45 else "#ffffff",
+            "sub": " · ".join(CP[n]["teams"]), "emblem": team.lower()}
+
+
+def spec_profile(n):
+    """One captain against every IPL team: his record as captain against each opponent, the favourite and the
+    toughest (at least 8 games), the big games (finals and playoffs) and his record against the other great captains.
+    Games are from data/history/captains.json ("led": spells checked against ESPNcricinfo's totals)."""
+    T, H = teams(), (lambda f: J(f"data/history/{f}.json"))
+    seasons, CAP, HT = H("seasons"), H("captains"), H("teams")
+    first, last = seasons[0]["season"], seasons[-1]["season"]
+    CP, FIN, LEDR = {c["name"]: c for c in CAP["captains"]}, CAP["finals"], CAP["led"]["records"]
+    c, R = CP[n], LEDR[n]
+    me = captain_badge(n, CP, FIN, T); sh = SHORT.get(n, n.split()[-1])
+    pct = lambda r: 100 * r["w"] / max(1, r["w"] + r["l"])
+    def team(code):
+        if code in T:
+            return {"code": code, "name": T[code]["name"], "shown": shown(T[code]["color"]), "emblem": code.lower()}
+        return {"code": code, "name": HT.get(code, {}).get("name") or code, "shown": "#6b7a99", "initials": code, "ink": "#ffffff", "label": code}
+    opp = R["byOpponent"]
+    few = lambda o: opp[o]["w"] + opp[o]["l"] < 5           # a handful of games: listed after the rest, marked
+    cur = sorted([o for o in opp if o in T], key=lambda o: (few(o), -Fraction(opp[o]["w"], max(1, opp[o]["w"] + opp[o]["l"])), -opp[o]["p"]))
+    gone = sorted([o for o in opp if o not in T], key=lambda o: -opp[o]["p"])
+    rows = [{"code": o, **opp[o], "pct": round(pct(opp[o])), "few": few(o)} for o in cur]
+    old = [{"code": o, **opp[o]} for o in gone]
+    big = [o for o in opp if opp[o]["w"] + opp[o]["l"] >= 8]
+    fav = max(big, key=lambda o: (Fraction(opp[o]["w"], opp[o]["w"] + opp[o]["l"]), opp[o]["p"]))
+    tough = min(big, key=lambda o: (Fraction(opp[o]["w"], opp[o]["w"] + opp[o]["l"]), -opp[o]["p"]))
+    fins = [{"y": f["season"], "won": f["winnerCaptain"] == n} for f in FIN if n in (f["winnerCaptain"], f["runnerUpCaptain"])]
+    po = R["playoffs"]
+    rivals = []
+    for other, OR in LEDR.items():
+        if other == n:
+            continue
+        theirs = {(g["date"], g["team"]) for g in OR["log"]}
+        meets = [g["res"] for g in R["log"] if (g["date"], g["opp"]) in theirs]
+        if meets:
+            w, l = meets.count("w"), meets.count("l")
+            rivals.append({"who": captain_badge(other, CP, FIN, T), "w": w, "l": l, "t": meets.count("t"), "nr": meets.count("nr"), "p": len(meets)})
+    TT = {o: team(o) for o in list(opp)}
+    rec = lambda r: f"{r['w']}–{r['l']}" + (f" ({r['t']} tied)" if r.get("t") else "")
+    RENAMED = {"DC": ("Delhi Daredevils", 2019), "PBKS": ("Kings XI Punjab", 2021)}   # same franchise, earlier name
+    def was(code):
+        if code in RENAMED and any(g["opp"] == code and int(g["date"][:4]) < RENAMED[code][1] for g in R["log"]):
+            return f"{RENAMED[code][0]} until {RENAMED[code][1] - 1}"
+        return ""
+    games = lambda r: f"won {r['w']} of {r['p']} games" + (f" ({r['p'] - r['w'] - r['l']} tied or no result)" if r["p"] != r["w"] + r["l"] else "")
+    lines = {"fav": games(opp[fav]), "tough": games(opp[tough])}
+    overall = round(100 * c["w"] / (c["w"] + c["l"]))
+    rv = "; ".join(f"against {SHORT.get(x['who']['name'], x['who']['name'])}'s sides {rec(x)}" for x in rivals)
+    timing = {"hook": 5.5, "table": 15.5, "fav": 6.0, "tough": 6.0, "big": 8.0, "ask": 4.0, "outro": 3.4}
+    t = 0.0; vo = []
+    vo.append((t, f"{n} as captain, against every IPL team. {c['m']} games, {c['w']} wins, {c['titles']} titles.")); t += timing["hook"]
+    vo.append((t, f"Here's his record against each side, best first. Top of the list: {TT[cur[0]]['name']}.")); t += timing["table"]
+    vo.append((t, f"Favourite opponent: {TT[fav]['name']}. He {lines['fav']}.")); t += timing["fav"]
+    vo.append((t, f"Toughest: {TT[tough]['name']}. He {lines['tough']}.")); t += timing["tough"]
+    fw = sum(x["won"] for x in fins)
+    vo.append((t, (f"Finals: {fw} from {len(fins)}, never lost one" if fw == len(fins) else f"Finals: {fw} won, {len(fins) - fw} lost")
+               + f". Playoffs: {po['w']} wins in {po['p']}. " + " ".join(f"Against {SHORT.get(x['who']['name'], x['who']['name'])}'s sides: {rec(x)}." for x in rivals))); t += timing["big"]
+    vo.append((t, f"Which {sh} win do you remember most? Tell us in the comments.")); t += timing["ask"]
+    vo.append((t, f"Every record since {first} is in the Overlytix app."))
+    slug = f"captain-{sh.lower()}-vs-every-team-{first}-{last}"
+    return {"slug": slug, "page": "profile.html", "kicker": "Data lab", "me": me, "teams": list(TT.values()) + [x["who"] for x in rivals],
+            "title": [n, "vs every IPL team"], "stats": f"{c['m']} games as captain · {c['w']} wins · {c['titles']} title{'s' if c['titles'] != 1 else ''}",
+            "rows": rows, "old": old, "overall": overall, "fav": {"code": fav, **opp[fav], "pct": round(pct(opp[fav])), "line": lines["fav"], "was": was(fav)},
+            "tough": {"code": tough, **opp[tough], "pct": round(pct(opp[tough])), "line": lines["tough"], "was": was(tough)},
+            "finals": fins, "playoffs": po, "rivals": [{"code": x["who"]["code"], "w": x["w"], "l": x["l"], "t": x["t"], "p": x["p"]} for x in rivals],
+            "ask": f"Which {sh} win do you remember most?", "askSub": "Tell us in the comments",
+            "cta": f"Every record since {first} is in the Overlytix app", "timing": timing, "voiceover": vo,
+            "note": f"Games as captain: Cricsheet ball-by-ball records with the captaincy spells checked against ESPNcricinfo's totals"
+                    + (f" (one game abandoned without a ball is not in Cricsheet)" if R["notInCricsheet"] else "") + ". " + NOTE,
+            "yt": {"title": f"{n} as captain vs every IPL team #Shorts",
+                   "description": f"{n}'s record as IPL captain against every team, {first}–{last}: {c['m']} games, {c['w']} wins, {c['titles']} titles. "
+                                  f"Favourite opponent: {TT[fav]['name']} ({lines['fav']}). Toughest: {TT[tough]['name']} ({lines['tough']}). "
+                                  f"Finals: {sum(x['won'] for x in fins)} won, {len(fins) - sum(x['won'] for x in fins)} lost. Playoffs: {po['w']} won, {po['l']} lost. "
+                                  + (rv[0].upper() + rv[1:] + ". " if rv else "") + f"Which {sh} win do you remember most? Tell us in the comments.",
+                   "tags": ["IPL", "IPL captains", n, f"{n} captaincy", f"{sh} vs every team", "IPL records", "cricket analytics"]}}
+
+
 def spec_captains():
     """The same debate, for captains: the three IPL captains with the most titles, compared on seven records.
     Captaincy figures come from data/history/captains.json (scripts/build_captains.py: ESPNcricinfo's figures as
@@ -453,7 +541,8 @@ def spec_captains():
                    "tags": ["IPL", "IPL captains", "greatest IPL captain", " vs ".join(sh(n) for n in N)] + N + ["IPL records", "cricket analytics"]}}
 
 
-SPECS = [spec_captains, spec_debate, spec_purse, spec_steals, spec_runs, spec_wickets] + [(lambda c=c: spec_targets(c)) for c in TARGET_TEAMS]
+PROFILES = ["MS Dhoni", "Rohit Sharma", "Gautam Gambhir"]
+SPECS = [(lambda n=n: spec_profile(n)) for n in PROFILES] + [spec_captains, spec_debate, spec_purse, spec_steals, spec_runs, spec_wickets] + [(lambda c=c: spec_targets(c)) for c in TARGET_TEAMS]
 FOOT = ("\n\nOverlytix is independent fan analytics, not affiliated with the BCCI, the IPL or any team. "
         "Team emblems are original artwork. Data: Cricsheet (ODbL) and official league releases.\n"
         "Full analysis: https://prashobhpaul.github.io/OverlytiX/\n\n#Shorts #IPL #Cricket #CricketAnalytics")
