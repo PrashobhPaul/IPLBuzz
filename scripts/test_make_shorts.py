@@ -54,5 +54,44 @@ class Debate(unittest.TestCase):
                     self.assertFalse({"photo", "image", "img"} & set(it), r["label"])
 
 
+class Captains(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.s = m.spec_captains()
+        cls.cap = m.J("data/history/captains.json")
+
+    def test_data_passed_its_checks_and_titles_match_the_finals(self):
+        self.assertTrue(self.cap["checks"]["passed"])
+        won = {}
+        for f in self.cap["finals"]:
+            won[f["winnerCaptain"]] = won.get(f["winnerCaptain"], 0) + 1
+        for c in self.cap["captains"]:
+            self.assertEqual(won.get(c["name"], 0), c["titles"], c["name"])
+
+    def test_contenders_are_the_captains_with_most_titles(self):
+        names = [t["name"] for t in self.s["teams"]]
+        rest = [c["titles"] for c in self.cap["captains"] if c["name"] not in names]
+        self.assertGreaterEqual(min(c["titles"] for c in self.cap["captains"] if c["name"] in names), max(rest))
+
+    def test_every_point_goes_to_the_best_value(self):
+        for r in self.s["rounds"]:
+            best = (min if r.get("lower") else max)(r["values"].values())
+            self.assertEqual(sorted(r["winners"]), sorted(c for c, v in r["values"].items() if v == best), r["label"])
+
+    def test_a_level_score_is_called_a_dead_heat(self):
+        top = max(self.s["score"].values())
+        leaders = [c for c, v in self.s["score"].items() if v == top]
+        if len(leaders) > 1:
+            self.assertIsNone(self.s["winner"]); self.assertTrue(self.s["finalLine"].startswith("Dead heat"))
+        else:
+            self.assertEqual(self.s["winner"], leaders[0])
+
+    def test_players_are_initials_badges_and_text_fits_youtube(self):
+        for t in self.s["teams"] + self.s["extra"]:
+            self.assertTrue(t["initials"].isalpha() and t["initials"].isupper())
+        self.assertLessEqual(len(self.s["yt"]["title"]), 100)
+        self.assertLessEqual(len(self.s["yt"]["description"] + m.FOOT), 5000)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

@@ -1,0 +1,1383 @@
+{
+ "source": {
+  "page": "https://en.wikipedia.org/wiki/List_of_Indian_Premier_League_captains",
+  "figures": "ESPNcricinfo captaincy records, as listed on the page",
+  "read": "2026-12-11T05:08Z",
+  "sha256": "d1d9c39ae2d175e3432fce6d969bf7ed9b5180dc59c6392bdd89f3141ab6229a"
+ },
+ "method": "pct = won / (matches - no result); a tie is not a win. Finals captains checked against data/history/seasons.json.",
+ "checks": {
+  "captains": 75,
+  "matchesListed": 1244,
+  "matchesInHistory": 1243,
+  "titles": 19,
+  "passed": true
+ },
+ "captains": [
+  {
+   "name": "MS Dhoni",
+   "nat": "IND",
+   "first": 2008,
+   "last": 2025,
+   "m": 235,
+   "teams": [
+    "CSK",
+    "RPS"
+   ],
+   "w": 136,
+   "l": 97,
+   "t": 0,
+   "nr": 2,
+   "pct": 58.37,
+   "titles": 5
+  },
+  {
+   "name": "Rohit Sharma",
+   "nat": "IND",
+   "first": 2013,
+   "last": 2023,
+   "m": 158,
+   "teams": [
+    "MI"
+   ],
+   "w": 87,
+   "l": 67,
+   "t": 4,
+   "nr": 0,
+   "pct": 55.06,
+   "titles": 5
+  },
+  {
+   "name": "Virat Kohli",
+   "nat": "IND",
+   "first": 2011,
+   "last": 2023,
+   "m": 143,
+   "teams": [
+    "RCB"
+   ],
+   "w": 66,
+   "l": 70,
+   "t": 3,
+   "nr": 4,
+   "pct": 47.48,
+   "titles": 0
+  },
+  {
+   "name": "Gautam Gambhir",
+   "nat": "IND",
+   "first": 2009,
+   "last": 2018,
+   "m": 129,
+   "teams": [
+    "DC",
+    "KKR"
+   ],
+   "w": 71,
+   "l": 57,
+   "t": 1,
+   "nr": 0,
+   "pct": 55.04,
+   "titles": 2
+  },
+  {
+   "name": "Shreyas Iyer",
+   "nat": "IND",
+   "first": 2018,
+   "last": 2026,
+   "m": 101,
+   "teams": [
+    "DC",
+    "KKR",
+    "PBKS"
+   ],
+   "w": 55,
+   "l": 41,
+   "t": 2,
+   "nr": 3,
+   "pct": 56.12,
+   "titles": 1
+  },
+  {
+   "name": "David Warner",
+   "nat": "AUS",
+   "first": 2013,
+   "last": 2023,
+   "m": 83,
+   "teams": [
+    "DC",
+    "SRH"
+   ],
+   "w": 40,
+   "l": 41,
+   "t": 2,
+   "nr": 0,
+   "pct": 48.19,
+   "titles": 1
+  },
+  {
+   "name": "Adam Gilchrist",
+   "nat": "AUS",
+   "first": 2008,
+   "last": 2013,
+   "m": 74,
+   "teams": [
+    "DCG",
+    "PBKS"
+   ],
+   "w": 35,
+   "l": 39,
+   "t": 0,
+   "nr": 0,
+   "pct": 47.3,
+   "titles": 1
+  },
+  {
+   "name": "Rishabh Pant",
+   "nat": "IND",
+   "first": 2021,
+   "last": 2026,
+   "m": 71,
+   "teams": [
+    "DC",
+    "LSG"
+   ],
+   "w": 33,
+   "l": 36,
+   "t": 2,
+   "nr": 0,
+   "pct": 46.48,
+   "titles": 0
+  },
+  {
+   "name": "Hardik Pandya",
+   "nat": "IND",
+   "first": 2022,
+   "last": 2026,
+   "m": 70,
+   "teams": [
+    "GT",
+    "MI"
+   ],
+   "w": 37,
+   "l": 33,
+   "t": 0,
+   "nr": 0,
+   "pct": 52.86,
+   "titles": 1
+  },
+  {
+   "name": "Sanju Samson",
+   "nat": "IND",
+   "first": 2021,
+   "last": 2025,
+   "m": 67,
+   "teams": [
+    "RR"
+   ],
+   "w": 33,
+   "l": 32,
+   "t": 1,
+   "nr": 1,
+   "pct": 50.0,
+   "titles": 0
+  },
+  {
+   "name": "K. L. Rahul",
+   "nat": "IND",
+   "first": 2020,
+   "last": 2023,
+   "m": 64,
+   "teams": [
+    "LSG",
+    "PBKS"
+   ],
+   "w": 31,
+   "l": 31,
+   "t": 2,
+   "nr": 0,
+   "pct": 48.44,
+   "titles": 0
+  },
+  {
+   "name": "Shane Warne",
+   "nat": "AUS",
+   "first": 2008,
+   "last": 2011,
+   "m": 55,
+   "teams": [
+    "RR"
+   ],
+   "w": 30,
+   "l": 24,
+   "t": 1,
+   "nr": 0,
+   "pct": 54.55,
+   "titles": 1
+  },
+  {
+   "name": "Virender Sehwag",
+   "nat": "IND",
+   "first": 2008,
+   "last": 2015,
+   "m": 53,
+   "teams": [
+    "DC",
+    "PBKS"
+   ],
+   "w": 28,
+   "l": 24,
+   "t": 1,
+   "nr": 0,
+   "pct": 52.83,
+   "titles": 0
+  },
+  {
+   "name": "Ajinkya Rahane",
+   "nat": "IND",
+   "first": 2017,
+   "last": 2026,
+   "m": 52,
+   "teams": [
+    "KKR",
+    "RPS",
+    "RR"
+   ],
+   "w": 19,
+   "l": 30,
+   "t": 1,
+   "nr": 2,
+   "pct": 38.0,
+   "titles": 0
+  },
+  {
+   "name": "Sachin Tendulkar",
+   "nat": "IND",
+   "first": 2008,
+   "last": 2011,
+   "m": 51,
+   "teams": [
+    "MI"
+   ],
+   "w": 30,
+   "l": 21,
+   "t": 0,
+   "nr": 0,
+   "pct": 58.82,
+   "titles": 0
+  },
+  {
+   "name": "Rahul Dravid",
+   "nat": "IND",
+   "first": 2008,
+   "last": 2013,
+   "m": 48,
+   "teams": [
+    "RCB",
+    "RR"
+   ],
+   "w": 22,
+   "l": 26,
+   "t": 0,
+   "nr": 0,
+   "pct": 45.83,
+   "titles": 0
+  },
+  {
+   "name": "Kumar Sangakkara",
+   "nat": "SL",
+   "first": 2010,
+   "last": 2013,
+   "m": 47,
+   "teams": [
+    "DCG",
+    "PBKS",
+    "SRH"
+   ],
+   "w": 15,
+   "l": 30,
+   "t": 2,
+   "nr": 0,
+   "pct": 31.91,
+   "titles": 0
+  },
+  {
+   "name": "Kane Williamson",
+   "nat": "NZ",
+   "first": 2018,
+   "last": 2022,
+   "m": 46,
+   "teams": [
+    "SRH"
+   ],
+   "w": 22,
+   "l": 23,
+   "t": 1,
+   "nr": 0,
+   "pct": 47.83,
+   "titles": 0
+  },
+  {
+   "name": "Faf du Plessis",
+   "nat": "SA",
+   "first": 2022,
+   "last": 2025,
+   "m": 44,
+   "teams": [
+    "DC",
+    "RCB"
+   ],
+   "w": 22,
+   "l": 22,
+   "t": 0,
+   "nr": 0,
+   "pct": 50.0,
+   "titles": 0
+  },
+  {
+   "name": "Dinesh Karthik",
+   "nat": "IND",
+   "first": 2010,
+   "last": 2020,
+   "m": 43,
+   "teams": [
+    "DC",
+    "KKR"
+   ],
+   "w": 21,
+   "l": 21,
+   "t": 1,
+   "nr": 0,
+   "pct": 48.84,
+   "titles": 0
+  },
+  {
+   "name": "Shubman Gill",
+   "nat": "IND",
+   "first": 2024,
+   "last": 2026,
+   "m": 43,
+   "teams": [
+    "GT"
+   ],
+   "w": 24,
+   "l": 19,
+   "t": 0,
+   "nr": 0,
+   "pct": 55.81,
+   "titles": 0
+  },
+  {
+   "name": "Steven Smith",
+   "nat": "AUS",
+   "first": 2012,
+   "last": 2020,
+   "m": 43,
+   "teams": [
+    "PWI",
+    "RPS",
+    "RR"
+   ],
+   "w": 25,
+   "l": 17,
+   "t": 0,
+   "nr": 1,
+   "pct": 59.52,
+   "titles": 0
+  },
+  {
+   "name": "Yuvraj Singh",
+   "nat": "IND",
+   "first": 2008,
+   "last": 2011,
+   "m": 43,
+   "teams": [
+    "PBKS",
+    "PWI"
+   ],
+   "w": 21,
+   "l": 21,
+   "t": 0,
+   "nr": 1,
+   "pct": 50.0,
+   "titles": 0
+  },
+  {
+   "name": "Saurav Ganguly",
+   "nat": "IND",
+   "first": 2008,
+   "last": 2012,
+   "m": 42,
+   "teams": [
+    "KKR",
+    "PWI"
+   ],
+   "w": 17,
+   "l": 25,
+   "t": 0,
+   "nr": 0,
+   "pct": 40.48,
+   "titles": 0
+  },
+  {
+   "name": "Pat Cummins",
+   "nat": "AUS",
+   "first": 2024,
+   "last": 2026,
+   "m": 38,
+   "teams": [
+    "SRH"
+   ],
+   "w": 20,
+   "l": 17,
+   "t": 0,
+   "nr": 1,
+   "pct": 54.05,
+   "titles": 0
+  },
+  {
+   "name": "Suresh Raina",
+   "nat": "IND",
+   "first": 2010,
+   "last": 2019,
+   "m": 34,
+   "teams": [
+    "CSK",
+    "GL"
+   ],
+   "w": 14,
+   "l": 18,
+   "t": 2,
+   "nr": 0,
+   "pct": 41.18,
+   "titles": 0
+  },
+  {
+   "name": "Ruturaj Gaikwad",
+   "nat": "IND",
+   "first": 2024,
+   "last": 2026,
+   "m": 33,
+   "teams": [
+    "CSK"
+   ],
+   "w": 14,
+   "l": 19,
+   "t": 0,
+   "nr": 0,
+   "pct": 42.42,
+   "titles": 0
+  },
+  {
+   "name": "George Bailey",
+   "nat": "AUS",
+   "first": 2014,
+   "last": 2015,
+   "m": 30,
+   "teams": [
+    "PBKS"
+   ],
+   "w": 14,
+   "l": 16,
+   "t": 0,
+   "nr": 0,
+   "pct": 46.67,
+   "titles": 0
+  },
+  {
+   "name": "Mahela Jayawardene",
+   "nat": "SL",
+   "first": 2010,
+   "last": 2013,
+   "m": 30,
+   "teams": [
+    "DC",
+    "KTK",
+    "PBKS"
+   ],
+   "w": 10,
+   "l": 19,
+   "t": 1,
+   "nr": 0,
+   "pct": 33.33,
+   "titles": 0
+  },
+  {
+   "name": "Rajat Patidar",
+   "nat": "IND",
+   "first": 2025,
+   "last": 2026,
+   "m": 28,
+   "teams": [
+    "RCB"
+   ],
+   "w": 20,
+   "l": 8,
+   "t": 0,
+   "nr": 0,
+   "pct": 71.43,
+   "titles": 2
+  },
+  {
+   "name": "Ravichandran Ashwin",
+   "nat": "IND",
+   "first": 2018,
+   "last": 2019,
+   "m": 28,
+   "teams": [
+    "PBKS"
+   ],
+   "w": 12,
+   "l": 16,
+   "t": 0,
+   "nr": 0,
+   "pct": 42.86,
+   "titles": 0
+  },
+  {
+   "name": "Axar Patel",
+   "nat": "IND",
+   "first": 2024,
+   "last": 2026,
+   "m": 27,
+   "teams": [
+    "DC"
+   ],
+   "w": 12,
+   "l": 13,
+   "t": 1,
+   "nr": 1,
+   "pct": 46.15,
+   "titles": 0
+  },
+  {
+   "name": "Shikhar Dhawan",
+   "nat": "IND",
+   "first": 2014,
+   "last": 2024,
+   "m": 27,
+   "teams": [
+    "PBKS",
+    "SRH"
+   ],
+   "w": 10,
+   "l": 17,
+   "t": 0,
+   "nr": 0,
+   "pct": 37.04,
+   "titles": 0
+  },
+  {
+   "name": "Anil Kumble",
+   "nat": "IND",
+   "first": 2009,
+   "last": 2010,
+   "m": 26,
+   "teams": [
+    "RCB"
+   ],
+   "w": 15,
+   "l": 11,
+   "t": 0,
+   "nr": 0,
+   "pct": 57.69,
+   "titles": 0
+  },
+  {
+   "name": "Eoin Morgan",
+   "nat": "ENG",
+   "first": 2020,
+   "last": 2021,
+   "m": 24,
+   "teams": [
+    "KKR"
+   ],
+   "w": 11,
+   "l": 12,
+   "t": 1,
+   "nr": 0,
+   "pct": 45.83,
+   "titles": 0
+  },
+  {
+   "name": "Shane Watson",
+   "nat": "AUS",
+   "first": 2008,
+   "last": 2017,
+   "m": 24,
+   "teams": [
+    "RCB",
+    "RR"
+   ],
+   "w": 8,
+   "l": 13,
+   "t": 2,
+   "nr": 1,
+   "pct": 34.78,
+   "titles": 0
+  },
+  {
+   "name": "Zaheer Khan",
+   "nat": "IND",
+   "first": 2016,
+   "last": 2017,
+   "m": 23,
+   "teams": [
+    "DC"
+   ],
+   "w": 10,
+   "l": 13,
+   "t": 0,
+   "nr": 0,
+   "pct": 43.48,
+   "titles": 0
+  },
+  {
+   "name": "Daniel Vettori",
+   "nat": "NZ",
+   "first": 2011,
+   "last": 2012,
+   "m": 22,
+   "teams": [
+    "RCB"
+   ],
+   "w": 12,
+   "l": 10,
+   "t": 0,
+   "nr": 0,
+   "pct": 54.55,
+   "titles": 0
+  },
+  {
+   "name": "Riyan Parag",
+   "nat": "IND",
+   "first": 2025,
+   "last": 2026,
+   "m": 22,
+   "teams": [
+    "RR"
+   ],
+   "w": 10,
+   "l": 12,
+   "t": 0,
+   "nr": 0,
+   "pct": 45.45,
+   "titles": 0
+  },
+  {
+   "name": "Harbhajan Singh",
+   "nat": "IND",
+   "first": 2008,
+   "last": 2012,
+   "m": 20,
+   "teams": [
+    "MI"
+   ],
+   "w": 10,
+   "l": 10,
+   "t": 0,
+   "nr": 0,
+   "pct": 50.0,
+   "titles": 0
+  },
+  {
+   "name": "Kevin Pietersen",
+   "nat": "ENG",
+   "first": 2009,
+   "last": 2014,
+   "m": 17,
+   "teams": [
+    "DC",
+    "RCB"
+   ],
+   "w": 3,
+   "l": 14,
+   "t": 0,
+   "nr": 0,
+   "pct": 17.65,
+   "titles": 0
+  },
+  {
+   "name": "JP Duminy",
+   "nat": "SA",
+   "first": 2015,
+   "last": 2016,
+   "m": 16,
+   "teams": [
+    "DC"
+   ],
+   "w": 6,
+   "l": 9,
+   "t": 0,
+   "nr": 1,
+   "pct": 40.0,
+   "titles": 0
+  },
+  {
+   "name": "Mayank Agarwal",
+   "nat": "IND",
+   "first": 2021,
+   "last": 2022,
+   "m": 14,
+   "teams": [
+    "PBKS"
+   ],
+   "w": 7,
+   "l": 7,
+   "t": 0,
+   "nr": 0,
+   "pct": 50.0,
+   "titles": 0
+  },
+  {
+   "name": "Glenn Maxwell",
+   "nat": "AUS",
+   "first": 2017,
+   "last": 2017,
+   "m": 14,
+   "teams": [
+    "PBKS"
+   ],
+   "w": 7,
+   "l": 7,
+   "t": 0,
+   "nr": 0,
+   "pct": 50.0,
+   "titles": 0
+  },
+  {
+   "name": "Nitish Rana",
+   "nat": "IND",
+   "first": 2023,
+   "last": 2023,
+   "m": 14,
+   "teams": [
+    "KKR"
+   ],
+   "w": 6,
+   "l": 8,
+   "t": 0,
+   "nr": 0,
+   "pct": 42.86,
+   "titles": 0
+  },
+  {
+   "name": "Brendon McCullum",
+   "nat": "NZ",
+   "first": 2009,
+   "last": 2016,
+   "m": 14,
+   "teams": [
+    "GL",
+    "KKR"
+   ],
+   "w": 3,
+   "l": 10,
+   "t": 1,
+   "nr": 0,
+   "pct": 21.43,
+   "titles": 0
+  },
+  {
+   "name": "Aiden Markram",
+   "nat": "RSA",
+   "first": 2023,
+   "last": 2023,
+   "m": 13,
+   "teams": [
+    "SRH"
+   ],
+   "w": 4,
+   "l": 9,
+   "t": 0,
+   "nr": 0,
+   "pct": 30.77,
+   "titles": 0
+  },
+  {
+   "name": "Cameron White",
+   "nat": "AUS",
+   "first": 2011,
+   "last": 2013,
+   "m": 12,
+   "teams": [
+    "DCG",
+    "SRH"
+   ],
+   "w": 7,
+   "l": 5,
+   "t": 0,
+   "nr": 0,
+   "pct": 58.33,
+   "titles": 0
+  },
+  {
+   "name": "David Hussey",
+   "nat": "AUS",
+   "first": 2012,
+   "last": 2013,
+   "m": 12,
+   "teams": [
+    "PBKS"
+   ],
+   "w": 6,
+   "l": 6,
+   "t": 0,
+   "nr": 0,
+   "pct": 50.0,
+   "titles": 0
+  },
+  {
+   "name": "Sam Curran",
+   "nat": "ENG",
+   "first": 2023,
+   "last": 2024,
+   "m": 11,
+   "teams": [
+    "PBKS"
+   ],
+   "w": 5,
+   "l": 6,
+   "t": 0,
+   "nr": 0,
+   "pct": 45.45,
+   "titles": 0
+  },
+  {
+   "name": "Aaron Finch",
+   "nat": "AUS",
+   "first": 2013,
+   "last": 2013,
+   "m": 10,
+   "teams": [
+    "PWI"
+   ],
+   "w": 2,
+   "l": 8,
+   "t": 0,
+   "nr": 0,
+   "pct": 20.0,
+   "titles": 0
+  },
+  {
+   "name": "Murali Vijay",
+   "nat": "IND",
+   "first": 2016,
+   "last": 2016,
+   "m": 8,
+   "teams": [
+    "PBKS"
+   ],
+   "w": 3,
+   "l": 5,
+   "t": 0,
+   "nr": 0,
+   "pct": 37.5,
+   "titles": 0
+  },
+  {
+   "name": "Bhuvneshwar Kumar",
+   "nat": "IND",
+   "first": 2019,
+   "last": 2023,
+   "m": 8,
+   "teams": [
+    "SRH"
+   ],
+   "w": 2,
+   "l": 6,
+   "t": 0,
+   "nr": 0,
+   "pct": 25.0,
+   "titles": 0
+  },
+  {
+   "name": "Ravindra Jadeja",
+   "nat": "IND",
+   "first": 2022,
+   "last": 2022,
+   "m": 8,
+   "teams": [
+    "CSK"
+   ],
+   "w": 2,
+   "l": 6,
+   "t": 0,
+   "nr": 0,
+   "pct": 25.0,
+   "titles": 0
+  },
+  {
+   "name": "Ishan Kishan",
+   "nat": "IND",
+   "first": 2026,
+   "last": 2026,
+   "m": 7,
+   "teams": [
+    "SRH"
+   ],
+   "w": 4,
+   "l": 3,
+   "t": 0,
+   "nr": 0,
+   "pct": 57.14,
+   "titles": 0
+  },
+  {
+   "name": "Kieron Pollard",
+   "nat": "WIN",
+   "first": 2019,
+   "last": 2021,
+   "m": 6,
+   "teams": [
+    "MI"
+   ],
+   "w": 4,
+   "l": 2,
+   "t": 0,
+   "nr": 0,
+   "pct": 66.67,
+   "titles": 0
+  },
+  {
+   "name": "Krunal Pandya",
+   "nat": "IND",
+   "first": 2023,
+   "last": 2023,
+   "m": 6,
+   "teams": [
+    "LSG"
+   ],
+   "w": 3,
+   "l": 2,
+   "t": 0,
+   "nr": 1,
+   "pct": 60.0,
+   "titles": 0
+  },
+  {
+   "name": "David Miller",
+   "nat": "RSA",
+   "first": 2016,
+   "last": 2016,
+   "m": 6,
+   "teams": [
+    "PBKS"
+   ],
+   "w": 1,
+   "l": 5,
+   "t": 0,
+   "nr": 0,
+   "pct": 16.67,
+   "titles": 0
+  },
+  {
+   "name": "V. V. S. Laxman",
+   "nat": "IND",
+   "first": 2008,
+   "last": 2008,
+   "m": 6,
+   "teams": [
+    "DCG"
+   ],
+   "w": 1,
+   "l": 5,
+   "t": 0,
+   "nr": 0,
+   "pct": 16.67,
+   "titles": 0
+  },
+  {
+   "name": "Ricky Ponting",
+   "nat": "AUS",
+   "first": 2013,
+   "last": 2013,
+   "m": 6,
+   "teams": [
+    "MI"
+   ],
+   "w": 3,
+   "l": 3,
+   "t": 0,
+   "nr": 0,
+   "pct": 50.0,
+   "titles": 0
+  },
+  {
+   "name": "Suryakumar Yadav",
+   "nat": "IND",
+   "first": 2023,
+   "last": 2026,
+   "m": 5,
+   "teams": [
+    "MI"
+   ],
+   "w": 2,
+   "l": 3,
+   "t": 0,
+   "nr": 0,
+   "pct": 40.0,
+   "titles": 0
+  },
+  {
+   "name": "Angelo Mathews",
+   "nat": "SL",
+   "first": 2013,
+   "last": 2013,
+   "m": 5,
+   "teams": [
+    "PWI"
+   ],
+   "w": 1,
+   "l": 4,
+   "t": 0,
+   "nr": 0,
+   "pct": 20.0,
+   "titles": 0
+  },
+  {
+   "name": "Shaun Pollock",
+   "nat": "SA",
+   "first": 2008,
+   "last": 2008,
+   "m": 4,
+   "teams": [
+    "MI"
+   ],
+   "w": 3,
+   "l": 1,
+   "t": 0,
+   "nr": 0,
+   "pct": 75.0,
+   "titles": 0
+  },
+  {
+   "name": "Jitesh Sharma",
+   "nat": "IND",
+   "first": 2024,
+   "last": 2026,
+   "m": 4,
+   "teams": [
+    "PBKS",
+    "RCB"
+   ],
+   "w": 2,
+   "l": 2,
+   "t": 0,
+   "nr": 0,
+   "pct": 50.0,
+   "titles": 0
+  },
+  {
+   "name": "Darren Sammy",
+   "nat": "WIN",
+   "first": 2014,
+   "last": 2014,
+   "m": 4,
+   "teams": [
+    "SRH"
+   ],
+   "w": 2,
+   "l": 2,
+   "t": 0,
+   "nr": 0,
+   "pct": 50.0,
+   "titles": 0
+  },
+  {
+   "name": "Karun Nair",
+   "nat": "IND",
+   "first": 2017,
+   "last": 2017,
+   "m": 3,
+   "teams": [
+    "DC"
+   ],
+   "w": 2,
+   "l": 1,
+   "t": 0,
+   "nr": 0,
+   "pct": 66.67,
+   "titles": 0
+  },
+  {
+   "name": "Rashid Khan",
+   "nat": "AFG",
+   "first": 2022,
+   "last": 2026,
+   "m": 3,
+   "teams": [
+    "GT"
+   ],
+   "w": 1,
+   "l": 2,
+   "t": 0,
+   "nr": 0,
+   "pct": 33.33,
+   "titles": 0
+  },
+  {
+   "name": "James Hopes",
+   "nat": "AUS",
+   "first": 2011,
+   "last": 2011,
+   "m": 3,
+   "teams": [
+    "DC"
+   ],
+   "w": 0,
+   "l": 2,
+   "t": 0,
+   "nr": 1,
+   "pct": 0.0,
+   "titles": 0
+  },
+  {
+   "name": "Yashasvi Jaiswal",
+   "nat": "IND",
+   "first": 2026,
+   "last": 2026,
+   "m": 2,
+   "teams": [
+    "RR"
+   ],
+   "w": 1,
+   "l": 1,
+   "t": 0,
+   "nr": 0,
+   "pct": 50.0,
+   "titles": 0
+  },
+  {
+   "name": "Jasprit Bumrah",
+   "nat": "IND",
+   "first": 2026,
+   "last": 2026,
+   "m": 1,
+   "teams": [
+    "MI"
+   ],
+   "w": 1,
+   "l": 0,
+   "t": 0,
+   "nr": 0,
+   "pct": 100.0,
+   "titles": 0
+  },
+  {
+   "name": "Nicholas Pooran",
+   "nat": "WIN",
+   "first": 2024,
+   "last": 2024,
+   "m": 1,
+   "teams": [
+    "LSG"
+   ],
+   "w": 1,
+   "l": 0,
+   "t": 0,
+   "nr": 0,
+   "pct": 100.0,
+   "titles": 0
+  },
+  {
+   "name": "Ross Taylor",
+   "nat": "NZ",
+   "first": 2013,
+   "last": 2013,
+   "m": 1,
+   "teams": [
+    "PWI"
+   ],
+   "w": 1,
+   "l": 0,
+   "t": 0,
+   "nr": 0,
+   "pct": 100.0,
+   "titles": 0
+  },
+  {
+   "name": "Dwayne Bravo",
+   "nat": "WIN",
+   "first": 2010,
+   "last": 2010,
+   "m": 1,
+   "teams": [
+    "MI"
+   ],
+   "w": 0,
+   "l": 1,
+   "t": 0,
+   "nr": 0,
+   "pct": 0.0,
+   "titles": 0
+  },
+  {
+   "name": "Manish Pandey",
+   "nat": "IND",
+   "first": 2021,
+   "last": 2021,
+   "m": 1,
+   "teams": [
+    "SRH"
+   ],
+   "w": 0,
+   "l": 1,
+   "t": 0,
+   "nr": 0,
+   "pct": 0.0,
+   "titles": 0
+  },
+  {
+   "name": "Parthiv Patel",
+   "nat": "IND",
+   "first": 2011,
+   "last": 2011,
+   "m": 1,
+   "teams": [
+    "KTK"
+   ],
+   "w": 0,
+   "l": 1,
+   "t": 0,
+   "nr": 0,
+   "pct": 0.0,
+   "titles": 0
+  }
+ ],
+ "finals": [
+  {
+   "season": 2008,
+   "winner": "RR",
+   "winnerCaptain": "Shane Warne",
+   "runnerUp": "CSK",
+   "runnerUpCaptain": "MS Dhoni"
+  },
+  {
+   "season": 2009,
+   "winner": "DCG",
+   "winnerCaptain": "Adam Gilchrist",
+   "runnerUp": "RCB",
+   "runnerUpCaptain": "Anil Kumble"
+  },
+  {
+   "season": 2010,
+   "winner": "CSK",
+   "winnerCaptain": "MS Dhoni",
+   "runnerUp": "MI",
+   "runnerUpCaptain": "Sachin Tendulkar"
+  },
+  {
+   "season": 2011,
+   "winner": "CSK",
+   "winnerCaptain": "MS Dhoni",
+   "runnerUp": "RCB",
+   "runnerUpCaptain": "Daniel Vettori"
+  },
+  {
+   "season": 2012,
+   "winner": "KKR",
+   "winnerCaptain": "Gautam Gambhir",
+   "runnerUp": "CSK",
+   "runnerUpCaptain": "MS Dhoni"
+  },
+  {
+   "season": 2013,
+   "winner": "MI",
+   "winnerCaptain": "Rohit Sharma",
+   "runnerUp": "CSK",
+   "runnerUpCaptain": "MS Dhoni"
+  },
+  {
+   "season": 2014,
+   "winner": "KKR",
+   "winnerCaptain": "Gautam Gambhir",
+   "runnerUp": "PBKS",
+   "runnerUpCaptain": "George Bailey"
+  },
+  {
+   "season": 2015,
+   "winner": "MI",
+   "winnerCaptain": "Rohit Sharma",
+   "runnerUp": "CSK",
+   "runnerUpCaptain": "MS Dhoni"
+  },
+  {
+   "season": 2016,
+   "winner": "SRH",
+   "winnerCaptain": "David Warner",
+   "runnerUp": "RCB",
+   "runnerUpCaptain": "Virat Kohli"
+  },
+  {
+   "season": 2017,
+   "winner": "MI",
+   "winnerCaptain": "Rohit Sharma",
+   "runnerUp": "RPS",
+   "runnerUpCaptain": "Steven Smith"
+  },
+  {
+   "season": 2018,
+   "winner": "CSK",
+   "winnerCaptain": "MS Dhoni",
+   "runnerUp": "SRH",
+   "runnerUpCaptain": "Kane Williamson"
+  },
+  {
+   "season": 2019,
+   "winner": "MI",
+   "winnerCaptain": "Rohit Sharma",
+   "runnerUp": "CSK",
+   "runnerUpCaptain": "MS Dhoni"
+  },
+  {
+   "season": 2020,
+   "winner": "MI",
+   "winnerCaptain": "Rohit Sharma",
+   "runnerUp": "DC",
+   "runnerUpCaptain": "Shreyas Iyer"
+  },
+  {
+   "season": 2021,
+   "winner": "CSK",
+   "winnerCaptain": "MS Dhoni",
+   "runnerUp": "KKR",
+   "runnerUpCaptain": "Eoin Morgan"
+  },
+  {
+   "season": 2022,
+   "winner": "GT",
+   "winnerCaptain": "Hardik Pandya",
+   "runnerUp": "RR",
+   "runnerUpCaptain": "Sanju Samson"
+  },
+  {
+   "season": 2023,
+   "winner": "CSK",
+   "winnerCaptain": "MS Dhoni",
+   "runnerUp": "GT",
+   "runnerUpCaptain": "Hardik Pandya"
+  },
+  {
+   "season": 2024,
+   "winner": "KKR",
+   "winnerCaptain": "Shreyas Iyer",
+   "runnerUp": "SRH",
+   "runnerUpCaptain": "Pat Cummins"
+  },
+  {
+   "season": 2025,
+   "winner": "RCB",
+   "winnerCaptain": "Rajat Patidar",
+   "runnerUp": "PBKS",
+   "runnerUpCaptain": "Shreyas Iyer"
+  },
+  {
+   "season": 2026,
+   "winner": "RCB",
+   "winnerCaptain": "Rajat Patidar",
+   "runnerUp": "GT",
+   "runnerUpCaptain": "Shubman Gill"
+  }
+ ]
+}

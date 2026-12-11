@@ -20,6 +20,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#010c2c}
 .abs{position:absolute}
 .em{position:absolute;border-radius:50%;background:#0b1c45;border:5px solid var(--c);overflow:hidden}
 .em img{width:100%;height:100%;display:block;border-radius:50%;object-fit:contain}
+.em.badge{display:grid;place-items:center;container-type:size;background:radial-gradient(circle at 34% 28%,color-mix(in srgb,var(--c) 70%,#fff) 0%,var(--c) 52%,color-mix(in srgb,var(--c) 62%,#000) 100%)}
+.em.badge b{font:600 44cqw/1 'Teko',sans-serif;color:var(--ink);padding-top:7cqw;letter-spacing:-.01em}
+.hname small{display:block;font:600 26px/1.2 'Barlow Condensed',sans-serif;letter-spacing:2px;color:#9fb0d6;margin-top:6px}
 .hdr{left:60px;top:92px;display:flex;align-items:center;gap:18px}
 .hdr img{width:80px;height:80px;border-radius:20px}
 .hdr b{font:700 58px/1 'Teko',sans-serif;letter-spacing:3px;padding-top:7px}
@@ -125,7 +128,12 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#010c2c}
   var springIn = function(x){ x = Math.max(0, x); return x === 0 ? 0 : 1 - Math.exp(-6 * x) * Math.cos(11 * x); };
   var rnd = function(i, k){ var v = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return v - Math.floor(v); };
   var rgba = function(hex, a){ var n = parseInt(hex.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a + ')'; };
-  var em = function(code, style){ var t = T[code]; return '<span class="em" style="--c:' + t.shown + ';' + (style || '') + '"><img src="../../logos/' + esc(t.emblem) + '.webp" alt=""></span>'; };
+  var em = function(code, style){
+    var t = T[code];
+    if (t.initials) return '<span class="em badge" style="--c:' + t.shown + ';--ink:' + (t.ink || '#fff') + ';' + (style || '') + '"><b>' + esc(t.initials) + '</b></span>';
+    return '<span class="em" style="--c:' + t.shown + ';' + (style || '') + '"><img src="../../logos/' + esc(t.emblem) + '.webp" alt=""></span>';
+  };
+  var label = function(code){ return T[code].label || code; };
   var set = function(el, o, tf){ el.style.opacity = o; if (tf !== undefined) el.style.transform = tf; };
   var layers = document.getElementById('layers');
   var add = function(html){ var d = document.createElement('div'); d.innerHTML = html; var el = d.firstElementChild; layers.appendChild(el); return el; };
@@ -151,7 +159,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#010c2c}
   var hdr = add('<div class="abs hdr"><img src="../../logo.png" alt=""><b>OVERLY<i>TIX</i></b><span>· ' + esc(S.kicker) + '</span></div>');
   var SLOT = function(i){ return 60 + i * 330; };
   var slots = codes.map(function(c, i){
-    return add('<div class="slot" style="left:' + SLOT(i) + 'px"><span class="code" style="color:' + T[c].shown + '">' + esc(c) + '</span><span class="pts">0</span>' +
+    return add('<div class="slot" style="left:' + SLOT(i) + 'px"><span class="code" style="color:' + T[c].shown + ';font-size:' + (label(c).length > 5 ? 32 : 40) + 'px">' + esc(label(c)) + '</span><span class="pts">0</span>' +
       em(c, 'left:20px;top:20px;width:120px;height:120px') + '<span class="plus" style="left:236px;top:94px">+1</span></div>');
   });
   var slotEm = function(i){ return {x: SLOT(i) + 2 + 20 + 60, y: 226 + 2 + 20 + 60, d: 120}; };      // 2px: the slot's border   // centre and size of a scoreboard emblem
@@ -160,7 +168,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#010c2c}
   var hook = scene(), H = {x: [220, 540, 860], y: 706, d: 236};
   hook.innerHTML = codes.map(function(c, i){
     return em(c, 'width:' + H.d + 'px;height:' + H.d + 'px;border-width:7px') +
-      '<div class="hname" style="left:' + (H.x[i] - 150) + 'px;top:' + (H.y + H.d / 2 + 26) + 'px;color:' + T[c].shown + '">' + esc(T[c].name) + '</div>';
+      '<div class="hname" style="left:' + (H.x[i] - 150) + 'px;top:' + (H.y + H.d / 2 + 26) + 'px;color:' + T[c].shown + '">' + esc(T[c].name) + (T[c].sub ? '<small>' + esc(T[c].sub) + '</small>' : '') + '</div>';
   }).join('') +
     '<div class="abs htitle">' + S.title.map(function(l){ return '<span>' + esc(l) + '</span>'; }).join('') + '</div>' +
     '<div class="abs hintro">' + esc(S.intro) + '</div><div class="abs hrule">' + esc(S.rule) + '</div><div class="abs note">' + esc(S.note) + '</div>';
@@ -191,7 +199,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#010c2c}
           var icon = r.kind === 'shelf' ? TROPHY : r.kind === 'caps' ? CAP(CAPC[it.kind]) :
             '<span class="pill" style="background:' + (it.won ? '#18b26b' : '#e2434f') + '">' + (it.won ? 'W' : 'L') + '</span>';
           var yr = r.kind === 'shelf' ? it.y : '’' + String(it.y).slice(2);
-          return '<span class="item" style="left:' + (128 + j * slotW) + 'px;width:' + slotW + 'px">' + icon + '<span class="yr" style="color:' + T[c].shown + '">' + yr + '</span>' +
+          return '<span class="item" data-won="' + (it.won ? 1 : 0) + '" style="left:' + (128 + j * slotW) + 'px;width:' + slotW + 'px">' + icon + '<span class="yr" style="color:' + T[c].shown + '">' + yr + '</span>' +
             (it.who ? '<span class="who">' + esc(it.who) + '</span>' : '') + '</span>';
         }).join('') + '<span class="cnt" style="color:' + T[c].shown + '">0</span>';
       });
@@ -204,7 +212,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#010c2c}
             if (x >= 0.35) shownN++;
             set(it, a, 'translateY(' + (1 - a) * -36 + 'px) scale(' + (0.6 + 0.4 * a + 0.12 * pop(x)) + ')');
           });
-          row.querySelector('.cnt').textContent = shownN;
+          row.querySelector('.cnt').textContent = r.count === 'won' ? items.filter(function(it, j){ return p * (maxN + 0.6) - j >= 0.35 && it.dataset.won === '1'; }).length : shownN;
         });
       };
     } else if (r.kind === 'donut') {
@@ -225,16 +233,20 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#010c2c}
       };
     } else if (r.kind === 'bars') {
       box.innerHTML = rowsHTML(r, function(c, i){
+        var pct = (r.fmt || 'pct') === 'pct';
         return '<span class="track" style="top:44px"><i style="background:linear-gradient(90deg,' + rgba(T[c].shown, .55) + ',' + T[c].shown + ')"></i></span>' +
-          '<span class="mid" style="left:' + (132 + 310) + 'px;top:28px;height:88px"></span>' + (i === 0 ? '<span class="abs" style="left:' + (132 + 310 - 30) + 'px;top:-8px;font:600 24px/1 Barlow Condensed;color:#7f93c2">50%</span>' : '') +
+          (pct ? '<span class="mid" style="left:' + (132 + 310) + 'px;top:28px;height:88px"></span>' + (i === 0 ? '<span class="abs" style="left:' + (132 + 310 - 30) + 'px;top:-8px;font:600 24px/1 Barlow Condensed;color:#7f93c2">50%</span>' : '') : '') +
           '<span class="bv" style="color:' + T[c].shown + '">0</span><span class="bs">' + esc(r.items[c].sub) + '</span>';
       });
       var rows = q(box, '.row');
       upd = function(p){
+        var fmt = r.fmt || 'pct', scale = r.scale || 100;
         rows.forEach(function(row, i){
-          var v = r.values[codes[i]] * ease(p * 1.1 - i * 0.07);
-          row.querySelector('.track i').style.width = v + '%';
-          row.querySelector('.bv').textContent = v.toFixed(1) + '%';
+          var c = codes[i], g = ease(p * 1.1 - i * 0.07), v = r.values[c] * g, bv = row.querySelector('.bv');
+          row.querySelector('.track i').style.width = (100 * v / scale) + '%';
+          if (fmt === 'pct') bv.textContent = v.toFixed(1) + '%';
+          else if (fmt === 'int') bv.textContent = Math.round(v);
+          else { bv.textContent = r.items[c].label; bv.style.opacity = ease((p - 0.55) / 0.3); bv.style.fontSize = '58px'; bv.style.top = '44px'; row.querySelector('.track').style.width = '440px'; }
         });
       };
     } else if (r.kind === 'h2h') {
@@ -313,7 +325,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#010c2c}
     var t = T[c], h = heights[ranks[c]], d = ranks[c] === 0 ? 220 : 170;
     return '<div class="col" style="left:' + (60 + i * 330 - 0) + 'px;height:' + (h + 420) + 'px">' +
       '<span class="blk" style="height:' + h + 'px;background:linear-gradient(180deg,' + rgba(t.shown, .55) + ',' + rgba(t.shown, .12) + ')"></span>' +
-      '<span class="cd" style="bottom:' + (h - 66) + 'px;color:#fff">' + esc(c) + '</span>' +
+      '<span class="cd" style="bottom:' + (h - 66) + 'px;color:#fff;font-size:' + (label(c).length > 5 ? 34 : 42) + 'px">' + esc(label(c)) + '</span>' +
       '<span class="sc" style="bottom:' + (h + 10) + 'px;color:' + t.shown + '">' + S.score[c] + '</span>' +
       em(c, 'left:' + (150 - d / 2) + 'px;bottom:' + (h + 196) + 'px;width:' + d + 'px;height:' + d + 'px;border-width:7px') + '</div>';
   }).join('') + '<div class="abs fline">' + esc(S.finalLine) + '</div>';
@@ -323,7 +335,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#010c2c}
 
   // ── Twist ──
   var twist = scene();
-  twist.innerHTML = '<div class="abs but">But…</div>' + S.twist.map(function(x, i){
+  twist.innerHTML = '<div class="abs but">' + esc(S.twistHead || 'But…') + '</div>' + S.twist.map(function(x, i){
     return '<div class="abs card" style="top:' + (820 + i * 300) + 'px">' + (T[x.team] ? em(x.team) : '') + '<p>' + esc(x.text) + '</p></div>';
   }).join('');
   var but = twist.querySelector('.but'), cards = q(twist, '.card');
@@ -429,7 +441,12 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#010c2c}
     }
   };
   window.render(0);
-  window.READY = Promise.all([document.fonts.ready].concat(Array.prototype.map.call(document.images, function(im){ return im.complete ? null : new Promise(function(r){ im.onload = im.onerror = r; }); })));
+  function fit(el, maxW){ el.style.whiteSpace = 'nowrap'; var fs = parseFloat(getComputedStyle(el).fontSize); while (el.scrollWidth > maxW && fs > 24) { fs -= 2; el.style.fontSize = fs + 'px'; } }
+  function fitAll(){
+    hTitle.forEach(function(l){ fit(l, 960); }); aLines.forEach(function(l){ fit(l, 1000); });
+    rounds.forEach(function(s){ fit(s.parts.rt, 960); });
+  }
+  window.READY = Promise.all([document.fonts.ready].concat(Array.prototype.map.call(document.images, function(im){ return im.complete ? null : new Promise(function(r){ im.onload = im.onerror = r; }); }))).then(fitAll);
 })();
 </script>
 </body>
