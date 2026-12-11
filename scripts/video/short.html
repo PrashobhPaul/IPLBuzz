@@ -87,7 +87,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#010c2c}
   var els = Array.prototype.slice.call(rows.children);
 
   // Timeline (seconds): title in, rows revealed from last place up to first, a hold on the leader, then the sign-off.
-  var T0 = 1.7, STEP = N > 7 ? 1.0 : 1.75, HOLD = 1.6, OUT = 3.2;
+  var T0 = S.t0 || 1.7, STEP = S.step || (N > 7 ? 1.0 : 1.75), HOLD = 1.6, OUT = 3.2;
   var tRows = T0 + N * STEP, tOut = tRows + HOLD;
   window.DURATION = tOut + OUT;
   window.POSTER_AT = tRows + HOLD * 0.6;

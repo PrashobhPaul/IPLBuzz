@@ -564,6 +564,13 @@ LEGEND_NAMES = {
     "MM Patel": ("Munaf Patel", "Munaf", "MP"), "A Kumble": ("Anil Kumble", "Kumble", "AK"),
     "A Mishra": ("Amit Mishra", "Mishra", "AM"), "Harbhajan Singh": ("Harbhajan Singh", "Harbhajan", "HS"),
     "Imran Tahir": ("Imran Tahir", "Tahir", "IT"), "KK Cooper": ("Kevon Cooper", "Cooper", "KC"),
+    "Sameer Rizvi": ("Sameer Rizvi", "Rizvi", "SR"), "SE Rutherford": ("Sherfane Rutherford", "Rutherford", "SR"),
+    "Ashutosh Sharma": ("Ashutosh Sharma", "Ashutosh", "AS"), "P Simran Singh": ("Prabhsimran Singh", "Prabhsimran", "PS"),
+    "M Pathirana": ("Matheesha Pathirana", "Pathirana", "MP"), "VG Arora": ("Vaibhav Arora", "Arora", "VA"),
+    "Ravi Bishnoi": ("Ravi Bishnoi", "Bishnoi", "RB"), "Suyash Sharma": ("Suyash Sharma", "Suyash", "SS"),
+    "Yash Thakur": ("Yash Thakur", "Thakur", "YT"), "M Siddharth": ("Manimaran Siddharth", "Siddharth", "MS"),
+    "D Padikkal": ("Devdutt Padikkal", "Padikkal", "DP"), "A Badoni": ("Ayush Badoni", "Badoni", "AB"),
+    "S Dube": ("Shivam Dube", "Dube", "SD"), "KV Sharma": ("Karn Sharma", "Karn", "KS"),
 }
 LEGENDS = [("bat", "OVS"), ("bowl", "OVS"), ("bat", "IND"), ("bowl", "IND")]
 LEGEND_MIN_SEASONS = 2          # the owner's rule: two or more IPL seasons
@@ -830,8 +837,87 @@ def spec_legend(kind, group):
                            + [nm(n)[0] for n in N] + ["IPL records", "cricket analytics"]}}
 
 
+IMPACT_MIN_SEASONS = 2     # owner's rule for player videos: two or more seasons (here, seasons used as an Impact Player)
+IMPACT_MIN_BALLS = 100     # and 100 balls faced (or bowled) as an Impact Player, so a cameo cannot top the list
+# Five measures for each list, in matches where he came on as the Impact Player substitute: (label, higher is better, value).
+IMPACT_MEASURES = {
+    "bat": [("runs", True, lambda p: p["runs"]), ("average", True, lambda p: Fraction(p["runs"], max(1, p["out"]))),
+            ("strike rate against the league", True, lambda p: p["runs"] / p["par"]), ("50-plus scores", True, lambda p: p["f50"]),
+            ("Player of the Match awards", True, lambda p: p["pom"])],
+    "bowl": [("wickets", True, lambda p: p["w"]), ("average", False, lambda p: Fraction(p["rc"], p["w"]) if p["w"] else Fraction(10 ** 9)),
+             ("economy against the league", True, lambda p: (p["parb"] - p["rc"]) / p["bb"]), ("3-wicket hauls", True, lambda p: p["w3"]),
+             ("Player of the Match awards", True, lambda p: p["pom"])],
+}
+
+
+def impact_records():
+    """Each player's numbers in matches where he came on as the Impact Player substitute (legends.json "impact")."""
+    L = J("data/history/legends.json"); LG = L["league"]; out = {}
+    for n, p in L["players"].items():
+        if not p.get("impact"):
+            continue
+        r = defaultdict(int); r["seasons"] = sorted({int(a[0][:4]) for a in p["impact"]}); r["teams"] = defaultdict(int)
+        for date, team, runs, balls, o, batted, bb, rc, w, pom in p["impact"]:
+            y = date[:4]
+            r["apps"] += 1; r["teams"][team] += 1; r["pom"] += pom
+            r["inns"] += batted; r["runs"] += runs; r["balls"] += balls; r["out"] += o; r["f50"] += runs >= 50
+            r["par"] += balls * LG[y]["runsPerBall"]
+            r["binns"] += bb > 0; r["bb"] += bb; r["rc"] += rc; r["w"] += w; r["w3"] += w >= 3; r["parb"] += bb * LG[y]["econ"] / 6
+        out[n] = r
+    return out
+
+
+def impact_ranking(kind, R=None):
+    """Eligible players ranked by their average place over the five measures (a tie shares the average place)."""
+    R = R or impact_records(); key = "balls" if kind == "bat" else "bb"
+    field = [n for n, r in R.items() if len(r["seasons"]) >= IMPACT_MIN_SEASONS and r[key] >= IMPACT_MIN_BALLS]
+    places = {n: Fraction(0) for n in field}
+    for _, higher, get in IMPACT_MEASURES[kind]:
+        v = {n: get(R[n]) for n in field}
+        for n in field:
+            better = sum(1 for x in field if (v[x] > v[n] if higher else v[x] < v[n]))
+            places[n] += better + Fraction(sum(1 for x in field if v[x] == v[n]) + 1, 2)
+    k = len(IMPACT_MEASURES[kind])
+    rating = {n: round(100 * (1 - (float(places[n]) / k - 1) / max(1, len(field) - 1))) for n in field}
+    order = sorted(field, key=lambda n: (places[n], -R[n]["runs" if kind == "bat" else "w"], n))
+    return order, rating, R
+
+
+def spec_impact(kind):
+    """The best Impact Player substitutes since the rule began in 2023: batters or bowlers, top five."""
+    T = teams(); order, rating, R = impact_ranking(kind)
+    names = J("data/names.json")["cricsheet"]
+    full = lambda n: LEGEND_NAMES[n][0] if n in LEGEND_NAMES else names.get(n) or (_ for _ in ()).throw(SystemExit(f"Add {n!r} to LEGEND_NAMES"))
+    seasons = sorted({y for r in R.values() for y in r["seasons"]}); first, last = seasons[0], seasons[-1]
+    top = order[:5]; rows = []
+    for n in top:
+        r = R[n]; team = max(r["teams"], key=r["teams"].get)
+        if kind == "bat":
+            sub = f"{r['runs']} runs · SR {100 * r['runs'] / r['balls']:.0f} · avg {r['runs'] / max(1, r['out']):.1f} · {r['inns']} inns"
+        else:
+            sub = f"{r['w']} wkts · econ {6 * r['rc'] / r['bb']:.2f} · avg {r['rc'] / max(1, r['w']):.1f} · {r['binns']} inns"
+        rows.append({"name": full(n), "initials": LEGEND_NAMES[n][2] if n in LEGEND_NAMES else initials(full(n)), "team": team.lower(),
+                     "color": T[team]["color"], "sub": sub, "value": rating[n]})
+    who = "batters" if kind == "bat" else "bowlers"; lead = R[top[0]]
+    meas = ", ".join(m[0] for m in IMPACT_MEASURES[kind])
+    best = (f"{full(top[0])}: {lead['runs']} runs in {lead['inns']} innings off the bench" if kind == "bat"
+            else f"{full(top[0])}: {lead['w']} wickets in {lead['binns']} innings off the bench")
+    return {"slug": f"impact-player-{who}-{first}-{last}", "kicker": f"Impact Player rule, {first}–{last}",
+            "title": ["Best Impact Player", who], "format": "int", "unit": "/100", "t0": 3.0, "step": 3.6,
+            "note": (f"Only matches where he came on as the Impact Player (Cricsheet replacement records). Eligible: {IMPACT_MIN_SEASONS}+ seasons "
+                     f"as Impact Player and {IMPACT_MIN_BALLS}+ balls. Rating: average place over {meas}. " + NOTE),
+            "cta": "Every Impact Player innings is in the app",
+            "rows": rows,
+            "yt": {"title": f"The best Impact Player {who} since {first} #Shorts",
+                   "description": (f"Who has made the biggest difference coming off the bench since the Impact Player rule began in {first}? "
+                                   f"Only the matches where each player came on as the Impact Player count, and he needs {IMPACT_MIN_SEASONS} or more "
+                                   f"seasons as one and at least {IMPACT_MIN_BALLS} balls. The rating out of 100 is his average place over {meas}. "
+                                   f"Number one: {best}. Who would you pick as your Impact Player?"),
+                   "tags": ["IPL", "Impact Player", f"IPL Impact Player {who}", "IPL impact player rule", "cricket analytics"] + [full(n) for n in top[:3]]}}
+
+
 PROFILES = ["MS Dhoni", "Rohit Sharma", "Gautam Gambhir"]
-SPECS = [(lambda k=k, g=g: spec_legend(k, g)) for k, g in LEGENDS] + [(lambda n=n: spec_profile(n)) for n in PROFILES] + [spec_captains, spec_debate, spec_purse, spec_steals, spec_runs, spec_wickets] + [(lambda c=c: spec_targets(c)) for c in TARGET_TEAMS]
+SPECS = [(lambda k=k: spec_impact(k)) for k in ("bat", "bowl")] + [(lambda k=k, g=g: spec_legend(k, g)) for k, g in LEGENDS] + [(lambda n=n: spec_profile(n)) for n in PROFILES] + [spec_captains, spec_debate, spec_purse, spec_steals, spec_runs, spec_wickets] + [(lambda c=c: spec_targets(c)) for c in TARGET_TEAMS]
 FOOT = ("\n\nOverlytix is independent fan analytics, not affiliated with the BCCI, the IPL or any team. "
         "Team emblems are original artwork. Data: Cricsheet (ODbL) and official league releases.\n"
         "Full analysis: https://prashobhpaul.github.io/OverlytiX/\n\n#Shorts #IPL #Cricket #CricketAnalytics")

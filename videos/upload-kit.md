@@ -412,3 +412,37 @@ Full analysis: https://prashobhpaul.github.io/OverlytiX/
 - `1:18.0` So who's your greatest Indian bowler? Settle it in the comments.
 - `1:22.0` Every record since 2008 is in the Overlytix app.
 
+## impact-player-batters-2023-2026.mp4 (26 seconds)
+
+**Title:** The best Impact Player batters since 2023 #Shorts
+
+**Description:**
+
+```
+Who has made the biggest difference coming off the bench since the Impact Player rule began in 2023? Only the matches where each player came on as the Impact Player count, and he needs 2 or more seasons as one and at least 100 balls. The rating out of 100 is his average place over runs, average, strike rate against the league, 50-plus scores, Player of the Match awards. Number one: Rohit Sharma: 429 runs in 12 innings off the bench. Who would you pick as your Impact Player?
+
+Overlytix is independent fan analytics, not affiliated with the BCCI, the IPL or any team. Team emblems are original artwork. Data: Cricsheet (ODbL) and official league releases.
+Full analysis: https://prashobhpaul.github.io/OverlytiX/
+
+#Shorts #IPL #Cricket #CricketAnalytics
+```
+
+**Tags:** IPL, Impact Player, IPL Impact Player batters, IPL impact player rule, cricket analytics, Rohit Sharma, Vaibhav Sooryavanshi, Sai Sudharsan
+
+## impact-player-bowlers-2023-2026.mp4 (26 seconds)
+
+**Title:** The best Impact Player bowlers since 2023 #Shorts
+
+**Description:**
+
+```
+Who has made the biggest difference coming off the bench since the Impact Player rule began in 2023? Only the matches where each player came on as the Impact Player count, and he needs 2 or more seasons as one and at least 100 balls. The rating out of 100 is his average place over wickets, average, economy against the league, 3-wicket hauls, Player of the Match awards. Number one: Matheesha Pathirana: 13 wickets in 9 innings off the bench. Who would you pick as your Impact Player?
+
+Overlytix is independent fan analytics, not affiliated with the BCCI, the IPL or any team. Team emblems are original artwork. Data: Cricsheet (ODbL) and official league releases.
+Full analysis: https://prashobhpaul.github.io/OverlytiX/
+
+#Shorts #IPL #Cricket #CricketAnalytics
+```
+
+**Tags:** IPL, Impact Player, IPL Impact Player bowlers, IPL impact player rule, cricket analytics, Matheesha Pathirana, Vaibhav Arora, Rasikh Dar
+

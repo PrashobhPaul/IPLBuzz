@@ -202,5 +202,27 @@ class Legends(unittest.TestCase):
             self.assertEqual(len({t["code"] for t in s["teams"] + s["extra"]}), len(s["teams"]) + len(s["extra"]))
 
 
+
+class ImpactPlayers(unittest.TestCase):
+    """Best Impact Player batters and bowlers: who qualifies, the order, and what the rows say."""
+    def test_every_appearance_is_an_impact_substitution_since_2023(self):
+        L = m.J("data/history/legends.json")["players"]
+        apps = [a for p in L.values() for a in p.get("impact", [])]
+        self.assertGreater(len(apps), 500)
+        self.assertTrue(all(a[0] >= "2023" for a in apps))
+
+    def test_lists_follow_the_rule(self):
+        R = m.impact_records()
+        for kind in ("bat", "bowl"):
+            order, rating, _ = m.impact_ranking(kind, R)
+            s = m.spec_impact(kind); key = "balls" if kind == "bat" else "bb"
+            for n in order:
+                self.assertGreaterEqual(len(R[n]["seasons"]), m.IMPACT_MIN_SEASONS)
+                self.assertGreaterEqual(R[n][key], m.IMPACT_MIN_BALLS)
+            self.assertEqual([r["value"] for r in s["rows"]], sorted([r["value"] for r in s["rows"]], reverse=True))
+            self.assertEqual(len(s["rows"]), 5)
+            self.assertLessEqual(len(s["yt"]["title"]), 100)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)
