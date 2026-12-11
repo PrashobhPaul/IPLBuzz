@@ -1,8 +1,8 @@
 {
- "generatedAt": "2026-12-11T00:46:00Z",
+ "generatedAt": "2026-12-11T04:42:31Z",
  "windowDays": 5,
  "counts": {
-  "reported": 14,
+  "reported": 15,
   "analysis": 2,
   "official": 1
  },
@@ -29,13 +29,13 @@
   },
   {
    "feed": "google-cricbuzz",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "ok": true,
+   "items": 100
   },
   {
    "feed": "google-cricinfo",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "ok": true,
+   "items": 1
   },
   {
    "feed": "google-official",
@@ -52,17 +52,10 @@
    "teams": [
     "DC"
    ],
-   "firstSeen": "2026-12-10T08:00:00Z",
+   "firstSeen": "2026-12-10T16:54:41Z",
    "lastUpdate": "2026-12-10T16:55:19Z",
-   "publishers": 2,
+   "publishers": 1,
    "sources": [
-    {
-     "name": "ESPNcricinfo",
-     "site": "cricinfo.com",
-     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPZHFOaThvMkRwaGlVc0pxdXFDMjh2eEd6b3FGX1J1ekZ5VlRBVXc1NGJpXzVBWUE3alBuMEk3anMyZzBOaEUtTnVTaUl1LWl0UmlsTE5vRGlBR2dycWJhVktVX3R6RmVPV0xZM2Q3cjFVQnBmZ2ZzaE9qOGh3c2p0cTJJWnBYYVJrcWZkb2w1aFlyMjVQb3l3elZSM1Z1SUpZcUZFblJiTFNTdHI4NTNlei1tT2FuTEYyN0E?oc=5",
-     "title": "IPL 2027 - Chatter - Why did the Yashasvi Jaiswal trade talks fall through",
-     "time": "2026-12-10T08:00:00Z"
-    },
     {
      "name": "Cricbuzz",
      "site": "m.cricbuzz.com",
@@ -88,6 +81,25 @@
      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOSVlnSVJiZEpYSDVLM29lS2NGOFNadGhjWUF5NFBfbDluYWo5ZWl6YXBIalVHS0NzSUpmRjRzWmwwWlQ4UDZFdWpGSWZhTGloemladnQwRy1pLXM1c1MyNm05Vm5VdW9WQXBoMFprazRQNGpvMVUyZlY5ZGU2TmVDTW84R0tvT296VmI3aTF5Mkh5cElzVlhV?oc=5",
      "title": "Uncapped players to watch out for at the IPL 2027 auction",
      "time": "2026-12-10T14:08:00Z"
+    }
+   ]
+  },
+  {
+   "id": "f02d88b27e",
+   "title": "IPL 2027 - Chatter - Why did the Yashasvi Jaiswal trade talks fall through",
+   "by": "ESPNcricinfo",
+   "status": "reported",
+   "teams": [],
+   "firstSeen": "2026-12-10T08:00:00Z",
+   "lastUpdate": "2026-12-10T08:00:00Z",
+   "publishers": 1,
+   "sources": [
+    {
+     "name": "ESPNcricinfo",
+     "site": "cricinfo.com",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPZHFOaThvMkRwaGlVc0pxdXFDMjh2eEd6b3FGX1J1ekZ5VlRBVXc1NGJpXzVBWUE3alBuMEk3anMyZzBOaEUtTnVTaUl1LWl0UmlsTE5vRGlBR2dycWJhVktVX3R6RmVPV0xZM2Q3cjFVQnBmZ2ZzaE9qOGh3c2p0cTJJWnBYYVJrcWZkb2w1aFlyMjVQb3l3elZSM1Z1SUpZcUZFblJiTFNTdHI4NTNlei1tT2FuTEYyN0E?oc=5",
+     "title": "IPL 2027 - Chatter - Why did the Yashasvi Jaiswal trade talks fall through",
+     "time": "2026-12-10T08:00:00Z"
     }
    ]
   },
