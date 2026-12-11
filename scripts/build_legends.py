@@ -68,6 +68,41 @@ def nationality(raws):
     return played
 
 
+def impact_appearances(m):
+    """Impact Player substitutes in one match (Cricsheet marks them as replacements with reason "impact_player"), with
+    what each did after coming in: [date, team, runs, balls, out, batted, balls bowled, runs conceded, wickets, PoM]."""
+    subs = {}
+    for inn in m.get("innings", []):
+        for ov in inn.get("overs", []):
+            for d in ov["deliveries"]:
+                for r in (d.get("replacements") or {}).get("match", []):
+                    if r.get("reason") == "impact_player":
+                        subs[r["in"]] = H.code(r["team"])
+    if not subs:
+        return {}
+    st = {n: [0, 0, 0, 0, 0, 0, 0] for n in subs}    # runs, balls, out, batted, balls bowled, runs conceded, wickets
+    for inn in m.get("innings", []):
+        if inn.get("super_over"):
+            continue
+        for ov in inn.get("overs", []):
+            for d in ov["deliveries"]:
+                ex = d.get("extras", {}); b, bw = d["batter"], d["bowler"]
+                if b in st:
+                    st[b][0] += d["runs"]["batter"]; st[b][1] += "wides" not in ex; st[b][3] = 1
+                if d["non_striker"] in st:
+                    st[d["non_striker"]][3] = 1
+                if bw in st:
+                    st[bw][5] += d["runs"]["batter"] + ex.get("wides", 0) + ex.get("noballs", 0)
+                    st[bw][4] += "wides" not in ex and "noballs" not in ex
+                for w in d.get("wickets", []):
+                    if w["player_out"] in st and w["kind"] not in H.NOT_OUT_KINDS:
+                        st[w["player_out"]][2] = 1
+                    if bw in st and w["kind"] in H.BOWLER_WKT:
+                        st[bw][6] += 1
+    pom = set(m["info"].get("player_of_match") or [])
+    return {n: [m["info"]["dates"][0], subs[n]] + st[n] + [int(n in pom)] for n in subs}
+
+
 def auction_countries():
     """Display name -> countries, from the auction lists in data/auction (official IPL lists, see build_auctions.py)."""
     out = collections.defaultdict(set)
@@ -97,7 +132,7 @@ def main():
 
     new_bs = lambda: [0, 0, 0, 0, 0, 0, 0, 0]        # inns, runs, balls, outs, 50s, 100s, 4s, 6s
     new_ws = lambda: [0, 0, 0, 0, 0]                 # inns, balls, runs, wkts, dots
-    P = collections.defaultdict(lambda: {"ids": set(), "seasons": set(), "teams": collections.Counter(), "bat": collections.defaultdict(new_bs),
+    P = collections.defaultdict(lambda: {"ids": set(), "seasons": set(), "teams": collections.Counter(), "impact": [], "bat": collections.defaultdict(new_bs),
                                          "bowl": collections.defaultdict(new_ws),
                                          "batPhase": {k: [0, 0, 0] for k in ("pp", "mid", "death")},    # runs, balls, outs
                                          "bowlPhase": {k: [0, 0, 0] for k in ("pp", "mid", "death")},   # balls, runs, wkts
@@ -107,6 +142,8 @@ def main():
     n_matches = 0
     for m in sorted(matches(ipl_raw), key=lambda m: (m["info"]["dates"][0], m["_id"])):
         n_matches += 1
+        for n, row in impact_appearances(m).items():
+            P[n]["impact"].append(row)
         info, yr = m["info"], H.season_of(m["info"])
         reg = (info.get("registry") or {}).get("people", {})
         playoff = bool((info.get("event") or {}).get("stage"))
@@ -206,6 +243,8 @@ def main():
             row["batPhase"] = p["batPhase"]
         if p["batPlayoff"][0]:
             row["batPlayoff"] = p["batPlayoff"]
+        if p["impact"]:
+            row["impact"] = p["impact"]
         if bowl:
             row["bowlPhase"] = p["bowlPhase"]
             if p["bowlPlayoff"][0]:
@@ -219,6 +258,7 @@ def main():
                    "bowl": "per season [inns, balls, runs, wkts, dots]; legal balls; runs = off the bat + wides + no-balls; wickets exclude run outs",
                    "batPhase": "[runs, balls, outs] by phase", "bowlPhase": "[balls, runs, wkts] by phase",
                    "batPlayoff": "[inns, runs, balls, outs]", "bowlPlayoff": "[inns, balls, runs, wkts]",
+                   "impact": "each match as an Impact Player substitute (from 2023): [date, team, runs, balls, out, batted, balls bowled, runs conceded, wickets, Player of the Match]",
                    "phases": "powerplay overs 1-6, middle 7-15, death 16-20", "teams": "matches played for each franchise, most first",
                    "nat": "IND: has played for India; OVS: has played only for other countries (Cricsheet international matches, else the IPL auction lists); null: not known"},
         "league": {str(y): {"runsPerBall": round(league[y][0] / league[y][1], 4), "econ": round(6 * lbowl[y][1] / lbowl[y][0], 3),
