@@ -143,5 +143,64 @@ class Profiles(unittest.TestCase):
             self.assertLessEqual(len(s["yt"]["description"] + m.FOOT), 5000)
 
 
+
+class Legends(unittest.TestCase):
+    """Greatest overseas / Indian batter and bowler: who is in, who scores, and what the twist claims."""
+    @classmethod
+    def setUpClass(cls):
+        cls.L = m.J("data/history/legends.json")
+        cls.ST = m.legend_stats()
+        cls.specs = {(k, g): m.spec_legend(k, g) for k, g in m.LEGENDS}
+
+    def test_records_were_checked_and_nationality_is_right_for_known_players(self):
+        self.assertEqual(self.L["checks"]["playersMatchPlayersJson"], len(m.J("data/history/players.json")))
+        nat = {n: p["nat"] for n, p in self.L["players"].items()}
+        for n, g in {"V Kohli": "IND", "JJ Bumrah": "IND", "DA Warner": "OVS", "AB de Villiers": "OVS", "Rashid Khan": "OVS", "SP Narine": "OVS"}.items():
+            self.assertEqual(nat[n], g, n)
+
+    def test_contenders_rank_best_across_the_seven_measures_among_the_top_ten(self):
+        for (k, g), s in self.specs.items():
+            vol = "runs" if k == "bat" else "wkts"
+            pool = {n: x for n, x in self.ST.items() if k in x and x["nat"] == g and len(x["seasons"]) >= m.LEGEND_MIN_SEASONS}
+            field = sorted(pool, key=lambda n: -pool[n][k][vol])[:10]
+            total = {n: 0.0 for n in field}
+            for _, higher, get in m.LEGEND_MEASURES[k]:
+                v = {n: float(get(pool[n][k])) for n in field}
+                order = sorted(v.values(), reverse=higher)
+                for n in field:
+                    idx = [i + 1 for i, x in enumerate(order) if x == v[n]]
+                    total[n] += sum(idx) / len(idx)
+            inv = {v[0]: n for n, v in m.LEGEND_NAMES.items()}
+            chosen = [inv[t["name"]] for t in s["teams"]]
+            self.assertTrue(all(n in field for n in chosen), (k, g))
+            self.assertLessEqual(max(total[n] for n in chosen), min(total[n] for n in field if n not in chosen), (k, g, total))
+        names = {t["name"] for t in self.specs[("bat", "IND")]["teams"]}
+        self.assertIn("Suresh Raina", names)
+
+    def test_every_point_goes_to_the_best_value_and_the_score_adds_up(self):
+        for key, s in self.specs.items():
+            for r in s["rounds"]:
+                best = (min if r.get("lower") else max)(r["values"].values())
+                self.assertEqual(sorted(r["winners"]), sorted(c for c, v in r["values"].items() if v == best), (key, r["label"]))
+            for c, pts in s["score"].items():
+                self.assertEqual(pts, sum(c in r["winners"] for r in s["rounds"]), key)
+
+    def test_twist_players_qualify_and_beat_all_three(self):
+        inv = {v[0]: n for n, v in m.LEGEND_NAMES.items()}
+        for (k, g), s in self.specs.items():
+            names = [inv[t["name"]] for t in s["teams"]]
+            for x in s["twist"]:
+                n = inv[next(e["name"] for e in s["extra"] if e["code"] == x["team"])]
+                st = self.ST[n]
+                self.assertEqual(st["nat"], g); self.assertNotIn(n, names)
+                self.assertGreaterEqual(len(st["seasons"]), m.LEGEND_MIN_SEASONS); self.assertGreaterEqual(st[k]["balls"], m.LEGEND_MIN_BALLS)
+
+    def test_text_fits_youtube(self):
+        for s in self.specs.values():
+            self.assertLessEqual(len(s["yt"]["title"]), 100, s["yt"]["title"])
+            self.assertLessEqual(len(s["yt"]["description"] + m.FOOT), 5000)
+            self.assertEqual(len({t["code"] for t in s["teams"] + s["extra"]}), len(s["teams"]) + len(s["extra"]))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

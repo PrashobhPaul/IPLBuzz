@@ -541,8 +541,283 @@ def spec_captains():
                    "tags": ["IPL", "IPL captains", "greatest IPL captain", " vs ".join(sh(n) for n in N)] + N + ["IPL records", "cricket analytics"]}}
 
 
+# Display names for players who appear in the greatest-player debates: Cricsheet name -> (full name, short, initials[, label]).
+# A player the data puts forward who is missing here (and from data/names.json) stops the build, so add him first.
+LEGEND_NAMES = {
+    "DA Warner": ("David Warner", "Warner", "DW"), "AB de Villiers": ("AB de Villiers", "de Villiers", "ABD", "ABD"),
+    "CH Gayle": ("Chris Gayle", "Gayle", "CG"), "SP Narine": ("Sunil Narine", "Narine", "SN"),
+    "DJ Bravo": ("Dwayne Bravo", "Bravo", "DB"), "Rashid Khan": ("Rashid Khan", "Rashid", "RK"),
+    "SL Malinga": ("Lasith Malinga", "Malinga", "LM"), "V Kohli": ("Virat Kohli", "Kohli", "VK"),
+    "RG Sharma": ("Rohit Sharma", "Rohit", "RS"), "S Dhawan": ("Shikhar Dhawan", "Dhawan", "SD"),
+    "YS Chahal": ("Yuzvendra Chahal", "Chahal", "YC"), "B Kumar": ("Bhuvneshwar Kumar", "Bhuvneshwar", "BK", "BHUVI"),
+    "PP Chawla": ("Piyush Chawla", "Chawla", "PC"), "AD Russell": ("Andre Russell", "Russell", "AR"),
+    "DP Conway": ("Devon Conway", "Conway", "DC"), "V Sehwag": ("Virender Sehwag", "Sehwag", "VS"),
+    "B Sai Sudharsan": ("Sai Sudharsan", "Sai Sudharsan", "SS", "SUDHARSAN"), "JJ Bumrah": ("Jasprit Bumrah", "Bumrah", "JB"),
+    "Harshit Rana": ("Harshit Rana", "Harshit", "HR", "HARSHIT"), "DW Steyn": ("Dale Steyn", "Steyn", "DS"),
+    "KL Rahul": ("KL Rahul", "Rahul", "KLR"), "R Ashwin": ("Ravichandran Ashwin", "Ashwin", "RA"),
+    "SK Raina": ("Suresh Raina", "Raina", "SR"), "JC Buttler": ("Jos Buttler", "Buttler", "JB"),
+    "F du Plessis": ("Faf du Plessis", "du Plessis", "FDP", "FAF"), "H Klaasen": ("Heinrich Klaasen", "Klaasen", "HK"),
+    "MJ Santner": ("Mitchell Santner", "Santner", "MS"), "V Suryavanshi": ("Vaibhav Sooryavanshi", "Sooryavanshi", "VS"),
+    "Abhishek Sharma": ("Abhishek Sharma", "Abhishek", "AS"), "HV Patel": ("Harshal Patel", "Harshal", "HP"),
+    "K Rabada": ("Kagiso Rabada", "Rabada", "KR"), "TA Boult": ("Trent Boult", "Boult", "TB"),
+    "S Sreesanth": ("Sreesanth", "Sreesanth", "S"), "MS Dhoni": ("MS Dhoni", "Dhoni", "MSD"),
+}
+LEGENDS = [("bat", "OVS"), ("bowl", "OVS"), ("bat", "IND"), ("bowl", "IND")]
+LEGEND_MIN_SEASONS = 2          # the owner's rule: two or more IPL seasons
+LEGEND_MIN_BALLS = 500          # and, for a player put forward on a rate (average, strike rate, economy), 500 balls
+LEGEND_FIELD = 10               # contenders come from the group's ten leading run-scorers (wicket-takers)
+# The seven measures, as the rounds use them: (key, higher is better, value from a player's batting/bowling record).
+LEGEND_MEASURES = {
+    "bat": [("runs", True, lambda b: b["runs"]), ("avg", True, lambda b: b["avg"]), ("quick", True, lambda b: b["quick"]),
+            ("f50", True, lambda b: b["f50"]), ("best", True, lambda b: b["best"][0]), ("caps", True, lambda b: len(b["caps"])),
+            ("po", True, lambda b: b["po"][1])],
+    "bowl": [("wkts", True, lambda b: b["wkts"]), ("saved", True, lambda b: b["saved"]), ("sr", False, lambda b: b["sr"]),
+             ("dotPct", True, lambda b: Fraction(b["dots"], b["balls"])), ("best", True, lambda b: b["best"][0]),
+             ("caps", True, lambda b: len(b["caps"])), ("po", True, lambda b: b["po"][3])],
+}
+
+
+def legend_contenders(ST, k, group):
+    """The group's ten leading run-scorers (wicket-takers) with two or more seasons, each ranked on the seven measures
+    (a tie shares the average place); the three with the lowest total of places are the contenders, best first."""
+    vol = "runs" if k == "bat" else "wkts"
+    pool = {n: s for n, s in ST.items() if k in s and s["nat"] == group and len(s["seasons"]) >= LEGEND_MIN_SEASONS}
+    field = sorted(pool, key=lambda n: (-pool[n][k][vol], n))[:LEGEND_FIELD]
+    places = {n: Fraction(0) for n in field}
+    for _, higher, get in LEGEND_MEASURES[k]:
+        vals = {n: get(pool[n][k]) for n in field}
+        for n in field:
+            better = sum(1 for x in field if (vals[x] > vals[n] if higher else vals[x] < vals[n]))
+            same = sum(1 for x in field if vals[x] == vals[n])
+            places[n] += better + Fraction(same + 1, 2)
+    return sorted(field, key=lambda n: (places[n], -pool[n][k][vol], n))[:3], field, places
+
+
+def legend_stats():
+    """Career numbers for every player from data/history/legends.json (scripts/build_legends.py)."""
+    L = J("data/history/legends.json"); LG = L["league"]; caps = {}
+    for s in J("data/history/seasons.json"):
+        caps.setdefault(("orange", s["orangeCap"]["player"]), []).append(s["season"])
+        caps.setdefault(("purple", s["purpleCap"]["player"]), []).append(s["season"])
+    out = {}
+    for n, p in L["players"].items():
+        st = {"nat": p["nat"], "countries": p["countries"], "seasons": p["seasons"], "teams": list(p["teams"])}
+        if p["bat"]:
+            rows = p["bat"]; t = lambda i: sum(r[i] for r in rows.values())
+            par = sum(r[2] * LG[y]["runsPerBall"] for y, r in rows.items())
+            best = max(rows.items(), key=lambda x: (x[1][1], -int(x[0])))
+            po = p.get("batPlayoff", [0, 0, 0, 0])
+            st["bat"] = {"inns": t(0), "runs": t(1), "balls": t(2), "outs": t(3), "f50": t(4) + t(5), "c100": t(5),
+                         "avg": Fraction(t(1), max(1, t(3))), "sr": 100 * t(1) / max(1, t(2)), "quick": (t(1) / par - 1) if par else 0.0,
+                         "best": (best[1][1], int(best[0])), "caps": caps.get(("orange", n), []), "po": po}
+        if p["bowl"]:
+            rows = p["bowl"]; t = lambda i: sum(r[i] for r in rows.values())
+            par = sum(r[1] * LG[y]["econ"] / 6 for y, r in rows.items())
+            best = max(rows.items(), key=lambda x: (x[1][3], -int(x[0])))
+            po = p.get("bowlPlayoff", [0, 0, 0, 0])
+            st["bowl"] = {"inns": t(0), "balls": t(1), "runs": t(2), "wkts": t(3), "dots": t(4), "econ": 6 * t(2) / t(1),
+                          "saved": 6 * (par - t(2)) / t(1), "sr": Fraction(t(1), max(1, t(3))), "dotPct": 100 * t(4) / t(1),
+                          "best": (best[1][3], int(best[0])), "caps": caps.get(("purple", n), []), "po": po}
+        out[n] = st
+    return out
+
+
+def spec_legend(kind, group):
+    """Who is the IPL's greatest overseas / Indian batter / bowler? The three players of that group with the most IPL
+    runs (or wickets) and two or more seasons, compared over seven rounds, one point a round (shared on a tie). Rates
+    are compared with the league in the same seasons, so the eras are fair to each other. The twist names players
+    outside the three who beat all three on a rate measure (two or more seasons and at least 500 balls)."""
+    T, ST = teams(), legend_stats()
+    seasons = J("data/history/seasons.json"); first, last = seasons[0]["season"], seasons[-1]["season"]
+    k = kind; vol = "runs" if k == "bat" else "wkts"
+    who = "batter" if k == "bat" else "bowler"; grp = "overseas" if group == "OVS" else "Indian"
+    elig = {n: s for n, s in ST.items() if k in s and len(s["seasons"]) >= LEGEND_MIN_SEASONS}
+    pool = {n: s for n, s in elig.items() if s["nat"] == group}
+    N, field, places = legend_contenders(ST, k, group)
+    # A player with no known nationality must not be one who would have changed the video.
+    for n, s in elig.items():
+        if s["nat"] is None and s[k][vol] >= pool[field[-1]][k][vol]:
+            raise SystemExit(f"{n} has no nationality but would be in the field; add him to build_legends.NATIONALITY")
+    names = J("data/names.json")["cricsheet"]
+    def nm(n):
+        if n in LEGEND_NAMES:
+            return LEGEND_NAMES[n]
+        raise SystemExit(f"Add {n!r} to LEGEND_NAMES (full name, short name, initials)")
+    sh = lambda n: nm(n)[1]
+    used = []
+    def colour(n, clash):
+        for code in [c for c in ST[n]["teams"] if c in T] + ["-"]:
+            col = shown(T[code]["color"]) if code in T else "#9fb0d6"
+            rgb = [int(col[i:i + 2], 16) for i in (1, 3, 5)]
+            if not clash or code == "-" or all(sum((a - b) ** 2 for a, b in zip(rgb, u)) > 70 ** 2 for u in used):
+                if clash:
+                    used.append(rgb)
+                return code, col
+    def person(n, clash=True):            # contenders take colours that tell them apart on the scoreboard
+        full, short, ini = nm(n)[:3]; label = (nm(n)[3] if len(nm(n)) > 3 else short).upper()
+        team, col = colour(n, clash)
+        r, g, b = (int(col[i:i + 2], 16) / 255 for i in (1, 3, 5))
+        yrs = f"{ST[n]['seasons'][0]}–{ST[n]['seasons'][-1]}"
+        sub = (" / ".join(ST[n]["countries"]) if group == "OVS" else " · ".join(ST[n]["teams"][:2])) + " · " + yrs
+        return {"code": label.replace(" ", ""), "name": full, "label": label, "shown": col, "team": team, "initials": ini,
+                "ink": "#0b1530" if 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.45 else "#ffffff", "sub": sub, "emblem": team.lower() if team in T else ""}
+    P = {n: person(n) for n in N}; code = {n: P[n]["code"] for n in N}
+    S = {n: ST[n][k] for n in N}
+    def top(exact, higher=True):
+        best = (max if higher else min)(exact.values())
+        return [n for n in N if exact[n] == best]
+    def both(ws):
+        ws = [sh(n) for n in ws]
+        return ws[0] if len(ws) == 1 else ", ".join(ws[:-1]) + " and " + ws[-1]
+    each = lambda vals, f=str: ", ".join(f"{sh(n)} {f(vals[n])}" for n in N)
+    K = lambda d: {code[n]: v for n, v in d.items()}
+    rounds = []; ordn = ["Round one", "Round two", "Round three", "Round four", "Round five", "Round six", "Last round"]
+    def add(kind_, label, q, values, winners, items, verdict, say, **extra):
+        i = len(rounds)
+        rounds.append({"kind": kind_, "label": label, "q": q, "values": K(values), "winners": [code[n] for n in winners],
+                       "items": K(items), "verdict": verdict, "say": f"{ordn[i] if i < 6 else ordn[-1]}: {say} Point to {both(winners)}.", **extra})
+    pt = lambda w: f"Point to {both(w)}"
+    span = lambda n: f"{ST[n]['seasons'][0]}–{ST[n]['seasons'][-1]}"
+    po = {n: S[n]["po"] for n in N}
+    if k == "bat":
+        v = {n: S[n]["runs"] for n in N}; w = top(v)
+        add("bars", "Runs", f"Who has made the most runs?", v, w, {n: {"sub": f"{S[n]['inns']} innings · {span(n)}"} for n in N},
+            f"{pt(w)}: {v[w[0]]:,} runs", f"runs. {each(v)}.", fmt="int", scale=max(v.values()))
+        w = top({n: S[n]["avg"] for n in N})
+        add("bars", "Average", "Who scores most before he gets out?", {n: round(float(S[n]["avg"]), 1) for n in N}, w,
+            {n: {"sub": f"{S[n]['runs']:,} runs, out {S[n]['outs']} times", "label": f"{float(S[n]['avg']):.1f}"} for n in N},
+            f"{pt(w)}: averages {float(S[w[0]]['avg']):.1f}", f"batting average. {each({n: f'{float(S[n][chr(97)+chr(118)+chr(103)]):.1f}' for n in N})}.",
+            fmt="label", scale=max(float(S[n]["avg"]) for n in N))
+        w = top({n: S[n]["quick"] for n in N})
+        q = {n: round(100 * S[n]["quick"], 1) for n in N}
+        add("bars", "Faster than his era", "Who scored quickest, against the batters of his own seasons?", q, w,
+            {n: {"sub": f"strike rate {S[n]['sr']:.1f}", "label": f"{q[n]:+.1f}%"} for n in N},
+            f"{pt(w)}: {q[w[0]]:.1f}% quicker than the league",
+            f"scoring rate against the league in the same seasons. {sh(w[0])} scored {q[w[0]]:.0f} per cent quicker than the average batter.",
+            fmt="label", scale=max(max(q.values()), 1))
+        v = {n: S[n]["f50"] for n in N}; w = top(v)
+        add("bars", "50-plus scores", "Who goes on to a big score most often?", v, w,
+            {n: {"sub": f"{S[n]['c100']} hundreds · {S[n]['f50'] - S[n]['c100']} fifties"} for n in N},
+            f"{pt(w)}: {v[w[0]]} scores of 50 or more", f"scores of fifty or more. {each(v)}.", fmt="int", scale=max(v.values()))
+        v = {n: S[n]["best"][0] for n in N}; w = top(v)
+        add("bars", "Best season", "Whose best season was the biggest?", v, w, {n: {"sub": f"in {S[n]['best'][1]}"} for n in N},
+            f"{pt(w)}: {v[w[0]]} runs in {S[w[0]]['best'][1]}", f"best single season. {sh(w[0])}, {v[w[0]]} runs in {S[w[0]]['best'][1]}.",
+            fmt="int", scale=max(v.values()))
+        if any(S[n]["caps"] for n in N):
+            v = {n: len(S[n]["caps"]) for n in N}; w = top(v)
+            add("caps", "Orange Caps", "Who finished a season as the top run-scorer most often?", v, w,
+                {n: [{"kind": "orange", "y": y} for y in S[n]["caps"]] for n in N},
+                f"{pt(w)}: {v[w[0]]} Orange Cap{'s' if v[w[0]] > 1 else ''}", f"Orange Caps. {each(v)}.")
+        v = {n: po[n][1] for n in N}; w = top(v)
+        add("bars", "In the playoffs", "Who made the most runs when it mattered most?", v, w,
+            {n: {"sub": f"{po[n][0]} playoff innings" + (f" · average {po[n][1] / po[n][3]:.1f}" if po[n][3] else "")} for n in N},
+            f"{pt(w)}: {v[w[0]]} playoff runs", f"runs in the playoffs. {each(v)}.", fmt="int", scale=max(max(v.values()), 1))
+    else:
+        v = {n: S[n]["wkts"] for n in N}; w = top(v)
+        add("bars", "Wickets", "Who has taken the most wickets?", v, w, {n: {"sub": f"{S[n]['inns']} innings · {span(n)}"} for n in N},
+            f"{pt(w)}: {v[w[0]]} wickets", f"wickets. {each(v)}.", fmt="int", scale=max(v.values()))
+        w = top({n: S[n]["saved"] for n in N})
+        q = {n: round(S[n]["saved"], 2) for n in N}
+        lab = lambda x: f"{abs(x):.2f} {'cheaper' if x >= 0 else 'dearer'}"
+        add("bars", "Cheaper than his era", "Who was hardest to score off, against the bowlers of his own seasons?", q, w,
+            {n: {"sub": f"economy {S[n]['econ']:.2f} · runs an over against the league", "label": lab(q[n])} for n in N},
+            f"{pt(w)}: {q[w[0]]:.2f} runs an over cheaper than the league",
+            f"economy against the league in the same seasons. {sh(w[0])} gave away {q[w[0]]:.2f} runs an over fewer than the average bowler.",
+            fmt="label", scale=max(max(q.values()), 0.01))
+        w = top({n: S[n]["sr"] for n in N}, higher=False)
+        add("bars", "Strike rate", "Who takes a wicket most often?", {n: round(float(S[n]["sr"]), 1) for n in N}, w,
+            {n: {"sub": "balls per wicket", "label": f"{float(S[n]['sr']):.1f}"} for n in N},
+            f"{pt(w)}: a wicket every {float(S[w[0]]['sr']):.1f} balls",
+            f"strike rate. {sh(w[0])} takes a wicket every {float(S[w[0]]['sr']):.1f} balls.", fmt="label", scale=max(float(S[n]["sr"]) for n in N), lower=True)
+        w = top({n: Fraction(S[n]["dots"], S[n]["balls"]) for n in N})
+        v = {n: round(S[n]["dotPct"], 1) for n in N}
+        add("bars", "Dot balls", "Who bowls the most balls that are not scored off?", v, w,
+            {n: {"sub": f"{S[n]['dots']:,} dots in {S[n]['balls']:,} balls"} for n in N},
+            f"{pt(w)}: {v[w[0]]:.1f}% dot balls", f"dot balls. {sh(w[0])}, {v[w[0]]:.1f} per cent.", fmt="pct")
+        v = {n: S[n]["best"][0] for n in N}; w = top(v)
+        add("bars", "Best season", "Whose best season was the biggest?", v, w, {n: {"sub": f"in {S[n]['best'][1]}"} for n in N},
+            f"{pt(w)}: {v[w[0]]} wickets in {S[w[0]]['best'][1]}", f"best single season. {sh(w[0])}, {v[w[0]]} wickets in {S[w[0]]['best'][1]}.",
+            fmt="int", scale=max(v.values()))
+        if any(S[n]["caps"] for n in N):
+            v = {n: len(S[n]["caps"]) for n in N}; w = top(v)
+            add("caps", "Purple Caps", "Who finished a season as the top wicket-taker most often?", v, w,
+                {n: [{"kind": "purple", "y": y} for y in S[n]["caps"]] for n in N},
+                f"{pt(w)}: {v[w[0]]} Purple Cap{'s' if v[w[0]] > 1 else ''}", f"Purple Caps. {each(v)}.")
+        v = {n: po[n][3] for n in N}; w = top(v)
+        add("bars", "In the playoffs", "Who took the most wickets when it mattered most?", v, w,
+            {n: {"sub": f"{po[n][0]} playoff innings" + (f" · economy {6 * po[n][2] / po[n][1]:.2f}" if po[n][1] else "")} for n in N},
+            f"{pt(w)}: {v[w[0]]} playoff wickets", f"wickets in the playoffs. {each(v)}.", fmt="int", scale=max(max(v.values()), 1))
+
+    score = {n: sum(code[n] in r["winners"] for r in rounds) for n in N}
+    lead = top(score); winner = lead[0] if len(lead) == 1 else None
+    final_line = f"The data picks {nm(winner)[0]}" if winner else f"Dead heat: {both(lead)}, {score[lead[0]]} each"
+
+    # The twist: players outside the three who beat all three on a rate (2+ seasons, 500+ balls), up to two.
+    rate = {n: s for n, s in pool.items() if n not in N and s[k]["balls"] >= LEGEND_MIN_BALLS}
+    anyone = {n: s for n, s in elig.items() if s[k]["balls"] >= LEGEND_MIN_BALLS}
+    if k == "bat":
+        tests = [("quick", True, lambda n, s: f"Quickest of all against his own era: {nm(n)[0]}, {100 * s['quick']:.0f}% faster than the league in {len(ST[n]['seasons'])} seasons.",
+                  lambda n, s: f"{sh(n)} scored {100 * s['quick']:.0f} per cent faster than his era."),
+                 ("avg", True, lambda n, s: f"Best average: {nm(n)[0]}, {float(s['avg']):.1f} in {len(ST[n]['seasons'])} seasons.",
+                  lambda n, s: f"{sh(n)} averages {float(s['avg']):.1f}.")]
+    else:
+        tests = [("saved", True, lambda n, s: f"Cheapest against his own era: {nm(n)[0]}, {s['saved']:.2f} runs an over below the league.",
+                  lambda n, s: f"{sh(n)} was the cheapest of all against his era."),
+                 ("sr", False, lambda n, s: f"Quickest to wickets: {nm(n)[0]}, one every {float(s['sr']):.1f} balls in {len(ST[n]['seasons'])} seasons.",
+                  lambda n, s: f"{sh(n)} takes a wicket every {float(s['sr']):.1f} balls."),
+                 ("dotPct", True, lambda n, s: f"Most dot balls: {nm(n)[0]}, {s['dotPct']:.1f}% of his balls not scored off.",
+                  lambda n, s: f"{sh(n)} bowled {s['dotPct']:.0f} per cent dot balls.")]
+    twist, extra, picked = [], {}, set()
+    for key, higher, text, say in tests:
+        if len(twist) == 2 or not rate:
+            break
+        pick = (max if higher else min)(rate, key=lambda n: (rate[n][k][key], rate[n][k]["balls"]) if higher else (rate[n][k][key], -rate[n][k]["balls"]))
+        beats = all((rate[pick][k][key] > S[n][key]) if higher else (rate[pick][k][key] < S[n][key]) for n in N)
+        for n, s in anyone.items():       # nobody with an unknown nationality may beat the player we name
+            if s["nat"] is None and ((s[k][key] > rate[pick][k][key]) if higher else (s[k][key] < rate[pick][k][key])):
+                raise SystemExit(f"{n} has no nationality but leads {key}; add him to build_legends.NATIONALITY")
+        if beats and pick not in picked:
+            picked.add(pick); p = person(pick, clash=False); extra[p["code"]] = p
+            twist.append({"team": p["code"], "text": text(pick, rate[pick][k]), "say": say(pick, rate[pick][k])})
+
+    timing = {"hook": 6.0, "round": 8.5, "final": 5.5, "twist": 7.0, "ask": 4.0, "outro": 3.4}
+    t = timing["hook"]
+    title2 = f"{grp} {who}?"
+    vo = [(0, f"{', '.join(nm(n)[0] for n in N)}. Who's the IPL's greatest {grp} {who}? {len(rounds)} rounds, every season since {first}.")]
+    for r in rounds:
+        vo.append((t, r["say"])); t += timing["round"]
+    vo.append((t, f"Final score: {each(score)}. " + (f"The data picks {sh(winner)}." if winner else f"A dead heat between {both(lead)}.")))
+    t += timing["final"]
+    if twist:
+        vo.append((t, ("But " if winner else "And ") + " ".join(x["say"] for x in twist)))
+    t += timing["twist"]
+    vo.append((t, f"So who's your greatest {grp} {who}? Settle it in the comments.")); t += timing["ask"]
+    vo.append((t, f"Every record since {first} is in the Overlytix app."))
+    most = "runs" if k == "bat" else "wickets"
+    return {"slug": f"greatest-{grp.lower()}-{who}-{first}-{last}", "page": "debate.html", "kicker": "Data lab",
+            "title": ["Who is the IPL's greatest", title2],
+            "intro": f"The best 3 of the top 10 {'run-scorers' if k == 'bat' else 'wicket-takers'} · {len(rounds)} rounds · every season since {first}",
+            "rule": "One point a round. A tie shares the point.", "teams": [P[n] for n in N], "extra": list(extra.values()),
+            "rounds": rounds, "score": K(score), "winner": code[winner] if winner else None, "finalLine": final_line,
+            "twistHead": "But…" if winner else "And…", "twist": twist,
+            "ask": f"Who's your greatest {grp} {who}?", "askSub": "Settle it in the comments",
+            "cta": f"Every record since {first} is in the Overlytix app",
+            "note": (f"Cricsheet ball-by-ball records {first}–{last}. Eligible: {LEGEND_MIN_SEASONS}+ seasons; outsiders named on a rate need "
+                     f"{LEGEND_MIN_BALLS}+ balls. Rates are compared with the league in the same seasons. " + NOTE),
+            "timing": timing, "voiceover": vo,
+            "yt": {"title": f"Who is the IPL's greatest {grp} {who}? {' vs '.join(sh(n) for n in N)} #Shorts",
+                   "description": f"{', '.join(nm(n)[0] for n in N[:-1])} and {nm(N[-1])[0]}: of the ten {grp} {who}s with the most IPL {most} "
+                                  f"({first}–{last}, two or more seasons), these three rank best across the seven rounds. Head to head: "
+                                  + ", ".join(r["label"].lower() for r in rounds) + ". "
+                                  + f"Final score: {each(score)}. {final_line}. " + " ".join(x["text"] for x in twist)
+                                  + f" Strike rates and economy rates are compared with the league in the same seasons, so every era is judged fairly. "
+                                  + f"Who's your greatest {grp} {who}? Settle it in the comments.",
+                   "tags": ["IPL", f"greatest IPL {who}", f"best {grp} {who} IPL", f"IPL {grp} players", " vs ".join(sh(n) for n in N)]
+                           + [nm(n)[0] for n in N] + ["IPL records", "cricket analytics"]}}
+
+
 PROFILES = ["MS Dhoni", "Rohit Sharma", "Gautam Gambhir"]
-SPECS = [(lambda n=n: spec_profile(n)) for n in PROFILES] + [spec_captains, spec_debate, spec_purse, spec_steals, spec_runs, spec_wickets] + [(lambda c=c: spec_targets(c)) for c in TARGET_TEAMS]
+SPECS = [(lambda k=k, g=g: spec_legend(k, g)) for k, g in LEGENDS] + [(lambda n=n: spec_profile(n)) for n in PROFILES] + [spec_captains, spec_debate, spec_purse, spec_steals, spec_runs, spec_wickets] + [(lambda c=c: spec_targets(c)) for c in TARGET_TEAMS]
 FOOT = ("\n\nOverlytix is independent fan analytics, not affiliated with the BCCI, the IPL or any team. "
         "Team emblems are original artwork. Data: Cricsheet (ODbL) and official league releases.\n"
         "Full analysis: https://prashobhpaul.github.io/OverlytiX/\n\n#Shorts #IPL #Cricket #CricketAnalytics")

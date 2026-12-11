@@ -10,6 +10,7 @@ on:
     paths:
       - "scripts/build_history.py"
       - "scripts/build_captains.py"
+      - "scripts/build_legends.py"
       - ".github/workflows/build-data.yml"
 
 permissions:
@@ -38,6 +39,10 @@ jobs:
         # and the history above is still committed.
         continue-on-error: true
         run: python scripts/build_captains.py
+      - name: All-time player records and nationality (Cricsheet IPL and international archives)
+        # Written only if every player's totals equal players.json above; otherwise the old file stays.
+        continue-on-error: true
+        run: python scripts/build_legends.py
       - name: Commit data if it changed
         run: |
           git config user.name "iplbuzz-data-bot"

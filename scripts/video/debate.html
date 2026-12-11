@@ -444,6 +444,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#010c2c}
   function fit(el, maxW){ el.style.whiteSpace = 'nowrap'; var fs = parseFloat(getComputedStyle(el).fontSize); while (el.scrollWidth > maxW && fs > 24) { fs -= 2; el.style.fontSize = fs + 'px'; } }
   function fitAll(){
     hTitle.forEach(function(l){ fit(l, 960); }); aLines.forEach(function(l){ fit(l, 1000); });
+    hNames.forEach(function(l){ fit(l, 300); });
     rounds.forEach(function(s){ fit(s.parts.rt, 960); });
   }
   window.READY = Promise.all([document.fonts.ready].concat(Array.prototype.map.call(document.images, function(im){ return im.complete ? null : new Promise(function(r){ im.onload = im.onerror = r; }); }))).then(fitAll);
