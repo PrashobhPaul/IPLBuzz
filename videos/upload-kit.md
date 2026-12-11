@@ -284,3 +284,131 @@ Full analysis: https://prashobhpaul.github.io/OverlytiX/
 - `0:41.0` Which Gambhir win do you remember most? Tell us in the comments.
 - `0:45.0` Every record since 2008 is in the Overlytix app.
 
+## greatest-overseas-batter-2008-2026.mp4 (85 seconds)
+
+**Title:** Who is the IPL's greatest overseas batter? Warner vs Gayle vs de Villiers #Shorts
+
+**Description:**
+
+```
+David Warner, Chris Gayle and AB de Villiers: of the ten overseas batters with the most IPL runs (2008–2026, two or more seasons), these three rank best across the seven rounds. Head to head: runs, average, faster than his era, 50-plus scores, best season, orange caps, in the playoffs. Final score: Warner 5, Gayle 0, de Villiers 2. The data picks David Warner. Quickest of all against his own era: Andre Russell, 28% faster than the league in 13 seasons. Best average: Devon Conway, 43.2 in 3 seasons. Strike rates and economy rates are compared with the league in the same seasons, so every era is judged fairly. Who's your greatest overseas batter? Settle it in the comments.
+
+Overlytix is independent fan analytics, not affiliated with the BCCI, the IPL or any team. Team emblems are original artwork. Data: Cricsheet (ODbL) and official league releases.
+Full analysis: https://prashobhpaul.github.io/OverlytiX/
+
+#Shorts #IPL #Cricket #CricketAnalytics
+```
+
+**Tags:** IPL, greatest IPL batter, best overseas batter IPL, IPL overseas players, Warner vs Gayle vs de Villiers, David Warner, Chris Gayle, AB de Villiers, IPL records, cricket analytics
+
+**Voiceover (optional, in your own voice):** in the YouTube app, open the Short in the editor, tap Voiceover and read each line from its time. Your own commentary is what YouTube looks for in an original channel. If you record it, mute the music under it.
+
+- `0:00.0` David Warner, Chris Gayle, AB de Villiers. Who's the IPL's greatest overseas batter? 7 rounds, every season since 2008.
+- `0:06.0` Round one: runs. Warner 6565, Gayle 4965, de Villiers 5162. Point to Warner.
+- `0:14.5` Round two: batting average. Warner 40.5, Gayle 39.7, de Villiers 39.7. Point to Warner.
+- `0:23.0` Round three: scoring rate against the league in the same seasons. de Villiers scored 18 per cent quicker than the average batter. Point to de Villiers.
+- `0:31.5` Round four: scores of fifty or more. Warner 66, Gayle 37, de Villiers 43. Point to Warner.
+- `0:40.0` Round five: best single season. Warner, 848 runs in 2016. Point to Warner.
+- `0:48.5` Round six: Orange Caps. Warner 3, Gayle 2, de Villiers 0. Point to Warner.
+- `0:57.0` Last round: runs in the playoffs. Warner 256, Gayle 250, de Villiers 294. Point to de Villiers.
+- `1:05.5` Final score: Warner 5, Gayle 0, de Villiers 2. The data picks Warner.
+- `1:11.0` But Russell scored 28 per cent faster than his era. Conway averages 43.2.
+- `1:18.0` So who's your greatest overseas batter? Settle it in the comments.
+- `1:22.0` Every record since 2008 is in the Overlytix app.
+
+## greatest-overseas-bowler-2008-2026.mp4 (85 seconds)
+
+**Title:** Who is the IPL's greatest overseas bowler? Malinga vs Bravo vs Rabada #Shorts
+
+**Description:**
+
+```
+Lasith Malinga, Dwayne Bravo and Kagiso Rabada: of the ten overseas bowlers with the most IPL wickets (2008–2026, two or more seasons), these three rank best across the seven rounds. Head to head: wickets, cheaper than his era, strike rate, dot balls, best season, purple caps, in the playoffs. Final score: Malinga 2, Bravo 4, Rabada 2. The data picks Dwayne Bravo. Cheapest against his own era: Sunil Narine, 1.63 runs an over below the league. Quickest to wickets: Andre Russell, one every 14.7 balls in 13 seasons. Strike rates and economy rates are compared with the league in the same seasons, so every era is judged fairly. Who's your greatest overseas bowler? Settle it in the comments.
+
+Overlytix is independent fan analytics, not affiliated with the BCCI, the IPL or any team. Team emblems are original artwork. Data: Cricsheet (ODbL) and official league releases.
+Full analysis: https://prashobhpaul.github.io/OverlytiX/
+
+#Shorts #IPL #Cricket #CricketAnalytics
+```
+
+**Tags:** IPL, greatest IPL bowler, best overseas bowler IPL, IPL overseas players, Malinga vs Bravo vs Rabada, Lasith Malinga, Dwayne Bravo, Kagiso Rabada, IPL records, cricket analytics
+
+**Voiceover (optional, in your own voice):** in the YouTube app, open the Short in the editor, tap Voiceover and read each line from its time. Your own commentary is what YouTube looks for in an original channel. If you record it, mute the music under it.
+
+- `0:00.0` Lasith Malinga, Dwayne Bravo, Kagiso Rabada. Who's the IPL's greatest overseas bowler? 7 rounds, every season since 2008.
+- `0:06.0` Round one: wickets. Malinga 170, Bravo 183, Rabada 148. Point to Bravo.
+- `0:14.5` Round two: economy against the league in the same seasons. Malinga gave away 0.69 runs an over fewer than the average bowler. Point to Malinga.
+- `0:23.0` Round three: strike rate. Rabada takes a wicket every 15.5 balls. Point to Rabada.
+- `0:31.5` Round four: dot balls. Malinga, 40.5 per cent. Point to Malinga.
+- `0:40.0` Round five: best single season. Bravo, 32 wickets in 2013. Point to Bravo.
+- `0:48.5` Round six: Purple Caps. Malinga 1, Bravo 2, Rabada 2. Point to Bravo and Rabada.
+- `0:57.0` Last round: wickets in the playoffs. Malinga 14, Bravo 28, Rabada 12. Point to Bravo.
+- `1:05.5` Final score: Malinga 2, Bravo 4, Rabada 2. The data picks Bravo.
+- `1:11.0` But Narine was the cheapest of all against his era. Russell takes a wicket every 14.7 balls.
+- `1:18.0` So who's your greatest overseas bowler? Settle it in the comments.
+- `1:22.0` Every record since 2008 is in the Overlytix app.
+
+## greatest-indian-batter-2008-2026.mp4 (85 seconds)
+
+**Title:** Who is the IPL's greatest Indian batter? Kohli vs Rahul vs Raina #Shorts
+
+**Description:**
+
+```
+Virat Kohli, KL Rahul and Suresh Raina: of the ten Indian batters with the most IPL runs (2008–2026, two or more seasons), these three rank best across the seven rounds. Head to head: runs, average, faster than his era, 50-plus scores, best season, orange caps, in the playoffs. Final score: Kohli 4, Rahul 1, Raina 2. The data picks Virat Kohli. Quickest of all against his own era: Virender Sehwag, 25% faster than the league in 8 seasons. Best average: Sai Sudharsan, 48.4 in 5 seasons. Strike rates and economy rates are compared with the league in the same seasons, so every era is judged fairly. Who's your greatest Indian batter? Settle it in the comments.
+
+Overlytix is independent fan analytics, not affiliated with the BCCI, the IPL or any team. Team emblems are original artwork. Data: Cricsheet (ODbL) and official league releases.
+Full analysis: https://prashobhpaul.github.io/OverlytiX/
+
+#Shorts #IPL #Cricket #CricketAnalytics
+```
+
+**Tags:** IPL, greatest IPL batter, best Indian batter IPL, IPL Indian players, Kohli vs Rahul vs Raina, Virat Kohli, KL Rahul, Suresh Raina, IPL records, cricket analytics
+
+**Voiceover (optional, in your own voice):** in the YouTube app, open the Short in the editor, tap Voiceover and read each line from its time. Your own commentary is what YouTube looks for in an original channel. If you record it, mute the music under it.
+
+- `0:00.0` Virat Kohli, KL Rahul, Suresh Raina. Who's the IPL's greatest Indian batter? 7 rounds, every season since 2008.
+- `0:06.0` Round one: runs. Kohli 9336, Rahul 5815, Raina 5528. Point to Kohli.
+- `0:14.5` Round two: batting average. Kohli 40.4, Rahul 46.2, Raina 32.5. Point to Rahul.
+- `0:23.0` Round three: scoring rate against the league in the same seasons. Raina scored 7 per cent quicker than the average batter. Point to Raina.
+- `0:31.5` Round four: scores of fifty or more. Kohli 77, Rahul 51, Raina 40. Point to Kohli.
+- `0:40.0` Round five: best single season. Kohli, 973 runs in 2016. Point to Kohli.
+- `0:48.5` Round six: Orange Caps. Kohli 2, Rahul 1, Raina 0. Point to Kohli.
+- `0:57.0` Last round: runs in the playoffs. Kohli 514, Rahul 90, Raina 714. Point to Raina.
+- `1:05.5` Final score: Kohli 4, Rahul 1, Raina 2. The data picks Kohli.
+- `1:11.0` But Sehwag scored 25 per cent faster than his era. Sai Sudharsan averages 48.4.
+- `1:18.0` So who's your greatest Indian batter? Settle it in the comments.
+- `1:22.0` Every record since 2008 is in the Overlytix app.
+
+## greatest-indian-bowler-2008-2026.mp4 (85 seconds)
+
+**Title:** Who is the IPL's greatest Indian bowler? Bhuvneshwar vs Bumrah vs Chahal #Shorts
+
+**Description:**
+
+```
+Bhuvneshwar Kumar, Jasprit Bumrah and Yuzvendra Chahal: of the ten Indian bowlers with the most IPL wickets (2008–2026, two or more seasons), these three rank best across the seven rounds. Head to head: wickets, cheaper than his era, strike rate, dot balls, best season, purple caps, in the playoffs. Final score: Bhuvneshwar 4, Bumrah 1, Chahal 2. The data picks Bhuvneshwar Kumar. Quickest to wickets: Harshit Rana, one every 16.2 balls in 4 seasons. Most dot balls: Sreesanth, 45.3% of his balls not scored off. Strike rates and economy rates are compared with the league in the same seasons, so every era is judged fairly. Who's your greatest Indian bowler? Settle it in the comments.
+
+Overlytix is independent fan analytics, not affiliated with the BCCI, the IPL or any team. Team emblems are original artwork. Data: Cricsheet (ODbL) and official league releases.
+Full analysis: https://prashobhpaul.github.io/OverlytiX/
+
+#Shorts #IPL #Cricket #CricketAnalytics
+```
+
+**Tags:** IPL, greatest IPL bowler, best Indian bowler IPL, IPL Indian players, Bhuvneshwar vs Bumrah vs Chahal, Bhuvneshwar Kumar, Jasprit Bumrah, Yuzvendra Chahal, IPL records, cricket analytics
+
+**Voiceover (optional, in your own voice):** in the YouTube app, open the Short in the editor, tap Voiceover and read each line from its time. Your own commentary is what YouTube looks for in an original channel. If you record it, mute the music under it.
+
+- `0:00.0` Bhuvneshwar Kumar, Jasprit Bumrah, Yuzvendra Chahal. Who's the IPL's greatest Indian bowler? 7 rounds, every season since 2008.
+- `0:06.0` Round one: wickets. Bhuvneshwar 226, Bumrah 187, Chahal 233. Point to Chahal.
+- `0:14.5` Round two: economy against the league in the same seasons. Bumrah gave away 1.20 runs an over fewer than the average bowler. Point to Bumrah.
+- `0:23.0` Round three: strike rate. Chahal takes a wicket every 17.3 balls. Point to Chahal.
+- `0:31.5` Round four: dot balls. Bhuvneshwar, 41.2 per cent. Point to Bhuvneshwar.
+- `0:40.0` Round five: best single season. Bhuvneshwar, 28 wickets in 2026. Point to Bhuvneshwar.
+- `0:48.5` Round six: Purple Caps. Bhuvneshwar 2, Bumrah 0, Chahal 1. Point to Bhuvneshwar.
+- `0:57.0` Last round: wickets in the playoffs. Bhuvneshwar 16, Bumrah 12, Chahal 13. Point to Bhuvneshwar.
+- `1:05.5` Final score: Bhuvneshwar 4, Bumrah 1, Chahal 2. The data picks Bhuvneshwar.
+- `1:11.0` But Harshit takes a wicket every 16.2 balls. Sreesanth bowled 45 per cent dot balls.
+- `1:18.0` So who's your greatest Indian bowler? Settle it in the comments.
+- `1:22.0` Every record since 2008 is in the Overlytix app.
+
