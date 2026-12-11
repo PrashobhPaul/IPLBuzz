@@ -22,7 +22,7 @@
   "retainedOverseas": 55,
   "released": 89,
   "releasedOverseas": 34,
-  "purseLeft": 295.6,
+  "purseLeft": 294.9,
   "slots": 66,
   "overseasSlots": 25
  },
@@ -647,7 +647,7 @@
    ]
   },
   "PBKS": {
-   "purseLeft": 18.6,
+   "purseLeft": 17.6,
    "slots": 6,
    "overseasSlots": 2,
    "retained": [
@@ -662,6 +662,10 @@
     {
      "name": "Cooper Connolly",
      "overseas": true
+    },
+    {
+     "name": "Gurnoor Singh Brar",
+     "traded": true
     },
     {
      "name": "Hardik Pandya",
@@ -695,9 +699,6 @@
     },
     {
      "name": "Shreyas Iyer"
-    },
-    {
-     "name": "Suryansh Shedge"
     },
     {
      "name": "Vishnu Vinod"
@@ -843,7 +844,7 @@
    ]
   },
   "GT": {
-   "purseLeft": 8.75,
+   "purseLeft": 9.05,
    "slots": 3,
    "overseasSlots": 2,
    "retained": [
@@ -856,9 +857,6 @@
     {
      "name": "Glenn Phillips",
      "overseas": true
-    },
-    {
-     "name": "Gurnoor Singh Brar"
     },
     {
      "name": "Harshal Patel",
@@ -912,6 +910,10 @@
     },
     {
      "name": "Shubman Gill"
+    },
+    {
+     "name": "Suryansh Shedge",
+     "traded": true
     },
     {
      "name": "Tom Banton",
@@ -1056,13 +1058,18 @@
   {
    "label": "IPL auction 2027 page (date, venue, start time)",
    "url": "https://www.iplt20.com/auction/2027"
+  },
+  {
+   "label": "IPL media advisory, 9 Dec 2026 (PBKS-GT trade: Suryansh Shedge to GT at Rs 1 cr, Gurnoor Brar to PBKS at Rs 1.3 cr)",
+   "url": "https://www.iplt20.com/news/article/pbks-gt-complete-player-trade-involving-suryansh-shedge-and-gurnoor-brar"
   }
  ],
- "verifiedAt": "2026-12-04",
+ "verifiedAt": "2026-12-11",
  "notes": [
   "(T) = joined by trade. Names are spelled as the official lists print them.",
   "MI's purse was Rs 32.60 cr in the 18 Nov advisory and Rs 30.25 cr in the 25 Nov advisory; the later official figure (30.25) is used, so the combined purse is Rs 295.60 cr.",
-  "Where the official list spells a name differently from Cricsheet, the link was checked by team and season before career figures are shown."
+  "Where the official list spells a name differently from Cricsheet, the link was checked by team and season before career figures are shown.",
+  "PBKS-GT trade of 9 Dec 2026: the advisory gives fees, not purses. Purses here are worked out from the 25 Nov purse table (Shedge's earlier fee Rs 0.30 cr): PBKS 18.60 -> 17.60, GT 8.75 -> 9.05, combined 295.60 -> 294.90. Replace with official figures if an advisory publishes them."
  ],
  "register": {
   "total": 1220,
