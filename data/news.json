@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-11T00:36:14Z",
+ "generatedAt": "2026-12-11T00:46:00Z",
  "windowDays": 5,
  "counts": {
   "reported": 14,
@@ -29,13 +29,13 @@
   },
   {
    "feed": "google-cricbuzz",
-   "ok": true,
-   "items": 100
+   "ok": false,
+   "error": "HTTPError: HTTP Error 429: Too Many Requests"
   },
   {
    "feed": "google-cricinfo",
-   "ok": true,
-   "items": 1
+   "ok": false,
+   "error": "HTTPError: HTTP Error 429: Too Many Requests"
   },
   {
    "feed": "google-official",
@@ -97,12 +97,11 @@
    "by": "Cricbuzz",
    "status": "analysis",
    "teams": [
-    "SRH",
     "KKR",
     "LSG",
     "DC"
    ],
-   "firstSeen": "2026-12-08T03:45:53Z",
+   "firstSeen": "2026-12-09T17:02:02Z",
    "lastUpdate": "2026-12-10T03:54:00Z",
    "publishers": 1,
    "sources": [
