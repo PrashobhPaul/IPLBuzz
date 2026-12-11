@@ -561,19 +561,24 @@ LEGEND_NAMES = {
     "Abhishek Sharma": ("Abhishek Sharma", "Abhishek", "AS"), "HV Patel": ("Harshal Patel", "Harshal", "HP"),
     "K Rabada": ("Kagiso Rabada", "Rabada", "KR"), "TA Boult": ("Trent Boult", "Boult", "TB"),
     "S Sreesanth": ("Sreesanth", "Sreesanth", "S"), "MS Dhoni": ("MS Dhoni", "Dhoni", "MSD"),
+    "MM Patel": ("Munaf Patel", "Munaf", "MP"), "A Kumble": ("Anil Kumble", "Kumble", "AK"),
+    "A Mishra": ("Amit Mishra", "Mishra", "AM"), "Harbhajan Singh": ("Harbhajan Singh", "Harbhajan", "HS"),
+    "Imran Tahir": ("Imran Tahir", "Tahir", "IT"), "KK Cooper": ("Kevon Cooper", "Cooper", "KC"),
 }
 LEGENDS = [("bat", "OVS"), ("bowl", "OVS"), ("bat", "IND"), ("bowl", "IND")]
 LEGEND_MIN_SEASONS = 2          # the owner's rule: two or more IPL seasons
 LEGEND_MIN_BALLS = 500          # and, for a player put forward on a rate (average, strike rate, economy), 500 balls
 LEGEND_FIELD = 10               # contenders come from the group's ten leading run-scorers (wicket-takers)
 # The seven measures, as the rounds use them: (key, higher is better, value from a player's batting/bowling record).
+# Owner, 11 Dec 2026: no playoff measure; caps, strike rate, average, top-5 finishes in a season and match-winning
+# impact (Player of the Match awards) must count.
 LEGEND_MEASURES = {
     "bat": [("runs", True, lambda b: b["runs"]), ("avg", True, lambda b: b["avg"]), ("quick", True, lambda b: b["quick"]),
-            ("f50", True, lambda b: b["f50"]), ("best", True, lambda b: b["best"][0]), ("caps", True, lambda b: len(b["caps"])),
-            ("po", True, lambda b: b["po"][1])],
+            ("f50", True, lambda b: b["f50"]), ("caps", True, lambda b: len(b["caps"])), ("top5", True, lambda b: len(b["top5"])),
+            ("pom", True, lambda b: b["pom"])],
     "bowl": [("wkts", True, lambda b: b["wkts"]), ("saved", True, lambda b: b["saved"]), ("sr", False, lambda b: b["sr"]),
-             ("dotPct", True, lambda b: Fraction(b["dots"], b["balls"])), ("best", True, lambda b: b["best"][0]),
-             ("caps", True, lambda b: len(b["caps"])), ("po", True, lambda b: b["po"][3])],
+             ("bavg", False, lambda b: b["bavg"]), ("caps", True, lambda b: len(b["caps"])), ("top5", True, lambda b: len(b["top5"])),
+             ("pom", True, lambda b: b["pom"])],
 }
 
 
@@ -595,10 +600,21 @@ def legend_contenders(ST, k, group):
 
 def legend_stats():
     """Career numbers for every player from data/history/legends.json (scripts/build_legends.py)."""
-    L = J("data/history/legends.json"); LG = L["league"]; caps = {}
+    L = J("data/history/legends.json"); LG = L["league"]; caps = {}; POM = J("data/history/players.json")
     for s in J("data/history/seasons.json"):
         caps.setdefault(("orange", s["orangeCap"]["player"]), []).append(s["season"])
         caps.setdefault(("purple", s["purpleCap"]["player"]), []).append(s["season"])
+    # Top-5 finishes: seasons in which fewer than five players made more runs (took more wickets) than he did.
+    top5 = {"bat": {}, "bowl": {}}
+    for k, i in (("bat", 1), ("bowl", 3)):
+        by = {}
+        for n, p in L["players"].items():
+            for y, r in p[k].items():
+                by.setdefault(y, []).append((r[i], n))
+        for y, rows in by.items():
+            for v, n in rows:
+                if v and sum(1 for x, _ in rows if x > v) < 5:
+                    top5[k].setdefault(n, []).append(int(y))
     out = {}
     for n, p in L["players"].items():
         st = {"nat": p["nat"], "countries": p["countries"], "seasons": p["seasons"], "teams": list(p["teams"])}
@@ -609,7 +625,8 @@ def legend_stats():
             po = p.get("batPlayoff", [0, 0, 0, 0])
             st["bat"] = {"inns": t(0), "runs": t(1), "balls": t(2), "outs": t(3), "f50": t(4) + t(5), "c100": t(5),
                          "avg": Fraction(t(1), max(1, t(3))), "sr": 100 * t(1) / max(1, t(2)), "quick": (t(1) / par - 1) if par else 0.0,
-                         "best": (best[1][1], int(best[0])), "caps": caps.get(("orange", n), []), "po": po}
+                         "best": (best[1][1], int(best[0])), "caps": caps.get(("orange", n), []), "po": po,
+                         "top5": sorted(top5["bat"].get(n, [])), "pom": POM.get(n, {}).get("pom", 0), "m": POM.get(n, {}).get("m", 0)}
         if p["bowl"]:
             rows = p["bowl"]; t = lambda i: sum(r[i] for r in rows.values())
             par = sum(r[1] * LG[y]["econ"] / 6 for y, r in rows.items())
@@ -617,7 +634,9 @@ def legend_stats():
             po = p.get("bowlPlayoff", [0, 0, 0, 0])
             st["bowl"] = {"inns": t(0), "balls": t(1), "runs": t(2), "wkts": t(3), "dots": t(4), "econ": 6 * t(2) / t(1),
                           "saved": 6 * (par - t(2)) / t(1), "sr": Fraction(t(1), max(1, t(3))), "dotPct": 100 * t(4) / t(1),
-                          "best": (best[1][3], int(best[0])), "caps": caps.get(("purple", n), []), "po": po}
+                          "best": (best[1][3], int(best[0])), "caps": caps.get(("purple", n), []), "po": po,
+                          "bavg": Fraction(t(2), max(1, t(3))), "top5": sorted(top5["bowl"].get(n, [])),
+                          "pom": POM.get(n, {}).get("pom", 0), "m": POM.get(n, {}).get("m", 0)}
         out[n] = st
     return out
 
@@ -645,11 +664,11 @@ def spec_legend(kind, group):
         raise SystemExit(f"Add {n!r} to LEGEND_NAMES (full name, short name, initials)")
     sh = lambda n: nm(n)[1]
     used = []
+    SPARE = ["#1fb5a8", "#e0a526", "#c45bd8", "#9fb0d6"]     # when every team colour of his clashes with another contender's
     def colour(n, clash):
-        for code in [c for c in ST[n]["teams"] if c in T] + ["-"]:
-            col = shown(T[code]["color"]) if code in T else "#9fb0d6"
+        for code, col in [(c, shown(T[c]["color"])) for c in ST[n]["teams"] if c in T] + [("-", x) for x in SPARE]:
             rgb = [int(col[i:i + 2], 16) for i in (1, 3, 5)]
-            if not clash or code == "-" or all(sum((a - b) ** 2 for a, b in zip(rgb, u)) > 70 ** 2 for u in used):
+            if not clash or col == SPARE[-1] or all(sum((a - b) ** 2 for a, b in zip(rgb, u)) > 70 ** 2 for u in used):
                 if clash:
                     used.append(rgb)
                 return code, col
@@ -661,7 +680,9 @@ def spec_legend(kind, group):
         sub = (" / ".join(ST[n]["countries"]) if group == "OVS" else " · ".join(ST[n]["teams"][:2])) + " · " + yrs
         return {"code": label.replace(" ", ""), "name": full, "label": label, "shown": col, "team": team, "initials": ini,
                 "ink": "#0b1530" if 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.45 else "#ffffff", "sub": sub, "emblem": team.lower() if team in T else ""}
-    P = {n: person(n) for n in N}; code = {n: P[n]["code"] for n in N}
+    # Colours go first to whoever played most for his main team, so the RCB red goes to de Villiers (156 games), not Gayle.
+    P = {n: person(n) for n in sorted(N, key=lambda n: -max(J("data/history/legends.json")["players"][n]["teams"].values()))}
+    code = {n: P[n]["code"] for n in N}
     S = {n: ST[n][k] for n in N}
     def top(exact, higher=True):
         best = (max if higher else min)(exact.values())
@@ -678,7 +699,23 @@ def spec_legend(kind, group):
                        "items": K(items), "verdict": verdict, "say": f"{ordn[i] if i < 6 else ordn[-1]}: {say} Point to {both(winners)}.", **extra})
     pt = lambda w: f"Point to {both(w)}"
     span = lambda n: f"{ST[n]['seasons'][0]}–{ST[n]['seasons'][-1]}"
-    po = {n: S[n]["po"] for n in N}
+    yy = lambda ys: " ".join("’" + str(y)[2:] for y in ys)
+    def common_rounds(chart, cap, kind_, leader):
+        """Caps, top-5 finishes and Player of the Match awards: the same three rounds for batters and bowlers."""
+        if any(S[n]["caps"] for n in N):
+            v = {n: len(S[n]["caps"]) for n in N}; w = top(v)
+            add("caps", f"{cap} Caps", f"Who finished a season as the {leader} most often?", v, w,
+                {n: [{"kind": kind_, "y": y} for y in S[n]["caps"]] for n in N},
+                f"{pt(w)}: {v[w[0]]} {cap} Cap{'s' if v[w[0]] > 1 else ''}", f"{cap} Caps. {each(v)}.")
+        v = {n: len(S[n]["top5"]) for n in N}; w = top(v)
+        add("bars", "Top-5 seasons", f"Who finished in the season's top five {chart} most often?", v, w,
+            {n: {"sub": yy(S[n]["top5"]) or "never"} for n in N},
+            f"{pt(w)}: top five in {v[w[0]]} seasons", f"seasons in the top five {chart}. {each(v)}.", fmt="int", scale=max(max(v.values()), 1))
+        v = {n: S[n]["pom"] for n in N}; w = top(v)
+        add("bars", "Match-winner", "Who won the most Player of the Match awards?", v, w,
+            {n: {"sub": f"in {S[n]['m']} matches"} for n in N},
+            f"{pt(w)}: {v[w[0]]} Player of the Match awards", f"match-winning days: Player of the Match awards. {each(v)}.",
+            fmt="int", scale=max(max(v.values()), 1))
     if k == "bat":
         v = {n: S[n]["runs"] for n in N}; w = top(v)
         add("bars", "Runs", f"Who has made the most runs?", v, w, {n: {"sub": f"{S[n]['inns']} innings · {span(n)}"} for n in N},
@@ -699,19 +736,7 @@ def spec_legend(kind, group):
         add("bars", "50-plus scores", "Who goes on to a big score most often?", v, w,
             {n: {"sub": f"{S[n]['c100']} hundreds · {S[n]['f50'] - S[n]['c100']} fifties"} for n in N},
             f"{pt(w)}: {v[w[0]]} scores of 50 or more", f"scores of fifty or more. {each(v)}.", fmt="int", scale=max(v.values()))
-        v = {n: S[n]["best"][0] for n in N}; w = top(v)
-        add("bars", "Best season", "Whose best season was the biggest?", v, w, {n: {"sub": f"in {S[n]['best'][1]}"} for n in N},
-            f"{pt(w)}: {v[w[0]]} runs in {S[w[0]]['best'][1]}", f"best single season. {sh(w[0])}, {v[w[0]]} runs in {S[w[0]]['best'][1]}.",
-            fmt="int", scale=max(v.values()))
-        if any(S[n]["caps"] for n in N):
-            v = {n: len(S[n]["caps"]) for n in N}; w = top(v)
-            add("caps", "Orange Caps", "Who finished a season as the top run-scorer most often?", v, w,
-                {n: [{"kind": "orange", "y": y} for y in S[n]["caps"]] for n in N},
-                f"{pt(w)}: {v[w[0]]} Orange Cap{'s' if v[w[0]] > 1 else ''}", f"Orange Caps. {each(v)}.")
-        v = {n: po[n][1] for n in N}; w = top(v)
-        add("bars", "In the playoffs", "Who made the most runs when it mattered most?", v, w,
-            {n: {"sub": f"{po[n][0]} playoff innings" + (f" · average {po[n][1] / po[n][3]:.1f}" if po[n][3] else "")} for n in N},
-            f"{pt(w)}: {v[w[0]]} playoff runs", f"runs in the playoffs. {each(v)}.", fmt="int", scale=max(max(v.values()), 1))
+        common_rounds("run-scorers", "Orange", "orange", "top run-scorer")
     else:
         v = {n: S[n]["wkts"] for n in N}; w = top(v)
         add("bars", "Wickets", "Who has taken the most wickets?", v, w, {n: {"sub": f"{S[n]['inns']} innings · {span(n)}"} for n in N},
@@ -729,31 +754,20 @@ def spec_legend(kind, group):
             {n: {"sub": "balls per wicket", "label": f"{float(S[n]['sr']):.1f}"} for n in N},
             f"{pt(w)}: a wicket every {float(S[w[0]]['sr']):.1f} balls",
             f"strike rate. {sh(w[0])} takes a wicket every {float(S[w[0]]['sr']):.1f} balls.", fmt="label", scale=max(float(S[n]["sr"]) for n in N), lower=True)
-        w = top({n: Fraction(S[n]["dots"], S[n]["balls"]) for n in N})
-        v = {n: round(S[n]["dotPct"], 1) for n in N}
-        add("bars", "Dot balls", "Who bowls the most balls that are not scored off?", v, w,
-            {n: {"sub": f"{S[n]['dots']:,} dots in {S[n]['balls']:,} balls"} for n in N},
-            f"{pt(w)}: {v[w[0]]:.1f}% dot balls", f"dot balls. {sh(w[0])}, {v[w[0]]:.1f} per cent.", fmt="pct")
-        v = {n: S[n]["best"][0] for n in N}; w = top(v)
-        add("bars", "Best season", "Whose best season was the biggest?", v, w, {n: {"sub": f"in {S[n]['best'][1]}"} for n in N},
-            f"{pt(w)}: {v[w[0]]} wickets in {S[w[0]]['best'][1]}", f"best single season. {sh(w[0])}, {v[w[0]]} wickets in {S[w[0]]['best'][1]}.",
-            fmt="int", scale=max(v.values()))
-        if any(S[n]["caps"] for n in N):
-            v = {n: len(S[n]["caps"]) for n in N}; w = top(v)
-            add("caps", "Purple Caps", "Who finished a season as the top wicket-taker most often?", v, w,
-                {n: [{"kind": "purple", "y": y} for y in S[n]["caps"]] for n in N},
-                f"{pt(w)}: {v[w[0]]} Purple Cap{'s' if v[w[0]] > 1 else ''}", f"Purple Caps. {each(v)}.")
-        v = {n: po[n][3] for n in N}; w = top(v)
-        add("bars", "In the playoffs", "Who took the most wickets when it mattered most?", v, w,
-            {n: {"sub": f"{po[n][0]} playoff innings" + (f" · economy {6 * po[n][2] / po[n][1]:.2f}" if po[n][1] else "")} for n in N},
-            f"{pt(w)}: {v[w[0]]} playoff wickets", f"wickets in the playoffs. {each(v)}.", fmt="int", scale=max(max(v.values()), 1))
+        w = top({n: S[n]["bavg"] for n in N}, higher=False)
+        add("bars", "Average", "Who gives away the fewest runs for each wicket?", {n: round(float(S[n]["bavg"]), 1) for n in N}, w,
+            {n: {"sub": f"{S[n]['runs']:,} runs for {S[n]['wkts']} wickets", "label": f"{float(S[n]['bavg']):.1f}"} for n in N},
+            f"{pt(w)}: {float(S[w[0]]['bavg']):.1f} runs a wicket",
+            f"bowling average. {sh(w[0])} gives away {float(S[w[0]]['bavg']):.1f} runs for each wicket.",
+            fmt="label", scale=max(float(S[n]["bavg"]) for n in N), lower=True)
+        common_rounds("wicket-takers", "Purple", "purple", "top wicket-taker")
 
     score = {n: sum(code[n] in r["winners"] for r in rounds) for n in N}
     lead = top(score); winner = lead[0] if len(lead) == 1 else None
     final_line = f"The data picks {nm(winner)[0]}" if winner else f"Dead heat: {both(lead)}, {score[lead[0]]} each"
 
     # The twist: players outside the three who beat all three on a rate (2+ seasons, 500+ balls), up to two.
-    rate = {n: s for n, s in pool.items() if n not in N and s[k]["balls"] >= LEGEND_MIN_BALLS}
+    rate = {n: s for n, s in pool.items() if n not in N and s[k]["balls"] >= LEGEND_MIN_BALLS and (k == "bat" or s[k]["wkts"])}
     anyone = {n: s for n, s in elig.items() if s[k]["balls"] >= LEGEND_MIN_BALLS}
     if k == "bat":
         tests = [("quick", True, lambda n, s: f"Quickest of all against his own era: {nm(n)[0]}, {100 * s['quick']:.0f}% faster than the league in {len(ST[n]['seasons'])} seasons.",
@@ -765,8 +779,8 @@ def spec_legend(kind, group):
                   lambda n, s: f"{sh(n)} was the cheapest of all against his era."),
                  ("sr", False, lambda n, s: f"Quickest to wickets: {nm(n)[0]}, one every {float(s['sr']):.1f} balls in {len(ST[n]['seasons'])} seasons.",
                   lambda n, s: f"{sh(n)} takes a wicket every {float(s['sr']):.1f} balls."),
-                 ("dotPct", True, lambda n, s: f"Most dot balls: {nm(n)[0]}, {s['dotPct']:.1f}% of his balls not scored off.",
-                  lambda n, s: f"{sh(n)} bowled {s['dotPct']:.0f} per cent dot balls.")]
+                 ("bavg", False, lambda n, s: f"Best average: {nm(n)[0]}, {float(s['bavg']):.1f} runs a wicket in {len(ST[n]['seasons'])} seasons.",
+                  lambda n, s: f"{sh(n)} averages {float(s['bavg']):.1f} with the ball.")]
     twist, extra, picked = [], {}, set()
     for key, higher, text, say in tests:
         if len(twist) == 2 or not rate:

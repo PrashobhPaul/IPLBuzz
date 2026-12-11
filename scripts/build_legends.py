@@ -32,7 +32,9 @@ INTL = ["t20s_json.zip", "odis_json.zip", "tests_json.zip"]
 UA = "Overlytix-data-builder (+https://prashobhpaul.github.io/OverlytiX/)"
 COMPOSITE = {"ICC World XI", "World XI", "Asia XI", "Africa XI", "Rest of the World XI"}
 # Players with no international match whose nationality matters: name -> (code, country, source). Add with a source.
-NATIONALITY = {}
+NATIONALITY = {
+    "KK Cooper": ("OVS", "West Indies", "Wikipedia, Kevon Cooper: a cricketer from Trinidad and Tobago who played no international match"),
+}
 PHASE = lambda over: "pp" if over < 6 else ("mid" if over < 15 else "death")
 
 
