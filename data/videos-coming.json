@@ -1,0 +1,7 @@
+{
+ "_how": "The next scheduled Stat Shots, shown on Home as teasers with their release time (IST in the app). No YouTube id here: a scheduled Short is private until it goes public, and the real card replaces the teaser on the first hourly run after release. at is UTC. Keep it in step with the release plan; an entry is dropped by the app 3 hours after its time.",
+ "items": [
+  {"title": "IPL 2027 auction: which team has the most money left?", "poster": "videos/posters/purse-race-2027.webp", "at": "2026-12-12T11:30:00Z"},
+  {"title": "IPL 2026's five biggest auction bargains", "poster": "videos/posters/auction-steals-2026.webp", "at": "2026-12-12T11:30:00Z"}
+ ]
+}
