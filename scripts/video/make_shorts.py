@@ -314,9 +314,9 @@ def spec_plan(code):
             "yt": {"title": yt_title,
                    "description": f"{name} kept {len(t['retained'])} players and go into the IPL {AUCTION} auction with Rs {t['purseLeft']:.2f} crore "
                                   f"(the {ordinal(rank)} biggest purse) for {t['slots']} places, {t['overseasSlots']} of them overseas. "
-                                  + (f"The big gap: {gap['name']} ({'; '.join(gap_spec['lines'])}), {gap_spec['status'].lower()}. " if gap else "They kept everyone who mattered in 2026. ")
+                                  + (f"The big gap: {gap['name']} ({'; '.join(l[0].lower() + l[1:] for l in gap_spec['lines'])}), {gap_spec['status'].lower()}. " if gap else "They kept everyone who mattered in 2026. ")
                                   + (f"Our fair-price model's first three buys: {', '.join(b['name'] + ' (' + money(b['fair']) + ')' for b in buys)}. " if buys else "")
-                                  + f"Shopping list: {', '.join(plan)}. Who should {code} buy first? Tell us in the comments. "
+                                  + f"Shopping list: {', '.join(plan)}. "
                                   "Fair price is our estimate from past performance, not a prediction of any bid.",
                    "tags": [f"{code}", name, f"{code} auction", f"IPL {AUCTION} auction", "IPL auction", f"{code} auction plan", f"{code} squad {AUCTION}",
                             f"{code} retained players", "IPL auction 2027", "auction strategy", "cricket analytics", "Overlytix"]

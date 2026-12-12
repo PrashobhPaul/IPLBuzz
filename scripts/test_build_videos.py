@@ -118,6 +118,11 @@ class Playlist(unittest.TestCase):
         self.assertNotIn("AAAAAAAAAA1", out)
         self.assertNotIn("AAAAAAAAAA2", out)
 
+    def test_the_channel_shorts_tab_lists_only_public_uploads(self):
+        # The real Shorts tab on 12 Dec 2026, 18:03 IST: the two Shorts that went public at 17:00 IST, none of the Unlisted.
+        self.assertEqual(V.public_ids(fixture("channel-shorts.html")), {"e1fGhNnFfd0", "OBwXbAyQDYM"})
+        self.assertIsNone(V.public_ids("<html>Before you continue to YouTube</html>"))
+
     def test_the_channel_tabs_decide_who_is_public_when_video_pages_are_walled(self):
         # A GitHub runner gets a sign-in check for a public video's page (12 Dec 2026): no date, no visibility.
         page = V.playlist_members(fixture("playlist.html"))

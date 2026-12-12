@@ -495,3 +495,114 @@ Full analysis: https://prashobhpaul.github.io/OverlytiX/
 
 **Tags:** IPL, IPL wicketkeepers, IPL keeper-batters, best IPL wicketkeeper, cricket analytics, MS Dhoni, Rishabh Pant, KL Rahul, Dinesh Karthik, Sanju Samson
 
+## auction-plan-csk-2027.mp4 (47 seconds)
+
+**Title:** CSK's IPL 2027 auction plan: life after MS Dhoni? 6 spots, ₹28.05 cr #Shorts
+
+**Description:**
+
+```
+Chennai Super Kings kept 19 players and go into the IPL 2027 auction with Rs 28.05 crore (the 6th biggest purse) for 6 places, 2 of them overseas. The big gap: MS Dhoni (247 games for CSK over 18 IPL seasons; did not play in 2026), not in this auction. Our fair-price model's first three buys: Abishek Porel (₹5.20 cr), Allah Mohammad Ghazanfar (₹20.06 cr), Abhinav Manohar (₹90 lakh). Shopping list: 2 bowlers, 1 batter, 2 overseas players. Fair price is our estimate from past performance, not a prediction of any bid.
+
+Overlytix is independent fan analytics, not affiliated with the BCCI, the IPL or any team. Team emblems are original artwork. Data: Cricsheet (ODbL) and official league releases.
+Full analysis: https://prashobhpaul.github.io/OverlytiX/
+
+#Shorts #IPL #Cricket #CricketAnalytics
+```
+
+**Tags:** CSK, Chennai Super Kings, CSK auction, IPL 2027 auction, IPL auction, CSK auction plan, CSK squad 2027, CSK retained players, IPL auction 2027, auction strategy, cricket analytics, Overlytix, MS Dhoni, Abishek Porel, Allah Mohammad Ghazanfar, Abhinav Manohar
+
+**Voiceover (optional, in your own voice):** in the YouTube app, open the Short in the editor, tap Voiceover and read each line from its time. Your own commentary is what YouTube looks for in an original channel. If you record it, mute the music under it.
+
+- `0:00.3` Chennai Super Kings's plan for the IPL 2027 auction, worked out from the data.
+- `0:04.5` They kept 19 players. That leaves 6 places to fill.
+- `0:13.0` ₹28.05 cr to spend, the 6th biggest purse, with 2 overseas places.
+- `0:18.5` The big gap: MS Dhoni. 247 games for CSK over 18 IPL seasons.
+- `0:25.0` Our model's first three buys: Abishek Porel, Allah Mohammad Ghazanfar, Abhinav Manohar.
+- `0:34.0` So the shopping list: 2 bowlers, 1 batter, 2 overseas players.
+- `0:40.0` Who should CSK buy first? Tell us in the comments.
+- `0:43.6` Every team's plan is in the Overlytix app.
+
+## auction-plan-mi-2027.mp4 (47 seconds)
+
+**Title:** MI's IPL 2027 auction plan: who replaces Ghazanfar? #Shorts
+
+**Description:**
+
+```
+Mumbai Indians kept 16 players and go into the IPL 2027 auction with Rs 30.25 crore (the 5th biggest purse) for 9 places, 2 of them overseas. The big gap: AM Ghazanfar (15 wickets in 2026, MI's most), in the auction · base ₹1.50 cr. Our fair-price model's first three buys: Trent Boult (₹7.82 cr), Deepak Chahar (₹14.20 cr), Himmat Singh (₹3.72 cr). Shopping list: 4 bowlers, 2 batters, 2 overseas players. Fair price is our estimate from past performance, not a prediction of any bid.
+
+Overlytix is independent fan analytics, not affiliated with the BCCI, the IPL or any team. Team emblems are original artwork. Data: Cricsheet (ODbL) and official league releases.
+Full analysis: https://prashobhpaul.github.io/OverlytiX/
+
+#Shorts #IPL #Cricket #CricketAnalytics
+```
+
+**Tags:** MI, Mumbai Indians, MI auction, IPL 2027 auction, IPL auction, MI auction plan, MI squad 2027, MI retained players, IPL auction 2027, auction strategy, cricket analytics, Overlytix, AM Ghazanfar, Trent Boult, Deepak Chahar, Himmat Singh
+
+**Voiceover (optional, in your own voice):** in the YouTube app, open the Short in the editor, tap Voiceover and read each line from its time. Your own commentary is what YouTube looks for in an original channel. If you record it, mute the music under it.
+
+- `0:00.3` Mumbai Indians's plan for the IPL 2027 auction, worked out from the data.
+- `0:04.5` They kept 16 players. That leaves 9 places to fill.
+- `0:13.0` ₹30.25 cr to spend, the 5th biggest purse, with 2 overseas places.
+- `0:18.5` The big gap: AM Ghazanfar. 15 wickets in 2026, MI's most.
+- `0:25.0` Our model's first three buys: Trent Boult, Deepak Chahar, Himmat Singh.
+- `0:34.0` So the shopping list: 4 bowlers, 2 batters, 2 overseas players.
+- `0:40.0` Who should MI buy first? Tell us in the comments.
+- `0:43.6` Every team's plan is in the Overlytix app.
+
+## auction-plan-rcb-2027.mp4 (40 seconds)
+
+**Title:** RCB's IPL 2027 auction plan: 5 spots, ₹14.15 cr to spend #Shorts
+
+**Description:**
+
+```
+Royal Challengers Bengaluru kept 20 players and go into the IPL 2027 auction with Rs 14.15 crore (the 9th biggest purse) for 5 places, 1 of them overseas. They kept everyone who mattered in 2026. Our fair-price model's first three buys: Nehal Wadhera (₹8.58 cr), Himmat Singh (₹3.72 cr). Shopping list: 2 all-rounders, 1 batter, 1 overseas player. Fair price is our estimate from past performance, not a prediction of any bid.
+
+Overlytix is independent fan analytics, not affiliated with the BCCI, the IPL or any team. Team emblems are original artwork. Data: Cricsheet (ODbL) and official league releases.
+Full analysis: https://prashobhpaul.github.io/OverlytiX/
+
+#Shorts #IPL #Cricket #CricketAnalytics
+```
+
+**Tags:** RCB, Royal Challengers Bengaluru, RCB auction, IPL 2027 auction, IPL auction, RCB auction plan, RCB squad 2027, RCB retained players, IPL auction 2027, auction strategy, cricket analytics, Overlytix, Nehal Wadhera, Himmat Singh
+
+**Voiceover (optional, in your own voice):** in the YouTube app, open the Short in the editor, tap Voiceover and read each line from its time. Your own commentary is what YouTube looks for in an original channel. If you record it, mute the music under it.
+
+- `0:00.3` Royal Challengers Bengaluru's plan for the IPL 2027 auction, worked out from the data.
+- `0:04.5` They kept 20 players. That leaves 5 places to fill.
+- `0:13.0` ₹14.15 cr to spend, the 9th biggest purse, with 1 overseas places.
+- `0:18.5` Our model's first three buys: Nehal Wadhera, Himmat Singh.
+- `0:27.5` So the shopping list: 2 all-rounders, 1 batter, 1 overseas player.
+- `0:33.5` Who should RCB buy first? Tell us in the comments.
+- `0:37.1` Every team's plan is in the Overlytix app.
+
+## auction-plan-srh-2027.mp4 (47 seconds)
+
+**Title:** SRH's IPL 2027 auction plan: who replaces Head? #Shorts
+
+**Description:**
+
+```
+Sunrisers Hyderabad kept 18 players and go into the IPL 2027 auction with Rs 40.15 crore (the 3rd biggest purse) for 7 places, 3 of them overseas. The big gap: Travis Head (410 runs in 2026, SRH's 4th most), not in this auction. Our fair-price model's first three buys: Pathum Nissanka (₹13.72 cr), Shahrukh Khan (₹10.03 cr), Deepak Chahar (₹14.20 cr). Shopping list: 4 batters, 1 bowler, 3 overseas players. Fair price is our estimate from past performance, not a prediction of any bid.
+
+Overlytix is independent fan analytics, not affiliated with the BCCI, the IPL or any team. Team emblems are original artwork. Data: Cricsheet (ODbL) and official league releases.
+Full analysis: https://prashobhpaul.github.io/OverlytiX/
+
+#Shorts #IPL #Cricket #CricketAnalytics
+```
+
+**Tags:** SRH, Sunrisers Hyderabad, SRH auction, IPL 2027 auction, IPL auction, SRH auction plan, SRH squad 2027, SRH retained players, IPL auction 2027, auction strategy, cricket analytics, Overlytix, Travis Head, Pathum Nissanka, Shahrukh Khan, Deepak Chahar
+
+**Voiceover (optional, in your own voice):** in the YouTube app, open the Short in the editor, tap Voiceover and read each line from its time. Your own commentary is what YouTube looks for in an original channel. If you record it, mute the music under it.
+
+- `0:00.3` Sunrisers Hyderabad's plan for the IPL 2027 auction, worked out from the data.
+- `0:04.5` They kept 18 players. That leaves 7 places to fill.
+- `0:13.0` ₹40.15 cr to spend, the 3rd biggest purse, with 3 overseas places.
+- `0:18.5` The big gap: Travis Head. 410 runs in 2026, SRH's 4th most.
+- `0:25.0` Our model's first three buys: Pathum Nissanka, Shahrukh Khan, Deepak Chahar.
+- `0:34.0` So the shopping list: 4 batters, 1 bowler, 3 overseas players.
+- `0:40.0` Who should SRH buy first? Tell us in the comments.
+- `0:43.6` Every team's plan is in the Overlytix app.
+
