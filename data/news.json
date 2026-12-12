@@ -1,10 +1,10 @@
 {
- "generatedAt": "2026-12-11T21:52:38Z",
+ "generatedAt": "2026-12-12T07:55:54Z",
  "windowDays": 5,
  "counts": {
-  "reported": 17,
   "analysis": 3,
   "unconfirmed": 1,
+  "reported": 17,
   "official": 2
  },
  "feeds": [
@@ -45,6 +45,51 @@
   }
  ],
  "stories": [
+  {
+   "id": "e90c09d555",
+   "title": "IPL Auction 2027: What the teams need",
+   "by": "Cricbuzz",
+   "status": "analysis",
+   "teams": [],
+   "firstSeen": "2026-12-09T09:23:00Z",
+   "lastUpdate": "2026-12-12T03:33:45Z",
+   "publishers": 2,
+   "sources": [
+    {
+     "name": "ESPNcricinfo",
+     "site": "cricinfo.com",
+     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPZVFHeHYxYjlmbnc4YV9UOGNHQllKSlN0SmE2WWR5WWJUV05zMml3NFoyVm5MQkpkMVhRWVJhTWlqQkQtNURvbXpyRTB0TTI1QUVzXzlSV3BPaWp5bFB3S1hnMW5tZU9PTXdmM0tJems4Q19LSUs4bmpzeXY3dm5mR1RqdkE4NWlXdi1sMHRZUFFoR245d1VoQ3BEbXM0d9IBrwFBVV95cUxQa3J2ZkR6aHpma3Q5ZTFEWmhJdnJUNjNwTGxIdmJ1LUk2aUNOczhBYXVFOWdZc2tvSUpJOS14YTR4WkJZdm9OWnRLVXl1RVZfSk9jYlRnQkV6QUxfeFRob3FBOVlKYThvTTRUTjBJalN3ZDdZNGs2bWpvaFZSQU4xcXNINWZzYWppRl9Cd1JseThneDQxQk9hYXZNTDJnNWhTN2JydXJGOHZ0Y2JMMEEw?oc=5",
+     "title": "IPL 2027 auction: how the ten teams look, and what they need",
+     "time": "2026-12-09T09:23:00Z"
+    },
+    {
+     "name": "Cricbuzz",
+     "site": "cricbuzz.com",
+     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOYWJ1VDQ0cVNMdmoxQTdwajhBVlhTWFZ0OEJaQ2tsTXR2M1ZTQVFLeEZSVDlILWd0OS1ETWx3dzc1b0Mzb3VxLTIyMEF3S0lzTy0yOWZ0NE9RUmVKTFNyM2oyS0RnNTludm5kMVoxSnlDOHRNYnVla2VWR1BoUEVudkh6XzNQVUR6RFByLVhJdUJjaUp4cElUZQ?oc=5",
+     "title": "IPL Auction 2027: What the teams need",
+     "time": "2026-12-12T03:33:45Z"
+    }
+   ]
+  },
+  {
+   "id": "7df4a0812a",
+   "title": "IPL chatter Hebbar, Tiwari, Dahiya could trigger bidding wars",
+   "by": "ESPNcricinfo",
+   "status": "unconfirmed",
+   "teams": [],
+   "firstSeen": "2026-12-11T08:00:00Z",
+   "lastUpdate": "2026-12-11T22:19:51Z",
+   "publishers": 1,
+   "sources": [
+    {
+     "name": "ESPNcricinfo",
+     "site": "m.cricinfo.com",
+     "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFA0OXlwcnVvN1hyXy1tVXVwYUZXR0pPSGNoNlRZUzdTQVZSN3lkcnlLX3diWWdVRXN5U2JwQTBadXEyQ2VOdnJkXzdSVzdlZkh6Ml92dVN5a29DaUZma1kxNUc1MjNKZmp2?oc=5",
+     "title": "IPL chatter Hebbar, Tiwari, Dahiya could trigger bidding wars",
+     "time": "2026-12-11T22:19:51Z"
+    }
+   ]
+  },
   {
    "id": "0dc543e68a",
    "title": "IPL 2027 auction: Stokes, Hope, Avesh among players set for big bids",
@@ -151,25 +196,6 @@
      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNRTRuTldyQlY1bVRDVWp4OVVwZUR0WTdFY21tZ0hmNG1ZMFkyUTR5LVRONWUta0EzQm5XN0Rxa2F1QWtFdVhhV3pWU25aS0EteW9RUkJUM3FSUjcwS1pDSDZoaXBXUHE2SzIwUlVUUk5QdU11NHBfMTRxTnpCcUpXOHo0M1RYYU9TSUNMTk1ObUFJZ2tkLU9fS1JuT2psZ1VKOHhYZW16Y2JPWWZBbFN3?oc=5",
      "title": "MI, RCB retain top billing as IPL brand value rebounds",
      "time": "2026-12-11T10:00:44Z"
-    }
-   ]
-  },
-  {
-   "id": "7df4a0812a",
-   "title": "IPL chatter: Hebbar, Tiwari, Dahiya could trigger bidding wars",
-   "by": "ESPNcricinfo",
-   "status": "unconfirmed",
-   "teams": [],
-   "firstSeen": "2026-12-11T08:00:00Z",
-   "lastUpdate": "2026-12-11T08:00:00Z",
-   "publishers": 1,
-   "sources": [
-    {
-     "name": "ESPNcricinfo",
-     "site": "cricinfo.com",
-     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNQVNsTXdkNlB0SFRVQWpoMjJOZ0FEXy1RUzBoSmpEdVY0R29CMXJsQXptMXdXTFdQb253S0ZQNUd2XzVObjQ3bEpzby1uRUFud01acEJ2eVJiZGg5UDRqVy1EVkF4bmtyMjAydDJ2elRBZ3RzSmdGR1MyYldGdHVLdDRUVDYyNWh5dGpOQ2N6X1VHQW0teTMwbjFfdlplVWE3bzVtV21BblM4WW8?oc=5",
-     "title": "IPL chatter: Hebbar, Tiwari, Dahiya could trigger bidding wars",
-     "time": "2026-12-11T08:00:00Z"
     }
    ]
   },
@@ -362,25 +388,6 @@
      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPeW9GdXlvY0NZOGY1QzJsVlU3WlJQWVI4ZkFxb09jb3M2b1B0R2xxa3YtcS1hVERwMGJyMEpYT05rZlNPMDFSTW1QWjJRaTJnWk5paGNieFczRXZJMWZEMUx6RmFIUWpzbzZid0F5TVJfbTVJTmpsbWNYSnJnZExWYlp2cw?oc=5",
      "title": "TATA IPL 2027 Trade: Suryansh Shedge Joins Gujarat Titans as Gurnoor Brar Heads to Punjab Kings",
      "time": "2026-12-09T10:49:46Z"
-    }
-   ]
-  },
-  {
-   "id": "e90c09d555",
-   "title": "IPL 2027 auction: how the ten teams look, and what they need",
-   "by": "ESPNcricinfo",
-   "status": "analysis",
-   "teams": [],
-   "firstSeen": "2026-12-09T09:23:00Z",
-   "lastUpdate": "2026-12-09T09:23:00Z",
-   "publishers": 1,
-   "sources": [
-    {
-     "name": "ESPNcricinfo",
-     "site": "cricinfo.com",
-     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPZVFHeHYxYjlmbnc4YV9UOGNHQllKSlN0SmE2WWR5WWJUV05zMml3NFoyVm5MQkpkMVhRWVJhTWlqQkQtNURvbXpyRTB0TTI1QUVzXzlSV3BPaWp5bFB3S1hnMW5tZU9PTXdmM0tJems4Q19LSUs4bmpzeXY3dm5mR1RqdkE4NWlXdi1sMHRZUFFoR245d1VoQ3BEbXM0d9IBrwFBVV95cUxQa3J2ZkR6aHpma3Q5ZTFEWmhJdnJUNjNwTGxIdmJ1LUk2aUNOczhBYXVFOWdZc2tvSUpJOS14YTR4WkJZdm9OWnRLVXl1RVZfSk9jYlRnQkV6QUxfeFRob3FBOVlKYThvTTRUTjBJalN3ZDdZNGs2bWpvaFZSQU4xcXNINWZzYWppRl9Cd1JseThneDQxQk9hYXZNTDJnNWhTN2JydXJGOHZ0Y2JMMEEw?oc=5",
-     "title": "IPL 2027 auction: how the ten teams look, and what they need",
-     "time": "2026-12-09T09:23:00Z"
     }
    ]
   },
