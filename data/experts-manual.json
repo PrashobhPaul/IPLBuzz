@@ -1,4 +1,145 @@
 {
  "_how": "Picks you noted from watching an expert's video. Each: team code, player (as spelt in the auction list), channel, video id, title, published date.",
- "picks": []
+ "picks": [
+  {
+   "team": "CSK",
+   "player": "Deepak Chahar",
+   "channel": "Cricbuzz",
+   "id": "N1zWTlyGqrg",
+   "title": "Who should #CSK target at the 2027 #IPLAuction❓",
+   "published": "2026-12-06T00:00:00+00:00",
+   "noted": "2026-12-12",
+   "how": "the owner shared screenshots of the Short in chat"
+  },
+  {
+   "team": "CSK",
+   "player": "Matheesha Pathirana",
+   "channel": "Cricbuzz",
+   "id": "N1zWTlyGqrg",
+   "title": "Who should #CSK target at the 2027 #IPLAuction❓",
+   "published": "2026-12-06T00:00:00+00:00",
+   "noted": "2026-12-12",
+   "how": "the owner shared screenshots of the Short in chat"
+  },
+  {
+   "team": "CSK",
+   "player": "Daryl Mitchell",
+   "channel": "Cricbuzz",
+   "id": "N1zWTlyGqrg",
+   "title": "Who should #CSK target at the 2027 #IPLAuction❓",
+   "published": "2026-12-06T00:00:00+00:00",
+   "noted": "2026-12-12",
+   "how": "the owner shared screenshots of the Short in chat"
+  },
+  {
+   "team": "CSK",
+   "player": "Ben Stokes",
+   "channel": "Cricbuzz",
+   "id": "N1zWTlyGqrg",
+   "title": "Who should #CSK target at the 2027 #IPLAuction❓",
+   "published": "2026-12-06T00:00:00+00:00",
+   "noted": "2026-12-12",
+   "how": "the owner shared screenshots of the Short in chat"
+  },
+  {
+   "team": "RCB",
+   "player": "Tushar Deshpande",
+   "channel": "Cricbuzz",
+   "id": "zgwvwCuYLCI",
+   "title": "Who should #RCB target at the 2027 #IPLAuction❓",
+   "published": "2026-12-07T00:00:00+00:00",
+   "noted": "2026-12-12",
+   "how": "the owner shared screenshots of the Short in chat"
+  },
+  {
+   "team": "RCB",
+   "player": "Rachin Ravindra",
+   "channel": "Cricbuzz",
+   "id": "zgwvwCuYLCI",
+   "title": "Who should #RCB target at the 2027 #IPLAuction❓",
+   "published": "2026-12-07T00:00:00+00:00",
+   "noted": "2026-12-12",
+   "how": "the owner shared screenshots of the Short in chat"
+  },
+  {
+   "team": "RCB",
+   "player": "Kartik Chadha",
+   "channel": "Cricbuzz",
+   "id": "zgwvwCuYLCI",
+   "title": "Who should #RCB target at the 2027 #IPLAuction❓",
+   "published": "2026-12-07T00:00:00+00:00",
+   "noted": "2026-12-12",
+   "how": "the owner shared screenshots of the Short in chat"
+  },
+  {
+   "team": "SRH",
+   "player": "Shai Hope",
+   "channel": "Cricbuzz",
+   "id": "xJ9As1NuPrA",
+   "title": "Who should #SRH target at the 2027 #IPLAuction❓",
+   "published": "2026-12-08T00:00:00+00:00",
+   "noted": "2026-12-12",
+   "how": "the owner shared screenshots of the Short in chat"
+  },
+  {
+   "team": "SRH",
+   "player": "Wanindu Hasaranga",
+   "channel": "Cricbuzz",
+   "id": "xJ9As1NuPrA",
+   "title": "Who should #SRH target at the 2027 #IPLAuction❓",
+   "published": "2026-12-08T00:00:00+00:00",
+   "noted": "2026-12-12",
+   "how": "the owner shared screenshots of the Short in chat"
+  },
+  {
+   "team": "SRH",
+   "player": "Deepak Chahar",
+   "channel": "Cricbuzz",
+   "id": "xJ9As1NuPrA",
+   "title": "Who should #SRH target at the 2027 #IPLAuction❓",
+   "published": "2026-12-08T00:00:00+00:00",
+   "noted": "2026-12-12",
+   "how": "the owner shared screenshots of the Short in chat"
+  },
+  {
+   "team": "MI",
+   "player": "Tejasvi Dahiya",
+   "channel": "Cricbuzz",
+   "id": "",
+   "title": "Who should Mumbai Indians target at the 2027 IPL auction? (Cricbuzz Short)",
+   "published": "2026-12-12T00:00:00+00:00",
+   "noted": "2026-12-12",
+   "how": "the owner shared screenshots of the Short in chat"
+  },
+  {
+   "team": "MI",
+   "player": "Aman Khan",
+   "channel": "Cricbuzz",
+   "id": "",
+   "title": "Who should Mumbai Indians target at the 2027 IPL auction? (Cricbuzz Short)",
+   "published": "2026-12-12T00:00:00+00:00",
+   "noted": "2026-12-12",
+   "how": "the owner shared screenshots of the Short in chat"
+  },
+  {
+   "team": "MI",
+   "player": "Satyanarayana Raju",
+   "channel": "Cricbuzz",
+   "id": "",
+   "title": "Who should Mumbai Indians target at the 2027 IPL auction? (Cricbuzz Short)",
+   "published": "2026-12-12T00:00:00+00:00",
+   "noted": "2026-12-12",
+   "how": "the owner shared screenshots of the Short in chat"
+  },
+  {
+   "team": "MI",
+   "player": "M Nidheesh",
+   "channel": "Cricbuzz",
+   "id": "",
+   "title": "Who should Mumbai Indians target at the 2027 IPL auction? (Cricbuzz Short)",
+   "published": "2026-12-12T00:00:00+00:00",
+   "noted": "2026-12-12",
+   "how": "the owner shared screenshots of the Short in chat"
+  }
+ ]
 }

@@ -12,6 +12,8 @@ on:
       - "scripts/build_captains.py"
       - "scripts/build_legends.py"
       - "scripts/build_keepers.py"
+      - "scripts/build_styles.py"
+      - "scripts/build_scout.py"
       - ".github/workflows/build-data.yml"
 
 permissions:
@@ -48,12 +50,19 @@ jobs:
         # Written only if every check passes; otherwise the old file stays.
         continue-on-error: true
         run: python scripts/build_keepers.py
+      - name: Batting hand and bowling type (Wikipedia infoboxes, found through Cricsheet's register and Wikidata)
+        # The workspace that writes the Shorts cannot reach Wikipedia; this runner can. Old file stays on failure.
+        continue-on-error: true
+        run: python scripts/build_styles.py
+      - name: Scouting data for the auction plans (2025-26 phases, 2026 team ranks)
+        continue-on-error: true
+        run: python scripts/build_scout.py
       - name: Commit data if it changed
         run: |
           git config user.name "iplbuzz-data-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           cp build-log.txt data/history/build-log.txt
-          git add data/history
+          git add data/history data/auction/scout-2027.json
           if git diff --cached --quiet; then
             echo "No data changes."
           else

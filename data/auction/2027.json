@@ -5087,5 +5087,39 @@
     "base": 0.3
    }
   ]
+ },
+ "captains": {
+  "_note": "Captain for IPL 2027 as announced or carried over, as of 12 Dec 2026. status: named (announced for 2027), continuing (2026 captain, retained, no change announced) or vacant. Checked by hand; add each new announcement with its source.",
+  "CSK": {
+   "name": "Ruturaj Gaikwad",
+   "status": "continuing",
+   "source": "CSK confirmed him for 2026 (ESPNcricinfo, 15 Nov 2025); retained for 2027 with no change announced (Mykhel, Nov 2026)",
+   "url": "https://www.espncricinfo.com/ci/content/story/1511341.html"
+  },
+  "MI": {
+   "name": "Rohit Sharma",
+   "status": "named",
+   "date": "2026-11-27",
+   "source": "Mumbai Indians named him captain for 2027 after trading Hardik Pandya to Punjab Kings (Reuters via bdnews24, 27 Nov 2026)",
+   "url": "https://bdnews24.com/cricket/xul37yvjv3"
+  },
+  "RCB": {
+   "name": "Rajat Patidar",
+   "status": "continuing",
+   "source": "2025 and 2026 captain, retained for 2027 (IANS, 17 Nov 2026); no change announced",
+   "url": "https://www.newkerala.com/news/a/ipl-2027-all-ten-teams-retained-players-list-570.htm"
+  },
+  "SRH": {
+   "name": "Pat Cummins",
+   "status": "continuing",
+   "source": "retained as captain (IANS retained list, 17 Nov 2026)",
+   "url": "https://www.newkerala.com/news/a/ipl-2027-all-ten-teams-retained-players-list-570.htm"
+  },
+  "KKR": {
+   "name": null,
+   "status": "vacant",
+   "source": "Ajinkya Rahane, captain in 2025 and 2026, retired on 30 Jul 2026; Rinku Singh was vice-captain in 2026; no captain named (Wisden; NewsBytes citing ESPNcricinfo)",
+   "url": "https://www.wisden.com/cricket-news/kkr-have-a-clear-winner-in-post-rahane-succession-plan-rinku-singh"
+  }
  }
 }
