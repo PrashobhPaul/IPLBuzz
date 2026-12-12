@@ -6,26 +6,27 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: Fetch channel, playlists and playlist feeds
+      - name: Fetch watch pages, Shorts pages, thumbnails and feeds
         run: |
           mkdir out && cd out
           BOT="Mozilla/5.0 (compatible; OverlytixVideos/1.0; +https://github.com/PrashobhPaul/OverlytiX)"
-          WEB="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
-          CH=UCx2Ji-ODCV69vtI52SkiOgA
-          curl -sL -A "$BOT" -H "Accept-Language: en-US,en" "https://www.youtube.com/channel/$CH/playlists" -o playlists-bot.html
-          curl -sL -A "$WEB" -H "Accept-Language: en-US,en" "https://www.youtube.com/channel/$CH/playlists" -o playlists-web.html
-          curl -sL -A "$BOT" "https://www.youtube.com/feeds/videos.xml?channel_id=$CH" -o channel.xml
-          grep -ohE '(PL|UU|OL)[A-Za-z0-9_-]{16,40}' playlists-bot.html playlists-web.html | sort -u > ids.txt
-          echo "ids:"; cat ids.txt
-          for id in $(cat ids.txt); do
-            curl -sL -A "$BOT" -H "Accept-Language: en-US,en" "https://www.youtube.com/playlist?list=$id" -o "pl-$id-bot.html"
-            curl -sL -A "$WEB" -H "Accept-Language: en-US,en" "https://www.youtube.com/playlist?list=$id" -o "pl-$id-web.html"
-            curl -sL -A "$BOT" "https://www.youtube.com/feeds/videos.xml?playlist_id=$id" -o "pl-$id.xml"
+          PL=PLeT46Z_hmRTcZQV8bheduhlNOVP2CZBS3
+          for id in TdfeXlIbTCU 7YKEUzRkuBY qU2og-E9XBM Ry_me1LGolY e1fGhNnFfd0; do
+            curl -sL -A "$BOT" -H "Accept-Language: en-US,en" "https://www.youtube.com/watch?v=$id" -o "watch-$id.html"
+            echo "$id watch $(wc -c < watch-$id.html)"
+            curl -s -o /dev/null -w "$id shorts-head %{http_code}\n" -I -A "$BOT" "https://www.youtube.com/shorts/$id"
+            curl -s -o "thumb-$id.jpg" -w "$id frame0 %{http_code} %{size_download}\n" "https://i.ytimg.com/vi/$id/frame0.jpg"
+            curl -s -o "oar-$id.jpg" -w "$id oardefault %{http_code} %{size_download}\n" "https://i.ytimg.com/vi/$id/oardefault.jpg"
           done
-          ls -la
-          grep -o '<title>[^<]*</title>' *.xml | head -60
+          for i in 1 2 3; do
+            curl -s -A "$BOT" -o "pl-feed-$i.xml" -w "playlist feed try $i: %{http_code}\n" "https://www.youtube.com/feeds/videos.xml?playlist_id=$PL"
+            curl -s -A "$BOT" -o "ch-feed-$i.xml" -w "channel feed try $i: %{http_code}\n" "https://www.youtube.com/feeds/videos.xml?channel_id=UCx2Ji-ODCV69vtI52SkiOgA"
+            sleep 20
+          done
+          curl -sL -A "$BOT" -H "Accept-Language: en-US,en" "https://www.youtube.com/playlist?list=$PL" -o playlist.html
+          echo "playlist $(wc -c < playlist.html)"
       - uses: actions/upload-artifact@v4
         with:
-          name: probe
+          name: probe2
           path: out
           retention-days: 1
