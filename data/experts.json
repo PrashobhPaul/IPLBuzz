@@ -1,9 +1,35 @@
 {
- "generatedAt": "2026-12-11T15:53:50Z",
+ "generatedAt": "2026-12-12T08:27:14Z",
  "season": "2027",
  "windowDays": 21,
  "note": "Players named in the titles of expert channels' videos, and the owner's notes. Discussed, not recommended.",
  "items": [
+  {
+   "id": "49XldwFy7B0",
+   "title": "Who should #PBKS target at the 2027 #IPLAuction❓ #PBKS #IPL2027",
+   "channel": "Cricbuzz",
+   "published": "2026-12-12T04:00:07+00:00",
+   "url": "https://www.youtube.com/watch?v=49XldwFy7B0",
+   "teams": [
+    "PBKS"
+   ],
+   "players": [],
+   "kind": "expert",
+   "short": true
+  },
+  {
+   "id": "FWcJ4HHwEMw",
+   "title": "IPL 2027: Who can PBKS buy at the auction?",
+   "channel": "Cricbuzz",
+   "published": "2026-12-12T03:30:37+00:00",
+   "url": "https://www.youtube.com/watch?v=FWcJ4HHwEMw",
+   "teams": [
+    "PBKS"
+   ],
+   "players": [],
+   "kind": "expert",
+   "short": false
+  },
   {
    "id": "HMPOoqfrWDE",
    "title": "How CSK beat Mumbai Indians to get MS Dhoni?",
