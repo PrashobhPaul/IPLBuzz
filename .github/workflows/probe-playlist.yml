@@ -8,25 +8,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: claude/greatest-players
+          ref: claude/auction-plan-shorts
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: python -m pip install --quiet pillow
       - run: python scripts/test_build_videos.py
-      - name: The real run, public videos only (what the app will get)
-        run: python scripts/build_videos.py && python -c "import json;d=json.load(open('data/videos.json'));print('playlist',d.get('playlistId'),'feedOk',d['feedOk'],'items',len(d['items']))"
-      - name: Listing path check with Unlisted included (titles and dates only, no ids)
+      - name: The real run, dry (public videos only)
+        run: python scripts/build_videos.py --dry-run
+      - name: Keep the channel's Shorts tab (public uploads only) as a test fixture
         run: |
-          python - <<'EOF'
-          import sys, os, tempfile
-          sys.path.insert(0, "scripts"); import build_videos as V
-          page = V.playlist_members(V.fetch("https://www.youtube.com/playlist?list=PLeT46Z_hmRTcZQV8bheduhlNOVP2CZBS3"))
-          listed, waiting = V.from_playlist([], page, lambda vid: V.video_details(V.fetch("https://www.youtube.com/watch?v=" + vid)), include_unlisted=True)
-          print("members", len(page["members"]), "hidden", page["hidden"], "listed with unlisted", len(listed), "waiting", waiting)
-          for v in listed: print(" ", v["kind"], v["published"], v.get("length"), v["title"])
-          with tempfile.TemporaryDirectory() as d:
-              p = V.poster_from_youtube(listed[0]["id"], "short", d)
-              f = os.path.join(d, os.path.basename(p))
-              from PIL import Image; print("poster", Image.open(f).size, os.path.getsize(f), "bytes")
-          EOF
+          mkdir out
+          curl -sL -A "Mozilla/5.0 (compatible; OverlytixVideos/1.0; +https://github.com/PrashobhPaul/OverlytiX)" -H "Accept-Language: en-US,en" "https://www.youtube.com/channel/UCx2Ji-ODCV69vtI52SkiOgA/shorts" -o out/channel-shorts.html
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: probe3
+          path: out
+          retention-days: 1
