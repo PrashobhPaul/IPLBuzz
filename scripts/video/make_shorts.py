@@ -152,30 +152,63 @@ def team_season(code, season=SEASON):
     return runs, wkts, {p: len(m) for p, m in games.items()}, sum(runs.values()), sum(wkts.values())
 
 
+def departures(code):
+    """Everyone who played for the team in 2026 and is not in its 2027 squad: the players it released, and those it
+    traded away (they appear, marked as traded, in another team's squad; their 2026 team comes from the 2026 squads)."""
+    a = J(f"data/auction/{AUCTION}.json")
+    team26 = {r["player"]: r["team"] for r in rows_csv(f"data/seasons/{SEASON}/Squads.csv")}
+    out = [dict(x, via="released") for x in a["teams"][code]["released"]]
+    for other, t in a["teams"].items():
+        if other != code:
+            out += [dict(r, via="traded", to=other) for r in t["retained"] if r.get("traded") and team26.get(r["name"]) == code]
+    return out
+
+
+COUNT = {1: "one", 2: "two", 3: "three"}
+
+
+def lower_first(s):
+    """Lower-case a sentence's first letter for use mid-sentence, leaving abbreviations ("MI's") alone."""
+    return s if len(s) < 2 or s[1].isupper() or s[1] == "'" else s[0].lower() + s[1:]
+
+
+def legend_key(name, code, L, to_cs):
+    """The player's key in legends.json (Cricsheet's spelling): a known mapping, the name itself, or the one Cricsheet
+    name with the same surname and first initial who played for this team ("Hardik Pandya" -> "HH Pandya")."""
+    for k in (to_cs.get(name), name):
+        if k and k in L:
+            return k
+    w = name.split()
+    hits = [k for k, p in L.items() if k.split()[-1] == w[-1] and k.split()[0][0] == w[0][0] and code in p.get("teams", {})]
+    return hits[0] if len(hits) == 1 else None
+
+
 def big_gap(code):
-    """The player the team let go who leaves the biggest hole: a franchise icon (ICON_GAMES or more games for them),
-    else the one with the biggest share of the team's 2026 runs plus wickets, if that share is at least GAP_SHARE.
-    None when the team kept everyone who mattered."""
+    """The player whose departure leaves the biggest hole, by the first rule that applies: the team's 2026 captain if he
+    left (released or traded); a franchise icon (ICON_GAMES or more games for the team); the one with the biggest share
+    of the team's 2026 runs plus wickets, if that share is at least GAP_SHARE. None when the team kept everyone who
+    mattered."""
     a, L = J(f"data/auction/{AUCTION}.json"), J("data/history/legends.json")["players"]
     to_cs = {v: k for k, v in J("data/names.json")["cricsheet"].items()}; to_cs.update(a.get("cricsheetNames", {}))
     runs, wkts, games, tr, tw = team_season(code)
     final = {p["name"]: p for p in a["finalList"]["players"]}
-    same = fair_same()
+    same, captain = fair_same(), teams()[code].get("captain")
     best = None
-    for x in a["teams"][code]["released"]:
-        n = x["name"]; lg = L.get(to_cs.get(n, n), {})
+    for x in departures(code):
+        n = x["name"]; lg = L.get(legend_key(n, code, L, to_cs), {})
         franchise = lg.get("teams", {}).get(code, 0)
         share = runs[n] / max(1, tr) + wkts[n] / max(1, tw)
-        key = (franchise >= ICON_GAMES, franchise if franchise >= ICON_GAMES else share)
+        key = (n == captain, franchise >= ICON_GAMES, franchise if franchise >= ICON_GAMES else share)
         if best is None or key > best[0]:
-            best = (key, {"name": n, "franchise": franchise, "share": share, "runs": runs[n], "wkts": wkts[n], "games": games.get(n, 0),
-                          "seasons": len(lg.get("seasons", [])), "overseas": bool(x.get("overseas")), "final": final.get(same.get(n, n)),
+            best = (key, {"name": n, "captain": n == captain, "franchise": franchise, "share": share, "runs": runs[n], "wkts": wkts[n],
+                          "games": games.get(n, 0), "seasons": len(lg.get("seasons", [])), "overseas": bool(x.get("overseas")),
+                          "via": x["via"], "to": x.get("to"), "final": final.get(same.get(n, n)) if x["via"] == "released" else None,
                           "listed": same.get(n, n)})
-    if not best or (not best[0][0] and best[1]["share"] < GAP_SHARE):
+    if not best or (not best[0][0] and not best[0][1] and best[1]["share"] < GAP_SHARE):
         return None
     g = best[1]
-    rank_r = 1 + sum(1 for v in runs.values() if v > g["runs"]); rank_w = 1 + sum(1 for v in wkts.values() if v > g["wkts"])
-    g["rank"] = ("runs", rank_r) if g["runs"] / max(1, tr) >= g["wkts"] / max(1, tw) else ("wkts", rank_w)
+    g["rankRuns"] = 1 + sum(1 for v in runs.values() if v > g["runs"]); g["rankWkts"] = 1 + sum(1 for v in wkts.values() if v > g["wkts"])
+    g["shareRuns"], g["shareWkts"] = g["runs"] / max(1, tr), g["wkts"] / max(1, tw)
     return g
 
 
@@ -264,21 +297,29 @@ def spec_plan(code):
     money = lambda v: f"₹{v:.2f} cr" if v >= 1 else f"₹{v * 100:.0f} lakh"
     gap_spec = None
     if gap:
-        lines = []
-        if gap["franchise"] >= ICON_GAMES:
+        lines, most = [], lambda k: f"{code}'s most" if k == 1 else f"{code}'s {ordinal(k)} most"
+        if gap["captain"]:
+            lines.append(f"{code}'s captain in {SEASON}" + (f" · {gap['franchise']} games for {code}" if gap["franchise"] else ""))
+        elif gap["franchise"] >= ICON_GAMES:
             lines.append(f"{gap['franchise']} games for {code} over {gap['seasons']} IPL seasons")
         if gap["games"]:
-            what, k = gap["rank"]
-            most = f"{code}'s most" if k == 1 else f"{code}'s {ordinal(k)} most"
-            lines.append(f"{gap['runs']} runs in {SEASON}, {most}" if what == "runs" else f"{gap['wkts']} wickets in {SEASON}, {most}")
-        elif gap["franchise"] >= ICON_GAMES:
+            if gap["shareRuns"] >= 0.05 and gap["shareWkts"] >= 0.05:        # an all-rounder: both halves of his game
+                lines.append(f"{gap['runs']} runs and {gap['wkts']} wickets in {SEASON}")
+            elif gap["shareRuns"] >= gap["shareWkts"]:
+                lines.append(f"{gap['runs']} runs in {SEASON}, {most(gap['rankRuns'])}")
+            else:
+                lines.append(f"{gap['wkts']} wickets in {SEASON}, {most(gap['rankWkts'])}")
+        else:
             lines.append(f"Did not play in {SEASON}")
-        status = (f"In the auction · base {money(gap['final']['base'])}" if gap["final"] else "Not in this auction")
-        gap_spec = {"name": gap["name"], "initials": initials(gap["name"]), "lines": lines, "status": status, "back": bool(gap["final"])}
+        status = (f"Traded to {T[gap['to']]['name']}" if gap["via"] == "traded"
+                  else f"In the auction · base {money(gap['final']['base'])}" if gap["final"] else "Not in this auction")
+        gap_spec = {"name": gap["name"], "initials": initials(gap["name"]), "lines": lines, "status": status, "back": bool(gap["final"]),
+                    "captain": gap["captain"]}
     needs = ft["needs"]
     plan = [f"{n} {ROLE[r]}{'s' if n > 1 else ''}" for r, n in sorted(needs.items(), key=lambda kv: -kv[1])]
     plan.append(f"{t['overseasSlots']} overseas player{'s' if t['overseasSlots'] != 1 else ''}" if t["overseasSlots"] else "No overseas places left")
-    question = f"Who replaces {gap['name'].split()[-1]}?" if gap else f"Spend big or spread {money(t['purseLeft'])}?"
+    question = (f"Who replaces {gap['name'] if gap['captain'] else gap['name'].split()[-1]}?" if gap      # a captain by his full name
+                else f"Spend big or spread {money(t['purseLeft'])}?")
     total_fair = sum(b["fair"] for b in buys)
     lead = buys[0] if buys else None
     timing = {"hook": 4.2, "squad": 8.5, "money": 5.5, "gap": 6.5 if gap_spec else 0, "buys": 9.0, "plan": 6.0, "ask": 3.6, "outro": 3.4}
@@ -286,11 +327,12 @@ def spec_plan(code):
     for k in ("hook", "squad", "money", "gap", "buys", "plan", "ask", "outro"):
         if not timing[k]:
             continue
-        line = {"hook": f"{name}'s plan for the IPL {AUCTION} auction, worked out from the data.",
+        line = {"hook": f"{name}{chr(39) if name.endswith('s') else chr(39) + 's'} plan for the IPL {AUCTION} auction, worked out from the data.",
                 "squad": f"They kept {len(t['retained'])} players. That leaves {t['slots']} places to fill.",
                 "money": f"{money(t['purseLeft'])} to spend, the {ordinal(rank)} biggest purse, with {t['overseasSlots']} overseas places.",
-                "gap": (f"The big gap: {gap['name']}. " + (lines[0] + "." if lines else "")) if gap else "",
-                "buys": ("Our model's first three buys: " + ", ".join(b["name"] for b in buys) + ".") if buys else "",
+                "gap": (f"The big gap: {gap['name']}. " + ". ".join(l.replace(" · ", ", ") for l in lines) + ". "
+                        + (gap_spec["status"] + "." if gap["via"] == "traded" else "")).strip() if gap else "",
+                "buys": (f"Our model's first {COUNT[len(buys)]} buy{'s' if len(buys) > 1 else ''}: " + ", ".join(b["name"] for b in buys) + ".") if buys else "",
                 "plan": "So the shopping list: " + ", ".join(plan) + ".",
                 "ask": f"Who should {code} buy first? Tell us in the comments.",
                 "outro": "Every team's plan is in the Overlytix app."}[k]
@@ -298,7 +340,7 @@ def spec_plan(code):
             vo.append((round(T0 + 0.3, 1), line))
         T0 += timing[k]
     hook_line = f"{len(t['retained'])} kept · {t['slots']} to buy · {money(t['purseLeft'])}"
-    yt_title = (f"{code}'s IPL {AUCTION} auction plan: life after {gap['name']}? {t['slots']} spots, {money(t['purseLeft'])} #Shorts" if gap and gap["franchise"] >= ICON_GAMES
+    yt_title = (f"{code}'s IPL {AUCTION} auction plan: life after {gap['name']}? {t['slots']} spots, {money(t['purseLeft'])} #Shorts" if gap and (gap["franchise"] >= ICON_GAMES or gap["captain"])
                 else f"{code}'s IPL {AUCTION} auction plan: who replaces {gap['name'].split()[-1]}? #Shorts" if gap
                 else f"{code}'s IPL {AUCTION} auction plan: {t['slots']} spots, {money(t['purseLeft'])} to spend #Shorts")
     return {"slug": f"auction-plan-{code.lower()}-{AUCTION}", "page": "plan.html", "kicker": "Auction plan", "code": code,
@@ -314,8 +356,8 @@ def spec_plan(code):
             "yt": {"title": yt_title,
                    "description": f"{name} kept {len(t['retained'])} players and go into the IPL {AUCTION} auction with Rs {t['purseLeft']:.2f} crore "
                                   f"(the {ordinal(rank)} biggest purse) for {t['slots']} places, {t['overseasSlots']} of them overseas. "
-                                  + (f"The big gap: {gap['name']} ({'; '.join(l[0].lower() + l[1:] for l in gap_spec['lines'])}), {gap_spec['status'].lower()}. " if gap else "They kept everyone who mattered in 2026. ")
-                                  + (f"Our fair-price model's first three buys: {', '.join(b['name'] + ' (' + money(b['fair']) + ')' for b in buys)}. " if buys else "")
+                                  + (f"The big gap: {gap['name']} ({'; '.join(lower_first(l).replace(' · ', ', ') for l in gap_spec['lines'])}), {lower_first(gap_spec['status'])}. " if gap else "They kept everyone who mattered in 2026. ")
+                                  + (f"Our fair-price model's first {COUNT[len(buys)]} buy{'s' if len(buys) > 1 else ''}: {', '.join(b['name'] + ' (' + money(b['fair']) + ')' for b in buys)}. " if buys else "")
                                   + f"Shopping list: {', '.join(plan)}. "
                                   "Fair price is our estimate from past performance, not a prediction of any bid.",
                    "tags": [f"{code}", name, f"{code} auction", f"IPL {AUCTION} auction", "IPL auction", f"{code} auction plan", f"{code} squad {AUCTION}",

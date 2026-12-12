@@ -282,12 +282,22 @@ class AuctionPlans(unittest.TestCase):
             self.assertEqual(len({p["short"] for p in s["squad"]}), len(s["squad"]), c + ": two players share a short name")
 
     def test_big_gap_follows_the_rule(self):
+        self.assertEqual(self.specs["MI"]["gap"]["name"], "Hardik Pandya")      # their 2026 captain, traded to Punjab Kings
+        self.assertEqual(self.specs["MI"]["gap"]["status"], "Traded to Punjab Kings")
         self.assertEqual(self.specs["CSK"]["gap"]["name"], "MS Dhoni")          # a franchise icon: 100+ games for CSK
         self.assertEqual(self.specs["SRH"]["gap"]["name"], "Travis Head")       # the biggest share of 2026 runs and wickets
         self.assertIsNone(self.specs["RCB"]["gap"])                             # nobody they let go mattered much in 2026
         for c, s in self.specs.items():
             if s["gap"]:
-                self.assertIn(s["gap"]["name"], [r["name"] for r in self.a["teams"][c]["released"]])
+                self.assertIn(s["gap"]["name"], [r["name"] for r in M.departures(c)])
+
+    def test_departures_are_the_released_and_the_traded_away(self):
+        for c in M.TARGET_TEAMS:
+            names = [d["name"] for d in M.departures(c)]
+            self.assertEqual(len(names), len(set(names)))
+            self.assertTrue(set(r["name"] for r in self.a["teams"][c]["released"]) <= set(names))
+            self.assertFalse(set(names) & set(r["name"] for r in self.a["teams"][c]["retained"]))
+        self.assertIn(("Hardik Pandya", "traded", "PBKS"), [(d["name"], d["via"], d.get("to")) for d in M.departures("MI")])
 
     def test_buys_fit_the_purse_and_the_overseas_places_and_skip_the_gap(self):
         for c, s in self.specs.items():

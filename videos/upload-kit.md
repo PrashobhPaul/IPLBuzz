@@ -514,10 +514,10 @@ Full analysis: https://prashobhpaul.github.io/OverlytiX/
 
 **Voiceover (optional, in your own voice):** in the YouTube app, open the Short in the editor, tap Voiceover and read each line from its time. Your own commentary is what YouTube looks for in an original channel. If you record it, mute the music under it.
 
-- `0:00.3` Chennai Super Kings's plan for the IPL 2027 auction, worked out from the data.
+- `0:00.3` Chennai Super Kings' plan for the IPL 2027 auction, worked out from the data.
 - `0:04.5` They kept 19 players. That leaves 6 places to fill.
 - `0:13.0` ₹28.05 cr to spend, the 6th biggest purse, with 2 overseas places.
-- `0:18.5` The big gap: MS Dhoni. 247 games for CSK over 18 IPL seasons.
+- `0:18.5` The big gap: MS Dhoni. 247 games for CSK over 18 IPL seasons. Did not play in 2026.
 - `0:25.0` Our model's first three buys: Abishek Porel, Allah Mohammad Ghazanfar, Abhinav Manohar.
 - `0:34.0` So the shopping list: 2 bowlers, 1 batter, 2 overseas players.
 - `0:40.0` Who should CSK buy first? Tell us in the comments.
@@ -525,12 +525,12 @@ Full analysis: https://prashobhpaul.github.io/OverlytiX/
 
 ## auction-plan-mi-2027.mp4 (47 seconds)
 
-**Title:** MI's IPL 2027 auction plan: who replaces Ghazanfar? #Shorts
+**Title:** MI's IPL 2027 auction plan: life after Hardik Pandya? 9 spots, ₹30.25 cr #Shorts
 
 **Description:**
 
 ```
-Mumbai Indians kept 16 players and go into the IPL 2027 auction with Rs 30.25 crore (the 5th biggest purse) for 9 places, 2 of them overseas. The big gap: AM Ghazanfar (15 wickets in 2026, MI's most), in the auction · base ₹1.50 cr. Our fair-price model's first three buys: Trent Boult (₹7.82 cr), Deepak Chahar (₹14.20 cr), Himmat Singh (₹3.72 cr). Shopping list: 4 bowlers, 2 batters, 2 overseas players. Fair price is our estimate from past performance, not a prediction of any bid.
+Mumbai Indians kept 16 players and go into the IPL 2027 auction with Rs 30.25 crore (the 5th biggest purse) for 9 places, 2 of them overseas. The big gap: Hardik Pandya (MI's captain in 2026, 131 games for MI; 206 runs and 4 wickets in 2026), traded to Punjab Kings. Our fair-price model's first three buys: Nehal Wadhera (₹8.58 cr), Deepak Chahar (₹14.20 cr), Himmat Singh (₹3.72 cr). Shopping list: 4 bowlers, 2 batters, 2 overseas players. Fair price is our estimate from past performance, not a prediction of any bid.
 
 Overlytix is independent fan analytics, not affiliated with the BCCI, the IPL or any team. Team emblems are original artwork. Data: Cricsheet (ODbL) and official league releases.
 Full analysis: https://prashobhpaul.github.io/OverlytiX/
@@ -538,15 +538,15 @@ Full analysis: https://prashobhpaul.github.io/OverlytiX/
 #Shorts #IPL #Cricket #CricketAnalytics
 ```
 
-**Tags:** MI, Mumbai Indians, MI auction, IPL 2027 auction, IPL auction, MI auction plan, MI squad 2027, MI retained players, IPL auction 2027, auction strategy, cricket analytics, Overlytix, AM Ghazanfar, Trent Boult, Deepak Chahar, Himmat Singh
+**Tags:** MI, Mumbai Indians, MI auction, IPL 2027 auction, IPL auction, MI auction plan, MI squad 2027, MI retained players, IPL auction 2027, auction strategy, cricket analytics, Overlytix, Hardik Pandya, Nehal Wadhera, Deepak Chahar, Himmat Singh
 
 **Voiceover (optional, in your own voice):** in the YouTube app, open the Short in the editor, tap Voiceover and read each line from its time. Your own commentary is what YouTube looks for in an original channel. If you record it, mute the music under it.
 
-- `0:00.3` Mumbai Indians's plan for the IPL 2027 auction, worked out from the data.
+- `0:00.3` Mumbai Indians' plan for the IPL 2027 auction, worked out from the data.
 - `0:04.5` They kept 16 players. That leaves 9 places to fill.
 - `0:13.0` ₹30.25 cr to spend, the 5th biggest purse, with 2 overseas places.
-- `0:18.5` The big gap: AM Ghazanfar. 15 wickets in 2026, MI's most.
-- `0:25.0` Our model's first three buys: Trent Boult, Deepak Chahar, Himmat Singh.
+- `0:18.5` The big gap: Hardik Pandya. MI's captain in 2026, 131 games for MI. 206 runs and 4 wickets in 2026. Traded to Punjab Kings.
+- `0:25.0` Our model's first three buys: Nehal Wadhera, Deepak Chahar, Himmat Singh.
 - `0:34.0` So the shopping list: 4 bowlers, 2 batters, 2 overseas players.
 - `0:40.0` Who should MI buy first? Tell us in the comments.
 - `0:43.6` Every team's plan is in the Overlytix app.
@@ -558,7 +558,7 @@ Full analysis: https://prashobhpaul.github.io/OverlytiX/
 **Description:**
 
 ```
-Royal Challengers Bengaluru kept 20 players and go into the IPL 2027 auction with Rs 14.15 crore (the 9th biggest purse) for 5 places, 1 of them overseas. They kept everyone who mattered in 2026. Our fair-price model's first three buys: Nehal Wadhera (₹8.58 cr), Himmat Singh (₹3.72 cr). Shopping list: 2 all-rounders, 1 batter, 1 overseas player. Fair price is our estimate from past performance, not a prediction of any bid.
+Royal Challengers Bengaluru kept 20 players and go into the IPL 2027 auction with Rs 14.15 crore (the 9th biggest purse) for 5 places, 1 of them overseas. They kept everyone who mattered in 2026. Our fair-price model's first two buys: Nehal Wadhera (₹8.58 cr), Himmat Singh (₹3.72 cr). Shopping list: 2 all-rounders, 1 batter, 1 overseas player. Fair price is our estimate from past performance, not a prediction of any bid.
 
 Overlytix is independent fan analytics, not affiliated with the BCCI, the IPL or any team. Team emblems are original artwork. Data: Cricsheet (ODbL) and official league releases.
 Full analysis: https://prashobhpaul.github.io/OverlytiX/
@@ -573,7 +573,7 @@ Full analysis: https://prashobhpaul.github.io/OverlytiX/
 - `0:00.3` Royal Challengers Bengaluru's plan for the IPL 2027 auction, worked out from the data.
 - `0:04.5` They kept 20 players. That leaves 5 places to fill.
 - `0:13.0` ₹14.15 cr to spend, the 9th biggest purse, with 1 overseas places.
-- `0:18.5` Our model's first three buys: Nehal Wadhera, Himmat Singh.
+- `0:18.5` Our model's first two buys: Nehal Wadhera, Himmat Singh.
 - `0:27.5` So the shopping list: 2 all-rounders, 1 batter, 1 overseas player.
 - `0:33.5` Who should RCB buy first? Tell us in the comments.
 - `0:37.1` Every team's plan is in the Overlytix app.
