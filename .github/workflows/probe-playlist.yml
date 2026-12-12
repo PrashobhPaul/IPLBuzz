@@ -1,0 +1,31 @@
+name: Probe playlist (temporary)
+on:
+  push:
+    branches: ["claude/probe-playlist"]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch channel, playlists and playlist feeds
+        run: |
+          mkdir out && cd out
+          BOT="Mozilla/5.0 (compatible; OverlytixVideos/1.0; +https://github.com/PrashobhPaul/OverlytiX)"
+          WEB="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+          CH=UCx2Ji-ODCV69vtI52SkiOgA
+          curl -sL -A "$BOT" -H "Accept-Language: en-US,en" "https://www.youtube.com/channel/$CH/playlists" -o playlists-bot.html
+          curl -sL -A "$WEB" -H "Accept-Language: en-US,en" "https://www.youtube.com/channel/$CH/playlists" -o playlists-web.html
+          curl -sL -A "$BOT" "https://www.youtube.com/feeds/videos.xml?channel_id=$CH" -o channel.xml
+          grep -ohE '(PL|UU|OL)[A-Za-z0-9_-]{16,40}' playlists-bot.html playlists-web.html | sort -u > ids.txt
+          echo "ids:"; cat ids.txt
+          for id in $(cat ids.txt); do
+            curl -sL -A "$BOT" -H "Accept-Language: en-US,en" "https://www.youtube.com/playlist?list=$id" -o "pl-$id-bot.html"
+            curl -sL -A "$WEB" -H "Accept-Language: en-US,en" "https://www.youtube.com/playlist?list=$id" -o "pl-$id-web.html"
+            curl -sL -A "$BOT" "https://www.youtube.com/feeds/videos.xml?playlist_id=$id" -o "pl-$id.xml"
+          done
+          ls -la
+          grep -o '<title>[^<]*</title>' *.xml | head -60
+      - uses: actions/upload-artifact@v4
+        with:
+          name: probe
+          path: out
+          retention-days: 1
