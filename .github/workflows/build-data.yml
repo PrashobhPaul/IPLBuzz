@@ -11,6 +11,7 @@ on:
       - "scripts/build_history.py"
       - "scripts/build_captains.py"
       - "scripts/build_legends.py"
+      - "scripts/build_keepers.py"
       - ".github/workflows/build-data.yml"
 
 permissions:
@@ -43,6 +44,10 @@ jobs:
         # Written only if every player's totals equal players.json above; otherwise the old file stays.
         continue-on-error: true
         run: python scripts/build_legends.py
+      - name: Wicket-keeping records (ESPNcricinfo figures, checked against Cricsheet's stumpings and scorecards)
+        # Written only if every check passes; otherwise the old file stays.
+        continue-on-error: true
+        run: python scripts/build_keepers.py
       - name: Commit data if it changed
         run: |
           git config user.name "iplbuzz-data-bot"

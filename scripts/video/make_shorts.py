@@ -571,6 +571,12 @@ LEGEND_NAMES = {
     "Yash Thakur": ("Yash Thakur", "Thakur", "YT"), "M Siddharth": ("Manimaran Siddharth", "Siddharth", "MS"),
     "D Padikkal": ("Devdutt Padikkal", "Padikkal", "DP"), "A Badoni": ("Ayush Badoni", "Badoni", "AB"),
     "S Dube": ("Shivam Dube", "Dube", "SD"), "KV Sharma": ("Karn Sharma", "Karn", "KS"),
+    "KD Karthik": ("Dinesh Karthik", "Karthik", "DK"), "RR Pant": ("Rishabh Pant", "Pant", "RP"),
+    "WP Saha": ("Wriddhiman Saha", "Saha", "WS"), "RV Uthappa": ("Robin Uthappa", "Uthappa", "RU"),
+    "Q de Kock": ("Quinton de Kock", "de Kock", "QDK", "DE KOCK"), "SV Samson": ("Sanju Samson", "Samson", "SS"),
+    "PA Patel": ("Parthiv Patel", "Parthiv", "PP", "PARTHIV"), "NV Ojha": ("Naman Ojha", "Ojha", "NO"),
+    "AC Gilchrist": ("Adam Gilchrist", "Gilchrist", "AG"), "JM Sharma": ("Jitesh Sharma", "Jitesh", "JS", "JITESH"),
+    "Ishan Kishan": ("Ishan Kishan", "Kishan", "IK"), "KC Sangakkara": ("Kumar Sangakkara", "Sangakkara", "KS"),
 }
 LEGENDS = [("bat", "OVS"), ("bowl", "OVS"), ("bat", "IND"), ("bowl", "IND")]
 LEGEND_MIN_SEASONS = 2          # the owner's rule: two or more IPL seasons
@@ -837,6 +843,215 @@ def spec_legend(kind, group):
                            + [nm(n)[0] for n in N] + ["IPL records", "cricket analytics"]}}
 
 
+# The line-up is the owner's pick (12 Dec 2026): five star keeper-batters, not Uthappa or Saha (Kishan left out too, by
+# his choice, for a tighter clip). The data ranks them.
+KEEPER_LINEUP = ["MS Dhoni", "KD Karthik", "RR Pant", "SV Samson", "KL Rahul"]
+NUMBER = {3: "three", 4: "four", 5: "five", 6: "six", 7: "seven"}
+# Owner, 12 Dec 2026: most dismissals, most stumpings, most runs, strike rate against his era, and so on.
+# (key, higher is better); values from keeper_stats().
+KEEPER_MEASURES = [("dis", True), ("st", True), ("rate", True), ("runs", True), ("quick", True), ("avg", True), ("pom", True)]
+
+
+def keeper_stats():
+    """Official keeping records (data/history/keepers.json, ESPNcricinfo) with Cricsheet's stumpings and batting."""
+    KJ, ST = J("data/history/keepers.json"), legend_stats()
+    out = {}
+    for n, o in KJ["official"].items():
+        b, st = ST[n]["bat"], KJ["stumpings"].get(n, 0)
+        out[n] = {"dis": o["dis"], "inns": o["inns"], "st": st, "ct": o["dis"] - st, "rate": Fraction(o["dis"], o["inns"]),
+                  "runs": b["runs"], "bat_inns": b["inns"], "balls": b["balls"], "outs": b["outs"], "avg": b["avg"], "sr": b["sr"],
+                  "quick": b["quick"], "pom": b["pom"], "m": b["m"], "seasons": ST[n]["seasons"]}
+    return out
+
+
+def keeper_contenders(KS):
+    """The line-up, each ranked on the seven measures (a tie shares the average place); the three with the lowest total
+    of places are the contenders, best first. Returns (contenders, line-up best first, places)."""
+    for n in KEEPER_LINEUP:
+        if n not in KS or len(KS[n]["seasons"]) < LEGEND_MIN_SEASONS:
+            raise SystemExit(f"{n} needs an official keeping record in keepers.json and two or more seasons")
+    pool = {n: KS[n] for n in KEEPER_LINEUP}
+    field = list(KEEPER_LINEUP)
+    places = {n: Fraction(0) for n in field}
+    for key, higher in KEEPER_MEASURES:
+        for n in field:
+            v = pool[n][key]
+            better = sum(1 for x in field if (pool[x][key] > v if higher else pool[x][key] < v))
+            same = sum(1 for x in field if pool[x][key] == v)
+            places[n] += better + Fraction(same + 1, 2)
+    order = sorted(field, key=lambda n: (places[n], -pool[n]["dis"], n))
+    return order[:3], order, places
+
+
+def spec_keepers():
+    """Who is the IPL's greatest keeper-batter? The best three of the owner's line-up (KEEPER_LINEUP), over seven rounds: dismissals, stumpings, dismissals per innings kept, runs, scoring rate against his era,
+    average and Player of the Match awards. Keeping figures are ESPNcricinfo's (Cricsheet does not record who kept);
+    stumpings and batting come from Cricsheet and match the official record. The twist names keepers from the
+    line-up who missed the top three despite ranking first or second of the six on a total."""
+    T, KS, ST = teams(), keeper_stats(), legend_stats()
+    seasons = J("data/history/seasons.json"); first, last = seasons[0]["season"], seasons[-1]["season"]
+    N, field, places = keeper_contenders(KS)
+    def nm(n):
+        if n in LEGEND_NAMES:
+            return LEGEND_NAMES[n]
+        raise SystemExit(f"Add {n!r} to LEGEND_NAMES (full name, short name, initials)")
+    sh = lambda n: nm(n)[1]
+    used = []
+    SPARE = ["#1fb5a8", "#e0a526", "#c45bd8", "#9fb0d6"]
+    def colour(n, clash):
+        for code, col in [(c, shown(T[c]["color"])) for c in ST[n]["teams"] if c in T] + [("-", x) for x in SPARE]:
+            rgb = [int(col[i:i + 2], 16) for i in (1, 3, 5)]
+            if not clash or col == SPARE[-1] or all(sum((a - b) ** 2 for a, b in zip(rgb, u)) > 70 ** 2 for u in used):
+                if clash:
+                    used.append(rgb)
+                return code, col
+    def person(n, clash=True):
+        full, short, ini = nm(n)[:3]; label = (nm(n)[3] if len(nm(n)) > 3 else short).upper()
+        team, col = colour(n, clash)
+        r, g, b = (int(col[i:i + 2], 16) / 255 for i in (1, 3, 5))
+        sub = " · ".join(ST[n]["teams"][:2]) + f" · {ST[n]['seasons'][0]}–{ST[n]['seasons'][-1]}"
+        return {"code": label.replace(" ", ""), "name": full, "label": label, "shown": col, "team": team, "initials": ini,
+                "ink": "#0b1530" if 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.45 else "#ffffff", "sub": sub, "emblem": team.lower() if team in T else ""}
+    LJ = J("data/history/legends.json")["players"]
+    P = {n: person(n) for n in sorted(N, key=lambda n: -max(LJ[n]["teams"].values()))}
+    code = {n: P[n]["code"] for n in N}
+    S = {n: KS[n] for n in N}
+    def top(exact, higher=True):
+        best = (max if higher else min)(exact.values())
+        return [n for n in N if exact[n] == best]
+    def both(ws):
+        ws = [sh(n) for n in ws]
+        return ws[0] if len(ws) == 1 else ", ".join(ws[:-1]) + " and " + ws[-1]
+    each = lambda vals, f=str: ", ".join(f"{sh(n)} {f(vals[n])}" for n in N)
+    K = lambda d: {code[n]: v for n, v in d.items()}
+    rounds = []; ordn = ["Round one", "Round two", "Round three", "Round four", "Round five", "Round six", "Last round"]
+    def add(kind_, label, q, values, winners, items, verdict, say, **extra):
+        i = len(rounds)
+        rounds.append({"kind": kind_, "label": label, "q": q, "values": K(values), "winners": [code[n] for n in winners],
+                       "items": K(items), "verdict": verdict, "say": f"{ordn[i] if i < 6 else ordn[-1]}: {say} Point to {both(winners)}.", **extra})
+    pt = lambda w: f"Point to {both(w)}"
+    span = lambda n: f"{S[n]['seasons'][0]}–{S[n]['seasons'][-1]}"
+
+    v = {n: S[n]["dis"] for n in N}; w = top(v)
+    add("bars", "Dismissals", "Who has taken the most catches and stumpings behind the stumps?", v, w,
+        {n: {"sub": f"{S[n]['ct']} catches · {S[n]['st']} stumpings"} for n in N},
+        f"{pt(w)}: {v[w[0]]} dismissals", f"dismissals as wicketkeeper. {each(v)}.", fmt="int", scale=max(v.values()))
+    v = {n: S[n]["st"] for n in N}; w = top(v)
+    add("bars", "Stumpings", "Whose hands are quickest at the stumps?", v, w,
+        {n: {"sub": f"in {S[n]['inns']} innings as keeper"} for n in N},
+        f"{pt(w)}: {v[w[0]]} stumpings", f"stumpings. {each(v)}.", fmt="int", scale=max(v.values()))
+    w = top({n: S[n]["rate"] for n in N})
+    add("bars", "Per innings", "Who makes the most of every innings behind the stumps?", {n: round(float(S[n]["rate"]), 2) for n in N}, w,
+        {n: {"sub": f"{S[n]['dis']} in {S[n]['inns']} innings", "label": f"{float(S[n]['rate']):.2f}"} for n in N},
+        f"{pt(w)}: {float(S[w[0]]['rate']):.2f} dismissals an innings",
+        f"dismissals per innings kept. {sh(w[0])} makes {float(S[w[0]]['rate']):.2f} an innings.",
+        fmt="label", scale=max(float(S[n]["rate"]) for n in N))
+    v = {n: S[n]["runs"] for n in N}; w = top(v)
+    add("bars", "Runs", "Who has made the most runs?", v, w, {n: {"sub": f"{S[n]['bat_inns']} innings · {span(n)}"} for n in N},
+        f"{pt(w)}: {v[w[0]]:,} runs", f"runs. {each(v)}.", fmt="int", scale=max(v.values()))
+    w = top({n: S[n]["quick"] for n in N})
+    q = {n: round(100 * S[n]["quick"], 1) for n in N}
+    add("bars", "Faster than his era", "Who scored quickest, against the batters of his own seasons?", q, w,
+        {n: {"sub": f"strike rate {S[n]['sr']:.1f}", "label": f"{q[n]:+.1f}%"} for n in N},
+        f"{pt(w)}: {q[w[0]]:.1f}% quicker than the league",
+        f"scoring rate against the league in the same seasons. {sh(w[0])} scored {q[w[0]]:.0f} per cent quicker than the average batter.",
+        fmt="label", scale=max(max(q.values()), 1))
+    w = top({n: S[n]["avg"] for n in N})
+    add("bars", "Average", "Who scores most before he gets out?", {n: round(float(S[n]["avg"]), 1) for n in N}, w,
+        {n: {"sub": f"{S[n]['runs']:,} runs, out {S[n]['outs']} times", "label": f"{float(S[n]['avg']):.1f}"} for n in N},
+        f"{pt(w)}: averages {float(S[w[0]]['avg']):.1f}", "batting average. " + ", ".join(f"{sh(n)} {float(S[n]['avg']):.1f}" for n in N) + ".",
+        fmt="label", scale=max(float(S[n]["avg"]) for n in N))
+    v = {n: S[n]["pom"] for n in N}; w = top(v)
+    add("bars", "Match-winner", "Who won the most Player of the Match awards?", v, w,
+        {n: {"sub": f"in {len(S[n]['seasons'])} seasons"} for n in N},
+        f"{pt(w)}: {v[w[0]]} Player of the Match awards", f"match-winning days: Player of the Match awards. {each(v)}.",
+        fmt="int", scale=max(max(v.values()), 1))
+
+    score = {n: sum(code[n] in r["winners"] for r in rounds) for n in N}
+    lead = top(score); winner = lead[0] if len(lead) == 1 else None
+    final_line = f"The data picks {nm(winner)[0]}" if winner else f"Dead heat: {both(lead)}, {score[lead[0]]} each"
+
+    # The twist: a keeper of the six who misses the top three despite ranking first or second on a total.
+    TOTALS = [("dis", "dismissals"), ("st", "stumpings"), ("runs", "runs"), ("pom", "Player of the Match awards")]
+    twist, extra = [], {}
+    above = lambda n, key: sum(1 for x in field if KS[x][key] > KS[n][key])     # keepers of the line-up ahead of him
+    of = f"of the {NUMBER[len(field)]}"
+    for n in field[3:]:
+        hits = [(lab, KS[n][key], above(n, key)) for key, lab in TOTALS if above(n, key) <= 1]
+        if hits and len(twist) < 2:
+            p = person(n, clash=False); extra[n] = p
+            ranks = {r for _, _, r in hits}
+            what = " and ".join(f"{v:,} {lab}" for lab, v, _ in hits)
+            rank = "the most" if ranks == {0} else "the second-most" if ranks == {1} else "among the most"
+            twist.append({"team": p["code"], "text": f"{nm(n)[0]} has {rank} {of}: {what}. Still outside the top three.",
+                          "say": f"{sh(n)} has {rank} {of}, {what}, and still misses the top three."})
+
+    timing = {"hook": 6.0, "round": 8.5, "final": 5.5, "twist": 7.0, "ask": 4.0, "outro": 3.4}
+    t = timing["hook"]
+    vo = [(0, f"{', '.join(nm(n)[0] for n in N)}. Who's the IPL's greatest keeper-batter? {len(rounds)} rounds, every season since {first}.")]
+    for r in rounds:
+        vo.append((t, r["say"])); t += timing["round"]
+    vo.append((t, f"Final score: {each(score)}. " + (f"The data picks {sh(winner)}." if winner else f"A dead heat between {both(lead)}.")))
+    t += timing["final"]
+    if twist:
+        vo.append((t, ("But " if winner else "And ") + " ".join(x["say"] for x in twist))); t += timing["twist"]
+    vo.append((t, "So who's your greatest keeper-batter? Settle it in the comments.")); t += timing["ask"]
+    vo.append((t, f"Every record since {first} is in the Overlytix app."))
+    six = ", ".join(nm(n)[0] for n in field[:-1]) + f" and {nm(field[-1])[0]}"; cnt = NUMBER[len(field)]
+    return {"slug": f"greatest-keeper-batter-{first}-{last}", "page": "debate.html", "kicker": "Data lab",
+            "title": ["Who is the IPL's greatest", "keeper-batter?"],
+            "intro": f"The best 3 of {len(field)} star keeper-batters · {len(rounds)} rounds · every season since {first}",
+            "rule": "One point a round. A tie shares the point.", "teams": [P[n] for n in N], "extra": list(extra.values()),
+            "rounds": rounds, "score": K(score), "winner": code[winner] if winner else None, "finalLine": final_line,
+            "twistHead": "But…" if winner else "And…", "twist": twist,
+            "ask": "Who's your greatest keeper-batter?", "askSub": "Settle it in the comments",
+            "cta": f"Every record since {first} is in the Overlytix app",
+            "note": (f"Keeping: ESPNcricinfo records. Stumpings and batting: Cricsheet ball-by-ball {first}–{last}. "
+                     f"Scoring rates are compared with the league in the same seasons. " + NOTE),
+            "timing": timing, "voiceover": vo,
+            "yt": {"title": f"Who is the IPL's greatest keeper-batter? {' vs '.join(sh(n) for n in N)} #Shorts",
+                   "description": f"{cnt.capitalize()} of the IPL's star keeper-batters: {six}. The three who rank best across the seven rounds go head to head: "
+                                  + ", ".join(r["label"].lower() for r in rounds) + ". "
+                                  + f"Final score: {each(score)}. {final_line}. " + " ".join(x["text"] for x in twist)
+                                  + f" Keeping figures are ESPNcricinfo's (all IPL seasons {first}–{last}); scoring rates are compared with the "
+                                  + "league in the same seasons. Who's your greatest keeper-batter? Settle it in the comments.",
+                   "tags": ["IPL", "IPL wicketkeepers", "greatest IPL wicketkeeper", "IPL keeper-batters", " vs ".join(sh(n) for n in N)]
+                           + [nm(n)[0] for n in field] + ["IPL records", "cricket analytics"]}}
+
+
+def spec_keepers_rank():
+    """The owner's line-up of keeper-batters (KEEPER_LINEUP) rated out of 100: average place over the seven measures."""
+    T, KS, ST = teams(), keeper_stats(), legend_stats()
+    seasons = J("data/history/seasons.json"); first, last = seasons[0]["season"], seasons[-1]["season"]
+    _, order, places = keeper_contenders(KS)
+    k = len(KEEPER_MEASURES)
+    rating = {n: round(100 * (1 - (float(places[n]) / k - 1) / (len(order) - 1))) for n in order}
+    LJ = J("data/history/legends.json")["players"]
+    rows = []
+    for n in order:
+        s = KS[n]; team = max(LJ[n]["teams"], key=LJ[n]["teams"].get)
+        rows.append({"name": LEGEND_NAMES[n][0], "initials": LEGEND_NAMES[n][2], "team": team.lower(), "color": T[team]["color"],
+                     "sub": f"{s['dis']} dismissals · {s['runs']:,} runs · avg {float(s['avg']):.1f}",
+                     "value": rating[n]})
+    lead = KS[order[0]]
+    meas = "dismissals, stumpings, dismissals per innings, runs, scoring rate against his era, average, Player of the Match awards"
+    names = ", ".join(LEGEND_NAMES[n][0] for n in order)
+    return {"slug": f"keeper-batters-rated-{first}-{last}", "kicker": f"IPL {first}–{last}",
+            "title": ["Keeper-batters,", "rated"], "format": "int", "unit": "/100", "t0": 3.0, "step": 3.6,
+            "note": (f"Rating: average place among the {NUMBER[len(order)]} over {meas}. Keeping: ESPNcricinfo records. Stumpings and batting: "
+                     f"Cricsheet ball-by-ball. " + NOTE),
+            "cta": "Every keeper's record is in the app",
+            "rows": rows,
+            "yt": {"title": "The IPL's star keeper-batters, rated: " + ", ".join(LEGEND_NAMES[n][1] for n in order[:3]) + " #Shorts",
+                   "description": (f"{NUMBER[len(order)].capitalize()} of the IPL's star keeper-batters, {first}–{last}, rated out of 100 by their average place over seven measures: "
+                                   f"{meas}. The order: " + ", ".join(f"{LEGEND_NAMES[n][0]} {rating[n]}" for n in order)
+                                   + f". Number one: {LEGEND_NAMES[order[0]][0]}, {lead['dis']} dismissals, {lead['st']} stumpings and {lead['runs']:,} runs. "
+                                   + "Keeping figures are ESPNcricinfo's; scoring rates are compared with the league in the same seasons. "
+                                   + "Who's top of your list?"),
+                   "tags": ["IPL", "IPL wicketkeepers", "IPL keeper-batters", "best IPL wicketkeeper", "cricket analytics"]
+                           + [LEGEND_NAMES[n][0] for n in order]}}
+
+
 IMPACT_MIN_SEASONS = 2     # owner's rule for player videos: two or more seasons (here, seasons used as an Impact Player)
 IMPACT_MIN_BALLS = 100     # and 100 balls faced (or bowled) as an Impact Player, so a cameo cannot top the list
 # Five measures for each list, in matches where he came on as the Impact Player substitute: (label, higher is better, value).
@@ -917,7 +1132,7 @@ def spec_impact(kind):
 
 
 PROFILES = ["MS Dhoni", "Rohit Sharma", "Gautam Gambhir"]
-SPECS = [(lambda k=k: spec_impact(k)) for k in ("bat", "bowl")] + [(lambda k=k, g=g: spec_legend(k, g)) for k, g in LEGENDS] + [(lambda n=n: spec_profile(n)) for n in PROFILES] + [spec_captains, spec_debate, spec_purse, spec_steals, spec_runs, spec_wickets] + [(lambda c=c: spec_targets(c)) for c in TARGET_TEAMS]
+SPECS = [spec_keepers, spec_keepers_rank] + [(lambda k=k: spec_impact(k)) for k in ("bat", "bowl")] + [(lambda k=k, g=g: spec_legend(k, g)) for k, g in LEGENDS] + [(lambda n=n: spec_profile(n)) for n in PROFILES] + [spec_captains, spec_debate, spec_purse, spec_steals, spec_runs, spec_wickets] + [(lambda c=c: spec_targets(c)) for c in TARGET_TEAMS]
 FOOT = ("\n\nOverlytix is independent fan analytics, not affiliated with the BCCI, the IPL or any team. "
         "Team emblems are original artwork. Data: Cricsheet (ODbL) and official league releases.\n"
         "Full analysis: https://prashobhpaul.github.io/OverlytiX/\n\n#Shorts #IPL #Cricket #CricketAnalytics")

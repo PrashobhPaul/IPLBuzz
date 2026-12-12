@@ -446,3 +446,52 @@ Full analysis: https://prashobhpaul.github.io/OverlytiX/
 
 **Tags:** IPL, Impact Player, IPL Impact Player bowlers, IPL impact player rule, cricket analytics, Matheesha Pathirana, Vaibhav Arora, Rasikh Dar
 
+## greatest-keeper-batter-2008-2026.mp4 (85 seconds)
+
+**Title:** Who is the IPL's greatest keeper-batter? Dhoni vs Pant vs Rahul #Shorts
+
+**Description:**
+
+```
+Five of the IPL's star keeper-batters: MS Dhoni, Rishabh Pant, KL Rahul, Dinesh Karthik and Sanju Samson. The three who rank best across the seven rounds go head to head: dismissals, stumpings, per innings, runs, faster than his era, average, match-winner. Final score: Dhoni 3, Pant 2, Rahul 2. The data picks MS Dhoni. Dinesh Karthik has the second-most of the five: 174 dismissals and 37 stumpings. Still outside the top three. Keeping figures are ESPNcricinfo's (all IPL seasons 2008–2026); scoring rates are compared with the league in the same seasons. Who's your greatest keeper-batter? Settle it in the comments.
+
+Overlytix is independent fan analytics, not affiliated with the BCCI, the IPL or any team. Team emblems are original artwork. Data: Cricsheet (ODbL) and official league releases.
+Full analysis: https://prashobhpaul.github.io/OverlytiX/
+
+#Shorts #IPL #Cricket #CricketAnalytics
+```
+
+**Tags:** IPL, IPL wicketkeepers, greatest IPL wicketkeeper, IPL keeper-batters, Dhoni vs Pant vs Rahul, MS Dhoni, Rishabh Pant, KL Rahul, Dinesh Karthik, Sanju Samson, IPL records, cricket analytics
+
+**Voiceover (optional, in your own voice):** in the YouTube app, open the Short in the editor, tap Voiceover and read each line from its time. Your own commentary is what YouTube looks for in an original channel. If you record it, mute the music under it.
+
+- `0:00.0` MS Dhoni, Rishabh Pant, KL Rahul. Who's the IPL's greatest keeper-batter? 7 rounds, every season since 2008.
+- `0:06.0` Round one: dismissals as wicketkeeper. Dhoni 201, Pant 111, Rahul 69. Point to Dhoni.
+- `0:14.5` Round two: stumpings. Dhoni 47, Pant 24, Rahul 8. Point to Dhoni.
+- `0:23.0` Round three: dismissals per innings kept. Pant makes 0.86 an innings. Point to Pant.
+- `0:31.5` Round four: runs. Dhoni 5439, Pant 3865, Rahul 5815. Point to Rahul.
+- `0:40.0` Round five: scoring rate against the league in the same seasons. Pant scored 6 per cent quicker than the average batter. Point to Pant.
+- `0:48.5` Round six: batting average. Dhoni 38.3, Pant 33.6, Rahul 46.2. Point to Rahul.
+- `0:57.0` Last round: match-winning days: Player of the Match awards. Dhoni 18, Pant 8, Rahul 17. Point to Dhoni.
+- `1:05.5` Final score: Dhoni 3, Pant 2, Rahul 2. The data picks Dhoni.
+- `1:11.0` But Karthik has the second-most of the five, 174 dismissals and 37 stumpings, and still misses the top three.
+- `1:18.0` So who's your greatest keeper-batter? Settle it in the comments.
+- `1:22.0` Every record since 2008 is in the Overlytix app.
+
+## keeper-batters-rated-2008-2026.mp4 (26 seconds)
+
+**Title:** The IPL's star keeper-batters, rated: Dhoni, Pant, Rahul #Shorts
+
+**Description:**
+
+```
+Five of the IPL's star keeper-batters, 2008–2026, rated out of 100 by their average place over seven measures: dismissals, stumpings, dismissals per innings, runs, scoring rate against his era, average, Player of the Match awards. The order: MS Dhoni 86, Rishabh Pant 54, KL Rahul 43, Dinesh Karthik 39, Sanju Samson 29. Number one: MS Dhoni, 201 dismissals, 47 stumpings and 5,439 runs. Keeping figures are ESPNcricinfo's; scoring rates are compared with the league in the same seasons. Who's top of your list?
+
+Overlytix is independent fan analytics, not affiliated with the BCCI, the IPL or any team. Team emblems are original artwork. Data: Cricsheet (ODbL) and official league releases.
+Full analysis: https://prashobhpaul.github.io/OverlytiX/
+
+#Shorts #IPL #Cricket #CricketAnalytics
+```
+
+**Tags:** IPL, IPL wicketkeepers, IPL keeper-batters, best IPL wicketkeeper, cricket analytics, MS Dhoni, Rishabh Pant, KL Rahul, Dinesh Karthik, Sanju Samson
+

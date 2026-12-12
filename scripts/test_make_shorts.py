@@ -224,5 +224,44 @@ class ImpactPlayers(unittest.TestCase):
             self.assertLessEqual(len(s["yt"]["title"]), 100)
 
 
+class Keepers(unittest.TestCase):
+    """Keeper-batters: the owner's line-up, official keeping figures, the debate and the rating."""
+    @classmethod
+    def setUpClass(cls):
+        cls.KJ = m.J("data/history/keepers.json"); cls.KS = m.keeper_stats()
+        cls.s, cls.r = m.spec_keepers(), m.spec_keepers_rank()
+
+    def test_official_figures_and_cricsheet_stumpings_agree(self):
+        for n, o in self.KJ["official"].items():
+            if "st" in o:
+                self.assertEqual(self.KJ["stumpings"][n], o["st"], n)
+        self.assertEqual((self.KS["MS Dhoni"]["dis"], self.KS["MS Dhoni"]["st"], self.KS["MS Dhoni"]["ct"]), (201, 47, 154))
+        self.assertEqual((self.KS["KD Karthik"]["dis"], self.KS["KD Karthik"]["ct"]), (174, 137))
+
+    def test_line_up_is_the_owners_pick_and_contenders_rank_best(self):
+        N, order, places = m.keeper_contenders(self.KS)
+        self.assertEqual(sorted(order), sorted(m.KEEPER_LINEUP))
+        self.assertNotIn("RV Uthappa", order); self.assertNotIn("WP Saha", order)
+        self.assertEqual(N, order[:3])
+        self.assertTrue(all(places[a] <= places[b] for a, b in zip(order, order[1:])))
+        self.assertEqual(sum(places.values()), len(m.KEEPER_MEASURES) * sum(range(1, len(order) + 1)))   # places 1..n each round
+
+    def test_every_point_goes_to_the_best_value_and_the_score_adds_up(self):
+        for r in self.s["rounds"]:
+            best = max(r["values"].values())
+            self.assertEqual(sorted(r["winners"]), sorted(c for c, v in r["values"].items() if v == best), r["label"])
+        self.assertEqual(sum(self.s["score"].values()), sum(len(r["winners"]) for r in self.s["rounds"]))
+
+    def test_twist_names_only_the_line_up_and_rating_is_ordered(self):
+        names = {m.LEGEND_NAMES[n][0] for n in m.KEEPER_LINEUP}
+        for x in self.s["extra"]:
+            self.assertIn(x["name"], names)
+        vals = [r["value"] for r in self.r["rows"]]
+        self.assertEqual(vals, sorted(vals, reverse=True)); self.assertEqual(len(vals), len(m.KEEPER_LINEUP))
+        for s in (self.s, self.r):
+            self.assertLessEqual(len(s["yt"]["title"]), 100)
+            self.assertLessEqual(len(s["yt"]["description"] + m.FOOT), 5000)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)
