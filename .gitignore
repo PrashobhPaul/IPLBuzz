@@ -9,3 +9,9 @@ android/local.properties
 *.jks
 _perf/
 videos/out/
+
+# Videos never go to GitHub (owner, 11 Dec 2026): they are rendered in the chat session and uploaded to YouTube through vidIQ.
+*.mp4
+*.mov
+*.webm
+*.mkv

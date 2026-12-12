@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Overlytix captain profile Short</title>
+<style>
+/* One 1080 x 1920 frame of an Overlytix captain profile: one captain against every IPL team.
+   render(t) places everything for time t, so every frame can be captured exactly.
+   The captain appears only as an initials badge; teams only as our own emblems (defunct teams as a plain roundel). */
+@font-face{font-family:'Teko';src:url(../../fonts/teko-var-latin.woff2) format('woff2');font-weight:500 700}
+@font-face{font-family:'DM Sans';src:url(../../fonts/dm-sans-var-latin.woff2) format('woff2');font-weight:400 500}
+@font-face{font-family:'Barlow Condensed';src:url(../../fonts/barlow-condensed-600-latin.woff2) format('woff2');font-weight:600}
+@font-face{font-family:'Barlow Condensed';src:url(../../fonts/barlow-condensed-700-latin.woff2) format('woff2');font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#010c2c}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;color:#eef2fc;font-family:'DM Sans',sans-serif;
+  background:radial-gradient(120% 60% at 80% 4%,rgba(30,143,255,.36),transparent 60%),radial-gradient(90% 50% at 0% 100%,rgba(255,122,26,.15),transparent 62%),linear-gradient(180deg,#06173f 0%,#010c2c 46%,#00061a 100%)}
+#sweep{position:absolute;inset:-200px;background:linear-gradient(115deg,transparent 42%,rgba(120,170,255,.06) 50%,transparent 58%)}
+#stage::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.02) 0 2px,transparent 2px 46px);pointer-events:none}
+.abs{position:absolute}
+.em{position:absolute;border-radius:50%;background:#0b1c45;border:5px solid var(--c);overflow:hidden}
+.em img{width:100%;height:100%;display:block;border-radius:50%;object-fit:contain}
+.em.badge{display:grid;place-items:center;container-type:size;background:radial-gradient(circle at 34% 28%,color-mix(in srgb,var(--c) 70%,#fff) 0%,var(--c) 52%,color-mix(in srgb,var(--c) 62%,#000) 100%)}
+.em.badge b{font:600 44cqw/1 'Teko',sans-serif;color:var(--ink);padding-top:7cqw;letter-spacing:-.01em}
+.hdr{left:60px;top:92px;display:flex;align-items:center;gap:18px}
+.hdr img{width:80px;height:80px;border-radius:20px}
+.hdr b{font:700 58px/1 'Teko',sans-serif;letter-spacing:3px;padding-top:7px}
+.hdr b i{font-style:normal;color:#ffb21f}
+.hdr span{font:700 38px/1 'Barlow Condensed',sans-serif;letter-spacing:5px;color:#ffb21f;text-transform:uppercase;padding-top:4px;margin-left:6px}
+/* the captain, pinned under the header */
+.who{left:60px;right:60px;top:220px;height:150px;border-radius:30px;background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.1)}
+.who .em{left:18px;top:13px;width:120px;height:120px}
+.who > b{position:absolute;left:162px;top:22px;font:700 72px/1 'Teko',sans-serif}
+.who small{position:absolute;left:164px;top:96px;font:600 30px/1 'Barlow Condensed',sans-serif;letter-spacing:3px;color:#9fb0d6;text-transform:uppercase}
+.kick{left:60px;top:420px;font:700 42px/1 'Barlow Condensed',sans-serif;letter-spacing:6px;color:#ffb21f;text-transform:uppercase}
+.big{left:60px;right:60px;top:468px;font:700 104px/.92 'Teko',sans-serif}
+.lede{left:60px;right:60px;top:574px;font:400 38px/1.2 'DM Sans',sans-serif;color:#c9d3ea}
+/* table */
+.trow{position:absolute;left:60px;width:900px;height:70px}
+.trow .em{left:0;top:3px;width:64px;height:64px;border-width:4px}
+.trow .cd{position:absolute;left:84px;top:14px;font:700 40px/1 'Barlow Condensed',sans-serif;letter-spacing:2px}
+.trow .bar{position:absolute;left:190px;top:20px;width:420px;height:30px;border-radius:15px;background:rgba(255,255,255,.07);overflow:hidden}
+.trow .bar i{position:absolute;top:0;bottom:0}
+.trow .wl{position:absolute;left:630px;top:10px;width:150px;font:600 54px/1 'Teko',sans-serif;font-variant-numeric:tabular-nums}
+.trow .pc{position:absolute;right:0;top:10px;width:110px;text-align:right;font:600 54px/1 'Teko',sans-serif}
+.trow.few{opacity:.62}
+.old{left:60px;right:120px;font:400 30px/1.45 'DM Sans',sans-serif;color:#9fb0d6}
+.old b{color:#dfe6f6;font-weight:500}
+/* favourite / toughest */
+.hero{left:0;right:0;text-align:center}
+.hero .em{position:relative;display:block;margin:0 auto;width:250px;height:250px;border-width:8px}
+.hero .nm{display:block;max-width:960px;margin:34px auto 0;font:700 88px/.95 'Teko',sans-serif}
+.hero .ln{display:block;margin-top:16px;font:500 52px/1.2 'DM Sans',sans-serif;color:#dfe6f6}
+.hero .pc{display:block;margin-top:6px;font:700 210px/1 'Teko',sans-serif}
+.hero .was{display:block;margin-top:6px;font:500 30px/1.2 'DM Sans',sans-serif;color:#9fb0d6}
+.hero .ov{display:block;margin-top:4px;font:500 38px/1.2 'DM Sans',sans-serif;color:#9fb0d6}
+/* big games */
+.sec{left:60px;font:700 34px/1 'Barlow Condensed',sans-serif;letter-spacing:5px;color:#9fb0d6;text-transform:uppercase}
+.pills{left:60px;right:60px;height:110px}
+.pill{position:absolute;top:0;text-align:center}
+.pill i{display:grid;place-items:center;width:64px;height:64px;margin:0 auto;border-radius:18px;font:600 50px/1 'Teko',sans-serif;font-style:normal;color:#fff;padding-top:6px}
+.pill span{display:block;margin-top:8px;font:600 26px/1 'Barlow Condensed',sans-serif;color:#9fb0d6}
+.sum{left:60px;font:600 64px/1 'Teko',sans-serif}
+.rv{left:60px;right:60px;height:130px;border-radius:30px;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.12)}
+.rv .em{left:16px;top:13px;width:100px;height:100px;border-width:4px}
+.rv p{position:absolute;left:140px;top:18px;right:20px;font:500 40px/1.2 'DM Sans',sans-serif}
+.rv p small{display:block;font-size:28px;color:#9fb0d6}
+/* hook, ask, outro */
+.hook-em{left:390px;top:440px;width:300px;height:300px;border-width:8px}
+.hname{left:60px;right:60px;top:790px;text-align:center;font:700 140px/.9 'Teko',sans-serif}
+.hvs{left:60px;right:60px;top:920px;text-align:center;font:700 96px/.95 'Teko',sans-serif;color:#ffb21f}
+.hstats{left:80px;right:80px;top:1050px;text-align:center;font:400 40px/1.3 'DM Sans',sans-serif;color:#c9d3ea}
+.note{left:90px;right:90px;top:1480px;text-align:center;font:400 23px/1.4 'DM Sans',sans-serif;color:#7f93c2}
+.ask{left:50px;right:50px;top:560px;text-align:center;font:700 150px/.92 'Teko',sans-serif}
+.ask span{display:block}
+.asub{left:60px;right:60px;top:1180px;text-align:center;font:500 54px/1.2 'DM Sans',sans-serif;color:#dfe6f6}
+#outro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;text-align:center;padding:0 90px 240px}
+#outro img{width:300px;height:300px;border-radius:64px}
+#outro .w{font:700 150px/1 'Teko',sans-serif;letter-spacing:6px}
+#outro .w i{font-style:normal;color:#ffb21f}
+#outro .l{font:500 52px/1.2 'DM Sans',sans-serif}
+#outro .s{font-size:36px;color:#9fb0d6}
+</style>
+</head>
+<body>
+<div id="stage"><div id="sweep"></div><div id="layers"></div></div>
+<script>
+(function(){
+  var S = window.SPEC, TM = S.timing, T = {}, ME = S.me;
+  S.teams.concat([ME]).forEach(function(t){ T[t.code] = t; });
+  var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+  var clamp = function(x){ return Math.max(0, Math.min(1, x)); };
+  var ease = function(x){ x = clamp(x); return 1 - Math.pow(1 - x, 3); };
+  var pop = function(x){ return x <= 0 ? 0 : Math.exp(-4.2 * x) * Math.sin(9.5 * x); };
+  var springIn = function(x){ x = Math.max(0, x); return x === 0 ? 0 : 1 - Math.exp(-6 * x) * Math.cos(11 * x); };
+  var GREEN = '#18b26b', RED = '#e2434f';
+  var em = function(code, style){
+    var t = T[code];
+    if (t.initials) return '<span class="em badge" style="--c:' + t.shown + ';--ink:' + (t.ink || '#fff') + ';' + (style || '') + '"><b>' + esc(t.initials) + '</b></span>';
+    return '<span class="em" style="--c:' + t.shown + ';' + (style || '') + '"><img src="../../logos/' + esc(t.emblem) + '.webp" alt=""></span>';
+  };
+  var set = function(el, o, tf){ el.style.opacity = o; if (tf !== undefined) el.style.transform = tf; };
+  var layers = document.getElementById('layers');
+  var add = function(html){ var d = document.createElement('div'); d.innerHTML = html; var el = d.firstElementChild; layers.appendChild(el); return el; };
+  var scene = function(html){ var el = add('<div class="abs" style="inset:0"></div>'); el.innerHTML = html || ''; el.style.opacity = 0; return el; };
+  var q = function(root, sel){ return Array.prototype.slice.call(root.querySelectorAll(sel)); };
+  var wl = function(r){ return r.w + '–' + r.l; };
+
+  var order = ['hook', 'table', 'fav', 'tough', 'big', 'ask', 'outro'], scenes = [], t = 0;
+  order.forEach(function(k){ scenes.push({type: k, start: t, dur: TM[k]}); t += TM[k]; });
+  window.DURATION = t; window.SCENES = scenes.map(function(s){ return [s.start, s.start + s.dur]; }); window.POSTER_AT = 4.0;
+
+  var hdr = add('<div class="abs hdr"><img src="../../logo.png" alt=""><b>OVERLY<i>TIX</i></b><span>· ' + esc(S.kicker) + '</span></div>');
+  var who = add('<div class="abs who">' + em(ME.code) + '<b style="color:' + ME.shown + '">' + esc(ME.name) + '</b><small>Captain · ' + esc(ME.sub) + '</small></div>');
+
+  // Hook
+  var hook = scene(em(ME.code).replace('class="em badge"', 'class="em badge hook-em"') +
+    '<div class="abs hname" style="color:' + ME.shown + '">' + esc(S.title[0]) + '</div><div class="abs hvs">' + esc(S.title[1]) + '</div>' +
+    '<div class="abs hstats">' + esc(S.stats) + '</div><div class="abs note">' + esc(S.note) + '</div>');
+  var hParts = [hook.querySelector('.hook-em'), hook.querySelector('.hname'), hook.querySelector('.hvs'), hook.querySelector('.hstats'), hook.querySelector('.note')];
+
+  // Table: every current team, best record first; the defunct teams in a line under it
+  var top0 = 650, rowH = 78;
+  var table = scene('<div class="abs kick">Record as captain</div><div class="abs big">Against each team</div>' +
+    '<div class="abs lede">Won–lost, best record first. Under 5 games: listed last</div>' +
+    S.rows.map(function(r, i){
+      var tm = T[r.code], dec = Math.max(1, r.w + r.l);
+      return '<div class="trow' + (r.few ? ' few' : '') + '" style="top:' + (top0 + i * rowH) + 'px">' + em(r.code) +
+        '<span class="cd" style="color:' + tm.shown + '">' + esc(r.code) + '</span>' +
+        '<span class="bar"><i class="w" style="left:0;background:' + GREEN + '"></i><i class="l" style="right:0;background:' + RED + '"></i></span>' +
+        '<span class="wl">' + wl(r) + '</span><span class="pc" style="color:' + (r.pct >= 50 ? '#3ddc8f' : '#ff6b76') + '">' + r.pct + '%</span></div>';
+    }).join('') +
+    (S.old.length ? '<div class="abs old" style="top:' + (top0 + S.rows.length * rowH + 14) + 'px">Teams no longer in the IPL: ' + S.old.map(function(r){ return '<b>' + esc(T[r.code].name) + '</b> ' + wl(r); }).join(' · ') + '</div>' : ''));
+  var tRows = q(table, '.trow'), tHead = q(table, '.kick, .big, .lede'), tOld = table.querySelector('.old');
+
+  // Favourite and toughest
+  function hero(key, label, colour){
+    var r = S[key], tm = T[r.code];
+    return scene('<div class="abs kick" style="left:0;right:0;text-align:center;color:' + colour + '">' + label + '</div>' +
+      '<div class="abs hero" style="top:500px">' + em(r.code) + '<span class="nm" style="color:' + tm.shown + '">' + esc(tm.name) + '</span>' +
+      (r.was ? '<span class="was">' + esc(r.was) + '</span>' : '') +
+      '<span class="ln">' + esc(r.line.charAt(0).toUpperCase() + r.line.slice(1)) + '</span><span class="pc" style="color:' + colour + '">' + r.pct + '%</span>' +
+      '<span class="ov">Against everyone: ' + S.overall + '%</span></div>');
+  }
+  var fav = hero('fav', 'Favourite opponent', '#3ddc8f'), tough = hero('tough', 'Toughest opponent', '#ff6b76');
+
+  // Big games: finals, playoffs, the other great captains
+  var fins = S.finals, fw = fins.filter(function(f){ return f.won; }).length, po = S.playoffs;
+  var slot = Math.min(84, 960 / Math.max(1, fins.length));
+  var big = scene('<div class="abs kick">When it mattered</div><div class="abs big">The big games</div>' +
+    '<div class="abs sec" style="top:640px">Finals</div><div class="abs pills" style="top:690px">' + fins.map(function(f, i){
+      return '<span class="pill" style="left:' + (i * slot) + 'px;width:' + slot + 'px"><i style="background:' + (f.won ? GREEN : RED) + '">' + (f.won ? 'W' : 'L') + '</i><span>' + f.y + '</span></span>';
+    }).join('') + '</div>' +
+    '<div class="abs sum" style="top:820px">' + fw + ' won · ' + (fins.length - fw) + ' lost</div>' +
+    '<div class="abs sec" style="top:930px">All playoff games</div><div class="abs sum" style="top:978px">' + po.w + ' won · ' + po.l + ' lost</div>' +
+    S.rivals.map(function(r, i){
+      var tm = T[r.code];
+      return '<div class="abs rv" style="top:' + (1100 + i * 150) + 'px">' + em(r.code) + '<p>Against ' + esc(tm.name) + '’s sides: ' + wl(r) + (r.t ? ' (' + r.t + ' tied)' : '') +
+        '<small>' + r.p + ' games with both as captain</small></p></div>';
+    }).join(''));
+  var bParts = q(big, '.kick, .big, .sec, .pills, .sum, .rv'), bPills = q(big, '.pill');
+
+  // Ask and outro
+  var words = S.ask.split(' '), half = Math.ceil(words.length / 2);
+  var ask = scene('<div class="abs ask"><span>' + esc(words.slice(0, half).join(' ')) + '</span><span>' + esc(words.slice(half).join(' ')) + '</span></div>' +
+    em(ME.code, 'left:415px;top:880px;width:250px;height:250px;border-width:7px') + '<div class="abs asub">' + esc(S.askSub) + '</div>');
+  var aLines = q(ask, '.ask span'), aEm = ask.querySelector('.em'), aSub = ask.querySelector('.asub');
+  var outro = scene('<div id="outro"><img src="../../logo.png" alt=""><div class="w">OVERLY<i>TIX</i></div><div class="l">' + esc(S.cta) + '</div><div class="s">Beyond the Game. Into Intelligence.</div></div><div class="abs note" style="top:1560px">' + esc(S.note) + '</div>');
+
+  var all = [hook, table, fav, tough, big, ask, outro], sweep = document.getElementById('sweep');
+  window.render = function(t){
+    sweep.style.transform = 'translateX(' + ((t * 38) % 1400 - 700) + 'px)';
+    all.forEach(function(s){ s.style.opacity = 0; });
+    var s = scenes.filter(function(x){ return t >= x.start && t < x.start + x.dur; })[0] || scenes[scenes.length - 1];
+    var u = t - s.start, out = 1 - ease((u - (s.dur - 0.35)) / 0.35);
+    set(hdr, s.type === 'outro' ? 1 - ease(u / 0.4) : 1);
+    var whoOn = ['table', 'fav', 'tough', 'big'].indexOf(s.type) >= 0;
+    set(who, whoOn ? 1 : s.type === 'hook' ? ease((u - (s.dur - 0.6)) / 0.5) : s.type === 'ask' ? 1 - ease(u / 0.35) : 0);
+    if (s.type === 'hook') {
+      hook.style.opacity = out;
+      var g = springIn(u - 0.15); set(hParts[0], clamp(g * 2), 'scale(' + Math.max(0, g) + ')');
+      [1, 2, 3, 4].forEach(function(k, i){ var a = ease((u - 0.7 - i * 0.45) / 0.5); set(hParts[k], a, 'translateY(' + (1 - a) * 40 + 'px)'); });
+    } else if (s.type === 'table') {
+      table.style.opacity = out;
+      tHead.forEach(function(el, i){ var a = ease((u - i * 0.15) / 0.45); set(el, a, 'translateY(' + (1 - a) * 30 + 'px)'); });
+      var step = 10.5 / Math.max(1, S.rows.length);
+      tRows.forEach(function(row, i){
+        var r = S.rows[i], k = u - 1.2 - i * step, a = ease(k / 0.4), g = ease(k / 0.9), dec = Math.max(1, r.w + r.l), W = 420;
+        row.style.transform = 'translateX(' + (1 - a) * 50 + 'px)'; row.style.opacity = a * (r.few ? 0.62 : 1);
+        row.querySelector('.w').style.width = (W * r.w / dec * g) + 'px';
+        row.querySelector('.l').style.width = (W * r.l / dec * g) + 'px';
+      });
+      if (tOld) set(tOld, ease((u - 1.2 - S.rows.length * step) / 0.5));
+    } else if (s.type === 'fav' || s.type === 'tough') {
+      var sc = s.type === 'fav' ? fav : tough; sc.style.opacity = out;
+      var parts = [sc.querySelector('.kick'), sc.querySelector('.em'), sc.querySelector('.nm'), sc.querySelector('.ln'), sc.querySelector('.pc'), sc.querySelector('.ov')];
+      set(parts[0], ease(u / 0.4));
+      var gg = springIn(u - 0.25); set(parts[1], clamp(gg * 2), 'scale(' + Math.max(0, gg) + ')');
+      var wasEl = sc.querySelector('.was'); if (wasEl) set(wasEl, ease((u - 1.0) / 0.45));
+      [2, 3].forEach(function(k, i){ var a = ease((u - 0.8 - i * 0.35) / 0.45); set(parts[k], a, 'translateY(' + (1 - a) * 30 + 'px)'); });
+      var pa = springIn(u - 1.7); set(parts[4], clamp(pa * 2), 'scale(' + Math.max(0, pa) + ')');
+      set(parts[5], ease((u - 2.6) / 0.5));
+    } else if (s.type === 'big') {
+      big.style.opacity = out;
+      bParts.forEach(function(el, i){ var a = ease((u - i * 0.35) / 0.45); if (!el.classList.contains('pills')) set(el, a, 'translateY(' + (1 - a) * 30 + 'px)'); else set(el, 1); });
+      bPills.forEach(function(pl, i){ var k = u - 0.9 - i * 0.18, a = ease(k / 0.35); set(pl, a, 'translateY(' + (1 - a) * -24 + 'px) scale(' + (0.7 + 0.3 * a + 0.12 * pop(k)) + ')'); });
+    } else if (s.type === 'ask') {
+      ask.style.opacity = out;
+      aLines.forEach(function(l, i){ var a = springIn(u - 0.1 - i * 0.2); set(l, clamp(a * 2), 'scale(' + Math.max(0, a) + ')'); });
+      var ea = ease((u - 0.5) / 0.4); aEm.style.opacity = ea; aEm.style.transform = 'translateY(' + (-18 * Math.abs(Math.sin(u * 3.2)) * ea + (1 - ea) * 60) + 'px)';
+      set(aSub, ease((u - 0.9) / 0.5));
+    } else {
+      var o = ease(u / 0.6); outro.style.opacity = o; outro.style.transform = 'scale(' + (1.04 - 0.04 * o) + ')';
+    }
+  };
+  function fit(el, maxW){ el.style.whiteSpace = 'nowrap'; var fs = parseFloat(getComputedStyle(el).fontSize); while (el.scrollWidth > maxW && fs > 24) { fs -= 2; el.style.fontSize = fs + 'px'; } }
+  window.render(0);
+  window.READY = Promise.all([document.fonts.ready].concat(Array.prototype.map.call(document.images, function(im){ return im.complete ? null : new Promise(function(r){ im.onload = im.onerror = r; }); }))).then(function(){
+    aLines.forEach(function(l){ fit(l, 980); }); fit(hParts[1], 960); fit(hParts[2], 960); q(document, '.hero .nm').forEach(function(el){ fit(el, 960); });
+    fit(who.querySelector(':scope > b'), 740);
+  });
+})();
+</script>
+</body>
+</html>
