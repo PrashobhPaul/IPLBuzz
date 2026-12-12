@@ -78,7 +78,7 @@ Full analysis: https://prashobhpaul.github.io/OverlytiX/
 **Description:**
 
 ```
-Chennai Super Kings go into the IPL 2027 auction with Rs 28.05 crore for 6 places (2 overseas) and are short of 1 batter, 2 bowlers. These are the best-value targets in our fair-price model, led by Shahrukh Khan at Rs 10.03 crore. Fair price is our estimate from past performance, not a prediction of what anyone will bid.
+Chennai Super Kings go into the IPL 2027 auction with Rs 28.05 crore for 6 places (2 overseas) and are short of 1 batter, 2 bowlers. These are the best-value targets in our fair-price model, led by Shahrukh Khan at Rs 10.03 crore. Fair price is our estimate from past performance, not a prediction of what anyone will bid. Players being talked about for them, from the video titles of Ashwath Bobo (fan view), R Ashwin: Trent Boult, Ben Stokes.
 
 Overlytix is independent fan analytics, not affiliated with the BCCI, the IPL or any team. Team emblems are original artwork. Data: Cricsheet (ODbL) and official league releases.
 Full analysis: https://prashobhpaul.github.io/OverlytiX/
