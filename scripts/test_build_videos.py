@@ -118,6 +118,16 @@ class Playlist(unittest.TestCase):
         self.assertNotIn("AAAAAAAAAA1", out)
         self.assertNotIn("AAAAAAAAAA2", out)
 
+    def test_the_channel_tabs_decide_who_is_public_when_video_pages_are_walled(self):
+        # A GitHub runner gets a sign-in check for a public video's page (12 Dec 2026): no date, no visibility.
+        page = V.playlist_members(fixture("playlist.html"))
+        walled = lambda vid: {"public": False}
+        listed, waiting = V.from_playlist([], page, walled, public={"AAAAAAAAAA2"}, now="2026-12-12T12:30:00+00:00")
+        self.assertEqual([(v["id"], v["published"], v["title"]) for v in listed], [("AAAAAAAAAA2", "2026-12-12T12:30:00+00:00", page["members"][1]["title"])])
+        self.assertEqual(waiting, 2)
+        listed, _ = V.from_playlist([], page, self.details(unlisted={"AAAAAAAAAA1"}), public=set())   # Unlisted stays out
+        self.assertEqual(listed, [])
+
     def test_a_video_already_listed_is_not_looked_up_again(self):
         page = V.playlist_members(fixture("playlist.html"))
         prev = [{"id": "AAAAAAAAAA1", "title": "Known", "published": "2026-12-13T07:30:00+00:00", "kind": "short"}]

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Overlytix auction plan Short</title>
+<style>
+/* One 1080 x 1920 frame of an Overlytix team auction plan: squad so far, money and room, the big gap, three buys from
+   our fair-price model, the shopping list. render(t) places everything for time t, so every frame can be captured
+   exactly. Players appear only as initials badges; the team only as our own emblem. */
+@font-face{font-family:'Teko';src:url(../../fonts/teko-var-latin.woff2) format('woff2');font-weight:500 700}
+@font-face{font-family:'DM Sans';src:url(../../fonts/dm-sans-var-latin.woff2) format('woff2');font-weight:400 500}
+@font-face{font-family:'Barlow Condensed';src:url(../../fonts/barlow-condensed-600-latin.woff2) format('woff2');font-weight:600}
+@font-face{font-family:'Barlow Condensed';src:url(../../fonts/barlow-condensed-700-latin.woff2) format('woff2');font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#010c2c}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;color:#eef2fc;font-family:'DM Sans',sans-serif;
+  background:radial-gradient(110% 55% at 88% 0%,color-mix(in srgb,var(--tc) 62%,transparent),transparent 64%),
+             radial-gradient(80% 40% at 0% 100%,color-mix(in srgb,var(--tc) 30%,transparent),transparent 70%),
+             linear-gradient(180deg,color-mix(in srgb,var(--tc) 26%,#06173f) 0%,#03123a 44%,#00061a 100%)}
+#mark{position:absolute;right:-260px;bottom:-200px;width:980px;height:980px;opacity:.07;filter:saturate(.6)}
+#mark img{width:100%;height:100%;object-fit:contain}
+#sweep{position:absolute;inset:-200px;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.05) 50%,transparent 58%)}
+#stage::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.02) 0 2px,transparent 2px 46px);pointer-events:none}
+.abs{position:absolute}
+.em{position:absolute;border-radius:50%;background:#0b1c45;border:6px solid var(--c);overflow:hidden}
+.em img{width:100%;height:100%;display:block;border-radius:50%;object-fit:contain}
+.badge{display:grid;place-items:center;container-type:size;border-radius:50%;
+  background:radial-gradient(circle at 34% 28%,color-mix(in srgb,var(--c) 70%,#fff) 0%,var(--c) 52%,color-mix(in srgb,var(--c) 62%,#000) 100%);box-shadow:0 10px 24px -10px rgba(0,0,0,.7)}
+.badge b{font:600 44cqw/1 'Teko',sans-serif;color:var(--ink);padding-top:7cqw;letter-spacing:-.01em}
+.hdr{left:60px;top:92px;display:flex;align-items:center;gap:18px}
+.hdr img{width:80px;height:80px;border-radius:20px}
+.hdr b{font:700 58px/1 'Teko',sans-serif;letter-spacing:3px;padding-top:7px}
+.hdr b i{font-style:normal;color:#ffb21f}
+.hdr span{font:700 38px/1 'Barlow Condensed',sans-serif;letter-spacing:5px;color:#ffb21f;text-transform:uppercase;padding-top:4px;margin-left:6px}
+.who{left:60px;right:60px;top:212px;height:132px;border-radius:30px;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.12)}
+.who .em{left:14px;top:12px;width:104px;height:104px;border-width:5px}
+.who > b{position:absolute;left:140px;top:20px;font:700 60px/1 'Teko',sans-serif;color:var(--ts)}
+.who small{position:absolute;left:142px;top:84px;font:600 28px/1 'Barlow Condensed',sans-serif;letter-spacing:3px;color:#9fb0d6;text-transform:uppercase}
+.kick{left:60px;top:400px;font:700 42px/1 'Barlow Condensed',sans-serif;letter-spacing:6px;color:#ffb21f;text-transform:uppercase}
+.big{left:60px;right:60px;top:448px;font:700 104px/.92 'Teko',sans-serif}
+.big em{font-style:normal;color:#ffb21f}
+/* hook */
+.hook-em{left:360px;top:400px;width:360px;height:360px;border-width:10px;box-shadow:0 30px 80px -20px rgba(0,0,0,.8)}
+.htitle{left:40px;right:40px;top:810px;text-align:center;font:700 176px/.86 'Teko',sans-serif;color:var(--ts)}
+.hplan{left:40px;right:40px;top:960px;text-align:center;font:700 176px/.86 'Teko',sans-serif;color:#ffb21f}
+.hsub{left:60px;right:60px;top:1150px;text-align:center;font:700 40px/1 'Barlow Condensed',sans-serif;letter-spacing:6px;color:#c9d3ea;text-transform:uppercase}
+.hline{left:80px;right:80px;top:1230px;text-align:center;font:500 48px/1.2 'DM Sans',sans-serif;color:#eef2fc}
+.note{left:90px;right:90px;top:1500px;text-align:center;font:400 23px/1.4 'DM Sans',sans-serif;color:#7f93c2}
+/* squad grid */
+.grid{left:60px;top:600px;width:960px}
+.tile{position:absolute;width:176px;height:200px;border-radius:24px;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.1);text-align:center}
+.tile .badge{position:absolute;left:33px;top:14px;width:110px;height:110px}
+.tile .nm{position:absolute;left:4px;right:4px;top:134px;font:700 31px/1 'Barlow Condensed',sans-serif;letter-spacing:.5px;text-transform:uppercase;white-space:nowrap;overflow:hidden}
+.tile .rl{position:absolute;left:0;right:0;top:170px;font:600 20px/1 'Barlow Condensed',sans-serif;letter-spacing:3px;color:#9fb0d6;text-transform:uppercase}
+.tile .os,.tile .tr{position:absolute;top:8px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:700 19px/1 'Barlow Condensed',sans-serif;letter-spacing:.5px}
+.tile .os{right:8px;background:#ffb21f;color:#1a1200}
+.tile .tr{left:8px;background:#18b26b;color:#fff;font-size:26px}
+.tile.open{background:rgba(255,178,31,.06);border:3px dashed rgba(255,178,31,.75)}
+.tile.open .plus{position:absolute;left:0;right:0;top:34px;font:500 96px/1 'Teko',sans-serif;color:#ffb21f}
+.tile.open .nm{top:142px;color:#ffb21f}
+.tile.open .glb{position:absolute;left:50%;top:40px;width:84px;height:84px;margin-left:-42px}
+.legend{left:60px;right:60px;top:1700px;display:flex;gap:34px;font:600 26px/1 'Barlow Condensed',sans-serif;letter-spacing:2px;color:#9fb0d6;text-transform:uppercase;align-items:center}
+.legend i{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;margin-right:10px;font:700 15px/1 'Barlow Condensed',sans-serif;font-style:normal;vertical-align:middle}
+/* money */
+.purse{left:0;right:0;top:560px;text-align:center;font:700 300px/1 'Teko',sans-serif;color:#ffb21f;letter-spacing:-2px}
+.purse small{font-size:120px;margin-left:12px;color:#ffcf6b}
+.prank{left:0;right:0;top:860px;text-align:center;font:700 42px/1 'Barlow Condensed',sans-serif;letter-spacing:6px;color:#c9d3ea;text-transform:uppercase}
+.box{top:960px;width:465px;height:250px;border-radius:32px;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.14);text-align:center}
+.box b{display:block;margin-top:26px;font:700 150px/1 'Teko',sans-serif}
+.box span{display:block;font:700 34px/1 'Barlow Condensed',sans-serif;letter-spacing:5px;color:#9fb0d6;text-transform:uppercase}
+.chips{left:60px;right:60px;top:1260px;display:flex;gap:14px;justify-content:center}
+.chip{width:96px;height:72px;border-radius:18px;display:grid;place-items:center;font:700 28px/1 'Barlow Condensed',sans-serif;letter-spacing:2px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18)}
+.chip.o{background:#ffb21f;border-color:#ffb21f;color:#1a1200}
+.chip svg{width:40px;height:40px}
+.chiplab{left:60px;right:60px;top:1350px;display:flex;justify-content:space-between;font:700 28px/1 'Barlow Condensed',sans-serif;letter-spacing:4px;text-transform:uppercase;color:#9fb0d6}
+/* gap */
+.gap .badge{position:absolute;left:340px;top:560px;width:400px;height:400px;border:10px solid rgba(255,255,255,.85)}
+.gap .gx{position:absolute;left:640px;top:560px;width:110px;height:110px;border-radius:50%;background:#e2434f;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.gap .gx svg{width:56px;height:56px;stroke:#fff;stroke-width:5;stroke-linecap:round}
+.gap .gn{position:absolute;left:40px;right:40px;top:1010px;text-align:center;font:700 132px/.9 'Teko',sans-serif}
+.gap .gl{position:absolute;left:80px;right:80px;text-align:center;font:500 44px/1.25 'DM Sans',sans-serif;color:#dfe6f6}
+.gap .gs{position:absolute;left:50%;top:1420px;transform:translateX(-50%);padding:18px 36px;border-radius:999px;font:700 38px/1 'Barlow Condensed',sans-serif;letter-spacing:3px;text-transform:uppercase;white-space:nowrap}
+.gs.out{background:rgba(226,67,79,.18);color:#ff8a93;border:2px solid rgba(226,67,79,.6)}
+.gs.back{background:#ffb21f;color:#1a1200}
+/* buys */
+.card{position:absolute;top:640px;width:300px;height:800px;border-radius:34px;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:2px solid rgba(255,255,255,.16);text-align:center;overflow:hidden}
+.card .n{position:absolute;left:22px;top:18px;font:700 76px/1 'Teko',sans-serif;color:#ffb21f}
+.card .badge{position:absolute;left:55px;top:80px;width:190px;height:190px}
+.card .cn{position:absolute;left:14px;right:14px;top:300px;font:700 54px/.95 'Teko',sans-serif;min-height:104px;display:flex;align-items:center;justify-content:center}
+.card .cr{position:absolute;left:14px;right:14px;top:420px;font:700 26px/1.1 'Barlow Condensed',sans-serif;letter-spacing:3px;color:#9fb0d6;text-transform:uppercase}
+.card .cf{position:absolute;left:10px;right:10px;top:486px;font:700 92px/1 'Teko',sans-serif;color:#ffb21f;white-space:nowrap}
+.card .cfl{position:absolute;left:0;right:0;top:580px;font:600 24px/1 'Barlow Condensed',sans-serif;letter-spacing:4px;color:#c9d3ea;text-transform:uppercase}
+.card .cb{position:absolute;left:0;right:0;top:620px;font:400 26px/1 'DM Sans',sans-serif;color:#9fb0d6}
+.card .cw{position:absolute;left:18px;right:18px;bottom:28px;padding:14px 8px;border-radius:18px;background:rgba(24,178,107,.16);border:2px solid rgba(24,178,107,.5);font:700 26px/1.1 'Barlow Condensed',sans-serif;letter-spacing:2px;color:#6ff0b0;text-transform:uppercase}
+.bsub{left:60px;right:60px;top:1490px;font:400 28px/1.4 'DM Sans',sans-serif;color:#9fb0d6}
+/* plan */
+.item{position:absolute;left:90px;right:60px;height:130px;display:flex;align-items:center;gap:34px}
+.item .ck{flex:0 0 104px;height:104px;border-radius:26px;background:#18b26b;display:grid;place-items:center;box-shadow:0 12px 30px -12px rgba(24,178,107,.8)}
+.item .ck svg{width:60px;height:60px;fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.item b{font:700 92px/1 'Teko',sans-serif;padding-top:10px}
+.item.q .ck{background:transparent;border:4px dashed #ffb21f;box-shadow:none;font:700 72px/1 'Teko',sans-serif;color:#ffb21f;padding-top:8px}
+.item.q b{color:#ffb21f}
+/* ask, outro */
+.ask{left:40px;right:40px;top:520px;text-align:center;font:700 160px/.9 'Teko',sans-serif}
+.ask span{display:block}
+.asub{left:60px;right:60px;top:1260px;text-align:center;font:500 54px/1.2 'DM Sans',sans-serif;color:#dfe6f6}
+#outro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;text-align:center;padding:0 90px 240px}
+#outro img{width:300px;height:300px;border-radius:64px}
+#outro .w{font:700 150px/1 'Teko',sans-serif;letter-spacing:6px}
+#outro .w i{font-style:normal;color:#ffb21f}
+#outro .l{font:500 52px/1.2 'DM Sans',sans-serif}
+#outro .s{font-size:36px;color:#9fb0d6}
+</style>
+</head>
+<body>
+<div id="stage"><div id="mark"></div><div id="sweep"></div><div id="layers"></div></div>
+<script>
+(function(){
+  var S = window.SPEC, TM = S.timing, TEAM = S.team;
+  var stage = document.getElementById('stage');
+  stage.style.setProperty('--tc', TEAM.color); stage.style.setProperty('--ts', TEAM.shown);
+  document.getElementById('mark').innerHTML = '<img src="../../logos/' + TEAM.emblem + '.webp" alt="">';
+  var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+  var clamp = function(x){ return Math.max(0, Math.min(1, x)); };
+  var ease = function(x){ x = clamp(x); return 1 - Math.pow(1 - x, 3); };
+  var springIn = function(x){ x = Math.max(0, x); return x === 0 ? 0 : 1 - Math.exp(-6 * x) * Math.cos(11 * x); };
+  var lum = function(hex){ var n = parseInt(hex.slice(1), 16), r = (n >> 16 & 255) / 255, g = (n >> 8 & 255) / 255, b = (n & 255) / 255; return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  var INK = lum(TEAM.shown) > 0.5 ? '#1a1200' : '#ffffff';
+  var badge = function(ini, cls, style){ return '<span class="badge ' + (cls || '') + '" style="--c:' + TEAM.shown + ';--ink:' + INK + ';' + (style || '') + '"><b>' + esc(ini) + '</b></span>'; };
+  var emblem = function(cls, style){ return '<span class="em ' + (cls || '') + '" style="--c:' + TEAM.shown + ';' + (style || '') + '"><img src="../../logos/' + TEAM.emblem + '.webp" alt=""></span>'; };
+  var GLOBE = '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="20" cy="20" r="15"/><path d="M5 20h30M20 5c5 4 7 9.5 7 15s-2 11-7 15c-5-4-7-9.5-7-15s2-11 7-15z"/></svg>';
+  var CHECK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  var set = function(el, o, tf){ el.style.opacity = o; if (tf !== undefined) el.style.transform = tf; };
+  var layers = document.getElementById('layers');
+  var add = function(html){ var d = document.createElement('div'); d.innerHTML = html; var el = d.firstElementChild; layers.appendChild(el); return el; };
+  var scene = function(html){ var el = add('<div class="abs" style="inset:0"></div>'); el.innerHTML = html || ''; el.style.opacity = 0; return el; };
+  var q = function(root, sel){ return Array.prototype.slice.call(root.querySelectorAll(sel)); };
+
+  var order = ['hook', 'squad', 'money', 'gap', 'buys', 'plan', 'ask', 'outro'], scenes = [], t = 0;
+  order.forEach(function(k){ if (TM[k]) { scenes.push({type: k, start: t, dur: TM[k]}); t += TM[k]; } });
+  window.DURATION = t; window.SCENES = scenes.map(function(s){ return [s.start, s.start + s.dur]; }); window.POSTER_AT = 3.2;
+
+  var hdr = add('<div class="abs hdr"><img src="../../logo.png" alt=""><b>OVERLY<i>TIX</i></b><span>· ' + esc(S.kicker) + '</span></div>');
+  var who = add('<div class="abs who">' + emblem() + '<b>' + esc(TEAM.name) + '</b><small>' + esc(S.sub) + '</small></div>');
+
+  // Hook
+  var hook = scene(emblem('hook-em') + '<div class="abs htitle">' + esc(S.title[0]) + '</div><div class="abs hplan">' + esc(S.title[1]) + '</div>' +
+    '<div class="abs hsub">' + esc(S.sub) + '</div><div class="abs hline">' + esc(S.hookLine) + '</div><div class="abs note">' + esc(S.note) + '</div>');
+  var hParts = q(hook, '.hook-em, .htitle, .hplan, .hsub, .hline, .note');
+
+  // Squad: the players kept, then the open places
+  var ROLE = {bat: 'Batter', wk: 'Keeper', ar: 'All-rounder', bowl: 'Bowler'};
+  var cells = S.squad.map(function(p){
+    return '<div class="tile">' + badge(p.initials) + (p.overseas ? '<span class="os">OS</span>' : '') + (p.traded ? '<span class="tr">↗</span>' : '') +
+      '<span class="nm">' + esc(p.short) + '</span><span class="rl">' + ROLE[p.role] + '</span></div>';
+  });
+  for (var k = 0; k < S.open; k++) {
+    var os = k >= S.open - S.openOverseas;
+    cells.push('<div class="tile open">' + (os ? '<span class="glb" style="color:#ffb21f">' + GLOBE + '</span>' : '<span class="plus">+</span>') + '<span class="nm">' + (os ? 'Overseas' : 'Open') + '</span></div>');
+  }
+  var squad = scene('<div class="abs kick">The squad so far</div><div class="abs big"><em>' + S.open + '</em> places to fill</div>' +
+    '<div class="abs grid">' + cells.map(function(c, i){ return c.replace('class="tile', 'style="left:' + (i % 5) * 196 + 'px;top:' + Math.floor(i / 5) * 216 + 'px" class="tile'); }).join('') + '</div>' +
+    '<div class="abs legend"><span><i style="background:#ffb21f;color:#1a1200">OS</i>Overseas</span>' + (S.squad.some(function(p){ return p.traded; }) ? '<span><i style="background:#18b26b;color:#fff;font-size:20px">↗</i>Traded in</span>' : '') +
+    '<span>' + S.kept + ' kept</span></div>');
+  var sHead = q(squad, '.kick, .big'), sTiles = q(squad, '.tile'), sLegend = squad.querySelector('.legend');
+  var nKept = S.squad.length;
+
+  // Money and room
+  var M = S.money, chips = [];
+  for (var c = 0; c < M.slots; c++) chips.push(c >= M.slots - M.overseas ? '<span class="chip o">' + GLOBE + '</span>' : '<span class="chip">IND</span>');
+  var money = scene('<div class="abs kick">Money and room</div>' +
+    '<div class="abs purse">₹' + esc(M.purse) + '<small>cr</small></div><div class="abs prank">Purse left · ' + esc(M.rank) + ' biggest of 10</div>' +
+    '<div class="abs box" style="left:60px"><b>' + M.slots + '</b><span>Places to fill</span></div>' +
+    '<div class="abs box" style="left:555px"><b style="color:#ffb21f">' + M.overseas + '</b><span>Overseas places</span></div>' +
+    '<div class="abs chips">' + chips.join('') + '</div><div class="abs chiplab"><span>' + (M.slots - M.overseas) + ' Indian</span><span style="color:#ffb21f">' + M.overseas + ' overseas</span></div>');
+  var mParts = q(money, '.kick, .purse, .prank, .box'), mChips = q(money, '.chip'), mLab = money.querySelector('.chiplab');
+
+  // The big gap
+  var G = S.gap, gap = null, gParts = [];
+  if (G) {
+    gap = scene('<div class="abs kick" style="left:0;right:0;text-align:center">The big gap</div><div class="abs gap" style="inset:0">' + badge(G.initials) +
+      '<span class="gx"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span>' +
+      '<div class="gn">' + esc(G.name) + '</div>' + G.lines.map(function(l, i){ return '<div class="gl" style="top:' + (1150 + i * 64) + 'px">' + esc(l) + '</div>'; }).join('') +
+      '<div class="gs ' + (G.back ? 'back' : 'out') + '">' + esc(G.status) + '</div></div>');
+    gParts = [gap.querySelector('.kick'), gap.querySelector('.badge'), gap.querySelector('.gx'), gap.querySelector('.gn')].concat(q(gap, '.gl')).concat([gap.querySelector('.gs')]);
+  }
+
+  // Three buys from our fair-price model
+  var B = S.buys, w = 300, gapX = (960 - B.length * w) / Math.max(1, B.length - 1);
+  if (B.length < 3) gapX = 40;
+  var x0 = 60 + (960 - (B.length * w + (B.length - 1) * gapX)) / 2;
+  var buys = scene('<div class="abs kick">Where we would spend first</div><div class="abs big" style="font-size:96px">Our model’s <em>buys</em></div>' +
+    B.map(function(b, i){
+      return '<div class="card" style="left:' + (x0 + i * (w + gapX)) + 'px"><span class="n">' + (i + 1) + '</span>' + badge(b.initials) +
+        '<span class="cn">' + esc(b.name) + '</span><span class="cr">' + esc(b.roleText) + '</span><span class="cf">' + esc(b.fairText) + '</span>' +
+        '<span class="cfl">Our fair price</span>' + (b.baseText ? '<span class="cb">base ' + esc(b.baseText) + '</span>' : '') + '<span class="cw">' + esc(b.why) + '</span></div>';
+    }).join('') + '<div class="abs bsub">Fair price: our estimate from past performance, not a forecast of the bid.</div>');
+  var bHead = q(buys, '.kick, .big'), bCards = q(buys, '.card'), bSub = buys.querySelector('.bsub');
+
+  // The shopping list
+  var items = S.plan.map(function(p){ return '<div class="item"><span class="ck">' + CHECK + '</span><b>' + esc(p) + '</b></div>'; });
+  items.push('<div class="item q"><span class="ck">?</span><b>' + esc(S.question) + '</b></div>');
+  var plan = scene('<div class="abs kick">So the plan is</div><div class="abs big">The shopping <em>list</em></div>' +
+    items.map(function(h, i){ return h.replace('class="item', 'style="top:' + (660 + i * 170) + 'px" class="item'); }).join(''));
+  var pHead = q(plan, '.kick, .big'), pItems = q(plan, '.item');
+
+  // Ask and outro
+  var words = S.ask.split(' '), half = Math.ceil(words.length / 2);
+  var ask = scene('<div class="abs ask"><span>' + esc(words.slice(0, half).join(' ')) + '</span><span style="color:' + TEAM.shown + '">' + esc(words.slice(half).join(' ')) + '</span></div>' +
+    emblem('', 'left:390px;top:880px;width:300px;height:300px;border-width:8px') + '<div class="abs asub">' + esc(S.askSub) + '</div>');
+  var aLines = q(ask, '.ask span'), aEm = ask.querySelector('.em'), aSub = ask.querySelector('.asub');
+  var outro = scene('<div id="outro"><img src="../../logo.png" alt=""><div class="w">OVERLY<i>TIX</i></div><div class="l">' + esc(S.cta) + '</div><div class="s">Beyond the Game. Into Intelligence.</div></div><div class="abs note" style="top:1560px">' + esc(S.note) + '</div>');
+
+  var all = [hook, squad, money, gap, buys, plan, ask, outro].filter(Boolean), sweep = document.getElementById('sweep'), mark = document.getElementById('mark');
+  window.render = function(t){
+    sweep.style.transform = 'translateX(' + ((t * 38) % 1400 - 700) + 'px)';
+    mark.style.transform = 'rotate(' + (-8 + t * 0.4) + 'deg)';
+    all.forEach(function(s){ s.style.opacity = 0; });
+    var s = scenes.filter(function(x){ return t >= x.start && t < x.start + x.dur; })[0] || scenes[scenes.length - 1];
+    var u = t - s.start, out = 1 - ease((u - (s.dur - 0.35)) / 0.35);
+    set(hdr, s.type === 'outro' ? 1 - ease(u / 0.4) : 1);
+    var whoOn = ['squad', 'money', 'gap', 'buys', 'plan'].indexOf(s.type) >= 0;
+    set(who, whoOn ? 1 : s.type === 'hook' ? ease((u - (s.dur - 0.6)) / 0.5) : s.type === 'ask' ? 1 - ease(u / 0.35) : 0);
+    if (s.type === 'hook') {
+      hook.style.opacity = out;
+      var g = springIn(u - 0.15); set(hParts[0], clamp(g * 2), 'scale(' + Math.max(0, g) + ')');
+      hParts.slice(1).forEach(function(el, i){ var a = ease((u - 0.6 - i * 0.35) / 0.5); set(el, a, 'translateY(' + (1 - a) * 40 + 'px)'); });
+    } else if (s.type === 'squad') {
+      squad.style.opacity = out;
+      sHead.forEach(function(el, i){ var a = ease((u - i * 0.15) / 0.45); set(el, a, 'translateY(' + (1 - a) * 30 + 'px)'); });
+      sTiles.forEach(function(el, i){
+        var open = i >= nKept, k = open ? u - 0.7 - nKept * 0.11 - 0.3 - (i - nKept) * 0.22 : u - 0.7 - i * 0.11, a = springIn(k);
+        set(el, clamp(a * 2), 'scale(' + (0.6 + 0.4 * Math.max(0, Math.min(1.1, a))) + ')');
+        if (open && k > 1) el.style.boxShadow = '0 0 ' + (18 + 14 * Math.sin((u - k) * 4 + i)) + 'px rgba(255,178,31,.35)';
+      });
+      set(sLegend, ease((u - 0.9 - sTiles.length * 0.11) / 0.5));
+    } else if (s.type === 'money') {
+      money.style.opacity = out;
+      mParts.forEach(function(el, i){ var a = ease((u - i * 0.3) / 0.45); set(el, a, 'translateY(' + (1 - a) * 36 + 'px)'); });
+      var pa = springIn(u - 0.2); set(mParts[1], clamp(pa * 2), 'scale(' + (0.7 + 0.3 * Math.max(0, pa)) + ')');
+      mChips.forEach(function(el, i){ var a = springIn(u - 1.6 - i * 0.12); set(el, clamp(a * 2), 'scale(' + Math.max(0, a) + ')'); });
+      set(mLab, ease((u - 1.8 - mChips.length * 0.12) / 0.4));
+    } else if (s.type === 'gap') {
+      gap.style.opacity = out;
+      set(gParts[0], ease(u / 0.4));
+      var gb = springIn(u - 0.2); set(gParts[1], clamp(gb * 2), 'scale(' + Math.max(0, gb) + ')');
+      var gx = springIn(u - 1.1); set(gParts[2], clamp(gx * 2), 'scale(' + Math.max(0, gx) + ') rotate(' + (1 - clamp(gx)) * -90 + 'deg)');
+      gParts.slice(3).forEach(function(el, i){ var a = ease((u - 1.4 - i * 0.4) / 0.45); set(el, a, (el.classList.contains('gs') ? 'translateX(-50%) ' : '') + 'translateY(' + (1 - a) * 30 + 'px)'); });
+    } else if (s.type === 'buys') {
+      buys.style.opacity = out;
+      bHead.forEach(function(el, i){ var a = ease((u - i * 0.15) / 0.45); set(el, a, 'translateY(' + (1 - a) * 30 + 'px)'); });
+      bCards.forEach(function(el, i){ var a = ease((u - 0.8 - i * 1.6) / 0.6); set(el, a, 'translateY(' + (1 - a) * 160 + 'px)');
+        var f = el.querySelector('.cf'), fa = springIn(u - 1.4 - i * 1.6); set(f, clamp(fa * 2), 'scale(' + (0.6 + 0.4 * Math.max(0, fa)) + ')');
+        set(el.querySelector('.cw'), ease((u - 1.9 - i * 1.6) / 0.4)); });
+      set(bSub, ease((u - 1.2 - bCards.length * 1.6) / 0.5));
+    } else if (s.type === 'plan') {
+      plan.style.opacity = out;
+      pHead.forEach(function(el, i){ var a = ease((u - i * 0.15) / 0.45); set(el, a, 'translateY(' + (1 - a) * 30 + 'px)'); });
+      pItems.forEach(function(el, i){ var a = ease((u - 0.7 - i * 0.75) / 0.45); set(el, a, 'translateX(' + (1 - a) * -80 + 'px)');
+        var ck = el.querySelector('.ck'), ca = springIn(u - 0.85 - i * 0.75); ck.style.transform = 'scale(' + Math.max(0, ca) + ')'; });
+    } else if (s.type === 'ask') {
+      ask.style.opacity = out;
+      aLines.forEach(function(l, i){ var a = springIn(u - 0.1 - i * 0.2); set(l, clamp(a * 2), 'scale(' + Math.max(0, a) + ')'); });
+      var ea = ease((u - 0.5) / 0.4); aEm.style.opacity = ea; aEm.style.transform = 'translateY(' + (-18 * Math.abs(Math.sin(u * 3.2)) * ea + (1 - ea) * 60) + 'px)';
+      set(aSub, ease((u - 0.9) / 0.5));
+    } else {
+      var o = ease(u / 0.6); outro.style.opacity = o; outro.style.transform = 'scale(' + (1.04 - 0.04 * o) + ')';
+    }
+  };
+  function fit(el, maxW, min){ el.style.whiteSpace = 'nowrap'; var fs = parseFloat(getComputedStyle(el).fontSize); while (el.scrollWidth > maxW && fs > (min || 24)) { fs -= 2; el.style.fontSize = fs + 'px'; } }
+  function fitBox(el, maxW, maxH){ var fs = parseFloat(getComputedStyle(el).fontSize); while ((el.scrollWidth > maxW || el.scrollHeight > maxH) && fs > 30) { fs -= 2; el.style.fontSize = fs + 'px'; } }
+  window.render(0);
+  window.READY = Promise.all([document.fonts.ready].concat(Array.prototype.map.call(document.images, function(im){ return im.complete ? null : new Promise(function(r){ im.onload = im.onerror = r; }); }))).then(function(){
+    aLines.forEach(function(l){ fit(l, 1000); }); fit(hParts[1], 1000); fit(hParts[2], 1000); fit(who.querySelector(':scope > b'), 780);
+    q(document, '.tile .nm').forEach(function(el){ fit(el, 168, 18); });
+    q(document, '.item b').forEach(function(el){ fit(el, 800, 40); });
+    q(document, '.card .cn').forEach(function(el){ fitBox(el, 272, 110); });
+    q(document, '.card .cf').forEach(function(el){ fit(el, 280, 40); });
+    if (gap) { fit(gap.querySelector('.gn'), 1000); q(gap, '.gl').forEach(function(el){ fit(el, 920); }); }
+  });
+})();
+</script>
+</body>
+</html>

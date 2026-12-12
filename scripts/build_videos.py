@@ -7,7 +7,9 @@ member's public page for its title, publish date and visibility.
 
 A video is listed once it is in the playlist AND public. Unlisted videos and private ones (a release scheduled
 for later) wait until they go public, so the app follows the channel's release plan, and their ids are never
-written to the public file. A video taken out of the playlist leaves the app on the next run. When the playlist
+written to the public file. "Public" is read from the channel's own Shorts and Videos tabs, which list public
+uploads only: YouTube answers a GitHub runner's request for a public video's page with a sign-in check (seen 12 Dec
+2026), so the video's page gives its title and date when it can, and the time it was first seen public when not. A video taken out of the playlist leaves the app on the next run. When the playlist
 cannot be read, the previous list is kept as it is.
 
 Posters: our own videos/posters/<id>.webp when present, else the video's own YouTube thumbnail, copied once into
@@ -157,6 +159,28 @@ def playlist_members(html):
     return {"members": members, "hidden": hidden, "more": state["more"]}
 
 
+def public_ids(html):
+    """The video ids on a channel's Shorts or Videos tab: public uploads only, since Unlisted and private videos never
+    appear there. None when the page holds no channel data."""
+    data = _json_after(html, "ytInitialData")
+    if not data or "contents" not in data:
+        return None
+    ids = set()
+
+    def fn(o):
+        s = o.get("shortsLockupViewModel")
+        if isinstance(s, dict):
+            ids.add(s.get("onTap", {}).get("innertubeCommand", {}).get("reelWatchEndpoint", {}).get("videoId"))
+        for k in ("reelItemRenderer", "videoRenderer", "gridVideoRenderer"):
+            if isinstance(o.get(k), dict):
+                ids.add(o[k].get("videoId"))
+        lv = o.get("lockupViewModel")
+        if isinstance(lv, dict) and lv.get("contentType") == "LOCKUP_CONTENT_TYPE_VIDEO":
+            ids.add(lv.get("contentId"))
+    _walk(data.get("contents"), fn)
+    return {i for i in ids if ID.match(i or "")}
+
+
 def utc_iso(stamp):
     """YouTube's publish stamp (any offset) as UTC ISO text, so the list sorts correctly as text."""
     try:
@@ -247,9 +271,12 @@ def merge(previous, feed, manual, classify=None):
     return sorted(items, key=lambda v: v["published"], reverse=True)
 
 
-def from_playlist(previous, page, details_of, include_unlisted=False):
+def from_playlist(previous, page, details_of, include_unlisted=False, public=None, now=None):
     """The listed videos from a read of the playlist page. previous: the last list (its public videos are not
-    looked up again). details_of(id) -> video_details(...) for a member not yet known as public."""
+    looked up again). details_of(id) -> video_details(...) for a member not yet known as public. public: the ids on
+    the channel's public tabs (None when they could not be read: the video page's own visibility decides). A public
+    video whose page gave no date is dated now, the first time it was seen public."""
+    now = now or dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()
     known = {v["id"]: v for v in previous if ID.match(v.get("id", ""))}
     listed, waiting = [], 0
     for m in page["members"]:
@@ -259,10 +286,11 @@ def from_playlist(previous, page, details_of, include_unlisted=False):
                            "kind": old.get("kind") or m["kind"], **({"length": old["length"]} if old.get("length") else {})})
             continue
         d = details_of(m["id"]) or {"public": False}
-        if not d.get("published") or not (d.get("public") or include_unlisted):
+        is_public = (m["id"] in public) if public is not None else d.get("public")
+        if not (is_public or include_unlisted) or not (d.get("published") or is_public):
             waiting += 1
             continue
-        item = {"id": m["id"], "title": d.get("title") or m["title"], "published": d["published"]}
+        item = {"id": m["id"], "title": d.get("title") or m["title"], "published": d.get("published") or now}
         if m["kind"]:
             item["kind"] = m["kind"]
         if d.get("length"):
@@ -336,7 +364,16 @@ def main():
                 except Exception as e:  # noqa: BLE001 - this one waits for the next run
                     print("could not read", vid, e)
                     return None
-            feed, waiting = from_playlist(previous, page, details_of, a.include_unlisted)
+            public = None
+            for tab in ("shorts", "videos"):
+                try:
+                    ids = public_ids(fetch(f"https://www.youtube.com/channel/{channel}/{tab}"))
+                except Exception as e:  # noqa: BLE001 - the video pages decide instead
+                    print(f"channel {tab} tab could not be read:", e); ids = None
+                if ids is not None:
+                    public = (public or set()) | ids
+            print("public uploads on the channel's tabs:", "unread" if public is None else len(public))
+            feed, waiting = from_playlist(previous, page, details_of, a.include_unlisted, public)
             previous = only_members(previous, page)
             feed_ok = True
             out["playlistId"] = playlist_id

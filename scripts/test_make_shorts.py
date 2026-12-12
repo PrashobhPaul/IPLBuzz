@@ -263,5 +263,54 @@ class Keepers(unittest.TestCase):
             self.assertLessEqual(len(s["yt"]["description"] + m.FOOT), 5000)
 
 
+M = m
+
+
+class AuctionPlans(unittest.TestCase):
+    """The team auction-plan Shorts (spec_plan): every number from the data, the rules for the big gap and the buys."""
+    @classmethod
+    def setUpClass(cls):
+        cls.a = M.J(f"data/auction/{M.AUCTION}.json"); cls.f = M.J(f"data/auction/fair-{M.AUCTION}.json")
+        cls.specs = {c: M.spec_plan(c) for c in M.TARGET_TEAMS}
+
+    def test_squad_and_open_places_make_the_full_squad(self):
+        for c, s in self.specs.items():
+            t = self.a["teams"][c]
+            self.assertEqual(len(s["squad"]), len(t["retained"]))
+            self.assertEqual((s["open"], s["openOverseas"]), (t["slots"], t["overseasSlots"]))
+            self.assertLessEqual(len(s["squad"]) + s["open"], 25)
+            self.assertEqual(len({p["short"] for p in s["squad"]}), len(s["squad"]), c + ": two players share a short name")
+
+    def test_big_gap_follows_the_rule(self):
+        self.assertEqual(self.specs["CSK"]["gap"]["name"], "MS Dhoni")          # a franchise icon: 100+ games for CSK
+        self.assertEqual(self.specs["SRH"]["gap"]["name"], "Travis Head")       # the biggest share of 2026 runs and wickets
+        self.assertIsNone(self.specs["RCB"]["gap"])                             # nobody they let go mattered much in 2026
+        for c, s in self.specs.items():
+            if s["gap"]:
+                self.assertIn(s["gap"]["name"], [r["name"] for r in self.a["teams"][c]["released"]])
+
+    def test_buys_fit_the_purse_and_the_overseas_places_and_skip_the_gap(self):
+        for c, s in self.specs.items():
+            t, buys = self.a["teams"][c], s["buys"]
+            self.assertTrue(1 <= len(buys) <= 3)
+            self.assertLessEqual(sum(b["fair"] for b in buys) + 0.3 * max(0, t["slots"] - len(buys)), t["purseLeft"] + 1e-9)
+            self.assertLessEqual(sum(1 for b in buys if b["overseas"]), t["overseasSlots"])
+            self.assertEqual(len({b["name"] for b in buys}), len(buys))
+            pool = {p["name"]: p for p in self.f["players"]}
+            for b in buys:
+                self.assertTrue(pool[b["name"]]["inFinal"])
+                self.assertEqual(b["fair"], pool[b["name"]]["fair"])
+            if s["gap"]:
+                self.assertNotIn(M.fair_same().get(s["gap"]["name"], s["gap"]["name"]), [b["name"] for b in buys])
+
+    def test_text_fits_youtube_and_players_are_initials(self):
+        for c, s in self.specs.items():
+            yt = s["yt"]
+            self.assertLessEqual(len(yt["title"]), 100); self.assertLessEqual(len(yt["description"] + M.FOOT), 5000)
+            self.assertLessEqual(len(",".join(yt["tags"])), 500)
+            for p in s["squad"] + s["buys"]:
+                self.assertEqual(p["initials"], M.initials(p["name"]))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)
