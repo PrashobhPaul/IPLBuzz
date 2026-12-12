@@ -1,9 +1,63 @@
 {
- "generatedAt": "2026-12-11T00:36:19Z",
+ "generatedAt": "2026-12-11T15:53:50Z",
  "season": "2027",
  "windowDays": 21,
  "note": "Players named in the titles of expert channels' videos, and the owner's notes. Discussed, not recommended.",
  "items": [
+  {
+   "id": "HMPOoqfrWDE",
+   "title": "How CSK beat Mumbai Indians to get MS Dhoni?",
+   "channel": "Cricbuzz",
+   "published": "2026-12-11T12:54:38+00:00",
+   "url": "https://www.youtube.com/watch?v=HMPOoqfrWDE",
+   "teams": [
+    "CSK",
+    "MI"
+   ],
+   "players": [],
+   "kind": "expert",
+   "short": false
+  },
+  {
+   "id": "oc3Y0umlSUU",
+   "title": "Harsha Bhogle on MI and SRH's IPL 2027 auctions shopping needs",
+   "channel": "Harsha Bhogle",
+   "published": "2026-12-11T11:52:18+00:00",
+   "url": "https://www.youtube.com/watch?v=oc3Y0umlSUU",
+   "teams": [
+    "MI",
+    "SRH"
+   ],
+   "players": [],
+   "kind": "expert",
+   "short": false
+  },
+  {
+   "id": "xLrhyKHwkZA",
+   "title": "CSK fans! Which players do you want to target?",
+   "channel": "Cricbuzz",
+   "published": "2026-12-11T11:30:34+00:00",
+   "url": "https://www.youtube.com/watch?v=xLrhyKHwkZA",
+   "teams": [
+    "CSK"
+   ],
+   "players": [],
+   "kind": "expert",
+   "short": true
+  },
+  {
+   "id": "PgsomErBKNs",
+   "title": "IPL 2027: Who can Delhi Capitals buy at the auction?",
+   "channel": "Cricbuzz",
+   "published": "2026-12-11T03:30:23+00:00",
+   "url": "https://www.youtube.com/watch?v=PgsomErBKNs",
+   "teams": [
+    "DC"
+   ],
+   "players": [],
+   "kind": "expert",
+   "short": false
+  },
   {
    "id": "R_wgT6qzEhg",
    "title": "CSK Pre-Auction Huddle | Episode Drops Today! | #ashwin #ipl #cricket",

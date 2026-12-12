@@ -1,10 +1,11 @@
 {
- "generatedAt": "2026-12-11T04:42:31Z",
+ "generatedAt": "2026-12-11T21:52:38Z",
  "windowDays": 5,
  "counts": {
-  "reported": 15,
-  "analysis": 2,
-  "official": 1
+  "reported": 17,
+  "analysis": 3,
+  "unconfirmed": 1,
+  "official": 2
  },
  "feeds": [
   {
@@ -45,23 +46,172 @@
  ],
  "stories": [
   {
+   "id": "0dc543e68a",
+   "title": "IPL 2027 auction: Stokes, Hope, Avesh among players set for big bids",
+   "by": "ESPNcricinfo",
+   "status": "reported",
+   "teams": [],
+   "firstSeen": "2026-12-11T18:03:00Z",
+   "lastUpdate": "2026-12-11T18:03:00Z",
+   "publishers": 1,
+   "sources": [
+    {
+     "name": "ESPNcricinfo",
+     "site": "cricinfo.com",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOU3dac3lhNHlCMnp6NFNlLVNaOU8yWEJTZTlKVHVRS3dxaWEyQy1OYTRpNHBjb05PWFJqYmVRcmZwY1UzXzlQUGhBUUFNMmxYVFJUQzZYRDRlX09GZzEwVUh6OEFiNnRxOUZrME9qc1dSQ1V4c29VVlJDSnVqOTFxR1Q3YmNPZld6MUwxS09ndWljTWFOMm90SDlkZ1Q5YklhWWstR3F4TWJFRFZvOGdBSXE1bl85a1paNWfSAcsBQVVfeXFMTldMbkEtR3VwY2owbnBhNmxETXlnMVIxY25Sd0ZCQkRJSzAxSV9oU1lZMjhjaml1c0l6VE5Vd2dWbVVIR2Q4TkNHWG90eGZKczFtREwzMUZ6dlFVTzF3VHVBR196RzVvR3BXZGFoTmhyVVo5VXNMNnZyTU1MX2Zya0NMdy1hRWpyRDJJNXJaNzBEV3ZQOWk4aWIta0MzMlhTeW0zWnpaN3dHSU9wM0tLRzVoY3dTMUZQRklQeUQ1cjJ0NVp2UXdXSXB1NFk?oc=5",
+     "title": "IPL 2027 auction: Stokes, Hope, Avesh among players set for big bids",
+     "time": "2026-12-11T18:03:00Z"
+    }
+   ]
+  },
+  {
+   "id": "3313fa441b",
+   "title": "IPL 2027: Who can PBKS buy at the auction?",
+   "by": "Cricbuzz",
+   "status": "analysis",
+   "teams": [
+    "KKR",
+    "LSG",
+    "RR",
+    "DC",
+    "PBKS"
+   ],
+   "firstSeen": "2026-12-09T17:02:02Z",
+   "lastUpdate": "2026-12-11T14:09:59Z",
+   "publishers": 1,
+   "sources": [
+    {
+     "name": "Cricbuzz",
+     "site": "cricbuzz.com",
+     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPeHFYNV9CVDhhT09TaWlOb2JNeVR1QS1ZTElvTmUzcmN4U096ODlpamRmUGpVbHV6anJjUG1kVTFBX1JNQVZqZlM2OWw5dURjWEF2SU56LWdkb3NBM0drOFA4Wmt3bXVDLVFzYUtCSFdGWjc4eWdjbHhsS1VJbi1FRHlwLUY0N0lJMWhEMnQ0UzE?oc=5",
+     "title": "IPL 2027: Who can PBKS buy at the auction?",
+     "time": "2026-12-11T14:09:59Z"
+    }
+   ]
+  },
+  {
+   "id": "2fab7e357d",
+   "title": "How CSK beat Mumbai Indians to get MS Dhoni?",
+   "by": "Cricbuzz",
+   "status": "analysis",
+   "teams": [
+    "CSK",
+    "MI"
+   ],
+   "firstSeen": "2026-12-11T13:27:38Z",
+   "lastUpdate": "2026-12-11T13:27:38Z",
+   "publishers": 1,
+   "sources": [
+    {
+     "name": "Cricbuzz",
+     "site": "cricbuzz.com",
+     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPMHVReU9uYjhYVzMxb0ZoaGowaWJaSWZ4S2VNLTdBamM0OUVlSVg3RVdCOENrSGNYanhsc1dNa0JoTm5nb1RtTUxrMjBSVmwwbVZKLVNNYkt2aVhldi1BUGRLU2d6cnR1VzE1OVVDTUZqcm1VX2wzV0l5dzlmWE85OXhyU3hGS1p3dHJzcHdXSVllTXQx?oc=5",
+     "title": "How CSK beat Mumbai Indians to get MS Dhoni?",
+     "time": "2026-12-11T13:27:38Z"
+    }
+   ]
+  },
+  {
+   "id": "27af12669d",
+   "title": "The inheritance of success: Scorchers, CSK and a changing game",
+   "by": "Cricbuzz",
+   "status": "reported",
+   "teams": [
+    "CSK"
+   ],
+   "firstSeen": "2026-12-11T12:43:59Z",
+   "lastUpdate": "2026-12-11T12:43:59Z",
+   "publishers": 1,
+   "sources": [
+    {
+     "name": "Cricbuzz",
+     "site": "cricbuzz.com",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNYTQ3OGFVMThXZVFMOG40VGt2YmNIRzVoUk5SU2N6UmE5TW1SNkZJdXlGdlR5dzZRTGdJb2lkZnNlVzdTTXBaN1g4VnpnTWNYVjJnWlVmd1BzSmc3azlKa2hGTDdTaWYzc1dOY09HNUVOMElXR1FtbHlrVHhfODZkSkNhTmwxQ1I3QUkyNzBVSllXVE5lNjhRM0dlLWlOT1hPd1Y3SmN2bjk?oc=5",
+     "title": "The inheritance of success: Scorchers, CSK and a changing game",
+     "time": "2026-12-11T12:43:59Z"
+    }
+   ]
+  },
+  {
+   "id": "48a82432a2",
+   "title": "MI, RCB retain top billing as IPL brand value rebounds",
+   "by": "Cricbuzz",
+   "status": "reported",
+   "teams": [
+    "MI",
+    "RCB"
+   ],
+   "firstSeen": "2026-12-11T10:00:44Z",
+   "lastUpdate": "2026-12-11T10:00:44Z",
+   "publishers": 1,
+   "sources": [
+    {
+     "name": "Cricbuzz",
+     "site": "cricbuzz.com",
+     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNRTRuTldyQlY1bVRDVWp4OVVwZUR0WTdFY21tZ0hmNG1ZMFkyUTR5LVRONWUta0EzQm5XN0Rxa2F1QWtFdVhhV3pWU25aS0EteW9RUkJUM3FSUjcwS1pDSDZoaXBXUHE2SzIwUlVUUk5QdU11NHBfMTRxTnpCcUpXOHo0M1RYYU9TSUNMTk1ObUFJZ2tkLU9fS1JuT2psZ1VKOHhYZW16Y2JPWWZBbFN3?oc=5",
+     "title": "MI, RCB retain top billing as IPL brand value rebounds",
+     "time": "2026-12-11T10:00:44Z"
+    }
+   ]
+  },
+  {
+   "id": "7df4a0812a",
+   "title": "IPL chatter: Hebbar, Tiwari, Dahiya could trigger bidding wars",
+   "by": "ESPNcricinfo",
+   "status": "unconfirmed",
+   "teams": [],
+   "firstSeen": "2026-12-11T08:00:00Z",
+   "lastUpdate": "2026-12-11T08:00:00Z",
+   "publishers": 1,
+   "sources": [
+    {
+     "name": "ESPNcricinfo",
+     "site": "cricinfo.com",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNQVNsTXdkNlB0SFRVQWpoMjJOZ0FEXy1RUzBoSmpEdVY0R29CMXJsQXptMXdXTFdQb253S0ZQNUd2XzVObjQ3bEpzby1uRUFud01acEJ2eVJiZGg5UDRqVy1EVkF4bmtyMjAydDJ2elRBZ3RzSmdGR1MyYldGdHVLdDRUVDYyNWh5dGpOQ2N6X1VHQW0teTMwbjFfdlplVWE3bzVtV21BblM4WW8?oc=5",
+     "title": "IPL chatter: Hebbar, Tiwari, Dahiya could trigger bidding wars",
+     "time": "2026-12-11T08:00:00Z"
+    }
+   ]
+  },
+  {
+   "id": "f6e3544f7c",
+   "title": "Our core is strong - Rajat Patidar on RCB's preparations for the IPL 2027 auction",
+   "by": "Royal Challengers Bengaluru Official Website",
+   "status": "official",
+   "teams": [
+    "RCB"
+   ],
+   "firstSeen": "2026-12-11T07:55:24Z",
+   "lastUpdate": "2026-12-11T07:55:24Z",
+   "publishers": 1,
+   "sources": [
+    {
+     "name": "Royal Challengers Bengaluru Official Website",
+     "site": "royalchallengers.com",
+     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNUEJxT1BoN085VnlHVHpsUldudWRnR2IxeVFhV1ZCQmdXOFhtNFVLUGNjMTRlaW9rbk56QUNjaFB1a1JKZEpqQUZIRjdwOS1XMjlyU0lLYS1xeWU2Q0VhVEczN01SWHhodzN6V1lFV1ZlVHM5Z3NFb3ZueThVU2o4VEF6S0hYY1o2UTRWV2M3VkJBQWNNTWpaNjUyYm0yeGNwUUhJWVZNTElzbi1ZbUJBcklHZW1XMVpNV3JhZjlSZThBSFE?oc=5",
+     "title": "Our core is strong - Rajat Patidar on RCB's preparations for the IPL 2027 auction",
+     "time": "2026-12-11T07:55:24Z"
+    }
+   ]
+  },
+  {
    "id": "f02d88b27e",
-   "title": "IPL 2027 Delhi Capitals trade news Yashasvi Jaiswal trade stalls KL Rahul emerges as DC captaincy frontrunner",
+   "title": "Jaiswal trade stalls, Rahul emerges as DC captaincy frontrunner",
    "by": "Cricbuzz",
    "status": "reported",
    "teams": [
     "DC"
    ],
-   "firstSeen": "2026-12-10T16:54:41Z",
-   "lastUpdate": "2026-12-10T16:55:19Z",
+   "firstSeen": "2026-12-11T05:40:18Z",
+   "lastUpdate": "2026-12-11T05:40:18Z",
    "publishers": 1,
    "sources": [
     {
      "name": "Cricbuzz",
-     "site": "m.cricbuzz.com",
-     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNSlhyQTJvVVlILVpZSEw0aWQ0cjVhVUVYcFo1S0QyQzFJTGxKUm1uWXZaUk9nVmJUR2p3T1puSlAxdmlRYjI1UEY3RlhMaVZyUkU0ZUhqT01NOE9aMTBIa2xZaHJsMWU4MlJQNEdvZkJMdVliU1ZxS3k2Mzl6TWpjZmt3ZFZkT2pQYVM3c3V4aGVrMVZXSE5mQ19LOVEwVTY4UE1vUTd4RVk?oc=5",
-     "title": "IPL 2027 Delhi Capitals trade news Yashasvi Jaiswal trade stalls KL Rahul emerges as DC captaincy frontrunner",
-     "time": "2026-12-10T16:55:19Z"
+     "site": "cricbuzz.com",
+     "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxNbU9TOEhmR1hWVlJleEZQaHdJdzk3NHR1WUdMZ2c2YzY5UjljbzRSNVdKWER6VGVtU2VrMWpaQzVtcndmRU1BNEY2OXh5TmlvZ3NRX2pJdG5iVWdTRkx3Qk4xdjI5TUx4TkMxN25YaUhIdHN4V1p3Q1pBVE5NN0FKYlpGZWF4ZC1YcWxueVkzRUROMFZTNjE2MW0tRXRodmloRVJUQ2pJMkNnaldLaEVrSUcxbUNqSGxmZFgwOE8xb0xTRjFZbDRISkF3bV9FLUk0YWo3ekVEVWJjdzhVdlJvNV9jWDNTV3ZDM3dmMjQyY1ZwdlZIOUZiNnFR?oc=5",
+     "title": "Jaiswal trade stalls, Rahul emerges as DC captaincy frontrunner",
+     "time": "2026-12-11T05:40:18Z"
     }
    ]
   },
@@ -100,29 +250,6 @@
      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPZHFOaThvMkRwaGlVc0pxdXFDMjh2eEd6b3FGX1J1ekZ5VlRBVXc1NGJpXzVBWUE3alBuMEk3anMyZzBOaEUtTnVTaUl1LWl0UmlsTE5vRGlBR2dycWJhVktVX3R6RmVPV0xZM2Q3cjFVQnBmZ2ZzaE9qOGh3c2p0cTJJWnBYYVJrcWZkb2w1aFlyMjVQb3l3elZSM1Z1SUpZcUZFblJiTFNTdHI4NTNlei1tT2FuTEYyN0E?oc=5",
      "title": "IPL 2027 - Chatter - Why did the Yashasvi Jaiswal trade talks fall through",
      "time": "2026-12-10T08:00:00Z"
-    }
-   ]
-  },
-  {
-   "id": "3313fa441b",
-   "title": "IPL 2027: Who can Delhi Capitals buy at the auction?",
-   "by": "Cricbuzz",
-   "status": "analysis",
-   "teams": [
-    "KKR",
-    "LSG",
-    "DC"
-   ],
-   "firstSeen": "2026-12-09T17:02:02Z",
-   "lastUpdate": "2026-12-10T03:54:00Z",
-   "publishers": 1,
-   "sources": [
-    {
-     "name": "Cricbuzz",
-     "site": "cricbuzz.com",
-     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPeWhjQjZndTNmRVBpNnpaWTFwYjRhVm5MMVBJcXBBMzloZUFNUHJaRVoxZTc1UFotOFR0SndGeUlNdDZ3U1hjaHU4R2h2RS1fZmQ4SGJHOG1ja3A3QmNYS3RzMDBwYjE4MWZjU3hiQmdEY1pOc1kyQUF3dkN3b0d5ck1pRnVjS1p1Z0pJZlRkbzZ0dWcxbzNoSkNvdnA?oc=5",
-     "title": "IPL 2027: Who can Delhi Capitals buy at the auction?",
-     "time": "2026-12-10T03:54:00Z"
     }
    ]
   },
@@ -408,25 +535,6 @@
      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxONE9mN3FJeGNybmJveFdHNC0zOGFWcWpTMDdOVFRrREV3WXBOTFRDaUF5X1o1aGMxNE5Db1FZbEFMV1RmOE5fMmZEbVYza0t2R3pmVkVnM0s0alVJaXNrTUtmWnJzX0E5ZDhEd0hkQUU1ZGNhRkZvV1Q3bFBTcm8zLW9jNmNfQkdmNDJ3TE1uQS1ucml2eVVEdWc0UnBJZF9hRkNIVHFWVlQ2dkpjdmRZd1d2dlBaQ3QtUXRfRzBRUWlfczYwTXg3dkhXcXN6TDdTTWpOQ0x6Yw?oc=5",
      "title": "BCCI to hold IPL stakeholders' meeting in Goa on Dec 15; to fete Jay Shah",
      "time": "2026-12-07T16:16:45Z"
-    }
-   ]
-  },
-  {
-   "id": "e924d983fe",
-   "title": "IPL 2027 - 'I'd expect Marco Jansen to be back in the IPL,' says Faf du Plessis",
-   "by": "ESPNcricinfo",
-   "status": "reported",
-   "teams": [],
-   "firstSeen": "2026-12-06T08:00:00Z",
-   "lastUpdate": "2026-12-06T08:00:00Z",
-   "publishers": 1,
-   "sources": [
-    {
-     "name": "ESPNcricinfo",
-     "site": "cricinfo.com",
-     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOQkpmMllqVWVxWFV3VFY1c1ZHbmVjby1yejZDOExjcE1JOVc3dUlxY0pzUWgxdWtHZFgxVERmU1hxVU9qWXhCZXRUdGlkWVRCNllad3lIOXI3MDIxTHBGaXVKLVpZanBITGJNUmpkMmNJLWdGT1JucmZUdllGZ2xoZWsxRFVMdDItN29DbGJ3Wmc4THQ4YUtUSEFCQzBhUDZaMEtNa2ZUY0g2cHZwNGdPYUZhODgtdWJKclZwSVl0Zw?oc=5",
-     "title": "IPL 2027 - 'I'd expect Marco Jansen to be back in the IPL,' says Faf du Plessis",
-     "time": "2026-12-06T08:00:00Z"
     }
    ]
   }
