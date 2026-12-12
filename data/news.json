@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-12T07:55:54Z",
+ "generatedAt": "2026-12-12T11:49:21Z",
  "windowDays": 5,
  "counts": {
+  "unconfirmed": 2,
   "analysis": 3,
-  "unconfirmed": 1,
   "reported": 17,
   "official": 2
  },
@@ -46,6 +46,25 @@
  ],
  "stories": [
   {
+   "id": "7f50e671bb",
+   "title": "Chatter: Who will get the highest bid at the 2027 IPL auction?",
+   "by": "ESPNcricinfo",
+   "status": "unconfirmed",
+   "teams": [],
+   "firstSeen": "2026-12-12T08:00:00Z",
+   "lastUpdate": "2026-12-12T08:00:00Z",
+   "publishers": 1,
+   "sources": [
+    {
+     "name": "ESPNcricinfo",
+     "site": "cricinfo.com",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNTEZSTjYweHJ5MG02UWhjV1VTQ1hzeE1vVnNmak9aWl8wX2k3ak9HZ19sVjZuSDA2b0cxOXlITm1fOGtVVGNfeHZySlV3cDdSbjVkNDdhY0N6blFlM0tuVEI0RWt6TkdhSDc2bDZ5cy14b3F2WXlkeDNsNHVnSzdNSE1QaTR5N0FtRE1DYlVkenN6SnNHY0I5V0RXclF3YUQtWUE?oc=5",
+     "title": "Chatter: Who will get the highest bid at the 2027 IPL auction?",
+     "time": "2026-12-12T08:00:00Z"
+    }
+   ]
+  },
+  {
    "id": "e90c09d555",
    "title": "IPL Auction 2027: What the teams need",
    "by": "Cricbuzz",
@@ -68,6 +87,32 @@
      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOYWJ1VDQ0cVNMdmoxQTdwajhBVlhTWFZ0OEJaQ2tsTXR2M1ZTQVFLeEZSVDlILWd0OS1ETWx3dzc1b0Mzb3VxLTIyMEF3S0lzTy0yOWZ0NE9RUmVKTFNyM2oyS0RnNTludm5kMVoxSnlDOHRNYnVla2VWR1BoUEVudkh6XzNQVUR6RFByLVhJdUJjaUp4cElUZQ?oc=5",
      "title": "IPL Auction 2027: What the teams need",
      "time": "2026-12-12T03:33:45Z"
+    }
+   ]
+  },
+  {
+   "id": "3313fa441b",
+   "title": "IPL 2027: Who can Gujarat Titans buy at the auction?",
+   "by": "Cricbuzz",
+   "status": "analysis",
+   "teams": [
+    "KKR",
+    "LSG",
+    "RR",
+    "DC",
+    "PBKS",
+    "GT"
+   ],
+   "firstSeen": "2026-12-09T17:02:02Z",
+   "lastUpdate": "2026-12-12T00:37:50Z",
+   "publishers": 1,
+   "sources": [
+    {
+     "name": "Cricbuzz",
+     "site": "cricbuzz.com",
+     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOaWNWblVFd2YxSkdlaG9UQjg2c0JZZFRPVjVrcFdobGtLVDlNTDE3WmlzWVB2VlUyVmV1UDIzOTVBbkVESWUyMGNUY19aa1p0azRXd1pyLUZkSFNmWkxTV1oxT29DcWR3bE9uQWtVUnl6YXZRZFEtMl9mSFVHbmtLY1VIMlpNa2FNdGZlcE50c1RmMjhDM1psMTEyMko?oc=5",
+     "title": "IPL 2027: Who can Gujarat Titans buy at the auction?",
+     "time": "2026-12-12T00:37:50Z"
     }
    ]
   },
@@ -106,31 +151,6 @@
      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOU3dac3lhNHlCMnp6NFNlLVNaOU8yWEJTZTlKVHVRS3dxaWEyQy1OYTRpNHBjb05PWFJqYmVRcmZwY1UzXzlQUGhBUUFNMmxYVFJUQzZYRDRlX09GZzEwVUh6OEFiNnRxOUZrME9qc1dSQ1V4c29VVlJDSnVqOTFxR1Q3YmNPZld6MUwxS09ndWljTWFOMm90SDlkZ1Q5YklhWWstR3F4TWJFRFZvOGdBSXE1bl85a1paNWfSAcsBQVVfeXFMTldMbkEtR3VwY2owbnBhNmxETXlnMVIxY25Sd0ZCQkRJSzAxSV9oU1lZMjhjaml1c0l6VE5Vd2dWbVVIR2Q4TkNHWG90eGZKczFtREwzMUZ6dlFVTzF3VHVBR196RzVvR3BXZGFoTmhyVVo5VXNMNnZyTU1MX2Zya0NMdy1hRWpyRDJJNXJaNzBEV3ZQOWk4aWIta0MzMlhTeW0zWnpaN3dHSU9wM0tLRzVoY3dTMUZQRklQeUQ1cjJ0NVp2UXdXSXB1NFk?oc=5",
      "title": "IPL 2027 auction: Stokes, Hope, Avesh among players set for big bids",
      "time": "2026-12-11T18:03:00Z"
-    }
-   ]
-  },
-  {
-   "id": "3313fa441b",
-   "title": "IPL 2027: Who can PBKS buy at the auction?",
-   "by": "Cricbuzz",
-   "status": "analysis",
-   "teams": [
-    "KKR",
-    "LSG",
-    "RR",
-    "DC",
-    "PBKS"
-   ],
-   "firstSeen": "2026-12-09T17:02:02Z",
-   "lastUpdate": "2026-12-11T14:09:59Z",
-   "publishers": 1,
-   "sources": [
-    {
-     "name": "Cricbuzz",
-     "site": "cricbuzz.com",
-     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPeHFYNV9CVDhhT09TaWlOb2JNeVR1QS1ZTElvTmUzcmN4U096ODlpamRmUGpVbHV6anJjUG1kVTFBX1JNQVZqZlM2OWw5dURjWEF2SU56LWdkb3NBM0drOFA4Wmt3bXVDLVFzYUtCSFdGWjc4eWdjbHhsS1VJbi1FRHlwLUY0N0lJMWhEMnQ0UzE?oc=5",
-     "title": "IPL 2027: Who can PBKS buy at the auction?",
-     "time": "2026-12-11T14:09:59Z"
     }
    ]
   },
