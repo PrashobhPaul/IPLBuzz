@@ -1,4 +1,4 @@
-import os, sys, unittest
+import json, os, sys, unittest
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_videos as V
 
@@ -52,6 +52,103 @@ class Videos(unittest.TestCase):
         calls = []
         V.merge(prev, V.parse_feed(FEED), [], classify=lambda vid: calls.append(vid) or False)
         self.assertEqual(calls, ["BBBBBBBBBBB"])
+
+
+FIX = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tests", "fixtures", "videos")
+PLAYLIST = "PLeT46Z_hmRTcZQV8bheduhlNOVP2CZBS3"
+
+
+def fixture(name):
+    return open(os.path.join(FIX, name), encoding="utf-8").read()
+
+
+class Playlist(unittest.TestCase):
+    """Real pages read from YouTube by a GitHub runner on 12 Dec 2026 (tests/fixtures/videos). Opaque tokens and
+    links were dropped and the Unlisted videos' ids replaced (AAAAAAAAAA1..3), so nothing unreleased can be found."""
+
+    def test_the_playlist_is_found_by_its_name(self):
+        page = fixture("channel-playlists.html")
+        self.assertEqual(V.find_playlist(page, "OverlytiX"), PLAYLIST)
+        self.assertEqual(V.find_playlist(page, "overlytix"), PLAYLIST)
+        self.assertIsNone(V.find_playlist(page, "Cricket"))
+
+    def test_members_are_read_from_the_real_page(self):
+        page = V.playlist_members(fixture("playlist.html"))
+        self.assertEqual([m["id"] for m in page["members"]], ["AAAAAAAAAA1", "AAAAAAAAAA2", "AAAAAAAAAA3"])
+        self.assertEqual({m["kind"] for m in page["members"]}, {"short"})
+        self.assertEqual(page["members"][0]["title"], "GG vs IPL Teams")   # hashtags are not part of the title
+        self.assertEqual(page["hidden"], 2)                                # the two private, scheduled Shorts
+        self.assertFalse(page["more"])
+
+    def test_a_page_without_playlist_data_is_a_failed_read(self):
+        self.assertIsNone(V.playlist_members("<html><body>Before you continue to YouTube</body></html>"))
+
+    def test_unlisted_and_private_videos_are_not_public(self):
+        d = V.video_details(fixture("watch-unlisted.html"))
+        self.assertFalse(d["public"])
+        self.assertEqual(d["published"], "2026-12-11T19:27:39+00:00")       # YouTube's Pacific time, as UTC
+        self.assertEqual((d["title"], d["length"]), ("GG vs IPL Teams", 48))
+        self.assertEqual(V.video_details(fixture("watch-private.html")), {"public": False})
+
+    def test_a_public_video_is_public(self):
+        d = V.video_details(fixture("watch-unlisted.html").replace('"isUnlisted":true', '"isUnlisted":false'))
+        self.assertTrue(d["public"])
+
+    def details(self, public=(), unlisted=()):
+        def of(vid):
+            if vid in public or vid in unlisted:
+                return {"public": vid in public, "title": "Video " + vid[-1], "published": f"2026-12-1{vid[-1]}T07:30:00+00:00", "length": 48}
+            return {"public": False}
+        return of
+
+    def test_only_public_members_are_listed(self):
+        page = V.playlist_members(fixture("playlist.html"))
+        listed, waiting = V.from_playlist([], page, self.details(public={"AAAAAAAAAA1"}, unlisted={"AAAAAAAAAA2"}))
+        self.assertEqual([v["id"] for v in listed], ["AAAAAAAAAA1"])
+        self.assertEqual(listed[0]["kind"], "short")
+        self.assertEqual(waiting, 2)
+        listed, _ = V.from_playlist([], page, self.details(public={"AAAAAAAAAA1"}, unlisted={"AAAAAAAAAA2"}), include_unlisted=True)
+        self.assertEqual([v["id"] for v in listed], ["AAAAAAAAAA1", "AAAAAAAAAA2"])
+
+    def test_waiting_videos_never_reach_the_public_file(self):
+        page = V.playlist_members(fixture("playlist.html"))
+        listed, _ = V.from_playlist([], page, self.details(public={"AAAAAAAAAA3"}, unlisted={"AAAAAAAAAA1"}))
+        out = json.dumps(V.merge([], listed, [], classify=None))
+        self.assertIn("AAAAAAAAAA3", out)
+        self.assertNotIn("AAAAAAAAAA1", out)
+        self.assertNotIn("AAAAAAAAAA2", out)
+
+    def test_a_video_already_listed_is_not_looked_up_again(self):
+        page = V.playlist_members(fixture("playlist.html"))
+        prev = [{"id": "AAAAAAAAAA1", "title": "Known", "published": "2026-12-13T07:30:00+00:00", "kind": "short"}]
+        calls = []
+        listed, _ = V.from_playlist(prev, page, lambda vid: calls.append(vid) or {"public": False})
+        self.assertEqual(calls, ["AAAAAAAAAA2", "AAAAAAAAAA3"])
+        self.assertEqual(listed[0]["title"], "Known")
+
+    def test_a_video_taken_out_of_the_playlist_leaves_the_app(self):
+        page = V.playlist_members(fixture("playlist.html"))
+        prev = [{"id": "AAAAAAAAAA1", "title": "In", "published": "2026-12-13T07:30:00+00:00", "kind": "short"},
+                {"id": "ZZZZZZZZZZ9", "title": "Out", "published": "2026-12-12T07:30:00+00:00", "kind": "short"}]
+        self.assertEqual([v["id"] for v in V.only_members(prev, page)], ["AAAAAAAAAA1"])
+
+    def test_poster_is_copied_once_as_a_small_webp(self):
+        try:
+            from PIL import Image
+        except ImportError:
+            self.skipTest("Pillow is not installed")
+        import io, tempfile
+        buf = io.BytesIO(); Image.new("RGB", (1080, 1920), (20, 40, 110)).save(buf, "JPEG")
+        calls, real = [], V.fetch
+        V.fetch = lambda url, tries=3, binary=False: calls.append(url) or buf.getvalue()
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                self.assertEqual(V.poster_from_youtube("AAAAAAAAAA1", "short", d), "videos/posters/AAAAAAAAAA1.webp")
+                self.assertEqual(Image.open(os.path.join(d, "AAAAAAAAAA1.webp")).size, (360, 640))
+                V.poster_from_youtube("AAAAAAAAAA1", "short", d)
+        finally:
+            V.fetch = real
+        self.assertEqual(calls, ["https://i.ytimg.com/vi/AAAAAAAAAA1/oardefault.jpg"])
 
 
 if __name__ == "__main__":

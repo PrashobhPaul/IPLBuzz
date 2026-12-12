@@ -1,5 +1,7 @@
 {
- "_how": "The channel is DataScience with Prashobh (@PrashobhsWorld), which also carries data-science videos. Only uploads whose title or description contains the word in `only` are listed in the app; the upload kit's description already includes it. Leave channelId empty to list videos only by hand in videos-manual.json.",
+ "_how": "The app lists the videos in the channel's OverlytiX playlist (owner, 12 Dec 2026): add a Short to that playlist on YouTube and it appears in the app once it is public; take it out and it leaves the app. Unlisted and private (scheduled) videos wait until they go public. playlistId may be left empty: the playlist is then found by its name on the channel. channelId and only are used only when no playlist is set: the channel's public feed, filtered by that word.",
  "channelId": "UCx2Ji-ODCV69vtI52SkiOgA",
+ "playlist": "OverlytiX",
+ "playlistId": "PLeT46Z_hmRTcZQV8bheduhlNOVP2CZBS3",
  "only": "overlytix"
 }

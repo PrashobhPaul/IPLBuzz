@@ -31,7 +31,7 @@ ACTIVE = {"queued", "in_progress", "waiting", "pending", "requested"}
 JOBS = [
     ("news.yml", {"every": 30}),
     ("expert-talk.yml", {"every": 30}),
-    ("videos.yml", {"every": 180}),
+    ("videos.yml", {"every": 60}),
     ("build-seasons.yml", {"daily": (2, 0)}),
     ("build-data.yml", {"weekly": (0, 1, 30)}),
 ]
