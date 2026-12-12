@@ -1,0 +1,760 @@
+{
+ "errors": [],
+ "checks": [
+  {
+   "name": "phone home banner",
+   "ok": true
+  },
+  {
+   "name": "phone home: data refreshed stamp",
+   "ok": true
+  },
+  {
+   "name": "phone home: stamp shows the newest data time",
+   "ok": true
+  },
+  {
+   "name": "phone footer disclaimer",
+   "ok": true
+  },
+  {
+   "name": "phone loading screen: gone once the app is ready",
+   "ok": true
+  },
+  {
+   "name": "phone loading: no placeholder left on home",
+   "ok": true
+  },
+  {
+   "name": "phone home: only our own images",
+   "ok": true
+  },
+  {
+   "name": "phone home: news strip shows stories",
+   "ok": true
+  },
+  {
+   "name": "phone news: stories listed",
+   "ok": true
+  },
+  {
+   "name": "phone news: every publisher is on the trusted list",
+   "ok": true
+  },
+  {
+   "name": "phone news: every headline links out to a publisher",
+   "ok": true
+  },
+  {
+   "name": "phone news: every story carries a label",
+   "ok": true
+  },
+  {
+   "name": "phone news: latest tab leaves analysis out",
+   "ok": true
+  },
+  {
+   "name": "phone news: stamp says when news was checked",
+   "ok": true
+  },
+  {
+   "name": "phone news: other publishers open on tap",
+   "ok": true
+  },
+  {
+   "name": "phone news: unconfirmed tab shows only unconfirmed",
+   "ok": true
+  },
+  {
+   "name": "phone news: team filter keeps only that team",
+   "ok": true
+  },
+  {
+   "name": "phone news: only our own images",
+   "ok": true
+  },
+  {
+   "name": "phone back: at Home again after the Home button",
+   "ok": true
+  },
+  {
+   "name": "phone back: switching sections does not pile up history",
+   "ok": true
+  },
+  {
+   "name": "phone back: a match is one step deeper",
+   "ok": true
+  },
+  {
+   "name": "phone back: Back from a match returns to Matches",
+   "ok": true
+  },
+  {
+   "name": "phone back: Back from a section returns Home",
+   "ok": true
+  },
+  {
+   "name": "phone back: Forward reopens the same match",
+   "ok": true
+  },
+  {
+   "name": "phone back: the in-page Back button steps back, not forward",
+   "ok": true
+  },
+  {
+   "name": "phone back: Home button unwinds to the first entry",
+   "ok": true
+  },
+  {
+   "name": "phone tabs: bar shown, top buttons hidden",
+   "ok": true
+  },
+  {
+   "name": "phone tabs: News tab opens News and lights up",
+   "ok": true
+  },
+  {
+   "name": "phone tabs: More opens the sheet",
+   "ok": true
+  },
+  {
+   "name": "phone tabs: Stats opens from the sheet, sheet closes, More stays lit",
+   "ok": true
+  },
+  {
+   "name": "phone tabs: Videos entry hidden while there are no videos",
+   "ok": true
+  },
+  {
+   "name": "phone tabs: chat button sits above the bar",
+   "ok": true
+  },
+  {
+   "name": "phone refresh: the button is on the page",
+   "ok": true
+  },
+  {
+   "name": "phone fonts: served by the app itself",
+   "ok": true
+  },
+  {
+   "name": "phone footer: Android download offered on the web",
+   "ok": true
+  },
+  {
+   "name": "phone analyst: not loaded until it is opened",
+   "ok": true
+  },
+  {
+   "name": "phone analyst: a file that failed to load is tried again on the next question",
+   "ok": true
+  },
+  {
+   "name": "phone analyst: a first name finds the player and his figures",
+   "ok": true
+  },
+  {
+   "name": "phone analyst: a misspelt news question gets the trade stories, not a stock line",
+   "ok": true
+  },
+  {
+   "name": "phone analyst: player against a team is worked out from the scorecards",
+   "ok": true
+  },
+  {
+   "name": "phone analyst: team purse comes from the auction file",
+   "ok": true
+  },
+  {
+   "name": "phone analyst: an earlier season comes from the history files",
+   "ok": true
+  },
+  {
+   "name": "phone analyst: career records are held from 2008",
+   "ok": true
+  },
+  {
+   "name": "phone analyst: another season's scorecards load on demand",
+   "ok": true
+  },
+  {
+   "name": "phone analyst: dismissals are read from the scorecard lines",
+   "ok": true
+  },
+  {
+   "name": "phone analyst: expert talk is credited and marked as discussion",
+   "ok": true
+  },
+  {
+   "name": "phone analyst: nonsense is declined, with suggestions",
+   "ok": true
+  },
+  {
+   "name": "phone analyst: typed markup never comes back as markup",
+   "ok": true
+  },
+  {
+   "name": "phone analyst: an answer takes well under a second",
+   "ok": true
+  },
+  {
+   "name": "phone analyst: the window is solid, not see-through",
+   "ok": true
+  },
+  {
+   "name": "phone analyst: a typed question is answered in the window, markup stays text",
+   "ok": true
+  },
+  {
+   "name": "phone analyst: the scorecard button opens the match and closes the window",
+   "ok": true
+  },
+  {
+   "name": "phone analyst: nothing was sent to another host",
+   "ok": true
+  },
+  {
+   "name": "phone auction rows=10",
+   "ok": true
+  },
+  {
+   "name": "phone pool rows=15",
+   "ok": true
+  },
+  {
+   "name": "phone fair prices: refresh stamp",
+   "ok": true
+  },
+  {
+   "name": "phone fair prices: top rows priced",
+   "ok": true
+  },
+  {
+   "name": "phone fair prices: 10 team target cards",
+   "ok": true
+  },
+  {
+   "name": "phone fair prices: how-it-works note",
+   "ok": true
+  },
+  {
+   "name": "phone fair prices: sort by value",
+   "ok": true
+  },
+  {
+   "name": "phone MI retained=16",
+   "ok": true
+  },
+  {
+   "name": "phone MI players with career stats",
+   "ok": true,
+   "value": 26
+  },
+  {
+   "name": "phone report 2025 team cards=10",
+   "ok": true
+  },
+  {
+   "name": "phone report 2025 steals and busts",
+   "ok": true
+  },
+  {
+   "name": "phone report 2025 DC: Harry Brook replaced, not graded",
+   "ok": true
+  },
+  {
+   "name": "phone report 2025 CSK: Ruturaj Gaikwad partial season",
+   "ok": true
+  },
+  {
+   "name": "phone report 2026 team cards=10",
+   "ok": true
+  },
+  {
+   "name": "phone report 2026 KKR buys listed",
+   "ok": true
+  },
+  {
+   "name": "phone back to live auction tab",
+   "ok": true
+  },
+  {
+   "name": "phone tracker pre: countdown + 10 teams + what to watch",
+   "ok": true
+  },
+  {
+   "name": "phone tracker pre: updated stamp",
+   "ok": true
+  },
+  {
+   "name": "phone tracker live: header + 10 latest sales",
+   "ok": true
+  },
+  {
+   "name": "phone tracker live: newest sale first",
+   "ok": true
+  },
+  {
+   "name": "phone tracker live: verdicts (bargain, fair, overpaid)",
+   "ok": true
+  },
+  {
+   "name": "phone tracker live: unsold list",
+   "ok": true
+  },
+  {
+   "name": "phone tracker live: cache-busted fetch",
+   "ok": true
+  },
+  {
+   "name": "phone tracker live: show all sales",
+   "ok": true
+  },
+  {
+   "name": "phone tracker live: DC buys incl. hand-entered + official purse flag",
+   "ok": true
+  },
+  {
+   "name": "phone tracker: feed-error banner keeps last good data",
+   "ok": true
+  },
+  {
+   "name": "phone auction: data refreshed stamp",
+   "ok": true
+  },
+  {
+   "name": "phone auction: only our own images",
+   "ok": true
+  },
+  {
+   "name": "phone history seasons=19",
+   "ok": true
+  },
+  {
+   "name": "phone history: data refreshed stamp",
+   "ok": true
+  },
+  {
+   "name": "phone history: only our own images",
+   "ok": true
+  },
+  {
+   "name": "phone 2025 season loaded",
+   "ok": true
+  },
+  {
+   "name": "phone back to 2026",
+   "ok": true
+  },
+  {
+   "name": "phone matches: data refreshed stamp",
+   "ok": true
+  },
+  {
+   "name": "phone matches: only our own images",
+   "ok": true
+  },
+  {
+   "name": "phone stats: data refreshed stamp",
+   "ok": true
+  },
+  {
+   "name": "phone stats: only our own images",
+   "ok": true
+  },
+  {
+   "name": "phone teams: data refreshed stamp",
+   "ok": true
+  },
+  {
+   "name": "phone teams: only our own images",
+   "ok": true
+  },
+  {
+   "name": "phone player avatars drawn",
+   "ok": true,
+   "value": 147
+  },
+  {
+   "name": "desktop home banner",
+   "ok": true
+  },
+  {
+   "name": "desktop home: data refreshed stamp",
+   "ok": true
+  },
+  {
+   "name": "desktop home: stamp shows the newest data time",
+   "ok": true
+  },
+  {
+   "name": "desktop footer disclaimer",
+   "ok": true
+  },
+  {
+   "name": "desktop loading screen: gone once the app is ready",
+   "ok": true
+  },
+  {
+   "name": "desktop loading: no placeholder left on home",
+   "ok": true
+  },
+  {
+   "name": "desktop home: only our own images",
+   "ok": true
+  },
+  {
+   "name": "desktop home: news strip shows stories",
+   "ok": true
+  },
+  {
+   "name": "desktop news: stories listed",
+   "ok": true
+  },
+  {
+   "name": "desktop news: every publisher is on the trusted list",
+   "ok": true
+  },
+  {
+   "name": "desktop news: every headline links out to a publisher",
+   "ok": true
+  },
+  {
+   "name": "desktop news: every story carries a label",
+   "ok": true
+  },
+  {
+   "name": "desktop news: latest tab leaves analysis out",
+   "ok": true
+  },
+  {
+   "name": "desktop news: stamp says when news was checked",
+   "ok": true
+  },
+  {
+   "name": "desktop news: other publishers open on tap",
+   "ok": true
+  },
+  {
+   "name": "desktop news: unconfirmed tab shows only unconfirmed",
+   "ok": true
+  },
+  {
+   "name": "desktop news: team filter keeps only that team",
+   "ok": true
+  },
+  {
+   "name": "desktop news: only our own images",
+   "ok": true
+  },
+  {
+   "name": "desktop back: at Home again after the Home button",
+   "ok": true
+  },
+  {
+   "name": "desktop back: switching sections does not pile up history",
+   "ok": true
+  },
+  {
+   "name": "desktop back: a match is one step deeper",
+   "ok": true
+  },
+  {
+   "name": "desktop back: Back from a match returns to Matches",
+   "ok": true
+  },
+  {
+   "name": "desktop back: Back from a section returns Home",
+   "ok": true
+  },
+  {
+   "name": "desktop back: Forward reopens the same match",
+   "ok": true
+  },
+  {
+   "name": "desktop back: the in-page Back button steps back, not forward",
+   "ok": true
+  },
+  {
+   "name": "desktop back: Home button unwinds to the first entry",
+   "ok": true
+  },
+  {
+   "name": "desktop: no tab bar, top navigation shown",
+   "ok": true
+  },
+  {
+   "name": "desktop refresh: the button is on the page",
+   "ok": true
+  },
+  {
+   "name": "desktop fonts: served by the app itself",
+   "ok": true
+  },
+  {
+   "name": "desktop footer: Android download offered on the web",
+   "ok": true
+  },
+  {
+   "name": "desktop analyst: not loaded until it is opened",
+   "ok": true
+  },
+  {
+   "name": "desktop analyst: a file that failed to load is tried again on the next question",
+   "ok": true
+  },
+  {
+   "name": "desktop analyst: a first name finds the player and his figures",
+   "ok": true
+  },
+  {
+   "name": "desktop analyst: a misspelt news question gets the trade stories, not a stock line",
+   "ok": true
+  },
+  {
+   "name": "desktop analyst: player against a team is worked out from the scorecards",
+   "ok": true
+  },
+  {
+   "name": "desktop analyst: team purse comes from the auction file",
+   "ok": true
+  },
+  {
+   "name": "desktop analyst: an earlier season comes from the history files",
+   "ok": true
+  },
+  {
+   "name": "desktop analyst: career records are held from 2008",
+   "ok": true
+  },
+  {
+   "name": "desktop analyst: another season's scorecards load on demand",
+   "ok": true
+  },
+  {
+   "name": "desktop analyst: dismissals are read from the scorecard lines",
+   "ok": true
+  },
+  {
+   "name": "desktop analyst: expert talk is credited and marked as discussion",
+   "ok": true
+  },
+  {
+   "name": "desktop analyst: nonsense is declined, with suggestions",
+   "ok": true
+  },
+  {
+   "name": "desktop analyst: typed markup never comes back as markup",
+   "ok": true
+  },
+  {
+   "name": "desktop analyst: an answer takes well under a second",
+   "ok": true
+  },
+  {
+   "name": "desktop analyst: the window is solid, not see-through",
+   "ok": true
+  },
+  {
+   "name": "desktop analyst: a typed question is answered in the window, markup stays text",
+   "ok": true
+  },
+  {
+   "name": "desktop analyst: the scorecard button opens the match and closes the window",
+   "ok": true
+  },
+  {
+   "name": "desktop analyst: nothing was sent to another host",
+   "ok": true
+  },
+  {
+   "name": "desktop auction rows=10",
+   "ok": true
+  },
+  {
+   "name": "desktop pool rows=15",
+   "ok": true
+  },
+  {
+   "name": "desktop fair prices: refresh stamp",
+   "ok": true
+  },
+  {
+   "name": "desktop fair prices: top rows priced",
+   "ok": true
+  },
+  {
+   "name": "desktop fair prices: 10 team target cards",
+   "ok": true
+  },
+  {
+   "name": "desktop fair prices: how-it-works note",
+   "ok": true
+  },
+  {
+   "name": "desktop fair prices: sort by value",
+   "ok": true
+  },
+  {
+   "name": "desktop MI retained=16",
+   "ok": true
+  },
+  {
+   "name": "desktop MI players with career stats",
+   "ok": true,
+   "value": 26
+  },
+  {
+   "name": "desktop report 2025 team cards=10",
+   "ok": true
+  },
+  {
+   "name": "desktop report 2025 steals and busts",
+   "ok": true
+  },
+  {
+   "name": "desktop report 2025 DC: Harry Brook replaced, not graded",
+   "ok": true
+  },
+  {
+   "name": "desktop report 2025 CSK: Ruturaj Gaikwad partial season",
+   "ok": true
+  },
+  {
+   "name": "desktop report 2026 team cards=10",
+   "ok": true
+  },
+  {
+   "name": "desktop report 2026 KKR buys listed",
+   "ok": true
+  },
+  {
+   "name": "desktop back to live auction tab",
+   "ok": true
+  },
+  {
+   "name": "desktop tracker pre: countdown + 10 teams + what to watch",
+   "ok": true
+  },
+  {
+   "name": "desktop tracker pre: updated stamp",
+   "ok": true
+  },
+  {
+   "name": "desktop tracker live: header + 10 latest sales",
+   "ok": true
+  },
+  {
+   "name": "desktop tracker live: newest sale first",
+   "ok": true
+  },
+  {
+   "name": "desktop tracker live: verdicts (bargain, fair, overpaid)",
+   "ok": true
+  },
+  {
+   "name": "desktop tracker live: unsold list",
+   "ok": true
+  },
+  {
+   "name": "desktop tracker live: cache-busted fetch",
+   "ok": true
+  },
+  {
+   "name": "desktop tracker live: show all sales",
+   "ok": true
+  },
+  {
+   "name": "desktop tracker live: DC buys incl. hand-entered + official purse flag",
+   "ok": true
+  },
+  {
+   "name": "desktop tracker live: auto-refresh after 60 s",
+   "ok": true
+  },
+  {
+   "name": "desktop tracker: feed-error banner keeps last good data",
+   "ok": true
+  },
+  {
+   "name": "desktop auction: data refreshed stamp",
+   "ok": true
+  },
+  {
+   "name": "desktop auction: only our own images",
+   "ok": true
+  },
+  {
+   "name": "desktop history seasons=19",
+   "ok": true
+  },
+  {
+   "name": "desktop history: data refreshed stamp",
+   "ok": true
+  },
+  {
+   "name": "desktop history: only our own images",
+   "ok": true
+  },
+  {
+   "name": "desktop 2025 season loaded",
+   "ok": true
+  },
+  {
+   "name": "desktop back to 2026",
+   "ok": true
+  },
+  {
+   "name": "desktop matches: data refreshed stamp",
+   "ok": true
+  },
+  {
+   "name": "desktop matches: only our own images",
+   "ok": true
+  },
+  {
+   "name": "desktop stats: data refreshed stamp",
+   "ok": true
+  },
+  {
+   "name": "desktop stats: only our own images",
+   "ok": true
+  },
+  {
+   "name": "desktop teams: data refreshed stamp",
+   "ok": true
+  },
+  {
+   "name": "desktop teams: only our own images",
+   "ok": true
+  },
+  {
+   "name": "desktop player avatars drawn",
+   "ok": true,
+   "value": 147
+  },
+  {
+   "name": "slow: brand mark is drawn before the logo artwork arrives",
+   "ok": true
+  },
+  {
+   "name": "slow: loading screen shows the logo",
+   "ok": true
+  },
+  {
+   "name": "slow: placeholders take over from the loading screen",
+   "ok": true
+  },
+  {
+   "name": "slow: season files were held back",
+   "ok": true,
+   "value": 9
+  },
+  {
+   "name": "slow: app takes over from the placeholders",
+   "ok": true
+  }
+ ],
+ "missing": [],
+ "optionalMissing": []
+}
