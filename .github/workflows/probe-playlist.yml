@@ -6,27 +6,27 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: Fetch watch pages, Shorts pages, thumbnails and feeds
-        run: |
-          mkdir out && cd out
-          BOT="Mozilla/5.0 (compatible; OverlytixVideos/1.0; +https://github.com/PrashobhPaul/OverlytiX)"
-          PL=PLeT46Z_hmRTcZQV8bheduhlNOVP2CZBS3
-          for id in TdfeXlIbTCU 7YKEUzRkuBY qU2og-E9XBM Ry_me1LGolY e1fGhNnFfd0; do
-            curl -sL -A "$BOT" -H "Accept-Language: en-US,en" "https://www.youtube.com/watch?v=$id" -o "watch-$id.html"
-            echo "$id watch $(wc -c < watch-$id.html)"
-            curl -s -o /dev/null -w "$id shorts-head %{http_code}\n" -I -A "$BOT" "https://www.youtube.com/shorts/$id"
-            curl -s -o "thumb-$id.jpg" -w "$id frame0 %{http_code} %{size_download}\n" "https://i.ytimg.com/vi/$id/frame0.jpg"
-            curl -s -o "oar-$id.jpg" -w "$id oardefault %{http_code} %{size_download}\n" "https://i.ytimg.com/vi/$id/oardefault.jpg"
-          done
-          for i in 1 2 3; do
-            curl -s -A "$BOT" -o "pl-feed-$i.xml" -w "playlist feed try $i: %{http_code}\n" "https://www.youtube.com/feeds/videos.xml?playlist_id=$PL"
-            curl -s -A "$BOT" -o "ch-feed-$i.xml" -w "channel feed try $i: %{http_code}\n" "https://www.youtube.com/feeds/videos.xml?channel_id=UCx2Ji-ODCV69vtI52SkiOgA"
-            sleep 20
-          done
-          curl -sL -A "$BOT" -H "Accept-Language: en-US,en" "https://www.youtube.com/playlist?list=$PL" -o playlist.html
-          echo "playlist $(wc -c < playlist.html)"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/checkout@v4
         with:
-          name: probe2
-          path: out
-          retention-days: 1
+          ref: claude/greatest-players
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --quiet pillow
+      - run: python scripts/test_build_videos.py
+      - name: The real run, public videos only (what the app will get)
+        run: python scripts/build_videos.py && python -c "import json;d=json.load(open('data/videos.json'));print('playlist',d.get('playlistId'),'feedOk',d['feedOk'],'items',len(d['items']))"
+      - name: Listing path check with Unlisted included (titles and dates only, no ids)
+        run: |
+          python - <<'EOF'
+          import sys, os, tempfile
+          sys.path.insert(0, "scripts"); import build_videos as V
+          page = V.playlist_members(V.fetch("https://www.youtube.com/playlist?list=PLeT46Z_hmRTcZQV8bheduhlNOVP2CZBS3"))
+          listed, waiting = V.from_playlist([], page, lambda vid: V.video_details(V.fetch("https://www.youtube.com/watch?v=" + vid)), include_unlisted=True)
+          print("members", len(page["members"]), "hidden", page["hidden"], "listed with unlisted", len(listed), "waiting", waiting)
+          for v in listed: print(" ", v["kind"], v["published"], v.get("length"), v["title"])
+          with tempfile.TemporaryDirectory() as d:
+              p = V.poster_from_youtube(listed[0]["id"], "short", d)
+              f = os.path.join(d, os.path.basename(p))
+              from PIL import Image; print("poster", Image.open(f).size, os.path.getsize(f), "bytes")
+          EOF
