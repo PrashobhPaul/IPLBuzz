@@ -102,14 +102,16 @@ def main():
             reg.update(d["info"].get("registry", {}).get("people", {}))
     people = {r["identifier"]: r for r in csv.DictReader(io.StringIO(fetch(PEOPLE_URL).decode("utf-8")))}
 
+    claimed = {v for k, v in to_cs.items()}                     # short names that already belong to a known full name
+
     def cs_name(name):
-        if name in reg:
-            return name
         if to_cs.get(name) in reg:
             return to_cs[name]
-        w = name.split()                                        # "Hardik Pandya" -> the one "H... Pandya" in the IPL register
-        hits = [k for k in reg if k.split()[-1] == w[-1] and k.split()[0][0] == w[0][0]]
-        return hits[0] if len(hits) == 1 else None
+        if name in reg:
+            return name
+        w = name.split()                                        # "Hardik Pandya" -> the one "H... Pandya" in the IPL register,
+        hits = [k for k in reg if k.split()[-1] == w[-1] and k.split()[0][0] == w[0][0] and k not in claimed]
+        return hits[0] if len(hits) == 1 else None              # never one claimed by someone else ("SA Yadav")
 
     rows, cid_of = {}, {}
     for name in sorted(names):

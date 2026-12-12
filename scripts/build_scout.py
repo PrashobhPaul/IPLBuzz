@@ -10,7 +10,7 @@ From Cricsheet's IPL ball-by-ball records (ODbL), for the 2025 and 2026 seasons:
                                           wickets exclude run-outs, retirements and obstructing
   teams    each team's 2026 batting run rate and bowling economy per phase, with its rank
            among the ten teams (1 = best: highest run rate, lowest economy)
-  last     for players with no 2025-26 IPL match: their last IPL season and its lines, so a
+  last     for players with no 2025-26 IPL match: their last two IPL seasons (from 2015), summed, so a
            player like Ben Stokes (last IPL 2023) is not invisible to the plans
 
 Keys are Cricsheet names (the history files use the same). Runs in GitHub Actions with the
@@ -99,13 +99,19 @@ def main():
     for s in SEASONS:
         for p, e in by[s].items():
             players.setdefault(p, {})[s] = e
-    last = {}
-    for s in sorted(by, key=int):
-        if s in SEASONS:
-            continue
+    last = {}                                                  # his last two IPL seasons before 2025, summed
+    for s in sorted((s for s in by if s not in SEASONS), key=int, reverse=True):
         for p, e in by[s].items():
-            if p not in players:
-                last[p] = dict(e, season=int(s))            # later seasons overwrite earlier ones
+            if p in players:
+                continue
+            if p not in last:
+                last[p] = dict(json.loads(json.dumps(e)), season=int(s), seasons=[int(s)])
+            elif len(last[p]["seasons"]) < 2:
+                x = last[p]
+                x["m"] += e["m"]; x["seasons"].append(int(s))
+                for side in ("bat", "bowl"):
+                    for ph in PHASES:
+                        x[side][ph] = [a + b for a, b in zip(x[side][ph], e[side][ph])]
     teams = {}
     for t, e in team.items():
         row = {}

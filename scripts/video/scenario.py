@@ -63,6 +63,9 @@ class World:
         self.role = self._roles()
         self.prices = self._prices()
         self.keys = set(self.scout["players"]) | set(self.scout["last"])
+        self._key = {}
+        self.claimed = set(self.to_show)                           # short names that belong to a known full name
+        self.manual = J("data/experts-manual.json").get("picks", [])
 
     def _roles(self):
         role = {}
@@ -88,15 +91,26 @@ class World:
         return out
 
     def key(self, name, team=None):
-        """The Cricsheet name for a player shown by his full name ("Hardik Pandya" -> "HH Pandya")."""
-        for k in (name, self.to_cs.get(name)):
-            if k and k in self.keys:
-                return k
-        w = name.split()
-        hits = [k for k in self.keys if k.split()[-1] == w[-1] and k.split()[0][0] == w[0][0]]
-        if len(hits) > 1 and team:
-            hits = [k for k in hits if any(e.get("team") == team for e in self.scout["players"].get(k, {}).values())] or hits
-        return hits[0] if len(hits) == 1 else None
+        """The Cricsheet name for a player shown by his full name ("Hardik Pandya" -> "HH Pandya"). A short name
+        already claimed by someone else ("SA Yadav" is Suryakumar Yadav) is never used, and for a player on the
+        auction list his 2026 IPL team (or none) must match the official list."""
+        if name in self._key:
+            return self._key[name]
+        k = next((k for k in (self.to_cs.get(name), name) if k and k in self.keys), None)
+        if not k:
+            w = name.split()
+            hits = [x for x in self.keys if x.split()[-1] == w[-1] and x.split()[0][0] == w[0][0]
+                    and self.to_show.get(x, name) == name and x not in self.claimed]
+            fl = self.final.get(name)
+            if fl is not None:
+                want = fl.get("ipl2026")
+                hits = [x for x in hits if (self.scout["players"].get(x, {}).get("2026", {}).get("team") == want) or
+                        (want is None and "2026" not in self.scout["players"].get(x, {}))]
+            if len(hits) > 1 and team:
+                hits = [x for x in hits if any(e.get("team") == team for e in self.scout["players"].get(x, {}).values() if isinstance(e, dict))] or hits
+            k = hits[0] if len(hits) == 1 else None
+        self._key[name] = k
+        return k
 
     def lines(self, name, team=None):
         """2025-26 batting and bowling by phase, summed; else his last IPL season (marked by 'last')."""
@@ -116,7 +130,11 @@ class World:
         return out
 
     def kind(self, name):
-        return self.styles.get(name, {}).get("bowl")
+        k = self.styles.get(name, {}).get("bowl")
+        if k:
+            return k
+        code = self.final.get(name, {}).get("setCode", "")      # the official list's set: FA/UF fast, SP/US spin
+        return "pace" if code[:2] in ("FA", "UF") else "spin" if code[:2] in ("SP", "US") else None
 
     def hand(self, name):
         return self.styles.get(name, {}).get("bat")
@@ -125,14 +143,20 @@ class World:
 def departures(W, code):
     """Everyone who played for the team in 2026 and is not in its 2027 squad (released, traded, retired)."""
     kept = {W.key(r["name"], code) or r["name"] for r in W.a["teams"][code]["retained"]}
-    out = []
+    full = {}                                                  # Cricsheet name -> the full name the official lists use
+    for c, t in W.a["teams"].items():
+        for r in t["retained"] + t["released"]:
+            k = W.key(r["name"], c)
+            if k:
+                full.setdefault(k, r["name"])
+    out, seen = [], set()
     for k, e in W.scout["players"].items():
         if e.get(SEASON, {}).get("team") == code and k not in kept and e[SEASON]["m"] > 0:
-            out.append(W.to_show.get(k, k))
-    rel = {r["name"] for r in W.a["teams"][code]["released"]}
-    for n in rel:                                              # released players who did not play in 2026 (Dhoni)
-        if n not in out and W.to_show.get(W.key(n, code) or "", n) not in out:
-            out.append(n)
+            out.append(full.get(k) or W.to_show.get(k, k)); seen.add(k)
+    for r in W.a["teams"][code]["released"]:                   # released players who did not play in 2026 (Dhoni)
+        k = W.key(r["name"], code)
+        if (k or r["name"]) not in seen:
+            out.append(r["name"]); seen.add(k or r["name"])
     return out
 
 
@@ -214,7 +238,7 @@ def analyse(W, code):
     for side, word in (("bat", "rr"), ("bowl", "econ")):
         for p in PH:
             r = ranks[f"{side}_{p}"]
-            score = (r["rank"] - 5.5) / 4.5 + 1.5 * share[side][p]
+            score = (r["rank"] - 5.5) / 4.5 + 2.0 * share[side][p]
             holes.append({"key": f"{side}_{p}", "side": side, "phase": p, "rank": r["rank"], "rate": r[word], "share": share[side][p], "score": round(score, 3)})
     retained = [r["name"] for r in t["retained"]]
     if lead["captain"].get("status") == "vacant":
@@ -254,7 +278,7 @@ def cover_for(W, code, big, lead, per):
 
 # ---------------------------------------------------------------- the wish list
 
-def metric(W, name, need):
+def metric(W, name, need, relaxed=False):
     """(value, higher-is-better, balls, detail) for one candidate against one need; None if no data."""
     if need in ("lead",):
         c = W.caps.get(name)
@@ -270,12 +294,12 @@ def metric(W, name, need):
     x = ln[side][p]
     if side == "bowl":
         balls, runs, w = x
-        if balls < MIN_BALLS.get(need, 90):
+        if balls < MIN_BALLS.get(need, 90) / (3 if relaxed else 1):
             return None
         econ = 6 * runs / balls
-        return (-(econ - 0.06 * 6 * w / balls * 10), True, balls, {"econ": econ, "wkts": w, "balls": balls, "last": ln["last"], "m": ln["m"]})
+        return (-econ + 3 * w / (balls / 6), True, balls, {"econ": econ, "wkts": w, "balls": balls, "last": ln["last"], "m": ln["m"]})
     runs, balls, outs = x
-    if balls < MIN_BALLS.get(need, 90):
+    if balls < MIN_BALLS.get(need, 90) / (3 if relaxed else 1):
         return None
     sr = 100 * runs / balls
     avg = runs / outs if outs else runs
@@ -299,10 +323,12 @@ def fits(W, name, need):
 
 def named_by(W, code, name):
     """Expert channels that named this player for this team (titles, or the owner's notes from a video)."""
+    out = set()
     for row in W.experts.get(code, []):
         if row["player"] == name:
-            return sorted({b["channel"] for b in row["by"] if b.get("kind", "expert") == "expert" or b.get("curated")})
-    return []
+            out |= {b["channel"] for b in row["by"] if b.get("kind", "expert") == "expert" or b.get("curated")}
+    out |= {m["channel"] for m in W.manual if m.get("team") == code and m.get("player") == name}
+    return sorted(out)
 
 
 def candidates(W, code, need, overseas_ok=True):
@@ -312,11 +338,12 @@ def candidates(W, code, need, overseas_ok=True):
             continue
         if not fits(W, name, need):
             continue
-        m = metric(W, name, need)
+        talk = named_by(W, code, name)
+        m = metric(W, name, need, relaxed=bool(talk))
         if not m:
             continue
         rows.append({"name": name, "v": m[0], "balls": m[2], "d": m[3], "overseas": bool(p.get("overseas")), "base": p["base"],
-                     "talk": named_by(W, code, name)})
+                     "talk": talk})
     if not rows:
         return []
     mu = sum(r["v"] for r in rows) / len(rows)
